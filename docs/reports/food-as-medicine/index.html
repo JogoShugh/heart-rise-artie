@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A short deck on food as medicine close to home: growers, community gardens, clinicians, neighbors, cooks and kitchens, and the time each role takes.">
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+<title>Food as Medicine, Close to Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;1,7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f5f6f3; --surface: #ffffff; --fg: #1b211c; --muted: #58625a; --rule: #d6dcd4;
+  --leaf: #2f7d32; --leaf-bg: #e3f1e2; --hold: #9a5b00; --hold-bg: #fbf1df; --link: #2f5f8f; --link-bg: #e4ecf4; --code-bg: #eaeee8;
+  --bad: #b3261e; --bad-bg: #fbe4e1; --paper: #fbfaf5;
+  --now: #c8102e; --sb: #2f7d32; --vol: #1f4fb8; --kit: #9a5b00; --gate: #7a4fc4; --artie: #a80036;
+  --soil: #6b4a2f; --pot: #b5653a; --pot-2: #8f4b28; --wall: #e9e2d3; --rail: #7b8580; --sky: #e8f0f4;
+  --pepper: #2e8b3a; --red: #d23a2a; --chard: #3f9a4a; --stem: #d64a7a; --basil: #4caf50;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111612; --surface: #18201a; --fg: #e2e9e3; --muted: #9aa69c; --rule: #2a352c;
+    --leaf: #7fcf83; --leaf-bg: #19281b; --hold: #e8ad57; --hold-bg: #2e2516; --link: #8ab8e6; --link-bg: #17222d; --code-bg: #1c251e;
+    --bad: #f2a19a; --bad-bg: #3a1d1a; --paper: #151c17;
+    --now: #ff7a85; --sb: #7fcf83; --vol: #8db8ec; --kit: #e8ad57; --gate: #c3a6f2; --artie: #ff8a9b;
+    --soil: #4a3422; --pot: #a0562f; --pot-2: #7a3f20; --wall: #2a2d27; --rail: #8d9792; --sky: #1b2730;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111612; --surface: #18201a; --fg: #e2e9e3; --muted: #9aa69c; --rule: #2a352c;
+  --leaf: #7fcf83; --leaf-bg: #19281b; --hold: #e8ad57; --hold-bg: #2e2516; --link: #8ab8e6; --link-bg: #17222d; --code-bg: #1c251e;
+  --bad: #f2a19a; --bad-bg: #3a1d1a; --paper: #151c17;
+  --now: #ff7a85; --sb: #7fcf83; --vol: #8db8ec; --kit: #e8ad57; --gate: #c3a6f2; --artie: #ff8a9b;
+  --soil: #4a3422; --pot: #a0562f; --pot-2: #7a3f20; --wall: #2a2d27; --rail: #8d9792; --sky: #1b2730;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--link); text-underline-offset: 2px; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+code, pre { font-family: var(--mono); }
+code { font-size: .86em; background: var(--code-bg); padding: .05em .35em; border-radius: 5px; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.bar-in { max-width: 80rem; margin: 0 auto; display: flex; align-items: center; gap: .6rem; padding-block: .55rem; flex-wrap: wrap; }
+.brand { display: grid; line-height: 1.2; min-width: 0; margin-right: auto; }
+.brand b { font: 650 1.05rem var(--display); }
+.brand span { font: 600 .66rem var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--hold); }
+.mock-chip { font: 600 .66rem var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--hold); background: var(--hold-bg);
+  border: 1px solid var(--hold); border-radius: 999px; padding: .2rem .6rem; }
+.pill { flex: none; font: 600 .78rem var(--mono); color: var(--fg); background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 999px; padding: .32rem .75rem; cursor: pointer; }
+.pill[aria-pressed="true"] { border-color: var(--leaf); color: var(--leaf); background: var(--leaf-bg); }
+
+.deck { max-width: 80rem; margin: 0 auto; display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem; padding-block: 1.3rem 3rem; }
+.deck.no-outline { grid-template-columns: minmax(0, 1fr); }
+.deck.no-outline .outline { display: none; }
+.outline { position: sticky; top: 4.4rem; align-self: start; max-height: calc(100vh - 5.5rem); overflow-y: auto; font-size: .86rem; }
+.outline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.outline li.group { margin-top: .8rem; font: 600 .66rem var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding-left: .55rem; }
+.outline li.group:first-child { margin-top: 0; }
+.outline a { display: flex; gap: .5rem; align-items: baseline; padding: .28rem .55rem; border-radius: 7px; color: var(--fg); text-decoration: none; line-height: 1.35; }
+.outline a:hover { background: var(--surface); }
+.outline a[aria-current="true"] { background: var(--leaf-bg); color: var(--leaf); font-weight: 600; }
+.outline a .n { font: 500 .72rem var(--mono); color: var(--muted); min-width: 1.4rem; }
+.outline .how { margin-top: 1rem; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+
+.stage { min-width: 0; display: grid; gap: .9rem; align-content: start; }
+.slide { display: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: clamp(1.1rem, 3vw, 2.2rem);
+  min-height: 32rem; gap: 1rem; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.slide > * { min-width: 0; }
+.slide.on { display: grid; }
+.slide[data-tone="dark"] { background: #16201a; color: #e2e9e3; border-color: #16201a; }
+.slide[data-tone="dark"] .lead, .slide[data-tone="dark"] p { color: #e2e9e3; }
+.slide[data-tone="dark"] .muted { color: #9aa69c; }
+.slide .kicker { font: 600 .68rem/1.2 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--hold); margin: 0; }
+.slide[data-tone="dark"] .kicker { color: #e8ad57; }
+.slide h1, .slide h2 { font-family: var(--display); font-weight: 650; line-height: 1.15; margin: 0; text-wrap: balance; }
+.slide h1 { font-size: clamp(2rem, 5.5vw, 3.3rem); }
+.slide h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); }
+.slide h3 { font: 650 1.05rem var(--display); margin: 0; }
+.slide p { margin: 0; max-width: 70ch; }
+.lead { font: 500 1.08rem/1.55 var(--display); }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.foot { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; }
+.foot button { display: grid; gap: .1rem; text-align: left; padding: .5rem .8rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--fg); cursor: pointer; min-width: 0; }
+.foot button[data-go="next"] { text-align: right; }
+.foot button:disabled { visibility: hidden; }
+.foot small { font: 600 .64rem var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.foot b { font-weight: 600; font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.where { font: 500 .8rem var(--mono); color: var(--muted); }
+.say { background: var(--hold-bg); border: 1px solid var(--hold); border-radius: 12px; padding: .9rem 1.1rem; font: 500 1rem/1.6 var(--display); }
+.say::before { content: "Notes"; display: block; font: 600 .64rem var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--hold); margin-bottom: .3rem; }
+
+/* present */
+.presenting .bar, .presenting .outline, .presenting .foot, .presenting .say { display: none !important; }
+.presenting .deck { grid-template-columns: minmax(0, 1fr); max-width: none; padding-block: 1rem; }
+.presenting .slide { min-height: calc(100vh - 2rem); font-size: 1.12em; }
+.present-exit { display: none; position: fixed; top: calc(.6rem + env(safe-area-inset-top, 0px)); right: calc(.6rem + env(safe-area-inset-right, 0px)); z-index: 9; }
+.presenting .present-exit { display: block; }
+
+/* common blocks */
+.grid { display: grid; gap: .8rem; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { border: 1px solid var(--rule); border-radius: 12px; padding: .8rem .95rem; background: var(--paper); display: grid; gap: .3rem; align-content: start; }
+.card b { font: 650 1rem var(--display); }
+.card span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.stat b { font: 650 clamp(1.6rem, 4vw, 2.3rem)/1 var(--display); color: var(--leaf); }
+.stat .src { font-size: .74rem; }
+.slide[data-tone="dark"] .card { background: #1d2a20; border-color: #2a352c; }
+.slide[data-tone="dark"] .card span { color: #b6c2b8; }
+.goal-line { font: 500 clamp(1.15rem, 2.6vw, 1.5rem)/1.5 var(--display); border-left: 4px solid var(--leaf); padding-left: 1rem; max-width: 62ch; }
+.slide[data-tone="dark"] .goal-line { border-color: #7fcf83; }
+.goal-md { white-space: pre-wrap; background: var(--code-bg); border-radius: 10px; padding: .9rem 1rem; font-size: .82rem; line-height: 1.6; overflow-x: auto; }
+.slide[data-tone="dark"] .goal-md { background: #0d130f; color: #dbe5dc; }
+.goal-md .p { color: var(--vol); font-weight: 600; }
+.goal-md .as { color: var(--hold); }
+.goal-md .r { color: var(--sb); font-weight: 600; }
+.chip { display: inline-block; font: 600 .7rem var(--mono); padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; }
+.c-sb { color: var(--sb); } .c-vol { color: var(--vol); } .c-kit { color: var(--kit); } .c-gate { color: var(--gate); } .c-artie { color: var(--artie); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.ok { color: var(--leaf); font-weight: 600; } .stop { color: var(--hold); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .8rem; color: var(--muted); }
+.legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+.mock-note { font-size: .76rem; color: var(--hold); }
+
+/* picture stepper */
+.pic { display: grid; gap: .7rem; }
+.pic-bar { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.pic-bar button { font: 600 12px var(--mono); padding: .25rem .6rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
+.pic-bar .pic-play { border-color: var(--leaf); min-width: 5.6rem; }
+.pic-where { font: 500 12px var(--mono); color: var(--muted); margin-left: .2rem; }
+.pic-cap { flex-basis: 100%; min-height: 3em; font: 500 .98rem/1.5 var(--display); border-left: 3px solid var(--now); padding: .1rem .7rem; }
+.pic [data-at] { transition: opacity .45s ease, transform .45s ease, stroke .3s, fill .3s; }
+.pic-on .pic-future { opacity: 0; }
+.pic-on .keep.pic-future { opacity: .2; }
+.pic-svg { width: 100%; height: auto; display: block; }
+.pic-svg text { font-family: var(--body); fill: var(--fg); }
+.pic-svg .t-s { font-size: 12px; fill: var(--muted); }
+.pic-svg .t-b { font-weight: 600; font-size: 14px; }
+.pic-svg .t-m { font-family: var(--mono); font-size: 11.5px; }
+.pic-svg .box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.pic-svg .person { fill: var(--leaf-bg); stroke: var(--leaf); stroke-width: 1.5; }
+.pic-svg .sys-sb { fill: var(--leaf-bg); stroke: var(--sb); stroke-width: 2; }
+.pic-svg .sys-vol { fill: var(--link-bg); stroke: var(--vol); stroke-width: 2; }
+.pic-svg .sys-kit { fill: var(--hold-bg); stroke: var(--kit); stroke-width: 2; }
+.pic-svg .sys-gate { fill: none; stroke: var(--gate); stroke-width: 2; stroke-dasharray: 5 4; }
+.pic-svg .sys-ext { fill: var(--paper); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.pic-svg .sys-artie { fill: var(--bad-bg); stroke: var(--artie); stroke-width: 2; }
+.pic-svg .wire { fill: none; stroke: var(--muted); stroke-width: 1.6; marker-end: url(#arrow); }
+.pic-svg .wire-sb { stroke: var(--sb); } .pic-svg .wire-vol { stroke: var(--vol); } .pic-svg .wire-kit { stroke: var(--kit); } .pic-svg .wire-a { stroke: var(--artie); }
+.pic-on .pic-now .shape { stroke: var(--now); stroke-width: 3; }
+.pic-on .pic-now.wire, .pic-on .pic-now .wire { stroke: var(--now); stroke-width: 3; }
+.pic-on li.pic-now, .pic-on .row.pic-now { border-color: var(--now); background: var(--bad-bg); }
+.num { fill: var(--now); }
+.num-t { fill: #fff !important; font: 700 12px var(--mono) !important; }
+.walker { transition: transform .9s cubic-bezier(.5,.1,.3,1); }
+
+/* containers */
+.containers { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.phone { border: 2px solid var(--fg); border-radius: 28px; padding: .9rem .8rem 1.1rem; background: var(--bg); max-width: 21rem; width: 100%; justify-self: center; display: grid; gap: .55rem; }
+.phone .ph-top { display: flex; justify-content: space-between; font: 600 .72rem var(--mono); color: var(--muted); }
+.phone h4 { margin: 0; font: 650 1.05rem var(--display); }
+.ph-group { border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: .55rem .7rem; display: grid; gap: .35rem; }
+.ph-group > b { font-size: .86rem; display: flex; justify-content: space-between; gap: .4rem; }
+.ph-group > b span { font: 500 .7rem var(--mono); color: var(--muted); }
+.ph-task { display: flex; gap: .5rem; align-items: center; font-size: .84rem; }
+.ph-task i { width: 1rem; height: 1rem; border: 1.5px solid var(--leaf); border-radius: 4px; flex: none; }
+.ph-task.done i { background: var(--leaf); }
+.ph-task.done { color: var(--muted); text-decoration: line-through; }
+.ph-task .tag { margin-left: auto; font: 600 .62rem var(--body); letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: .05rem .45rem; }
+.tag.late { color: var(--bad); background: var(--bad-bg); }
+.tag.soon { color: var(--hold); background: var(--hold-bg); }
+.tag.ok { color: var(--leaf); background: var(--leaf-bg); }
+.switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; font: 600 .7rem var(--mono); width: max-content; }
+.switch span { padding: .18rem .6rem; }
+.switch span.on { background: var(--leaf-bg); color: var(--leaf); }
+
+/* care circle */
+.circle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.2rem; align-items: start; }
+.roles { display: flex; flex-wrap: wrap; gap: .4rem; }
+.roles button { font: 600 .8rem var(--mono); padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--fg); cursor: pointer; }
+.roles button[aria-pressed="true"] { border-color: var(--leaf); background: var(--leaf-bg); color: var(--leaf); }
+.offer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.offer-list li { border: 1px solid var(--rule); border-radius: 10px; padding: .5rem .7rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .1rem .6rem; transition: opacity .35s, background .35s; }
+.offer-list li code { grid-row: span 2; align-self: center; }
+.offer-list li span { font-size: .82rem; color: var(--muted); }
+.offer-list li.absent { opacity: .38; background: transparent; }
+.offer-list li.absent code { text-decoration: line-through; }
+.offer-list li.absent span::before { content: "hr:unavailable: "; color: var(--bad); font-family: var(--mono); font-size: .76rem; }
+
+/* wire */
+.sra { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.wire-pre { margin: 0; background: var(--code-bg); border-radius: 10px; padding: .8rem .9rem; font-size: .76rem; line-height: 1.55; overflow-x: auto; }
+.wire-pre span { display: block; border-radius: 4px; padding-inline: .3rem; transition: background .3s, opacity .4s; }
+.wire-pre .pic-now { background: var(--bad-bg); }
+.wire-pre .k { display: inline; color: var(--vol); padding: 0; }
+.wire-pre .r { display: inline; color: var(--sb); font-weight: 600; padding: 0; }
+.wire-pre .c { display: inline; color: var(--muted); padding: 0; }
+.ring { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.ring li { border: 1.5px solid var(--rule); border-radius: 10px; padding: .45rem .75rem; display: grid; }
+.ring li b { font: 650 1rem var(--display); }
+.ring li span { font-size: .82rem; color: var(--muted); }
+
+/* morph */
+.morph-bar { display: flex; gap: .4rem; flex-wrap: wrap; }
+.morph { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.morph .view { transition: opacity .5s; }
+.morph[data-view="grower"] .view.cook, .morph[data-view="cook"] .view.grower { opacity: .3; }
+.morph .gone { transition: opacity .5s, max-height .6s; }
+.redact { background: var(--fg); color: transparent !important; border-radius: 3px; }
+
+/* sequence */
+.seq-detail { display: none; }
+.seq-detail.pic-now { display: block; }
+.seq-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+
+/* rings */
+.rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.rings .card { border-width: 2px; }
+
+/* close */
+.trip { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font: 600 .95rem var(--display); }
+.trip span { border: 1px solid #3a4a3d; border-radius: 999px; padding: .3rem .8rem; }
+.trip span.free { border-color: #7fcf83; color: #7fcf83; }
+
+@media (max-width: 960px) {
+  .deck { grid-template-columns: minmax(0, 1fr); }
+  .outline { display: none; position: static; max-height: none; }
+  .deck.show-outline .outline { display: block; }
+  .containers, .circle, .sra, .morph, .seq-wrap { grid-template-columns: minmax(0, 1fr); }
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3, .rings { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) { .g2, .g4 { grid-template-columns: minmax(0, 1fr); } .slide { min-height: 0; } .brand span { display: none; } }
+
+/* Part One */
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.bridge { font: italic 500 1rem/1.5 var(--display); color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .7rem; }
+.bridge::before { content: "Next · "; font: 600 .66rem var(--body); letter-spacing: .09em; text-transform: uppercase; font-style: normal; color: var(--hold); }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.role { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .7rem; border: 1px solid var(--rule); border-radius: 12px; padding: .8rem; background: var(--paper); align-items: start; }
+.role svg { width: 2.6rem; height: auto; }
+.role div { display: grid; gap: .2rem; }
+.role b { font: 650 1.02rem var(--display); }
+.role .does { font-size: .9rem; }
+.role .sees { font-size: .84rem; color: var(--muted); }
+.role .time { font: 600 .7rem var(--mono); color: var(--leaf); }
+.pic-on .role.pic-now, .pic-on .panel.pic-now, .pic-on .card.pic-now { border-color: var(--now); box-shadow: 0 0 0 2px var(--bad-bg); }
+.lbl { font: 600 13px var(--body); fill: var(--fg); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.gbox { fill: var(--surface); stroke: var(--rule); stroke-width: 2; }
+.story { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+.story.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panel { border: 1px solid var(--rule); border-radius: 12px; padding: .7rem; background: var(--paper); display: grid; gap: .4rem; align-content: start; }
+.panel svg { width: 100%; max-width: 9rem; height: auto; justify-self: center; }
+.panel .when { font: 600 .7rem var(--mono); color: var(--hold); margin: 0; }
+.panel .quiet { font-size: .88rem; color: var(--fg); }
+.panel .who { font-size: .72rem; color: var(--muted); }
+.bubble { font-size: .86rem; line-height: 1.4; padding: .45rem .65rem; border-radius: 14px; max-width: 100%; }
+.bubble.to { background: var(--link-bg); border-bottom-left-radius: 4px; }
+.bubble.from { background: var(--leaf-bg); border-bottom-right-radius: 4px; justify-self: end; }
+.eyes-wrap { display: grid; gap: .8rem; }
+.harvest-card { border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.1rem; background: var(--paper); max-width: 40rem; display: grid; gap: .5rem; }
+.harvest-card dl { margin: 0; display: grid; gap: .3rem; }
+.harvest-card dl div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .6rem; padding: .3rem .4rem; border-radius: 8px; transition: opacity .35s, background .35s; }
+.harvest-card dt { font: 600 .72rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.harvest-card dd { margin: 0; }
+.harvest-card dl div.hidden { opacity: .14; }
+.harvest-card dl div.hidden dd { filter: blur(4px); }
+.eyes-say { font: 500 .98rem/1.5 var(--display); border-left: 3px solid var(--leaf); padding-left: .7rem; }
+/* Part Two intro */
+.map-lines { display: grid; gap: .35rem; }
+.ml { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .6rem; align-items: start; }
+.ml code { white-space: normal; display: block; padding: .3rem .5rem; }
+.panel-tag { font: 600 .7rem var(--mono); color: var(--hold); background: var(--hold-bg); border-radius: 999px; padding: .15rem .5rem; justify-self: start; }
+.fielding { margin: 0; border-left: 4px solid var(--gate); padding: .6rem 1rem; font: 500 1rem/1.6 var(--display); background: var(--paper); border-radius: 0 10px 10px 0; }
+.fielding cite { display: block; margin-top: .5rem; font: 500 .8rem var(--body); font-style: normal; color: var(--muted); }
+@media (max-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr); } .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } .story { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .people, .story, .story.s3 { grid-template-columns: minmax(0, 1fr); } .harvest-card dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } .ml { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head><body>
+
+
+<header class="bar"><div class="bar-in">
+  <button class="pill" id="outline-toggle" type="button" aria-pressed="true" title="Outline (O)">☰ Outline</button>
+  <div class="brand"><b>Food as Medicine, Close to Home</b><span>Growers, community gardens, clinicians, neighbors, cooks, kitchens</span></div>
+  <button class="pill" id="notes-toggle" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button class="pill" id="present" type="button" title="Present (P, Esc to leave)">⛶ Present</button>
+  <button class="pill" id="theme" type="button">◐ Theme</button>
+</div></header>
+<button class="pill present-exit" type="button" id="present-exit" aria-label="Leave present mode">✕</button>
+
+<div class="deck" id="deck">
+  <nav class="outline" aria-label="Outline"><ol id="outline-list"></ol>
+    <p class="how">← and → move between slides. Space plays a picture, and , and . step it. O hides the outline, N shows notes, P presents.</p></nav>
+  <main class="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="who" viewBox="0 0 40 52"><circle cx="20" cy="12" r="10" fill="currentColor"/><path d="M2 52 C2 30 10 25 20 25 C30 25 38 30 38 52Z" fill="currentColor"/></symbol>
+  <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs></svg>
+
+<section class="slide" id="idea" data-part="Food as medicine" data-tone="dark" data-title="Food as Medicine, Close to Home"
+  data-say="Patients and families grow food wherever they have room: containers, garden beds, raised beds, or a plot in a community garden. A clinic guides it. When a harvest can't be picked in time, a neighbor collects it, and a cook turns it into meals for people nearby.">
+  <h1>Food as Medicine, Close to Home</h1>
+  <p class="lead">Patients and families grow food wherever they have room: containers on a balcony, garden beds, raised beds, or a plot in a community garden. A clinic guides it. When a harvest can’t be picked in time, a neighbor collects it, and a cook turns it into meals for people nearby.</p>
+  <div class="pic" data-steps="3" data-intro="Press play." data-captions='["A seed in a container, a raised bed or a garden plot.","A few weeks of care.","A harvest, eaten at home or shared with the neighborhood."]'>
+    <svg class="pic-svg" viewBox="0 0 520 260" role="img" aria-label="A seed in a pot grows into a pepper plant">
+      <defs><linearGradient id="gdusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a55"/><stop offset="1" stop-color="#c9805a"/></linearGradient></defs>
+      <rect width="520" height="260" rx="14" fill="url(#gdusk)"/>
+      <path d="M210 190 L310 190 L298 245 L222 245 Z" fill="#b5653a" stroke="#8f4b28" stroke-width="2"/><rect x="205" y="184" width="110" height="10" rx="3" fill="#6b4a2f"/>
+      <g data-at="1" class="keep"><path d="M260 186 C260 170 262 160 266 152" stroke="#4caf50" stroke-width="4" fill="none"/><ellipse cx="272" cy="150" rx="10" ry="5" fill="#4caf50"/></g>
+      <g data-at="2" class="keep"><path d="M262 160 C262 120 258 100 254 80" stroke="#2e8b3a" stroke-width="5" fill="none"/><path d="M260 130 C280 116 292 104 300 90" stroke="#2e8b3a" stroke-width="4" fill="none"/><path d="M258 116 C240 104 232 94 226 82" stroke="#2e8b3a" stroke-width="4" fill="none"/>
+        <g fill="#2e8b3a"><ellipse cx="252" cy="76" rx="16" ry="8"/><ellipse cx="302" cy="86" rx="15" ry="8"/><ellipse cx="224" cy="78" rx="15" ry="8"/></g></g>
+      <g data-at="3" class="keep"><path d="M282 110 q10 0 9 26 q-5 13 -10 0 z" fill="#d23a2a"/><path d="M282 108 l4 -6" stroke="#2e8b3a" stroke-width="3"/><circle cx="420" cy="70" r="24" fill="#f3d27a" opacity=".85"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="research" data-part="Food as medicine" data-title="What the Research Says"
+  data-say="Four findings behind the idea: diet support helps depression, gardening lowers stress, food insecurity tracks with teen depression and anxiety, and medically tailored meals go with fewer hospital admissions.">
+  <h2>What the Research Says</h2>
+  <div class="pic" data-steps="4" data-intro="Press play to step through four findings." data-captions='["SMILES trial: adults with major depression who saw a dietitian seven times reached remission about four times as often as the control group.","Community gardening trial: adults given a garden plot had less stress and anxiety than those on the waiting list.","Teenagers in food-insecure homes have two to three times the odds of depression and anxiety.","People who received medically tailored meals had fewer hospital admissions and lower medical costs."]'>
+    <div class="grid g4">
+      <div class="card stat keep" data-at="1"><b>4×</b><span>remission rate for depression with dietitian support</span><a class="src" href="https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-017-0791-y" target="_blank" rel="noopener">SMILES, 2017</a></div>
+      <div class="card stat keep" data-at="2"><b>Less stress</b><span>for adults given a community garden plot</span><a class="src" href="https://www.colorado.edu/today/2023/01/05/scientific-reasons-you-should-resolve-start-gardening-2023" target="_blank" rel="noopener">Litt et al., 2023</a></div>
+      <div class="card stat keep" data-at="3"><b>2–3×</b><span>odds of depression and anxiety in food-insecure teens</span><a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12148393/" target="_blank" rel="noopener">2025 study</a></div>
+      <div class="card stat keep" data-at="4"><b>Fewer admissions</b><span>with medically tailored meals</span><a class="src" href="https://sirenetwork.ucsf.edu/tools-resources/resources/association-between-receipt-medically-tailored-meal-program-and-health" target="_blank" rel="noopener">Berkowitz et al., 2019</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="roles" data-part="Food as medicine" data-title="The Roles"
+  data-say="Seven roles. Growers are patients and families. Community gardens offer plots and space. Clinicians and dietitians guide the program. Neighbors collect harvests. Cooks make meals. Kitchen providers lend kitchens. Neighbors in need receive meals.">
+  <h2>The Roles</h2>
+  <div class="pic" data-steps="7" data-intro="Press play to step through each role." data-captions='["Growers: patients and families growing in containers, garden beds, raised beds or a community garden plot.","Community gardens: stewards and plot holders offer plots to growers without space, share surplus, and can serve as a pickup point.","Clinicians and dietitians: decide who the program serves, what to grow, which recipes to use, and what to watch for, with consent.","Neighbors who collect: pick up harvests a grower can’t get to in time and drop them at a kitchen.","Cooks: volunteer or paid, they turn many small harvests into large batches.","Kitchen providers: churches, schools and restaurants lend a licensed kitchen, often after hours.","Neighbors in need: seniors, families from a food pantry, and the growers themselves receive meals."]'>
+    <div class="people">
+      <div class="role keep" data-at="1"><svg viewBox="0 0 40 52" style="color:var(--sb)"><use href="#who"/></svg><div><b>Growers</b><span class="does">Patients and families. Grow in containers, garden beds, raised beds or a community garden plot.</span><span class="sees">Sees: their own plants and a short daily list.</span><span class="time">A few minutes a day</span></div></div>
+      <div class="role keep" data-at="2"><svg viewBox="0 0 40 52" style="color:var(--leaf)"><use href="#who"/></svg><div><b>Community gardens</b><span class="does">Stewards and plot holders. Offer plots to growers without space, share surplus, host pickups.</span><span class="sees">Sees: which plots are in the program, and what’s ready.</span><span class="time">A few hours a month</span></div></div>
+      <div class="role keep" data-at="3"><svg viewBox="0 0 40 52" style="color:var(--gate)"><use href="#who"/></svg><div><b>Clinicians and dietitians</b><span class="does">Choose who the program serves, what to grow, which recipes, and what to watch for.</span><span class="sees">Sees: a grower’s routine, only with consent.</span><span class="time">A few hours a month</span></div></div>
+      <div class="role keep" data-at="4"><svg viewBox="0 0 40 52" style="color:var(--vol)"><use href="#who"/></svg><div><b>Neighbors who collect</b><span class="does">Pick up harvests a grower can’t get to, and drop them at a kitchen.</span><span class="sees">Sees: a pickup spot, a time, a weight.</span><span class="time">An evening a month</span></div></div>
+      <div class="role keep" data-at="5"><svg viewBox="0 0 40 52" style="color:var(--kit)"><use href="#who"/></svg><div><b>Cooks</b><span class="does">Volunteer or paid. Turn small harvests into large batches.</span><span class="sees">Sees: what’s coming in, and how much.</span><span class="time">An afternoon a week</span></div></div>
+      <div class="role keep" data-at="6"><svg viewBox="0 0 40 52" style="color:var(--pot)"><use href="#who"/></svg><div><b>Kitchen providers</b><span class="does">Churches, schools and restaurants lend a licensed kitchen.</span><span class="sees">Sees: the cooking schedule.</span><span class="time">A few hours of kitchen time a week</span></div></div>
+      <div class="role keep" data-at="7"><svg viewBox="0 0 40 52" style="color:var(--artie)"><use href="#who"/></svg><div><b>Neighbors in need</b><span class="does">Seniors, food pantry families, and the growers themselves.</span><span class="sees">Receive meals.</span><span class="time">Nothing asked</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="neighborhood" data-part="Food as medicine" data-title="How the Roles Connect"
+  data-say="The clinic gives growers a kit and guidance, and growers without space can use a community garden plot. The community garden also sends its extra harvest to the kitchen. Growers share progress with their clinician if they choose. When a harvest can't be picked in time, a neighbor collects it and takes it to a church or restaurant kitchen. A cook makes meals for a senior nearby and for the food pantry. The grower is told where the harvest went.">
+  <h2>How the Roles Connect</h2>
+  <div class="pic" data-steps="7" data-intro="Press play to see each connection." data-captions='["The clinic gives a grower a starter kit and guidance. Growers without space can get a plot in the community garden.","The grower shares progress with the clinician, only if they choose to.","When a harvest can’t be picked in time, a neighbor is asked to collect it.","The neighbor drops it at a church or restaurant kitchen.","A cook makes a large batch; meals go to a senior nearby and to the food pantry.","The community garden sends extra from its plots to the same kitchen.","The grower is told where the harvest went."]'>
+    <svg class="pic-svg" viewBox="0 0 960 460" role="img" aria-label="A neighborhood map of how the roles connect">
+      <rect width="960" height="460" rx="14" fill="var(--paper)"/>
+      <g stroke="var(--rule)" stroke-width="26" stroke-linecap="round" fill="none"><path d="M20 230 L940 230"/><path d="M420 20 L420 440"/></g>
+      <g><rect x="60" y="50" width="130" height="90" rx="8" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="113" y="70" width="24" height="8" fill="var(--bad)"/><rect x="121" y="62" width="8" height="24" fill="var(--bad)"/><text x="125" y="122" text-anchor="middle" class="t-b">Clinic</text></g>
+      <g><rect x="250" y="30" width="110" height="150" rx="6" fill="var(--wall)" stroke="var(--rule)" stroke-width="2"/><g fill="var(--surface)"><rect x="265" y="45" width="30" height="24"/><rect x="315" y="45" width="30" height="24"/><rect x="265" y="85" width="30" height="24"/><rect x="315" y="85" width="30" height="24"/></g><rect x="312" y="108" width="40" height="8" fill="var(--pot)"/><circle cx="322" cy="104" r="5" fill="var(--pepper)"/><circle cx="340" cy="104" r="5" fill="var(--pepper)"/><text x="305" y="150" text-anchor="middle" class="t-b">Grower</text><text x="305" y="168" text-anchor="middle" class="t-s">balcony</text></g>
+      <g><rect x="510" y="60" width="190" height="110" rx="8" fill="var(--leaf-bg)" stroke="var(--sb)" stroke-width="2" stroke-dasharray="6 4"/>
+        <g fill="var(--soil)"><rect x="525" y="75" width="70" height="35" rx="3"/><rect x="615" y="75" width="70" height="35" rx="3"/><rect x="525" y="120" width="70" height="35" rx="3"/><rect x="615" y="120" width="70" height="35" rx="3"/></g>
+        <g fill="var(--pepper)"><circle cx="540" cy="88" r="6"/><circle cx="560" cy="92" r="6"/><circle cx="580" cy="88" r="6"/><circle cx="630" cy="90" r="6"/><circle cx="650" cy="88" r="6"/><circle cx="540" cy="134" r="6"/><circle cx="565" cy="138" r="6"/><circle cx="640" cy="136" r="6"/><circle cx="668" cy="134" r="6"/></g>
+        <g fill="var(--red)"><circle cx="560" cy="98" r="3"/><circle cx="650" cy="95" r="3"/></g>
+        <text x="605" y="190" text-anchor="middle" class="t-b">Community garden</text><text x="605" y="208" class="t-s" text-anchor="middle">plots and raised beds</text></g>
+      <g><path d="M760 80 L820 40 L880 80Z" fill="var(--rail)"/><rect x="770" y="80" width="100" height="70" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="772" y="160" width="60" height="22" rx="8" fill="var(--vol)"/><circle cx="785" cy="184" r="6" fill="var(--fg)"/><circle cx="819" cy="184" r="6" fill="var(--fg)"/><text x="840" y="210" text-anchor="middle" class="t-b">Neighbor who collects</text></g>
+      <g><path d="M150 300 L210 260 L270 300Z" fill="var(--kit)"/><rect x="205" y="246" width="10" height="20" fill="var(--kit)"/><rect x="160" y="300" width="100" height="80" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><text x="210" y="405" text-anchor="middle" class="t-b">Church or restaurant</text><text x="210" y="423" text-anchor="middle" class="t-s">kitchen · cook</text></g>
+      <g><rect x="510" y="290" width="90" height="90" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="545" y="335" width="22" height="45" fill="var(--pot-2)"/><text x="555" y="405" text-anchor="middle" class="t-b">A senior’s home</text></g>
+      <g><rect x="750" y="290" width="130" height="90" rx="6" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><text x="815" y="330" text-anchor="middle" style="font:700 13px var(--body);fill:var(--muted)">FOOD</text><text x="815" y="348" text-anchor="middle" style="font:700 13px var(--body);fill:var(--muted)">PANTRY</text><text x="815" y="405" text-anchor="middle" class="t-b">Food pantry</text></g>
+      <g fill="none" stroke-width="3.5">
+        <g data-at="1" class="keep"><path d="M190 95 C220 95 230 100 250 100" stroke="var(--bad)" marker-end="url(#arrow2)"/><text x="62" y="30" class="lbl">kit and guidance →</text></g>
+        <g data-at="2" class="keep"><path d="M255 150 C220 170 200 160 180 140" stroke="var(--gate)" stroke-dasharray="7 5" marker-end="url(#arrow2)"/><text x="40" y="215" class="lbl">progress, if the grower chooses</text></g>
+        <g data-at="3" class="keep"><path d="M360 120 C500 10 680 10 770 110" stroke="var(--vol)" marker-end="url(#arrow2)"/><text x="470" y="28" class="lbl">“can you collect this?”</text></g>
+        <g data-at="4" class="keep"><path d="M790 190 C640 260 380 230 262 320" stroke="var(--vol)" marker-end="url(#arrow2)"/><text x="610" y="258" class="lbl">dropped at the kitchen</text></g>
+        <g data-at="5" class="keep"><path d="M260 360 C360 380 440 360 508 340" stroke="var(--kit)" marker-end="url(#arrow2)"/><path d="M260 375 C450 450 650 440 748 350" stroke="var(--kit)" marker-end="url(#arrow2)"/><text x="330" y="450" class="lbl">meals</text></g>
+        <g data-at="6" class="keep"><path d="M505 150 C430 200 320 260 266 312" stroke="var(--sb)" marker-end="url(#arrow2)"/><text x="436" y="276" class="lbl">extra from the plots</text></g>
+        <g data-at="7" class="keep"><path d="M230 298 C240 250 280 230 300 182" stroke="var(--sb)" marker-end="url(#arrow2)"/><text x="40" y="262" class="lbl">where the harvest went</text></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="one-week" data-part="Food as medicine" data-title="One Week, Step by Step"
+  data-say="An example week. A grower's peppers are ready on Monday. The grower is asked first. If they don't get to it, a neighbor collects the peppers that evening. On Thursday a cook uses them in a batch of chili for about forty people, and the grower gets a note saying where they went.">
+  <h2>One Week, Step by Step</h2>
+  <div class="pic" data-steps="4" data-intro="Press play to step through the week." data-captions='["Monday: a grower’s peppers are ready to pick.","The grower is asked first, by text, whether they can pick them by evening.","If not, a neighbor collects them that evening.","Thursday: a cook uses them in a batch of chili for about forty people, and the grower is told where they went."]'>
+    <div class="story">
+      <div class="panel keep" data-at="1"><p class="when">Monday</p><svg viewBox="0 0 120 70"><path d="M20 40 L100 40 L95 55 L25 55Z" fill="var(--pot)"/><g fill="var(--red)"><path d="M45 18 q6 0 5 16 q-3 8 -6 0z"/><path d="M70 14 q6 0 5 16 q-3 8 -6 0z"/></g><g stroke="var(--pepper)" stroke-width="3"><line x1="48" y1="40" x2="48" y2="16"/><line x1="73" y1="40" x2="73" y2="12"/></g></svg><p class="quiet">Peppers ready to pick.</p></div>
+      <div class="panel keep" data-at="2"><p class="when">Monday morning</p><p class="bubble to">Your jalapeños are ready. Can you pick them by this evening?</p><p class="quiet">The grower is asked first.</p></div>
+      <div class="panel keep" data-at="3"><p class="when">Monday evening</p><svg viewBox="0 0 120 70"><rect x="15" y="30" width="62" height="22" rx="8" fill="var(--vol)"/><circle cx="28" cy="54" r="6" fill="var(--fg)"/><circle cx="64" cy="54" r="6" fill="var(--fg)"/><rect x="86" y="14" width="22" height="40" fill="var(--pot-2)"/></svg><p class="quiet">A neighbor collects them.</p></div>
+      <div class="panel keep" data-at="4"><p class="when">Thursday</p><p class="bubble to">Your peppers went into Thursday’s chili at the church kitchen. Thank you.</p><p class="quiet">About forty meals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="time" data-part="Food as medicine" data-title="Time Each Role Takes"
+  data-say="Rough estimates for one neighborhood of about thirty growing households, over one month, for every role. Each block in a bar is one person, household or kitchen, so you can see how the hours are shared. Growers spend the most time, a few minutes a day on their own gardens, which is part of the care. The twelve people and kitchens helping them add up to about fifty hours a month, and nobody among them gives more than eight. The clinical part is about four. Neighbors in need give no time and receive about a hundred and sixty meals.">
+  <h2>Time Each Role Takes</h2>
+  <p>Every role, for one neighborhood of about thirty growing households, over one month. Each block is one person, household or kitchen. Rough estimates.</p>
+  <div class="pic" data-steps="7" data-intro="Press play to go through each role." data-captions='["Growers: 30 households, each about 5 minutes a day, so about 2½ hours a month each and 75 hours together. Each block is one household. This is their own gardening, and it is part of the care.","Community garden stewards: 2 stewards, about 3 hours each.","Clinicians and dietitians: one clinician and one dietitian, about 2 hours each for a monthly review.","Neighbors who collect: 4 neighbors, each doing 2 pickups of about an hour and a half.","Cooks: 2 cooks, each cooking 2 large batches of about 4 hours.","Kitchen providers: 2 kitchens, such as a church and a school, each open for 2 sessions of about 3 hours.","Neighbors in need: no time asked. They receive about 160 meals (4 batches of 40). Help from everyone besides the growers comes to about 50 hours."]'>
+    <svg class="pic-svg" viewBox="0 0 980 428" role="img" aria-label="Hours per month for each of the seven roles, split into one block per person">
+      <g class="t-s"><text x="20" y="20">Role</text><text x="300" y="20">Hours a month, one block per person</text></g>
+      <g data-at="1" class="keep"><text x="20" y="52" class="t-b">Growers</text><text x="20" y="70" class="t-s">30 households × 2½ h, their own gardening</text><rect x="300" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="320" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="340" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="360" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="380" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="400" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="420" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="440" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="460" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="480" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="500" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="520" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="540" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="560" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="580" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="600" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="620" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="640" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="660" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="680" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="700" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="720" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="740" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="760" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="780" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="800" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="820" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="840" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="860" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="880" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><text x="908" y="55" class="t-b">~75 h</text></g>
+      <g data-at="2" class="keep"><text x="20" y="107" class="t-b">Community garden stewards</text><text x="20" y="125" class="t-s">2 stewards × 3 h</text><rect x="300" y="89" width="22" height="30" rx="3" fill="var(--leaf)"/><rect x="324" y="89" width="22" height="30" rx="3" fill="var(--leaf)"/><text x="356" y="110" class="t-b">~6 h</text></g>
+      <g data-at="3" class="keep"><text x="20" y="162" class="t-b">Clinicians and dietitians</text><text x="20" y="180" class="t-s">1 clinician 2 h, 1 dietitian 2 h</text><rect x="300" y="144" width="14" height="30" rx="3" fill="var(--gate)"/><rect x="316" y="144" width="14" height="30" rx="3" fill="var(--gate)"/><text x="340" y="165" class="t-b">~4 h</text></g>
+      <g data-at="4" class="keep"><text x="20" y="217" class="t-b">Neighbors who collect</text><text x="20" y="235" class="t-s">4 neighbors × 2 pickups × 1½ h</text><rect x="300" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><rect x="324" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><rect x="348" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><rect x="372" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><text x="404" y="220" class="t-b">~12 h</text></g>
+      <g data-at="5" class="keep"><text x="20" y="272" class="t-b">Cooks</text><text x="20" y="290" class="t-s">2 cooks × 2 batches × 4 h</text><rect x="300" y="254" width="62" height="30" rx="3" fill="var(--kit)"/><rect x="364" y="254" width="62" height="30" rx="3" fill="var(--kit)"/><text x="436" y="275" class="t-b">~16 h</text></g>
+      <g data-at="6" class="keep"><text x="20" y="327" class="t-b">Kitchen providers</text><text x="20" y="345" class="t-s">2 kitchens × 2 sessions × 3 h</text><rect x="300" y="309" width="46" height="30" rx="3" fill="var(--pot)"/><rect x="348" y="309" width="46" height="30" rx="3" fill="var(--pot)"/><text x="404" y="330" class="t-b">~12 h</text></g>
+      <g data-at="7" class="keep"><text x="20" y="382" class="t-b">Neighbors in need</text><text x="20" y="400" class="t-s">no time asked</text><text x="300" y="385" class="t-b">0 h · receive ~160 meals</text>
+        <line x1="20" y1="414" x2="960" y2="414" stroke="var(--rule)"/><text x="960" y="408" text-anchor="end" class="t-s">Help from everyone besides the growers: about 50 hours, from 12 people and kitchens</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="start" data-part="Food as medicine" data-tone="dark" data-title="Starting Small"
+  data-say="Start with one clinic and a few families. Then one neighborhood, with a community garden, a kitchen and a few volunteers. Then more neighborhoods, each run locally.">
+  <h1>Starting Small</h1>
+  <div class="rings pic" data-steps="3" data-intro="Press play." data-captions='["One clinic and a handful of families, growing at home or in a community garden plot.","One neighborhood: a community garden, a kitchen provider, a few cooks and a few neighbors who collect.","More neighborhoods, each run locally, linked to the same clinic network."]'>
+    <div class="card keep" data-at="1" style="border-color:#7fcf83"><b>A pilot</b><span>One clinic and a handful of families, growing at home or in a garden plot</span></div>
+    <div class="card keep" data-at="2" style="border-color:#8db8ec"><b>A neighborhood</b><span>A community garden, a kitchen provider, a few cooks, a few neighbors who collect</span></div>
+    <div class="card keep" data-at="3" style="border-color:#e8ad57"><b>More neighborhoods</b><span>Each run locally, linked to the same clinic network</span></div>
+  </div>
+</section>
+
+    <aside class="say" id="say" hidden></aside>
+    <nav class="foot" aria-label="Back and on">
+      <button type="button" data-go="prev"><small>Back</small><b>—</b></button>
+      <span class="where" id="pos"></span>
+      <button type="button" data-go="next"><small>Next</small><b>—</b></button>
+    </nav>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const root = document.documentElement;
+  const slides = [...document.querySelectorAll(".slide")];
+  const list = document.getElementById("outline-list");
+  let part = null;
+  slides.forEach((s, i) => {
+    if (s.dataset.part !== part) { part = s.dataset.part; const g = document.createElement("li"); g.className = "group"; g.textContent = part; list.appendChild(g); }
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="#${s.id}"><span class="n">${i + 1}</span><span>${s.dataset.title}</span></a>`;
+    list.appendChild(li);
+  });
+
+  // Picture stepper: [data-at="n m"] shows from step n on and stands out at the steps it names.
+  function stepper(rootEl) {
+    const n = +rootEl.dataset.steps;
+    let caps = []; try { caps = JSON.parse(rootEl.dataset.captions || "[]"); } catch (e) {}
+    const items = [...rootEl.querySelectorAll("[data-at]")].map((el) => { const st = el.dataset.at.split(/\s+/).map(Number); return { el, st, first: Math.min(...st) }; });
+    const walkers = [...rootEl.querySelectorAll(".walker")].map((el) => ({ el, pos: JSON.parse(el.dataset.pos) }));
+    const bar = document.createElement("div");
+    bar.className = "pic-bar";
+    bar.innerHTML = '<button type="button" class="pic-play" data-do="play">▶ Play</button><button type="button" data-do="back" aria-label="Back a step">‹</button><button type="button" data-do="next" aria-label="On a step">›</button><button type="button" data-do="all">All</button><span class="pic-where"></span><span class="pic-cap" aria-live="polite"></span>';
+    rootEl.prepend(bar);
+    rootEl.classList.add("pic-on");
+    let at = 0, timer = null;
+    const play = bar.querySelector(".pic-play");
+    function show(k) {
+      at = Math.max(0, Math.min(n, k));
+      for (const it of items) { it.el.classList.toggle("pic-future", at < it.first); it.el.classList.toggle("pic-now", it.st.includes(at)); }
+      for (const w of walkers) { const p = w.pos[Math.min(at, w.pos.length - 1)]; w.el.setAttribute("transform", `translate(${p[0]} ${p[1]})`); }
+      bar.querySelector(".pic-where").textContent = at + " / " + n;
+      bar.querySelector(".pic-cap").textContent = at ? caps[at - 1] || "" : rootEl.dataset.intro || "";
+    }
+    function stop() { clearInterval(timer); timer = null; play.textContent = "▶ Play"; }
+    function start() { if (timer) return stop(); if (at >= n) show(0); play.textContent = "❚❚ Pause"; timer = setInterval(() => { if (at >= n) stop(); else show(at + 1); }, 2600); }
+    bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.do === "play") start(); else { stop(); show(b.dataset.do === "all" ? n : at + (b.dataset.do === "next" ? 1 : -1)); } });
+    show(0);
+    return { stop, start, step(d) { stop(); show(at + d); }, reset() { stop(); show(0); } };
+  }
+  const pics = new Map();
+  document.querySelectorAll(".pic[data-steps]").forEach((p) => pics.set(p, stepper(p)));
+
+  // Slides
+  let cur = 0;
+  const say = document.getElementById("say");
+  const notesBtn = document.getElementById("notes-toggle");
+  function go(i, push) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+    pics.forEach((st, el) => { if (!slides[cur].contains(el)) st.reset(); });
+    list.querySelectorAll("a").forEach((a, k) => a.setAttribute("aria-current", k === cur ? "true" : "false"));
+    const prev = document.querySelector('[data-go="prev"]'), next = document.querySelector('[data-go="next"]');
+    prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    prev.querySelector("b").textContent = cur ? slides[cur - 1].dataset.title : "—";
+    next.querySelector("b").textContent = cur < slides.length - 1 ? slides[cur + 1].dataset.title : "—";
+    document.getElementById("pos").textContent = (cur + 1) + " / " + slides.length;
+    say.textContent = slides[cur].dataset.say || "";
+    if (push !== false && location.hash !== "#" + slides[cur].id) history.replaceState(null, "", "#" + slides[cur].id);
+  }
+  function fromHash() { const k = slides.findIndex((s) => "#" + s.id === location.hash); go(k < 0 ? 0 : k, false); }
+  window.addEventListener("hashchange", fromHash);
+  list.addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); go(slides.findIndex((s) => "#" + s.id === a.getAttribute("href"))); document.getElementById("deck").classList.remove("show-outline"); });
+  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { go(cur + (b.dataset.go === "next" ? 1 : -1)); window.scrollTo({ top: 0 }); }));
+
+  // Bar
+  const deck = document.getElementById("deck");
+  const ot = document.getElementById("outline-toggle");
+  function toggleOutline() {
+    if (matchMedia("(max-width: 960px)").matches) { deck.classList.toggle("show-outline"); ot.setAttribute("aria-pressed", deck.classList.contains("show-outline")); }
+    else { deck.classList.toggle("no-outline"); ot.setAttribute("aria-pressed", !deck.classList.contains("no-outline")); }
+  }
+  ot.addEventListener("click", toggleOutline);
+  if (matchMedia("(max-width: 960px)").matches) ot.setAttribute("aria-pressed", "false");
+  function toggleNotes() { say.hidden = !say.hidden; notesBtn.setAttribute("aria-pressed", !say.hidden); store.set("gch-notes", say.hidden ? "0" : "1"); }
+  notesBtn.addEventListener("click", toggleNotes);
+  if (store.get("gch-notes") === "1") toggleNotes();
+  function present(on) { document.body.classList.toggle("presenting", on); if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+  document.getElementById("present").addEventListener("click", () => present(true));
+  document.getElementById("present-exit").addEventListener("click", () => present(false));
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("presenting"); });
+  const themes = ["system", "light", "dark"];
+  const tb = document.getElementById("theme");
+  function setTheme(t) { if (t === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); tb.textContent = "◐ " + t[0].toUpperCase() + t.slice(1); store.set("gch-theme", t); }
+  setTheme(themes.includes(store.get("gch-theme")) ? store.get("gch-theme") : "system");
+  tb.addEventListener("click", () => { const t = root.getAttribute("data-theme") || "system"; setTheme(themes[(themes.indexOf(t) + 1) % 3]); });
+
+  // Care circle
+  const roleSay = { grower: "The grower is offered the acts on their own container. Picking late is still picking: no scolding, no streak lost.",
+    parent: "A parent sees the routine and can send a nudge, but can't mark anything done for their child.",
+    clinician: "The clinician reads the record and adds notes kept apart from the garden. A clinician never waters.",
+    cook: "The cook sees only what's pledged nearby, for a booked batch: crop, weight, day. Nothing about who grew it." };
+  const offers = [...document.querySelectorAll("#offers li")];
+  function role(r) {
+    document.querySelectorAll(".roles button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.role === r));
+    offers.forEach((li) => li.classList.toggle("absent", !li.dataset.for.split(" ").includes(r)));
+    document.getElementById("role-say").textContent = roleSay[r];
+  }
+  document.querySelectorAll(".roles button").forEach((b) => b.addEventListener("click", () => role(b.dataset.role)));
+  if (document.getElementById("role-say")) role("grower");
+
+  // Two views
+  const morph = document.getElementById("morph");
+  document.querySelectorAll(".morph-bar button").forEach((b) => b.addEventListener("click", () => {
+    morph.dataset.view = b.dataset.view;
+    document.querySelectorAll(".morph-bar button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  }));
+
+  // Keys
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, select, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+    const here = [...pics].filter(([el]) => slides[cur].contains(el)).map(([, st]) => st);
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(cur + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+    else if (e.key === " " && here.length && !e.target.matches("button")) { e.preventDefault(); here.forEach((p) => p.start()); }
+    else if (e.key === ".") here.forEach((p) => p.step(1));
+    else if (e.key === ",") here.forEach((p) => p.step(-1));
+    else if (e.key === "o" || e.key === "O") toggleOutline();
+    else if (e.key === "n" || e.key === "N") toggleNotes();
+    else if (e.key === "p" || e.key === "P") present(!document.body.classList.contains("presenting"));
+    else if (e.key === "Escape") present(false);
+  });
+  fromHash();
+})();
+</script>
+
+</body></html>
