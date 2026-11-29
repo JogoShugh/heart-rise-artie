@@ -102,7 +102,7 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | open issue 10                              | act       | issues-get | {"number": "10"}                   |
       | comment on it: Seen in #10.                | act       | comment    | {"body": "Seen in #10."}           |
       | close it, since it's done                  | act       | close      | {"reason": "completed"}            |
-    When artie is run with
+    And artie is run with
       | argument                    |
       | run                         |
       | close.kts                   |
@@ -111,7 +111,7 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | claude                      |
       | --trace                     |
       | run.trace.yaml              |
-    Then artie exits 0
+    And artie exits 0
     When artie is run with
       | argument       |
       | generate       |
@@ -164,6 +164,48 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
               intent: close it, since it's done
       """
     And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+
+  Scenario: The script as data a reasoned run became runs again with no model, and makes the same selections
+    Given the script "close.kts" is
+      """kotlin
+      val title by input()
+
+      heart("scripted://service/") {
+          var issue = 0L
+          act(intent = "open an issue titled $title") {
+              issue = state.long("number")
+          }
+          act(intent = "open issue $issue") {
+              act(intent = "comment on it: Seen in #$issue.") {}
+              act(intent = "close it, since it's done")
+          }
+      }
+      """
+    And the reasoner chooses
+      | intent                                     | selection | relation   | fields                             |
+      | open an issue titled Login fails on Safari | act       | open-issue | {"title": "Login fails on Safari"} |
+      | open issue 10                              | act       | issues-get | {"number": "10"}                   |
+      | comment on it: Seen in #10.                | act       | comment    | {"body": "Seen in #10."}           |
+      | close it, since it's done                  | act       | close      | {"reason": "completed"}            |
+    And artie is run with
+      | argument                    |
+      | run                         |
+      | close.kts                   |
+      | title=Login fails on Safari |
+      | --reasoner                  |
+      | claude                      |
+      | --trace                     |
+      | run.trace.yaml              |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --script       |
+      | close.kts      |
+      | --format       |
+      | yaml           |
     When artie is run with
       | argument                    |
       | run                         |
@@ -206,7 +248,7 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | open issue 10                                | act       | issues-get | {"number": "10"}                   |
       | comment on it: Seen in #10.                  | act       | comment    | {"body": "Seen in #10."}           |
       | close it, since it's done                    | act       | close      | {"reason": "completed"}            |
-    When artie is run with
+    And artie is run with
       | argument       |
       | run            |
       | close.kts      |
@@ -214,7 +256,18 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | claude         |
       | --trace        |
       | run.trace.yaml |
-    Then artie exits 0
+    And artie exits 0
+    And artie is run with
+      | argument        |
+      | generate        |
+      | run.trace.yaml  |
+      | --out           |
+      | kept.heart.yaml |
+      | --script        |
+      | close.kts       |
+      | --format        |
+      | yaml            |
+    And artie exits 0
     When artie is run with
       | argument       |
       | generate       |
@@ -252,17 +305,6 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
             - intent: close it, since it's done
       """
     And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
-    When artie is run with
-      | argument        |
-      | generate        |
-      | run.trace.yaml  |
-      | --out           |
-      | kept.heart.yaml |
-      | --script        |
-      | close.kts       |
-      | --format        |
-      | yaml            |
-    Then artie exits 0
     And the file "kept.heart.yaml" has these lines
       | line                                                 |
       | intent: open an issue titled "Login fails on Safari" |
@@ -590,6 +632,82 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
             number: ${number}
       """
     And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+
+  Scenario: A truth an earlier answer also held is the truth sent, not that answer's member
+    A truth matches every other truth: that an earlier answer held true at some member says nothing of where the
+    true sent came from. Read from that member, a replay where the member is false would send false.
+    Given the file "run.trace.yaml" is
+      """
+      ---
+      run:
+        inputs: {}
+      ---
+      mode: script
+      say: enter {entry}
+      line: 1
+      params:
+        entry: http://localhost:8395/gardens/2
+      opens: true
+      outcome: done
+      now:
+        state:
+          name: Venus
+          undoable: true
+          hr:manifest:
+            forms:
+              find-beds:
+                - sha256-find-beds
+            digest: sha256-every-form
+      ---
+      mode: script
+      say: act {relation}, frostTender {frostTender}
+      line: 2
+      within: 1
+      params:
+        relation: find-beds
+        frostTender: true
+      values:
+        frostTender:
+          value: true
+          type: boolean
+          from:
+            - step: 1
+              pointer: /undoable
+      chose:
+        kind: form
+        relation: find-beds
+      guard:
+        rung: L2
+        form: sha256-find-beds
+      outcome: done
+      now:
+        state:
+          count: 2
+      """
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    Then artie exits 0
+    And the file "gen.heart.yaml" reads
+      """yaml
+      # Generated by artie generate from run.trace.yaml.
+      # Every selection as that run made it, nested as it nested, with no model.
+      # What it was offered is pinned in gen.pins.yaml, held to before every act.
+      #   artie run gen.heart.yaml
+      heart: 1
+      kind: kept
+      start: http://localhost:8395/gardens/2
+
+      steps:
+        - act: find-beds
+          fields:
+            frostTender: true
+      """
 
   Scenario: A follow, a read again, a wait and a check, each written as data from the capture
     The capture of generate.feature's "Without the script" scenario. A

@@ -87,7 +87,7 @@ class Step(val number: Int, private val doc: Map<*, *>) {
     /** Where the client was after the step: what its act led to (goal-rise.feature). */
     val address: String? = doc["address"]?.toString()
     val params: Map<*, *> = doc["params"].map()
-    val values: Map<*, *> = doc["values"].map()
+    val values: Map<*, *> = doc["values"].map().mapValues { (_, value) -> unmatched(value.map(), mode) }
     val chose: Map<*, *> = doc["chose"].map()
     val guard: Map<*, *> = doc["guard"].map()
 
@@ -166,3 +166,16 @@ class Node(val step: Step) {
 }
 
 internal fun Any?.map(): Map<*, *> = this as? Map<*, *> ?: emptyMap<Any?, Any?>()
+
+/**
+ * A value sent, as [value] says, with no earlier answer's member as its source when it is a truth: every truth matches
+ * every other, so a member that held true says nothing of where the true sent came from. Left with no source, it is
+ * the reasoner's choice on a step of [mode] intent, else a constant.
+ */
+private fun unmatched(value: Map<*, *>, mode: String): Map<*, *> {
+    val truth = value["value"] is Boolean || value["value"]?.toString() in setOf("true", "false")
+    if (!truth) return value
+    val from = value["from"].list().filterNot { it.map()["step"] != null }
+    val left = from.ifEmpty { listOf(if (mode == "intent") "chosen" else "constant") }
+    return value + ("from" to left)
+}
