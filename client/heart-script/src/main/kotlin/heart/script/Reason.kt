@@ -95,7 +95,7 @@ internal fun Here.reasoned(
 }
 
 /** What an intent step came to: the reasoner's last decision, and how many acts it made toward the words first. */
-private class Decided(val reasoned: Reasoned, val toward: Int)
+internal class Decided(val reasoned: Reasoned, val toward: Int)
 
 /**
  * [intent] handed to the reasoner, as step [step]. Its act refused as stale, someone changed the resource since it
@@ -106,7 +106,7 @@ private class Decided(val reasoned: Reasoned, val toward: Int)
  * there, at most [TOWARD_ACTS] acts toward them. A reasoner that makes no act toward them, asking or explaining
  * again, ends the step with that.
  */
-private fun Here.decided(step: Int, intent: String): Decided {
+internal fun Here.decided(step: Int, intent: String): Decided {
     var reasoned = navigator.reason(intent)
     var stale = 1
     var toward = 0
@@ -179,7 +179,7 @@ private const val STALE_DECISIONS = 3
 private const val TOWARD_ACTS = 3
 
 /** How an intent step names itself in a trace: the word, quoted. */
-private const val INTENT = "\"intent\""
+internal const val INTENT = "\"intent\""
 
 /** [chosen], what the reasoner chose before on these words here, made again as step [step], with no model. */
 private fun Here.again(step: Int, chosen: Choice, said: Said, block: (Here.() -> Unit)?) {

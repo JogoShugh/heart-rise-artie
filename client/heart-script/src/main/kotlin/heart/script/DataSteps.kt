@@ -95,12 +95,13 @@ private fun checked(list: Any?, reading: Reading): List<Fact> =
     }
 
 /** A step with words and no relation: the reasoner chooses what is offered here, on every run. */
-internal val REASONED = Maker(WORDS + setOf("reasoned", "then")) { step, reading ->
+internal val REASONED = Maker(WORDS + setOf("reasoned", "repeat", "then")) { step, reading ->
     val words = said(step, reading)
     act(
         intent = words.intent,
         inferred = words.inferred,
         fromIntent = words.fromIntent,
+        repeat = (step["repeat"] as? Number)?.toInt(),
         block = block(step, "then", reading),
     )
 }

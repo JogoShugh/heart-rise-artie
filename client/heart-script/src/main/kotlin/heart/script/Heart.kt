@@ -110,6 +110,8 @@ class Here internal constructor(
         asOf: String? = null,
         /** For an act in words: fields the host adds to what the reasoner chooses, a reply's envelope. */
         with: Map<String, Any?> = emptyMap(),
+        /** For an act in words: act again on what each act led to, until nothing more is asked, at most this often. */
+        repeat: Int? = null,
         fields: (Fields.() -> Unit)? = null,
         block: (Here.() -> Unit)? = null,
     ) {
@@ -127,6 +129,7 @@ class Here internal constructor(
                 block,
                 version,
             )
+            said.words != null && repeat != null -> repeated(step, said, block, repeat)
             said.words != null -> reasoned(step, said, block, version, with)
             else -> throw ScriptStopped(step, "\"act\"", "\"act needs a relation, or an intent\"")
         }

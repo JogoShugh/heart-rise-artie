@@ -160,6 +160,10 @@
         "inferred": { "$ref": "#/$defs/text" },
         "from-intent": { "$ref": "#/$defs/text" },
         "reasoned": { "const": true },
+        "repeat": {
+          "description": "Act again on what each act led to, until the reasoner finds nothing more the words ask there, at most this many acts (intent-repeats.feature).",
+          "type": "integer", "minimum": 1
+        },
         "then": { "$ref": "#/$defs/steps" }
       }
     },
