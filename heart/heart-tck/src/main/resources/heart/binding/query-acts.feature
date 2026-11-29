@@ -30,6 +30,18 @@ Feature: A QUERY act: a search with a JSON body, answered with its matches
       | /shelves/1 | Tea   |
       | /shelves/3 | Cocoa |
 
+  Scenario Outline: A QUERY's answer names its dialect, so a client takes its item links as links: <dialect>
+    An answer that names no profile is data only, so a client would drop its links.
+    When a client queries {"tags":["sale"]} to "/shelves/2/actions/find-items" as <dialect> with If-Match ""
+    Then the response status is 200
+    And the response has Content-Type "<type>"
+    And the response has a Link to "<profile>" with rel "profile"
+
+    Examples:
+      | dialect          | type                           | profile                                      |
+      | hal-schema-forms | application/hal+json           | https://w3id.org/heart-rise/hal-schema-forms |
+      | hal-forms        | application/prs.hal-forms+json | https://w3id.org/heart-rise/hal-forms        |
+
   Scenario: A QUERY changes nothing
     When a client queries {"tags":["sale"]} to "/shelves/2/actions/find-items" as hal-schema-forms with If-Match ""
     And a client gets "/shelves/2" as hal-schema-forms

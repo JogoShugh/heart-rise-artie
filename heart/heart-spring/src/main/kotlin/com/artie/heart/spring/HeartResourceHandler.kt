@@ -313,6 +313,11 @@ private suspend fun <S, K> query(
     val matches = pipeline.run(act.name, input(act, request), state) { input ->
         checkNotNull(resource.query)(state, act.name, input)
     }
+    // The answer names its dialect, as a read's does: one that names no profile is data only, its links dropped.
     return ServerResponse.ok().contentType(MediaType.parseMediaType(dialect.mediaType))
+        .headers {
+            it.set(HttpHeaders.LINK, HttpNegotiation.profileLinks(dialect))
+            HttpNegotiation.contentProfile(it, dialect)
+        }
         .bodyValueAndAwait(Match.answer(matches))
 }

@@ -328,7 +328,10 @@ private fun <S, K> query(
             checkNotNull(resource.query)(state, act.name, input)
         }
     }
+    // The answer names its dialect, as a read's does: one that names no profile is data only, its links dropped.
     return Response(Status.OK).header(CONTENT_TYPE, dialect.mediaType)
+        .header(LINK, Negotiation.profileLinks(dialect))
+        .header(Negotiation.CONTENT_PROFILE, Negotiation.contentProfile(dialect))
         .body(mapper.writeValueAsString(Match.answer(matches)))
 }
 
