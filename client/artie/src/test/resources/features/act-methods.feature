@@ -176,3 +176,47 @@ Feature: ARTIE sends each act by the method its form says
     And that request had the JSON body {"tags":["sale"]}
     And that request had no "If-Match" header
     And the client holds "http://shop.test/shelves/5/actions/find-items"
+
+  Scenario: A step that starts at a QUERY's answer works from the answer held, and never reads it again by GET
+    A QUERY's answer is held at its target, but a GET there is not that search: it would not answer the matches.
+    Given the service answers GET "http://shop.test/shelves/5" with:
+      """
+      200 OK
+      Content-Type: application/hal+json
+      ETag: "seq-2.hsf.L0"
+      Link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile"
+
+      id: 5
+      label: Cocoa
+      _forms:
+        findItems:
+          _links:
+            target: {href: /shelves/5/actions/find-items}
+          method: QUERY
+          contentType: application/json
+          schema:
+            type: object
+            properties:
+              tags: {type: array, items: {type: string}}
+      """
+    And the service answers QUERY "http://shop.test/shelves/5/actions/find-items" with:
+      """
+      200 OK
+      Content-Type: application/hal+json
+      Link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile"
+
+      count: 1
+      _links:
+        item:
+          - {href: /shelves/1, title: Tea}
+      """
+    When the client enters "http://shop.test/shelves/5"
+    And the client acts on "findItems" with:
+      """yaml
+      tags: [sale]
+      """
+    And the client enters "http://shop.test/shelves/5/actions/find-items"
+    Then the client sent these requests:
+      | GET http://shop.test/shelves/5                      |
+      | QUERY http://shop.test/shelves/5/actions/find-items |
+    And the client holds "http://shop.test/shelves/5/actions/find-items"

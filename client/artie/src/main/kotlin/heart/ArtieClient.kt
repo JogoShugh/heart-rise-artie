@@ -57,7 +57,7 @@ class ArtieClient(
         }
     }
 
-    override fun enter(url: String): HeartRepresentation = sync(url)
+    override fun enter(url: String): HeartRepresentation = answers[url]?.also { current = it } ?: sync(url)
 
     override val awaiting: (String, Long) -> HeartRepresentation = { url, seconds ->
         sync(url, this.bindings.forUri(url).read(url, asking, seconds).received(url))
@@ -102,6 +102,12 @@ class ArtieClient(
     private val held = mutableMapOf<String, HeartRepresentation>()
 
     override val recall: (String) -> HeartRepresentation = { url -> held[url]?.also { current = it } ?: enter(url) }
+
+    /**
+     * Each answer a QUERY got, by the address it is held at. A GET there is not that search
+     * (draft-ietf-httpbis-safe-method-w-body), so a step that starts there works from the answer and never reads it.
+     */
+    private val answers = mutableMapOf<String, HeartRepresentation>()
 
     /**
      * Rule 6: a choice the representation offers, picked by relation and title. ARTIE builds no URI.
@@ -169,7 +175,9 @@ class ArtieClient(
         // A DELETE answered with no body removed the resource: it is held as gone, and not read again.
         val removed = form.method == "DELETE" && outcome is Outcome.Done && outcome.received.body.isBlank()
         if (removed) return held.asGone().also { current = it }
-        if (outcome is Outcome.Done) return answered(outcome, act.url, held)
+        if (outcome is Outcome.Done) {
+            return answered(outcome, act.url, held).also { if (form.method == QUERY) answers[it.url] = it }
+        }
         throw refusal(rel, act.url, outcome, held)
     }
 
