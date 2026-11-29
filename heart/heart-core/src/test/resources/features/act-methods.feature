@@ -7,6 +7,12 @@ Feature: An act says the HTTP method it is served by
   template the client fills (Rule 1), in the order the input declares them. A bookmark's act brings a resource into
   being, so it is a POST. The method is part of the form's integrity.
 
+  A QUERY (the HTTP QUERY method, draft-ietf-httpbis-safe-method-w-body) is
+  the one safe act: a search or a question whose criteria are too many for a
+  URI. It takes a JSON body, as a POST does, and its relation is safe. It
+  changes nothing, so OpenAPI 3.1, which has no QUERY, leaves it out of the
+  twin.
+
   Background:
     Given a shelf resource type declared with the profile "store"
 
@@ -19,6 +25,7 @@ Feature: An act says the HTTP method it is served by
       | store:set-price  | PUT    | application/json             | /shelves/{id}/actions/set-price             |
       | store:remove-tag | DELETE |                              | /shelves/{id}/actions/remove-tag{?tag,count} |
       | store:retire     | DELETE |                              | /shelves/{id}/actions/retire                |
+      | store:find-items | QUERY  | application/json             | /shelves/{id}/actions/find-items            |
 
   Scenario: At L0, a DELETE's target is still a template, for its query
     When shelf 3 is rendered at L0
@@ -39,6 +46,7 @@ Feature: An act says the HTTP method it is served by
       | store:set-price  | PUT    | application/json             | /shelves/3/actions/set-price  |
       | store:remove-tag | DELETE |                              | /shelves/3/actions/remove-tag |
       | store:retire     | DELETE |                              | /shelves/3/actions/retire     |
+      | store:find-items | QUERY  | application/json             | /shelves/3/actions/find-items |
 
   Scenario: The OpenAPI twin serves each act by its method
     When the OpenAPI description of the shelf is rendered
@@ -69,7 +77,9 @@ Feature: An act says the HTTP method it is served by
       | on the resource | DELETE | unsafe     | act tryIt is a DELETE, so its relation try-it must be idempotent        |
       | on the resource | POST   | idempotent | act tryIt is a POST, so its relation try-it must be unsafe              |
       | on the resource | PATCH  | idempotent | act tryIt is a PATCH, so its relation try-it must be unsafe             |
-      | on the resource | GET    | safe       | act tryIt can't be a GET: an act is served by POST, PUT, PATCH or DELETE |
+      | on the resource | QUERY  | unsafe     | act tryIt is a QUERY, so its relation try-it must be safe                |
+      | on the resource | POST   | safe       | act tryIt is a POST, so its relation try-it must be unsafe              |
+      | on the resource | GET    | safe       | act tryIt can't be a GET: an act is served by POST, PUT, PATCH, DELETE or QUERY |
       | on the bookmark | PUT    | idempotent | bookmark act tryIt brings a resource into being, so it is a POST        |
 
   Scenario Outline: A DELETE act's input is its query, typed by its schema: <query>
@@ -94,3 +104,5 @@ Feature: An act says the HTTP method it is served by
       | relabel   | PUT    | not allowed, Allow: PATCH |
       | removeTag | DELETE | allowed                  |
       | restock   | DELETE | not allowed, Allow: POST |
+      | findItems | QUERY  | allowed                  |
+      | findItems | POST   | not allowed, Allow: QUERY |

@@ -151,11 +151,14 @@ data class Act(
         const val PUT = "PUT"
         const val PATCH = "PATCH"
         const val DELETE = "DELETE"
+
+        /** HTTP QUERY (draft-ietf-httpbis-safe-method-w-body): a safe request with a body, for a search. */
+        const val QUERY = "QUERY"
         const val JSON = "application/json"
         const val MERGE_PATCH = "application/merge-patch+json"
 
         /** The methods an act may be served by. */
-        val METHODS: List<String> = listOf(POST, PUT, PATCH, DELETE)
+        val METHODS: List<String> = listOf(POST, PUT, PATCH, DELETE, QUERY)
 
         /** An act whose body is [input]: its schema is generated from the class (see InputSchemas). */
         fun of(
@@ -339,14 +342,18 @@ class ResourceType<S, K>(
 
     /**
      * Refuses [act] when its method is none an act may have, or its relation's ALPS [type] disagrees with it
-     * (HAL-SCHEMA-FORMS-HR Rule 7): a PUT or a DELETE is idempotent, a POST or a PATCH unsafe.
+     * (HAL-SCHEMA-FORMS-HR Rule 7): a PUT or a DELETE is idempotent, a POST or a PATCH unsafe, a QUERY safe.
      */
     private fun checkMethod(act: Act, type: AlpsType) {
         val method = act.method
         require(method in Act.METHODS) {
-            "act ${act.name} can't be a $method: an act is served by POST, PUT, PATCH or DELETE"
+            "act ${act.name} can't be a $method: an act is served by POST, PUT, PATCH, DELETE or QUERY"
         }
-        val wanted = if (method == Act.PUT || method == Act.DELETE) AlpsType.IDEMPOTENT else AlpsType.UNSAFE
+        val wanted = when (method) {
+            Act.PUT, Act.DELETE -> AlpsType.IDEMPOTENT
+            Act.QUERY -> AlpsType.SAFE
+            else -> AlpsType.UNSAFE
+        }
         require(type == wanted) {
             "act ${act.name} is a $method, so its relation ${act.relation} must be ${wanted.name.lowercase()}"
         }

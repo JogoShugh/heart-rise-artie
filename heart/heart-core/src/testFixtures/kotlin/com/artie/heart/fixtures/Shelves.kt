@@ -41,11 +41,22 @@ data class RemoveTag(
     val count: Int? = null,
 )
 
+@Schema(title = "Find items")
+data class FindItems(
+    @field:Schema(title = "Tags", description = "Items with every one of these tags")
+    val tags: List<String>? = null,
+    @field:Min(0) @field:Schema(title = "Most", description = "Items costing at most this, in cents")
+    val most: Int? = null,
+)
+
 /** Retiring a shelf takes no input. */
 @Schema(title = "Retire")
 class Retire
 
-/** The shelf resource type: restock is a POST, relabel a PATCH, set-price a PUT, remove-tag and retire DELETEs. */
+/**
+ * The shelf resource type: restock is a POST, relabel a PATCH, set-price a PUT, remove-tag and retire DELETEs,
+ * find-items a QUERY.
+ */
 object Shelves {
     fun profile(name: String = "store", tryIt: AlpsType = AlpsType.UNSAFE) = Profile(
         name = name,
@@ -57,6 +68,7 @@ object Shelves {
             Relation("set-price", AlpsType.IDEMPOTENT, "Set the price", "Sets the price.", "Offered while stocked."),
             Relation("remove-tag", AlpsType.IDEMPOTENT, "Remove a tag", "Removes a tag.", "Offered while stocked."),
             Relation("retire", AlpsType.IDEMPOTENT, "Retire", "Retires the shelf.", "Offered while stocked."),
+            Relation("find-items", AlpsType.SAFE, "Find items", "Finds the shelf's items.", "Offered while stocked."),
             Relation("try-it", tryIt, "Try it", "A relation a declaration test gives any type.", "Never offered."),
             Relation("search-shelves", AlpsType.SAFE, "Find shelves", "Lists shelves by label.", "A search."),
             Relation("get-shelf", AlpsType.SAFE, "Get a shelf", "Goes to one shelf.", "A lookup."),
@@ -69,6 +81,7 @@ object Shelves {
         Act.of("setPrice", "set-price", SetPrice::class.java, method = Act.PUT),
         Act.of("removeTag", "remove-tag", RemoveTag::class.java, method = Act.DELETE),
         Act.of("retire", "retire", Retire::class.java, method = Act.DELETE),
+        Act.of("findItems", "find-items", FindItems::class.java, method = "QUERY"),
     )
 
     fun type(

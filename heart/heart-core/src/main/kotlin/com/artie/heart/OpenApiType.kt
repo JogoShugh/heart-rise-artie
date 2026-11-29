@@ -41,7 +41,8 @@ internal class OpenApiType(
         val atItem = type.acts.filter { it.atItem }.groupBy { it.method.lowercase() }
         put(item, mapOf("get" to read()) + atItem.mapValues { (_, acts) -> itemActs(acts) })
         if (keepsPast) put("$item/history", mapOf("get" to history()))
-        type.acts.filterNot { it.atItem }.forEach { act ->
+        // OpenAPI 3.1 has no QUERY, so a QUERY act has no operation in the twin.
+        type.acts.filterNot { it.atItem || it.method == Act.QUERY }.forEach { act ->
             val method = act.method.lowercase()
             put("$item/actions/${act.path}", mapOf(method to act(act)))
             // A path the act moved from still answers; it is its own operation, deprecated.
