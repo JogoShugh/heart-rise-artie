@@ -269,8 +269,8 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | is: "Seen in #${issue.number}."                      |
     And the file "kept.heart.yaml" mentions "Seen in #10." nowhere
 
-  Scenario: A list's members the run visited one by one are written as a for-each, each acted on by what it offers
-    spec/PLAN-COST-FOLLOWS-STATES.md, step 3. A goal run visited the
+  Scenario Outline: A list's members the run visited one by one are written as a for-each, each acted on by what it offers: found by <search>
+    spec/PLAN-COST-FOLLOWS-STATES.md, step 3. The search may be a GET form or a QUERY, a search with a body. A goal run visited the
     employees a search found, one after another: Anna, given notice; Maria,
     dismissed; Laura, offering neither, left. Written one by one, by name,
     the script would serve those three alone. Members of one list, each
@@ -281,7 +281,7 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     them, and otherwise notes the member it leaves. The step's words stay
     with it, so a member offering an act the run never met falls back to
     them.
-    Given the file "run.trace.yaml" is the capture "miller-members.trace.yaml"
+    Given the file "run.trace.yaml" is the capture "<capture>"
     When artie is run with
       | argument       |
       | generate       |
@@ -331,6 +331,11 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
                     - note: none of these acts is offered here
       """
     And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+
+    Examples:
+      | search   | capture                         |
+      | GET form | miller-members.trace.yaml       |
+      | QUERY    | miller-members-query.trace.yaml |
 
   Scenario: A list's members are written as a for-each when the run acted on one of them alone
     A goal run went through each book on a library account: The Hobbit,
