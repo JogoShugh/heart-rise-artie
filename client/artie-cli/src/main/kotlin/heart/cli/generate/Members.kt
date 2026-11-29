@@ -28,8 +28,10 @@ internal class Loop(val members: List<Walked.Selection>, val inner: Loop?, priva
      */
     val name: String
         get() {
+            // The collection the member's own segment is in: /plans/6/gardens/home/beds/earth, a bed.
             val place = members.first().step.chose["address"]?.toString()
-                ?.let { runCatching { URI(it).path }.getOrNull() }?.split('/')?.firstOrNull { it.isNotEmpty() }
+                ?.let { runCatching { URI(it).path }.getOrNull() }?.split('/')?.filter { it.isNotEmpty() }
+                ?.let { it.getOrNull(it.size - 2) ?: it.firstOrNull() }
             val searched = opener?.substringAfter(':')?.takeIf { it.startsWith(SEARCH) }?.removePrefix(SEARCH)
             return (place ?: searched)?.let(::one) ?: ITEM
         }
@@ -95,7 +97,7 @@ private fun listsOf(members: List<Walked.Selection>): List<Walked.Selection>? {
  * The members [block]'s page and the pages after it list, when the run opened every one of them and followed the next
  * page from the last; null otherwise.
  */
-private fun pages(block: Block): List<Walked.Selection>? {
+internal fun pages(block: Block): List<Walked.Selection>? {
     val selections = block.statements.filterIsInstance<Walked.Selection>()
         .takeIf { it.isNotEmpty() && it.size == block.statements.size }
     val next = selections?.last()?.takeIf { it.call == Call.Follow && it.step.relation == NEXT }
@@ -134,4 +136,4 @@ private fun alike(loop: Loop): Boolean {
 }
 
 /** The title [visit] followed its item link by. */
-private fun title(visit: Walked.Selection): String = visit.step.params["title"]?.toString().orEmpty()
+internal fun title(visit: Walked.Selection): String = visit.step.params["title"]?.toString().orEmpty()

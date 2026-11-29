@@ -379,6 +379,35 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | GET form | miller-members.trace.yaml       |
       | QUERY    | miller-members-query.trace.yaml |
 
+  Scenario: A list's members the run acted on unlike one another are a for-each that leaves each member to the model, as often as it needs
+    A frost night: the run covered Earth twice, once for each run of hoops
+    it holds, Venus once, and Pluto, holding none, not at all, each run
+    worked out from the bed. No one act fits every member, and each title
+    names a bed this run met alone. So each member is left to the model, in
+    the words the run acted on there, acted again until nothing more is
+    asked at that bed, at most twice as often again as any bed needed. Not a
+    title, nor a run of hoops, one bed held, is written into the script.
+    Given the file "run.trace.yaml" is the capture "frost-beds.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines
+      | line                                                                         |
+      | # 1 step calls the model on every run: artie run needs --reasoner.           |
+      | - for-each: bed                                                              |
+      | - intent: "Each bed it finds: cover every run of hoops it holds with frost cloth" |
+      | reasoned: true                                                               |
+      | repeat: 4                                                                    |
+    And the file "gen.heart.yaml" mentions "title: Earth" nowhere
+    And the file "gen.heart.yaml" mentions "1 to 4" nowhere
+    And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+
   Scenario: A list's members are written as a for-each when the run acted on one of them alone
     A goal run went through each book on a library account: The Hobbit,
     offering no renew, left; Matilda, renewed; Charlotte's Web, offering no

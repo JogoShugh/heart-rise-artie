@@ -71,10 +71,11 @@ class ScriptYaml(
         steps(walker.walk(root))
         reviews = 0
         checked = 0
+        left = 0
         val walked = walker.walk(root)
-        kept = reasoned(walked)
         asked = asked(watch)
         val steps = steps(walked) + watch
+        kept = reasoned(walked) + left
         val kind = if (options.intents) "intent" else "kept"
         // A start the run was given as an input is that input, for wherever the next run is given.
         val start = capture.inputGiven(capture.entry)?.let { "\${$it}" } ?: capture.entry
@@ -94,6 +95,9 @@ class ScriptYaml(
                 "# The run in words: its shape as it nested, each act said in words for the reasoner to choose on " +
                     "every run."
             kept == 0 && asked == 0 -> "# Every selection as that run made it, nested as it nested, with no model."
+            kept == left ->
+                "# Every selection as that run made it, nested as it nested; " +
+                    "a list's members it acted on unlike one another are left to the model."
             kept == 0 ->
                 "# Every selection as that run made it, nested as it nested; " +
                     "an act it left to the model stays in words."
@@ -128,9 +132,13 @@ class ScriptYaml(
             val inside = loop.inner?.let(::over) ?: listOf(offered(loop.members))
             return listOf(linkedMapOf("for-each" to loop.name, "then" to inside))
         }
-        loop(block) { capture.inputGiven(it) != null }?.let { loop ->
-            return keeps(block) + bindings.within(loop.scope) { over(loop) }
-        }
+
+        // A list whose members the run acted on unlike one another: each member left to the model, in the run's words.
+        fun left(loop: Loop) = listOf(loop.leftStep { text(saidAt(capture, it, names)) }).also { left++ }
+        val given = { title: String -> capture.inputGiven(title) != null }
+        val listed = loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } }
+            ?: leftToModel(block, given)?.let { loop -> keeps(block) + left(loop) }
+        if (listed != null) return listed
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
         val made = block.statements.map { walked ->
@@ -164,6 +172,9 @@ class ScriptYaml(
         offered["otherwise"] = listOf(mapOf("note" to "none of these acts is offered here"))
         return offered
     }
+
+    /** How many lists' members are left to the model, each member on every run (LeftToModel.kt). */
+    private var left = 0
 
     private fun keeps(block: Block): List<Map<String, Any?>> =
         (block.keeps.map { it.keptAs }.distinct() + listOfNotNull(block.watched)).map { mapOf(KEEP_AS to it) }
