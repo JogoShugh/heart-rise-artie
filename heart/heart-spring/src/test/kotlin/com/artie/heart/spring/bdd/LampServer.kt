@@ -14,7 +14,8 @@ import com.artie.heart.spring.HeartCredentials
 import io.cucumber.spring.CucumberContextConfiguration
 import org.springframework.boot.SpringBootConfiguration
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration
-import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest
+import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWebTestClient
+import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.boot.test.web.reactive.server.WebTestClientBuilderCustomizer
 import org.springframework.context.annotation.Bean
@@ -64,8 +65,13 @@ class BearerByDefault {
     }
 }
 
+/**
+ * Served by Reactor Netty on a port the system picks, so every binding feature, QUERY among them, goes over a real
+ * socket, as heart-http4k's do over Jetty.
+ */
 @CucumberContextConfiguration
-@WebFluxTest(
+@SpringBootTest(
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
     properties = [
         "heart.auth.basic.users=${LampServer.USERS}",
         "heart.auth.bearer.tokens=${LampServer.TOKENS}",
@@ -73,5 +79,6 @@ class BearerByDefault {
         "heart.affordance-links=true",
     ],
 )
+@AutoConfigureWebTestClient
 @Import(LampSpringServer::class, HeartAutoConfiguration::class, HttpWorld::class, BearerByDefault::class)
 class CucumberSpringConfig
