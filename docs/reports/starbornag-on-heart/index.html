@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How StarbornAG gardens are declared to the HEART library and tended by /tend, ARTIE and a Minecraft plugin: a season played back, event sourcing, C4 diagrams, screenshots and code.">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>StarbornAG on HEART</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column of ~68ch; diagrams, screenshots and code break out to a wider band. */
+:root {
+  --bg: #f2eee3;        /* linen, the /tend sheet */
+  --surface: #faf8f1;
+  --ink: #1f2a1e;
+  --muted: #5d6658;
+  --rule: #d9d3c2;
+  --leaf: #2c5e2e;      /* /tend's button green */
+  --leaf-soft: #dfe8d6;
+  --soil: #4a3426;
+  --straw: #c9a45c;
+  --ext: #7d8577;
+  --code-bg: #1d241c;
+  --code-ink: #e6e9df;
+  --yk: #9fd08a; --ys: #f0c987; --yn: #e7a07a; --yc: #8c9787;
+  --kt-kw: #d59be0; --kt-str: #a9d88e; --kt-tpl: #f1b26b; --kt-cm: #8c9787; --kt-fn: #8ec5f0; --kt-num: #f0a37b;
+  --c4-person: #1f4d22; --c4-sys: #2c5e2e; --c4-cont: #3f7a3f; --c4-comp: #5e9a57; --c4-ext: #8a9184;
+  --c4-lib: #faf8f1; --c4-on: #ffffff; --c4-line: #4b5547; --c4-bound: #8c8673;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141a14; --surface: #1b231b; --ink: #e8eadf; --muted: #a3ab9c; --rule: #2f392e;
+  --leaf: #8fcf86; --leaf-soft: #22321f; --soil: #c9a07f; --straw: #d8b56d; --ext: #9aa194;
+  --code-bg: #0e130e; --code-ink: #e6e9df;
+  --c4-person: #2c6a30; --c4-sys: #2f6a31; --c4-cont: #3a7b3b; --c4-comp: #4d8a48; --c4-ext: #5b6357;
+  --c4-lib: #1b231b; --c4-on: #f4f7ef; --c4-line: #a3ab9c; --c4-bound: #6f6a58;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #141a14; --surface: #1b231b; --ink: #e8eadf; --muted: #a3ab9c; --rule: #2f392e;
+  --leaf: #8fcf86; --leaf-soft: #22321f; --soil: #c9a07f; --straw: #d8b56d; --ext: #9aa194;
+  --code-bg: #0e130e; --code-ink: #e6e9df;
+  --c4-person: #2c6a30; --c4-sys: #2f6a31; --c4-cont: #3a7b3b; --c4-comp: #4d8a48; --c4-ext: #5b6357;
+  --c4-lib: #1b231b; --c4-on: #f4f7ef; --c4-line: #a3ab9c; --c4-bound: #6f6a58;
+  color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); }
+.page { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; }
+.col { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; font-weight: 700; margin-top: 8px; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 28px; }
+p { margin: 12px 0 0; }
+a { color: var(--leaf); }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--leaf-soft); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 600 0.75rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--muted); margin-top: 16px; }
+
+header.top { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+  border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
+.legend { font: 500 0.78rem/1.5 var(--mono); color: var(--muted); text-align: right; }
+.legend b { color: var(--ink); font-weight: 500; }
+.theme { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.theme button { font: 500 0.78rem var(--body); background: none; color: var(--muted); border: 0; padding: 5px 12px; cursor: pointer; }
+.theme button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.theme button:focus-visible, summary:focus-visible { outline: 2px solid var(--straw); outline-offset: 2px; }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; font-size: 0.9rem; }
+nav.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+nav.toc a:hover { border-color: var(--leaf); }
+
+section { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+section > * { min-width: 0; }
+.cell-tag { font: 600 0.72rem/1 var(--mono); color: var(--bg); background: var(--soil); padding: 4px 7px; border-radius: 4px; justify-self: start; }
+
+figure { margin: 24px 0 0; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 10px; border: 1px solid var(--rule); }
+.shots figure.wide { grid-column: 1 / -1; }
+.tape { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tape li { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 10px; font-size: 0.85rem; font-weight: 600; display: grid; min-width: 0; }
+.tape li.big { border-color: var(--soil); background: var(--leaf-soft); }
+.tape time { font: 500 0.7rem var(--mono); color: var(--muted); }
+.tape small { font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+.fold { margin-top: 14px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.85rem; }
+.fold::before, .fold::after { content: ""; flex: 1; border-top: 2px dashed var(--rule); }
+.now-card { margin-top: 14px; background: var(--leaf); color: var(--bg); border-radius: 10px; padding: 12px 16px; font-size: 0.95rem; }
+.primer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px 24px; margin-top: 24px; }
+.primer h3 { margin-top: 0; font-size: 1rem; }
+.primer p { margin-top: 4px; font-size: 0.93rem; }
+.seam { margin-top: 40px; }
+.seam h2 { margin-top: 0; font-size: 1.45rem; }
+h2 .anchor, h3 .anchor, .es-title .anchor { margin-left: 8px; color: var(--muted); text-decoration: none; font-weight: 500; opacity: 0; transition: opacity .15s; }
+h2:hover .anchor, h3:hover .anchor, .es-title:hover .anchor, .anchor:focus-visible { opacity: 1; }
+@media (hover: none) { h2 .anchor, h3 .anchor, .es-title .anchor { opacity: .5; } }
+:target, [id] { scroll-margin-top: 16px; }
+figure.lead { margin-top: 20px; }
+.page p, .page li, figcaption, .es-teaser { overflow-wrap: anywhere; }
+figure.lead img { max-width: 960px; box-shadow: 0 12px 32px -18px rgba(0,0,0,.45); }
+details.es { margin-top: 28px; background: var(--surface); border: 1px dashed var(--soil); border-radius: 14px; padding-block: 18px; padding-inline: clamp(16px, 3vw, 28px); }
+details.es > summary { list-style: none; cursor: pointer; display: grid; gap: 6px; }
+details.es > summary::-webkit-details-marker { display: none; }
+details.es .eyebrow { color: var(--soil); }
+.es-title { font: 700 1.35rem/1.2 var(--display); }
+.es-teaser { max-width: 68ch; color: var(--ink); }
+.es-open { justify-self: start; margin-top: 4px; font: 600 0.85rem var(--body); color: var(--leaf); border: 1px solid var(--leaf); border-radius: 999px; padding: 4px 12px; }
+.es-open::before { content: "+ "; }
+details.es[open] .es-open::before { content: "– "; }
+details.es[open] .es-open { font-size: 0; padding: 4px 12px; }
+details.es[open] .es-open::after { content: "Close the primer"; font-size: 0.85rem; }
+details.es[open] .es-open::before { font-size: 0.85rem; }
+.goal-text { margin-top: 18px; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--leaf); border-radius: 10px; padding: 18px 20px; }
+.goal-text p { margin: 0 0 10px; }
+.goal-text ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.goal-text .inputs { font: 400 0.8rem/1.5 var(--mono); color: var(--muted); margin-bottom: 12px; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; max-width: 75ch; }
+.shots { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+.shots figure { margin: 0; }
+@media (max-width: 720px) { .shots { grid-template-columns: minmax(0, 1fr); } header.top { grid-template-columns: minmax(0,1fr); } .legend { text-align: left; } }
+
+.diagram { margin-top: 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; overflow-x: auto; }
+.diagram svg { display: block; min-width: 680px; width: 100%; height: auto; }
+.diagram .key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+
+details.code { margin-top: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+details.code > summary { cursor: pointer; list-style: none; padding: 11px 14px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+details.code > summary::-webkit-details-marker { display: none; }
+details.code > summary::before { content: "+"; font: 600 1rem/1 var(--mono); color: var(--leaf); width: 12px; }
+details.code[open] > summary::before { content: "–"; }
+.lang { font: 600 0.68rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; background: var(--leaf-soft); color: var(--leaf); }
+.sum-t { font-weight: 600; }
+.path { font: 400 0.78rem var(--mono); color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+details.code pre { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: 14px 16px; overflow-x: auto;
+  font: 400 0.8rem/1.55 var(--mono); border-radius: 0 0 9px 9px; tab-size: 4; }
+details.code pre code { background: none; padding: 0; font-size: inherit; }
+.yk { color: var(--yk); } .ys { color: var(--ys); } .yn { color: var(--yn); } .yc { color: var(--yc); font-style: italic; }
+.gk { color: var(--kt-kw); font-weight: 500; } .gs { color: var(--ys); }
+
+.steps { display: grid; gap: 10px; margin-top: 18px; counter-reset: s; }
+.steps div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps div::before { counter-increment: s; content: counter(s); font: 700 0.85rem/34px var(--display); text-align: center;
+  background: var(--leaf); color: var(--bg); border-radius: 50%; width: 34px; height: 34px; }
+.steps p { margin: 5px 0 0; }
+
+.status { margin-top: 20px; border: 1px solid var(--rule); border-left: 4px solid var(--straw); border-radius: 8px; padding: 12px 16px; background: var(--surface); font-size: 0.95rem; }
+
+aside.mc { margin-top: 72px; border-radius: 16px; background: var(--surface); border: 1px dashed var(--soil); padding-block: 28px; padding-inline: clamp(16px, 4vw, 36px); }
+aside.mc .eyebrow { color: var(--soil); }
+.mc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 8px; }
+@media (max-width: 820px) { .mc-grid { grid-template-columns: minmax(0, 1fr); } }
+.mc-cmds { display: grid; gap: 6px; margin-top: 14px; font-size: 0.92rem; }
+.mc-cmds div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--rule); padding-top: 6px; }
+.mc-cmds code { justify-self: start; }
+@media (max-width: 480px) { .mc-cmds div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+#iso { width: 100%; height: auto; display: block; }
+
+footer { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div>
+    <div class="eyebrow">A walk through the code</div>
+    <h1>StarbornAG on HEART</h1>
+    <p class="lede col">A square-foot garden kept as hypermedia. The server only says what each bed is and what it offers now; HEART turns that into links and forms, and three very different clients (a web page, an agent, and Minecraft) tend the same beds by following them.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#garden">The garden</a><a href="#season">A season</a><a href="#events">Event sourcing</a><a href="#goal">The goal</a><a href="#context">Context</a><a href="#containers">Containers</a>
+      <a href="#wire">A bed on the wire</a><a href="#heart">Built on HEART</a><a href="#tend">/tend</a>
+      <a href="#plans">Plans and ARTIE</a><a href="#tests">Tests first</a><a href="#minecraft">Aside: Minecraft</a>
+    </nav>
+  </div>
+  <div class="legend">
+    <div><b>Kotlin</b> server · Spring Boot</div>
+    <div><b>HEART</b> library · HAL-FORMS</div>
+    <div><b>TypeScript</b> /tend · heart-ts</div>
+    <div><b>Paper</b> plugin · ARTIE</div>
+    <div class="theme" role="group" aria-label="Theme">
+      <button type="button" data-t="system">System</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button>
+    </div>
+  </div>
+</header>
+
+<section id="garden">
+  <span class="cell-tag">A0</span>
+  <h2>The garden, in its own words</h2>
+  <div class="col">
+    <p>A <b>garden</b> holds <b>beds</b>. A bed is a grid of one-foot cells: rows are letters, columns are numbers, so <code>B4</code> is a cell, and <code>row B</code>, <code>column 4</code> or <code>A1 to B3</code> are places a gardener can say aloud. Every form that touches cells takes a location in those same words.</p>
+    <p>A gardener <b>plants</b>, <b>waters</b>, <b>fertilizes</b>, <b>mulches</b>, <b>harvests</b> and <b>clears</b> cells. A whole bed can also take <b>hoops</b> along its long side and a <b>cover</b> over them: frost cloth, shade cloth, insect netting. Each cell knows what it <b>needs</b> (water due, overdue, or done) from the plant catalog's care rules, each with its source (UGA B577 for garlic, for example).</p>
+    <p>Nothing is ever overwritten. Every one of those acts is kept, in order, with the day it happened. So a bed remembers its whole season, and you can watch it again.</p>
+  </div>
+</section>
+
+<section class="seam col" id="season" aria-labelledby="season-h">
+  <h2 id="season-h">One season, played back</h2>
+  <p>Here is Tatooine, a 4 × 8 bed in the Home garden, from bare soil in August to garlic in late November. Peppers, tomatoes, carrots and lettuce go in. Hoops go up under shade cloth and insect netting, then the cloth comes off. Harvests clear rows, and garlic is sown for winter. Every frame is the bed exactly as the server says it stood at the end of that day.</p>
+</section>
+
+<figure class="lead" id="playback">
+  <img src="img/playback-tatooine.gif" alt="Animated: Tatooine played from empty in August through planting tomatoes, peppers, carrots and lettuce, hoops and covers going on, harvests, and garlic planted in November, one day per frame" width="960" height="600">
+  <figcaption>Recorded in /tend from the dev server: 57 stops, from before the first event to now. Each frame is a real GET of <code>/gardens/home/beds/tatooine/as-of/{at}</code>. How can the server answer for any past day? The aside below explains.</figcaption>
+</figure>
+
+<details class="es" id="events">
+  <summary>
+    <span class="eyebrow">Aside · how the playback works</span>
+    <span class="es-title">Event sourcing, in one cell</span>
+    <span class="es-teaser">StarbornAG never stores what a bed <i>is</i>. It stores what <i>happened</i> to it, and never changes or deletes an event. The bed you read is those events folded together. So any past day is just a shorter fold, and the version is a free ETag. A plan is a what-if fold that never touches the real bed.</span>
+    <span class="es-open">Read the primer</span>
+  </summary>
+  <div class="col">
+    <p>Below is the real life of cell A1 in Tatooine since August, leaving out 29 waterings.</p>
+  </div>
+  <ol class="tape" aria-label="Events of cell A1, oldest first">
+    <li><time>Aug 14</time>Fertilized<small>compost</small></li>
+    <li class="big"><time>Aug 15</time>Planted<small>tomato · Cherokee Purple</small></li>
+    <li><time>Aug 16</time>Mulched<small>straw</small></li>
+    <li><time>Sep 5</time>Fertilized<small>alfalfa meal</small></li>
+    <li><time>Sep 26</time>Fertilized<small>liquid seaweed</small></li>
+    <li><time>Oct 1</time>Mulched<small>straw</small></li>
+    <li><time>Oct 17</time>Fertilized<small>liquid seaweed</small></li>
+    <li><time>Oct 20</time>Harvested<small>tomato</small></li>
+    <li><time>Oct 31</time>Harvested<small>tomato · 0.225 kg</small></li>
+    <li class="big"><time>Nov 3</time>Cleared<small>pulled</small></li>
+    <li><time>Nov 7</time>Fertilized<small>compost</small></li>
+    <li class="big"><time>Nov 8</time>Planted<small>garlic · Music</small></li>
+    <li><time>Nov 8</time>Fertilized<small>alfalfa meal</small></li>
+    <li><time>Nov 10</time>Mulched<small>straw</small></li>
+    <li><time>Nov 17</time>Watered<small>45th event</small></li>
+  </ol>
+  <div class="fold" aria-hidden="true"><span>fold with <code>evolve</code></span></div>
+  <div class="now-card"><b>A1 now:</b> garlic · Music, planted Nov 8 · watered Nov 17 (overdue) · mulched Nov 10 · fed Nov 8 · last harvest 0.225 kg tomato</div>
+
+  <div class="primer">
+    <div><h3>Append, never update</h3><p>Every act appends events, each with the time it happened. That time can be earlier than when it was logged ("I watered yesterday"). Hoops and covers are events on the bed; care events go on each cell.</p></div>
+    <div><h3>State is a fold</h3><p>Start from an empty cell and apply each event with <code>evolve</code>. It is a pure function in plain Kotlin, so it is tested without a database.</p></div>
+    <div><h3>Version is the ETag</h3><p>The last event's sequence number is the bed's version. HEART sends it as the ETag and asks for it back in <code>If-Match</code>. So two gardeners can't act on the same stale bed: the second one gets 412.</p></div>
+    <div><h3>Any day, for free</h3><p>Fold only the events up to a time, and you have the bed as it was then. That is the <code>sb:as-of</code> link. The journal lists every event, and its days are the stops in the playback above.</p></div>
+    <div><h3>A plan is a what-if fold</h3><p>A plan's view copies the real events into a scratch store and folds its own open steps on top. The real bed never sees them until someone does the step.</p></div>
+  </div>
+
+  <details class="code" data-src="k-cell" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">A cell's events and its evolve</span><span class="path">server/…/domain/BedCell.kt</span></summary></details>
+  <details class="code" data-src="k-asof" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The bed as it was: fold up to a time</span><span class="path">server/…/application/Journals.kt</span></summary></details>
+</details>
+
+<section id="goal">
+  <span class="cell-tag">A3</span>
+  <h2>A goal, in plain words</h2>
+  <p class="col">The playback looks back at a season. A gardener also needs to look ahead: a frost is due tonight, and every tender bed needs covering before dark. Someone, or something, has to work out which beds those are. ARTIE takes a goal like this one and walks the garden to plan the work. Each line names relations, never URLs. With Claude as its reasoner, ARTIE chooses each move from what the server offers. The aim is to keep one walk as a script, then replay variants of it with no model at all.</p>
+  <div class="goal-text col">
+    <div class="inputs">docs/goals/frost-night.goal.md · inputs: low = 30 °F, cover = frost-cloth, volume = 2 L</div>
+    <p>Plan a frost night, down to {low}°F: cover each bed growing anything frost-tender, hoops first where it has none, and leave beds of only hardy crops bare; then water every cell whose water is due, since moist soil holds heat. Plan it; people do it. Each step says why, in a few words, in its why field.</p>
+    <ul>
+      <li>For each garden the plan links (<code>sb:garden</code>), each bed its <code>sb:find-beds</code> finds frostTender: set hoops over the part with none, if setting hoops is offered</li>
+      <li>For each garden the plan links (<code>sb:garden</code>), each bed its <code>sb:find-beds</code> finds frostTender: cover it with {cover}</li>
+      <li>For each garden the plan links (<code>sb:garden</code>), each of its beds: water with {volume} L the cells its <code>sb:find-cells</code> finds needing <code>sb:water</code> due or overdue</li>
+    </ul>
+  </div>
+  <details class="code" data-src="y-goal" data-lang="yaml"><summary><span class="lang">md</span><span class="sum-t">The whole file, with its front matter</span><span class="path">docs/goals/frost-night.goal.md</span></summary></details>
+</section>
+
+<section id="context">
+  <span class="cell-tag">C4 · 1</span>
+  <h2>System context</h2>
+  <p class="col">Three kinds of people reach the same beds. None of their clients knows StarbornAG's URLs ahead of time. Each starts at a bookmark and follows what the server hands over.</p>
+  <div class="diagram" data-c4="context"></div>
+</section>
+
+<section id="containers">
+  <span class="cell-tag">C4 · 2</span>
+  <h2>Containers</h2>
+  <p class="col">One server and three clients. The web page and the plugin are two clients over the same HTTP surface; neither has a StarbornAG SDK. The page uses heart-ts, the plugin carries ARTIE's Kotlin client in its jar.</p>
+  <div class="diagram" data-c4="containers"></div>
+</section>
+
+<section id="wire">
+  <span class="cell-tag">B2</span>
+  <h2>A bed on the wire</h2>
+  <div class="col">
+    <p>Here is Tatooine, a 4 × 8 bed in the Home garden, read live from the dev server. It comes back as HAL with forms. The JSON is shown as YAML below so it reads easier; on the wire it is <code>application/hal+json</code> (with HTML, HAL-FORMS and plain JSON as <code>alternate</code> links).</p>
+    <p>Three things to look for. <b>Links</b> name every place you can go next by relation: <code>sb:row</code>, <code>sb:column</code>, <code>sb:journal</code>, <code>sb:as-of</code>, <code>sb:plans</code>. <b>Forms</b> are only the acts allowed right now: Tatooine is full, so there is no <code>sb:plant</code>. And <b><code>hr:unavailable</code></b> says why a missing form is missing, in words a person can act on.</p>
+  </div>
+  <details class="code" open data-src="y-bed" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">GET /gardens/home/beds/tatooine</span><span class="path">links, and the first embedded cell</span></summary></details>
+  <details class="code" data-src="y-forms" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">The forms Tatooine offers, and sb:water in full</span><span class="path">_forms</span></summary></details>
+  <details class="code" data-src="y-unavail" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">Why sb:plant is absent</span><span class="path">GET /unavailable/29d0a465226aa135</span></summary></details>
+  <p class="col">The form's schema carries its own help text ("Cells as spoken: B4, A1 to B3…"). The web page draws its dialogs from that text; an agent reads the same text to decide what to type.</p>
+</section>
+
+<section id="heart">
+  <span class="cell-tag">C4 · 3</span>
+  <h2>How it is built on HEART</h2>
+  <div class="col">
+    <p>The server is a Spring Boot app, but almost none of it is HTTP code. StarbornAG <i>declares</i> each resource to the HEART library: its address, its body, its links, which acts it has, and which of those acts are offered in each state. HEART does the rest: HAL rendering, forms with JSON Schema, <code>hr:unavailable</code>, ETags and <code>If-Match</code>, the profile document, search and lookup forms, HTTP <code>QUERY</code>, the HTML alternate.</p>
+    <p>The code splits into four packages, and a Konsist test holds the boundaries between them.</p>
+  </div>
+  <div class="diagram" data-c4="components"></div>
+
+  <h3 id="declare">1 · Declare the resource</h3>
+  <p class="col">A bed is a <code>ResourceType</code>. Its <code>StateView</code> says how to read one: its id, its version (for ETags), its body, its address template and its links. <code>Finding</code> gives the search and lookup forms for free.</p>
+  <details class="code" data-src="k-type" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The bed's ResourceType</span><span class="path">server/…/declaration/Beds.kt</span></summary></details>
+
+  <h3 id="offers">2 · Say what is offered, and why not</h3>
+  <p class="col">Offers are keyed by state. For a bed, the key is its phase (bare, planted, full) and its shelter (room for hoops? hoops? covered?). HEART computes every key's forms once, so each answer just looks its state up. The same declaration answers "why absent".</p>
+  <details class="code" data-src="k-offers" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">Hoops and covers: offered, and why absent</span><span class="path">server/…/declaration/ProtectionActs.kt</span></summary></details>
+
+  <h3 id="behaviour">3 · Wire it to the application</h3>
+  <p class="col">A <code>HeartResource</code> bean joins a type to its behaviour: <code>loadAt</code> reads one, <code>search</code> lists, <code>query</code> answers HTTP QUERY, <code>perform</code> carries out an act. A refusal is thrown with the rule's own words, and HEART returns it as a problem document.</p>
+  <details class="code" data-src="k-bean" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The garden's HeartResource</span><span class="path">server/…/config/HeartConfig.kt</span></summary></details>
+
+  <h3 id="fold">4 · Fold events into state</h3>
+  <p class="col">The domain is plain Kotlin with no framework in it. A bed is its events folded with <code>evolve</code>; the event's sequence number becomes the bed's version, which becomes its ETag.</p>
+  <details class="code" data-src="k-evolve" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">Bed.evolve</span><span class="path">server/…/domain/Bed.kt</span></summary></details>
+</section>
+
+<section id="tend">
+  <span class="cell-tag">C3</span>
+  <h2>/tend: the gardener's page</h2>
+  <div class="col">
+    <p>/tend is a TypeScript page built on heart-ts. It opens a bed by the address in its hash, reads the representation, and draws it. The buttons are the forms the bed offers now: Tatooine shows no Plant button because the server sent no <code>sb:plant</code>. A dialog is built from the form's schema, and a refusal shows the server's own words.</p>
+  </div>
+  <figure><img src="img/needs-desktop.png" alt="Tatooine drawn as a wooden bed of 32 cells, garlic in rows A and B, carrots in C, lettuce in D, each cell with a red dot and water badge; a side sheet lists Water, Fertilize, Mulch, Harvest, Clear, Set hoops, Cover, Uncover and Remove hoops" width="1280" height="800" loading="lazy">
+    <figcaption>Tatooine with needs on. Red dots are overdue water, from each cell's <code>needs</code>. The sheet's buttons are exactly the bed's <code>_forms</code>; the frost cloth line is the bed's shelter.</figcaption></figure>
+  <div class="shots">
+    <figure><img src="img/tend3d-landscape.png" alt="Earth in 3D: a raised wooden bed with two runs of white hoops, shade cloth over the left half and insect netting over the right" width="1280" height="800" loading="lazy">
+      <figcaption>Earth in 3D: two runs of hoops, shade cloth and insect netting, drawn from the bed's runs.</figcaption></figure>
+    <figure><img src="img/dialog-refused-desktop.png" alt="A Plant dialog with Cells A1 and Plant lettuce, and a red line reading A1 is already planted." width="1280" height="800" loading="lazy">
+      <figcaption>A form drawn from its schema. The red line is the server's refusal, word for word.</figcaption></figure>
+    <figure><img src="img/jr-open-desktop.png" alt="Earth's journal: a list of acts by day, such as Row E Watered, 10 cells, and A2 to A10 Planted eggplant Black Beauty" width="1280" height="800" loading="lazy">
+      <figcaption>The journal: one line per act, read from the bed's <code>sb:journal</code> link.</figcaption></figure>
+    <figure class="wide"><img src="img/plan-options.png" alt="Mock of three phone layouts for plans: a checklist by bed, steps drawn on each bed's map, and one step at a time" width="3534" height="1517" loading="lazy">
+      <figcaption>Mock only, not built: three ways /tend could show a plan's steps.</figcaption></figure>
+  </div>
+  <details class="code" data-src="t-send" data-lang="ts"><summary><span class="lang">ts</span><span class="sum-t">Enter, submit, redraw</span><span class="path">web/src/index.ts</span></summary></details>
+</section>
+
+<section id="plans">
+  <span class="cell-tag">D5</span>
+  <h2>Plans, and an agent that writes them</h2>
+  <div class="col">
+    <p>Some work is done by hand, later: a frost is coming tonight, so someone must walk out with hoops and cloth. A <b>plan</b> holds those steps without touching the real beds.</p>
+    <p>A plan has its own view of each garden, bed, row, column and cell, at <code>/plans/{p}/gardens/{g}/beds/{b}</code>. Each view is computed on each read: the real bed's events go into a scratch event store, the plan's open steps are replayed on top, and the result is served with the same forms a real bed has. Filling a form there records a step instead of an act. Each view links back to the real bed as <code>sb:target</code>.</p>
+    <p>So the order of the work comes from the server, not from the client. On a bed with no hoops, the view offers <code>sb:set-hoops</code> but no <code>sb:cover</code>, and <code>hr:unavailable</code> says "No hoops stand over the bed yet: set hoops first." Once a hoops step is planned, the next read of the view offers Cover.</p>
+  </div>
+  <div class="steps col">
+    <div><p><b>Start a plan</b> from the bookmark's <code>sb:start-plan</code>. The plan links a view of each garden.</p></div>
+    <div><p><b>Find what needs work.</b> <code>sb:find-beds</code> (HTTP QUERY) finds beds growing frost-tender crops; <code>sb:find-cells</code> finds cells whose water is due.</p></div>
+    <div><p><b>Fill forms on the views.</b> Each becomes a step with an optional <code>why</code>. A step the bed's rules refuse is never kept.</p></div>
+    <div><p><b>Do the steps</b> one by one or "Do all remaining". Each is performed on the real bed. If the bed has changed since, the step goes stale instead. Hoops and covers can be undone.</p></div>
+  </div>
+  <details class="code" data-src="k-view" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The plan's view of a bed, and planning a step</span><span class="path">server/…/config/Planning.kt</span></summary></details>
+  <details class="code" data-src="y-plan" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">A plan ARTIE wrote, with its first steps</span><span class="path">GET /plans/5</span></summary></details>
+
+  <p class="col">The frost goal from <a href="#goal">the top of the page</a> is what drives these steps.</p>
+  <div class="status col"><b>Where it stands, 29 Nov 2026.</b> Two walks with Claude planned real steps: 13 for Home in one, covers for Earth, Mars and Ceres in another. Both then stopped at the same place: ARTIE drops the links in a QUERY answer, so the model sees "8 cells found" but not which. A fix in ARTIE is written and waiting on review, so the kept script and its variants are still to come.</div>
+</section>
+
+<section id="tests">
+  <span class="cell-tag">E1</span>
+  <h2>Tests first</h2>
+  <p class="col">Every behaviour starts as a Gherkin scenario, run red, then made green, with the full check (detekt, Konsist, coverage, feature lint) before each commit. The scenarios use the gardener's words, and the refusals they expect are the server's own sentences.</p>
+  <details class="code" data-src="g-prot" data-lang="gherkin"><summary><span class="lang">gherkin</span><span class="sum-t">Hoops and covers over a bed</span><span class="path">server/src/test/resources/features/protection.feature</span></summary></details>
+</section>
+
+<aside class="mc" id="minecraft" aria-labelledby="mc-h">
+  <div class="eyebrow">Aside</div>
+  <h2 id="mc-h">The same beds, in Minecraft</h2>
+  <div class="mc-grid">
+    <div>
+      <p>A Paper plugin draws each bed as a raised garden, one block per square foot, at x = 200 on a shared server. It has no garden model of its own. Every read and every act goes through <b>ARTIE</b>, carried inside the plugin jar as a library: each command opens a new ARTIE session that enters the garden, follows its <code>sb:bed</code> link by title, and acts through the form the bed offers now.</p>
+      <p>So the plugin is a third HEART client, not a StarbornAG integration. It works the way ARTIE works everywhere: credentials looked up by origin, shared layers checked against their integrity hash and cached, and refusals returned in the server's own words. HTTP runs off the main thread, and the drawing happens back on it.</p>
+      <div class="mc-cmds">
+        <div><code>/sg bed Earth</code><span>draws the bed two blocks out, a block down</span></div>
+        <div><code>/sg garden</code><span>every bed in a row going east, gravel paths between</span></div>
+        <div><code>/sg water row B</code><span>acts <code>sb:water</code> on the nearest bed, then redraws it from the answer</span></div>
+        <div><code>/sg plant tomato "Dark Galaxy" B4</code><span>acts <code>sb:plant</code>, with the variety</span></div>
+        <div><code>/sg timelapse</code><span>replays the season a day a second, from <code>sb:journal</code> and <code>sb:as-of</code></span></div>
+        <div><code>/sg labels</code><span>floats "B4 tomato · 💧2d" over each planted cell</span></div>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <svg id="iso" viewBox="0 0 440 300" role="img" aria-label="Drawing of a raised bed as blocks: spruce plank frame, farmland cells, wet ones darker, crops on some, and a hoop with cloth over one end"></svg>
+      <figcaption>A drawing of what <code>/sg bed</code> builds, not a screenshot. Farmland is wet if the cell was watered within 7 days. Crops are aged by days since planting over days to maturity, using the block the plant catalog names. Hoops and cloth come from the bed's runs.</figcaption>
+    </figure>
+  </div>
+  <details class="code" data-src="k-mc" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">StarbornAg: ARTIE's wire and sessions inside the plugin</span><span class="path">minecraft/…/StarbornAg.kt</span></summary></details>
+  <details class="code" data-src="k-care" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">CareLine: chat words to a form and its fields</span><span class="path">minecraft/…/CareLine.kt</span></summary></details>
+  <details class="code" data-src="k-draw" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">BedDrawing: a representation as blocks</span><span class="path">minecraft/…/BedDrawing.kt</span></summary></details>
+  <p class="col">The plugin's features run against MockBukkit, a real Paper server in the test JVM, with a fixture HEART server behind it. So a scenario types a real <code>/sg</code> command and checks the blocks it places.</p>
+</aside>
+
+<footer>
+  Bed data read live from the dev server on 29 Nov 2026. Code excerpts are trimmed from <code>main</code> at <code>17d785f</code>. Screenshots come from headless Chrome during the build.
+</footer>
+</div>
+
+<!-- ============ samples ============ -->
+<script type="text/plain" id="y-bed">
+name: Tatooine
+rows: 4
+columns: 8
+_links:
+  self:
+    href: /gardens/home/beds/tatooine
+  hr:unavailable:          # why some forms are missing
+    href: /unavailable/29d0a465226aa135
+    type: application/json
+    integrity: sha256-KdCkZSJqoTU5G0r7gsVsaRHhrki2aFaCW/s6CrqjCeQ=
+  sb:row:
+    - href: /gardens/home/beds/tatooine/row/A
+      title: Row A
+    # … rows B to D
+  sb:column:
+    - href: /gardens/home/beds/tatooine/column/1
+      title: Column 1
+    # … columns 2 to 8
+  sb:garden:
+    href: /gardens/home
+    title: All beds
+  sb:journal:
+    href: /gardens/home/beds/tatooine/journal
+    title: Tatooine's journal
+  sb:plans:
+    href: /plans?bed=home/tatooine
+    title: Plans for Tatooine
+  sb:as-of:
+    href: /gardens/home/beds/tatooine/as-of/{at}
+    templated: true
+    title: Tatooine as it was
+_embedded:
+  sb:cell:
+    - name: A1
+      planting:
+        plantType: garlic
+        cultivar: Music
+        at: "2026-11-08T14:00:00Z"
+      needs:
+        - care: water
+          meets: sb:water        # the form that meets it
+          state: overdue
+          last: "2026-11-17T14:00:00Z"
+          why: every 3 to 7 days (UGA B577 general)
+        - care: feed
+          meets: sb:fertilize
+          state: not needed
+          why: UGA B577 lists no side-dressing for garlic
+        - care: mulch
+          meets: sb:mulch
+          state: done
+          why: 2 to 4 inches, soon after planting (UGA B577)
+      watered:
+        volume: 45
+        at: "2026-11-17T14:00:00Z"
+      _links:
+        self:
+          href: /gardens/home/beds/tatooine/cell/A1
+    # … 31 more cells
+_forms: {}                # see below
+</script>
+<script type="text/plain" id="y-forms">
+forms offered:            # no sb:plant: every cell is planted
+  - sb:clear
+  - sb:cover
+  - sb:fertilize
+  - sb:find-cells
+  - sb:harvest
+  - sb:mulch
+  - sb:remove-hoops
+  - sb:set-hoops
+  - sb:uncover
+  - sb:water
+sb:water:
+  title: Water
+  description: Records water given to the named cells, or the whole bed, planted or not.
+  _links:
+    target:
+      href: /gardens/home/beds/tatooine/actions/water
+  method: POST
+  contentType: application/json
+  schema:
+    type: object
+    title: Water
+    properties:
+      location:
+        title: Cells
+        type: string
+        maxLength: 60
+        description: 'Cells as spoken: B4, A1 to B3, A1 A3 B5, row B or column 4. Omit for the whole bed.'
+        examples:
+          - row B
+      volume:
+        title: Volume
+        type: number
+        minimum: 0
+        description: How much water was given, in liters; left out when not measured
+        examples:
+          - 2.5
+      at:
+        title: When
+        type: string
+        format: date-time
+        description: When it happened, as an ISO 8601 date and time; left out, the moment it arrives
+  hr:integrity: sha256-eK8R0Gc8S9wp46yiJXjjSjTyPE81sQtDgfaiTev05EQ=
+</script>
+<script type="text/plain" id="y-unavail">
+unavailable:
+  - rel: /profiles/sb#plant
+    title: Plant
+    reason: Every cell is planted; clear one to plant it again.
+</script>
+<script type="text/plain" id="y-plan">
+title: Frost tonight, 30°F
+_links:
+  self:
+    href: /plans/5
+  sb:garden:                       # the plan's own view of each garden
+    - href: /plans/5/gardens/home
+      title: Home
+    - href: /plans/5/gardens/community-plot
+      title: Community plot
+  sb:step:
+    - href: /plans/5/steps/1
+      title: 'Earth: cover'
+    - href: /plans/5/steps/3
+      title: 'Mars: cover'
+    - href: /plans/5/steps/4
+      title: 'Ceres: cover'
+    - href: /plans/5/steps/5
+      title: 'Tatooine: water'
+_embedded:
+  sb:step:
+    - step: 1
+      act: sb:cover
+      fields:
+        cover: frost-cloth
+        location: columns 1 to 5
+      bedVersion: 20802            # the real bed when planned; if it has moved on, the step goes stale
+      state: open
+      undoable: true
+      why: null                    # the walker may say why; this one didn't
+      said: 'Earth: cover'
+</script>
+<script type="text/plain" id="y-goal">
+---
+start: "{plan}"
+inputs:
+  plan:   { question: "Which plan? (a new one from the bookmark's sb:start-plan)" }
+  low:    { question: "How cold tonight, in °F?", default: "30" }
+  cover:  { default: "frost-cloth" }
+  volume: { default: "2" }
+# Each line goes through every garden and its beds: more moves than a line that acts once.
+limits: { moves: 300, step: 100 }
+---
+
+Plan a frost night, down to {low}°F: cover each bed growing anything frost-tender, hoops first where it has none,
+and leave beds of only hardy crops bare; then water every cell whose water is due, since moist soil holds heat.
+Plan it; people do it. Each step says why, in a few words, in its why field.
+
+- For each garden the plan links (sb:garden), each bed its sb:find-beds finds frostTender: set hoops over the part with none, if setting hoops is offered
+- For each garden the plan links (sb:garden), each bed its sb:find-beds finds frostTender: cover it with {cover}
+- For each garden the plan links (sb:garden), each of its beds: water with {volume} L the cells its sb:find-cells finds needing sb:water due or overdue
+</script>
+<script type="text/plain" id="k-cell">
+/** What happens to a cell's soil, and when it happened (which may be earlier than it was logged). */
+sealed interface CellEvent {
+    val at: Instant
+
+    data class Planted(val plantType: String, val cultivar: String?, override val at: Instant) : CellEvent
+    /** The cell is emptied: its planting pulled, bolted or culled. It can be planted again. */
+    data class Cleared(val reason: String, override val at: Instant) : CellEvent
+    data class Watered(val volume: Double?, override val at: Instant) : CellEvent
+    data class Fertilized(val volume: Double, val fertilizer: String, override val at: Instant) : CellEvent
+    data class Mulched(val volume: Double, val material: String, override val at: Instant) : CellEvent
+    data class Harvested(val plantType: String, val cultivar: String?, val quantity: Double?, val weight: Double?, override val at: Instant) : CellEvent
+}
+
+fun evolve(cell: BedCell, event: CellEvent, sequenceNo: Int): BedCell = when (event) {
+    is CellEvent.Planted -> cell.copy(planting = Planting(event.plantType, event.cultivar, event.at))
+    is CellEvent.Cleared -> cell.copy(planting = null)
+    is CellEvent.Watered -> cell.copy(watered = Care(event.volume, null, event.at))
+    is CellEvent.Fertilized -> cell.copy(fertilized = Care(event.volume, event.fertilizer, event.at))
+    is CellEvent.Mulched -> cell.copy(mulched = Care(event.volume, event.material, event.at))
+    is CellEvent.Harvested -> cell.copy(/* harvested = this cell's share */)
+}
+</script>
+<script type="text/plain" id="k-asof">
+suspend fun asOf(garden: String, slug: String, at: Instant): TendedBed? =
+    beds.at(garden, slug)?.let { bed ->
+        val kept = events.history(BEDS, bed.id)
+            .filter { it.event is BedEvent.BedPrepared || !it.occurredAt.isAfter(at) }
+        val past = kept.foldIndexed(Bed.empty(bed.id)) { index, then, recorded: Recorded<BedEvent> ->
+            Bed.evolve(then, recorded.event, index + 1)
+        }
+        TendedBed(past, bed.cells.associate { it.id to events.state(CELLS, it.id, at) }, at)
+    }
+</script>
+<script type="text/plain" id="k-type">
+val type = ResourceType(
+    collection = "beds",
+    profile = StarbornProfile.profile,
+    acts = CareActs.atBed + ProtectionActs.acts + Searches.findCells,
+    offers = BedOffer.offers,
+    state = StateView<TendedBed, BedOffer>(
+        keyOf = BedOffer::of,
+        idOf = { it.bed.id },
+        versionOf = TendedBed::version,
+        bodyOf = ::body,
+        itemPath = ItemPath("/gardens/{garden}/beds/{bed}", mapOf(GARDEN to "/garden", BED to "/slug")),
+        hypermediaOf = { Hypermedia(links = rowsAndColumns(it.bed)) },
+    ),
+    finding = Finding(
+        noun = "bed",
+        search = Named("searchBeds", "search-beds"),
+        lookup = Named("getBed", "get-bed"),
+        collectionPath = "/gardens/{garden}/beds",
+        fields = listOf(
+            SearchField(GARDEN, "Garden", "The garden's address, such as home"),
+            SearchField(BED, "Bed", "The bed's address in its garden, such as earth"),
+            SearchField(NAME, "Name", "Part of the bed's name; case is ignored"),
+        ),
+    ),
+    // The cells go into _embedded as sb:cell, each with its own address.
+    embedded = listOf(cellsEmbedded),
+)
+
+val layers = Layers(type)
+</script>
+<script type="text/plain" id="k-offers">
+data class Shelter(val room: Boolean, val hoops: Boolean, val covered: Boolean) {
+    val offered: List<String>
+        get() = listOfNotNull(
+            SET_HOOPS.takeIf { room },
+            COVER.takeIf { hoops },
+            UNCOVER.takeIf { covered },
+            REMOVE_HOOPS.takeIf { hoops },
+        )
+    // … of(tended), and all eight shelters
+}
+
+fun whyAbsent(act: String): String = when (act) {
+    SET_HOOPS -> "Hoops already stand over the whole length of the bed."
+    UNCOVER -> "Nothing covers the bed."
+    else -> "No hoops stand over the bed yet: set hoops first."
+}
+
+/** What a whole bed offers: its care, by its phase, and its hoops and covers, by its shelter. */
+data class BedOffer(val phase: BedPhase, val shelter: ProtectionActs.Shelter) {
+    companion object {
+        fun of(tended: TendedBed) = BedOffer(BedPhase.of(tended), ProtectionActs.Shelter.of(tended))
+
+        val offers = Offers(
+            keys = BedPhase.entries.flatMap { phase -> ProtectionActs.Shelter.all.map { BedOffer(phase, it) } },
+            // Its cells may always be searched, as the bed stands.
+            offered = { CareActs.offers.offered(it.phase) + it.shelter.offered + Searches.FIND_CELLS },
+            whyAbsent = { key, act -> /* by phase, or ProtectionActs.whyAbsent(act) */ },
+        )
+    }
+}
+</script>
+<script type="text/plain" id="k-bean">
+@Bean
+fun gardenResources(beds: Beds): HeartResource<Garden, GardenPhase> {
+    suspend fun garden(slug: String?): Garden {
+        val (id, name) = Gardens.all[slug] ?: throw ResourceNotFoundException(NO_GARDEN)
+        return Garden(id, checkNotNull(slug), name, beds.inGarden(slug))
+    }
+    return HeartResource(
+        layers = Gardens.layers,
+        loadAt = { at -> garden(at["garden"]) },
+        search = { asked ->
+            val text = asked["name"]
+            Gardens.all.filter { (_, garden) -> text == null || garden.second.contains(text, ignoreCase = true) }
+                .map { (slug, garden) -> Found(garden.first, garden.second, mapOf("garden" to slug)) }
+        },
+        // HTTP QUERY: sb:find-beds answers with links to the beds that match.
+        query = { garden, _, input ->
+            val asked = input.bind(FindBeds::class.java)
+            garden.beds.mapNotNull { beds.tended(it.garden, it.slug)?.takeIf { bed -> Searches.grows(bed, asked) } }
+                .map { Match("/gardens/${it.bed.garden}/beds/${it.bed.slug}", it.bed.name) }
+        },
+        perform = { garden, act, input ->
+            check(act == Gardens.PREPARE_BED) { "${garden.name} offers no $act" }
+            val asked = input.bind(PrepareBed::class.java)
+            when (val prepared = beds.prepare(garden.slug, checkNotNull(asked.name), checkNotNull(asked.rows), checkNotNull(asked.columns))) {
+                is Acting.Prepared -> Acted(
+                    garden(garden.slug),
+                    created = "/gardens/${prepared.bed.garden}/beds/${prepared.bed.slug}",
+                )
+                else -> refuse(prepared, NAME)
+            }
+        },
+    )
+}
+</script>
+<script type="text/plain" id="k-evolve">
+fun evolve(bed: Bed, event: BedEvent, sequenceNo: Int): Bed = when (event) {
+    is BedEvent.BedPrepared -> bed.copy(
+        garden = event.garden,
+        slug = event.slug,
+        name = event.name,
+        rows = event.rows,
+        columns = event.columns,
+        cellIds = event.cellIds,
+        cells = cellsOf(event.cellIds),
+        version = sequenceNo,
+    )
+    is BedEvent.HoopsSet -> bed.copy(
+        runs = (bed.runs + Run(event.first, event.last, event.count, event.at)).sortedBy(Run::first),
+        version = sequenceNo,
+    )
+    is BedEvent.HoopsRemoved ->
+        bed.copy(runs = bed.runs.filterNot { it.first == event.first }, version = sequenceNo)
+    is BedEvent.Covered -> bed.covering(event.first, Covering(event.cover, event.shade, event.at), sequenceNo)
+    is BedEvent.Uncovered -> bed.covering(event.first, null, sequenceNo)
+}
+</script>
+<script type="text/plain" id="k-view">
+/** The plan's view of a bed: the real bed's events in a scratch store, the plan's open steps replayed on top. */
+suspend fun viewOf(plan: Plan, garden: String, slug: String): TendedBed? {
+    val real = beds.at(garden, slug) ?: return null
+    val scratch = scratchOf(real)
+    replay(scratch, plan.stepsOn(garden, slug))
+    return scratch.beds.tended(garden, slug)
+}
+
+/**
+ * What is [asked] as a step of [plan]: done on the plan's view of the bed, after the steps before it; kept if the
+ * bed's rules allow it there, with the real bed's version now.
+ */
+suspend fun plan(plan: Plan, asked: Asked): Planned {
+    val (garden, slug) = asked.bed.garden to asked.bed.slug
+    val real = checkNotNull(beds.tended(garden, slug)) { "no bed $slug in $garden" }
+    val scratch = scratchOf(real.bed)
+    replay(scratch, plan.stepsOn(garden, slug))
+    val view = checkNotNull(scratch.beds.at(garden, slug))
+    // Why is the plan's own field: kept with the step, never part of the act.
+    val why = asked.input.json.path(PlanResources.WHY).takeIf { it.isTextual }?.asText()
+    val json = asked.input.json.deepCopy<JsonNode>().also { (it as? ObjectNode)?.remove(PlanResources.WHY) }
+    return when (val done = perform(scratch, view, asked.act, ActInput(json, mapper), asked.focus)) {
+        is Acting.Refused -> Planned.Refused(done.rule)
+        else -> /* StepPlanned(garden, slug, act, fields, real.version, focus, why) */
+    }
+}
+</script>
+<script type="text/plain" id="t-send">
+const client = new HeartClient();
+const send: Send = (form, filled) => {
+    submit(client, form, filled).then(
+        async (read) => {
+            await drawRead(read, send);        // the answer is the bed as it now stands
+        },
+        (failure: unknown) => {
+            refuse(view, form, refusalWords(failure));   // the server's own words
+        },
+    );
+};
+await drawRead(await client.enter(absolute(address)), send);
+</script>
+<script type="text/plain" id="g-prot">
+Feature: Hoops and covers over a bed
+  A gardener protects a bed with hoops of PVC across its width and a cover over them: shade cloth against the sun,
+  insect netting against pests, frost cloth against the cold. Hoops stand over the whole bed or a run of its long
+  side ("columns 1 to 5"), said in the same words as care. Hoops come off only once their cover is off.
+
+  Background:
+    Given the gardener has prepared the bed "Ceres" with 5 rows and 10 columns in the garden "home"
+
+  Scenario: Hoops over the whole bed, one every 2 feet
+    When the gardener sets hoops at no location in the bed "ceres"
+    Then the answer status is 200
+    And the bed "ceres" is protected by "columns 1 to 10: 5 hoops, uncovered"
+
+  Scenario: Runs of hoops may not overlap
+    Given the gardener has set hoops at "columns 1 to 5" in the bed "ceres"
+    When the gardener sets hoops at "columns 4 to 8" in the bed "ceres"
+    Then the act is refused because "Columns 4 and 5 already have hoops."
+</script>
+<script type="text/plain" id="k-mc">
+/**
+ * StarbornAG through ARTIE, with ARTIE's own wire: credentials by origin from the environment
+ * (ARTIE_TOKEN_LOCALHOST_8381), shared layers checked against their integrity and cached. Each call is its own
+ * ARTIE session that enters the garden and follows the links it offers now. Blocking: call it off the main thread.
+ */
+class StarbornAg(private val origin: String, private val garden: String, environment: Map<String, String>) {
+    private val wire = CachingTransport(
+        IntegrityCheck(AuthTransport(EnvironmentCredentials(environment), UserAgentTransport(next = HttpTransport()))),
+    )
+
+    private fun artie() = ArtieClient(wire)
+
+    /** A new ARTIE session at the garden's bed named [name]; null when the garden links no such bed. */
+    private fun atBed(name: String): ArtieClient? {
+        val artie = artie()
+        val read = artie.enter("$origin/gardens/$garden")
+        return if (read.links(BED).none { it.title == name }) null else artie.also { it.follow(BED, name) }
+    }
+
+    /**
+     * Acts on the bed named [name] through its form [relation], filled with [fields], as the bed offers it now; the
+     * bed as the server answers. A refusal is thrown as ARTIE's ActRefused, in the server's words.
+     */
+    fun act(name: String, relation: String, fields: Map<String, String>): GardenBed? =
+        atBed(name)?.act(relation, buildJsonObject { fields.forEach { (field, value) -> put(field, value) } })
+            ?.let(::bedOf)
+
+    /** The bed before its journal's first day, at the end of each day of it, and now: for /sg timelapse. */
+    fun season(name: String): List<Pair<Instant?, GardenBed>>? {
+        val artie = atBed(name)
+        val read = artie?.current ?: return null
+        val now = bedOf(read)
+        val template = read.links(AS_OF).firstOrNull()?.href
+        val stops = if (template == null) emptyList() else BedReading.stopsOf(artie.follow(JOURNAL, null))
+        return stops.map { at ->
+            val past = artie().enter(template.orEmpty().replace(AT_SLOT, at.toString()))
+            at to now.copy(cells = cellsOf(past))
+        } + (null to now)
+    }
+}
+</script>
+<script type="text/plain" id="k-care">
+/**
+ * A care command, read off its words: the bed's form it acts through (sb:water), the fields it fills, and how it is
+ * said once done ("watered row B"). The cells are kept in the server's own words; the server reads them.
+ */
+data class CareLine(val relation: String, val fields: Map<String, String>, val said: String) {
+    companion object {
+        fun of(verb: String, words: List<String>): CareLine? {
+            val rest = words.joinToString(" ").trim()
+            if (rest.isEmpty()) return null
+            return when (verb) {
+                "water" -> CareLine("sb:water", mapOf(LOCATION to rest), "watered $rest")
+                "plant" -> planting(rest)
+                "harvest" -> PICKING.find(rest)?.destructured?.let { (plant, cells) ->
+                    CareLine("sb:harvest", mapOf(LOCATION to cells, PLANT_TYPE to plant), "harvested $plant in $cells")
+                }
+                else -> null
+            }
+        }
+    }
+}
+</script>
+<script type="text/plain" id="k-draw">
+fun draw(corner: Block, bed: GardenBed) {
+    for (east in -1..bed.columns) {
+        for (south in -1..bed.rows) {
+            val ground = corner.getRelative(east, 0, south)
+            val inside = east in 0 until bed.columns && south in 0 until bed.rows
+            ground.setType(if (inside) Material.FARMLAND else Material.SPRUCE_PLANKS, false)
+            ground.getRelative(0, 1, 0).setType(Material.AIR, false)
+        }
+    }
+    bed.cells.forEach { cell ->
+        val ground = corner.getRelative(cell.column - 1, 0, cell.row - 1)
+        water(ground, cell.wateredAt)                       // wet if watered within 7 days
+        cell.plantType?.let { grow(ground.getRelative(0, 1, 0), it, cell.plantedAt) }
+    }
+    ShelterDrawing.clear(corner, bed)
+    ShelterDrawing.draw(corner, bed)                         // hoops and cloth from the bed's runs
+}
+
+private fun grow(block: Block, plant: String, plantedAt: Instant?) {
+    val look = plants[plant]
+    block.setType(look?.block?.let(Material::matchMaterial) ?: Material.SHORT_GRASS, false)
+    val crop = block.blockData as? Ageable ?: return
+    val days = plantedAt?.let { Duration.between(it, now).toDays() } ?: 0
+    val ready = look?.daysToMaturity ?: return
+    crop.age = (days * crop.maximumAge / ready).toInt().coerceIn(0, crop.maximumAge)
+    block.setBlockData(crop, false)
+}
+</script>
+
+<script src="../assets/kotlin-view.js"></script>
+<script>
+(() => {
+  // ---------- theme switch ----------
+  const root = document.documentElement;
+  const btns = document.querySelectorAll(".theme button");
+  const setTheme = (t) => {
+    if (t === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+    try { localStorage.setItem("tour-theme", t); } catch (e) {}
+  };
+  let saved = "system";
+  try { saved = localStorage.getItem("tour-theme") || "system"; } catch (e) {}
+  setTheme(saved);
+  btns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
+
+  // ---------- heading anchors: each heading links to its own id, or its section's ----------
+  document.querySelectorAll("h2, h3[id], .es-title").forEach((h) => {
+    const id = h.id && !h.id.endsWith("-h") ? h.id : h.parentElement.closest("[id]")?.id;
+    if (!id) return;
+    const a = document.createElement("a");
+    a.className = "anchor"; a.href = "#" + id; a.textContent = "#";
+    a.setAttribute("aria-label", "Link to this section");
+    a.addEventListener("click", (e) => e.stopPropagation());
+    h.append(a);
+  });
+  // A link into the event sourcing aside opens it.
+  const openTarget = () => {
+    const t = location.hash && document.getElementById(location.hash.slice(1));
+    const d = t && (t.matches("details") ? t : t.closest("details"));
+    if (d) { d.open = true; t.scrollIntoView(); }
+  };
+  window.addEventListener("hashchange", openTarget);
+  setTimeout(openTarget, 0);
+
+  // ---------- code samples ----------
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const yamlLine = (line) => {
+    const m = line.match(/^(\s*-?\s*)([^:#'"]+?:)(\s|$)(.*)$/);
+    let out, rest;
+    if (m) { out = esc(m[1]) + '<span class="yk">' + esc(m[2]) + "</span>" + m[3]; rest = m[4]; }
+    else { const d = line.match(/^(\s*-?\s*)(.*)$/); out = esc(d[1]); rest = d[2]; }
+    const c = rest.match(/^(.*?)(\s+#.*|^#.*)$/);
+    let val = rest, cm = "";
+    if (c && !/['"]/.test(c[1].slice(-1))) { val = c[1]; cm = c[2]; }
+    if (/^\s*(null|true|false|-?\d+(\.\d+)?)\s*$/.test(val)) out += '<span class="yn">' + esc(val) + "</span>";
+    else if (val.trim()) out += '<span class="ys">' + esc(val) + "</span>";
+    if (cm) out += '<span class="yc">' + esc(cm) + "</span>";
+    return out;
+  };
+  const gherkin = (line) => {
+    const m = line.match(/^(\s*)(Feature:|Background:|Scenario:|Given|When|Then|And|But)(.*)$/);
+    if (!m) return esc(line);
+    return esc(m[1]) + '<span class="gk">' + m[2] + "</span>" + esc(m[3]).replace(/&quot;|"[^"]*"/g, (s) => '<span class="gs">' + s + "</span>");
+  };
+  document.querySelectorAll("details.code").forEach((d) => {
+    const src = document.getElementById(d.dataset.src);
+    if (!src) return;
+    const text = src.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    const lang = d.dataset.lang;
+    if (lang === "kotlin" || lang === "ts") { code.className = "kotlin"; code.textContent = text; }
+    else if (lang === "yaml") code.innerHTML = text.split("\n").map(yamlLine).join("\n");
+    else if (lang === "gherkin") code.innerHTML = text.split("\n").map(gherkin).join("\n");
+    else code.textContent = text;
+    pre.appendChild(code);
+    d.appendChild(pre);
+  });
+  // kotlin-view.js colours at load, before these blocks exist; colour them here from its classes().
+  if (window.KotlinView) document.querySelectorAll("code.kotlin").forEach((code) => {
+    const text = code.textContent, cls = window.KotlinView.classes(text), out = document.createDocumentFragment();
+    let i = 0;
+    while (i < text.length) {
+      let j = i; while (j < text.length && cls[j] === cls[i]) j++;
+      if (cls[i]) { const s = document.createElement("span"); s.className = cls[i]; s.textContent = text.slice(i, j); out.append(s); }
+      else out.append(document.createTextNode(text.slice(i, j)));
+      i = j;
+    }
+    code.replaceChildren(out);
+  });
+
+  // ---------- C4 diagrams ----------
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const wrap = (text, max) => {
+    const words = text.split(" "); const lines = []; let cur = "";
+    words.forEach((w) => { if ((cur + " " + w).trim().length > max) { lines.push(cur.trim()); cur = w; } else cur += " " + w; });
+    if (cur.trim()) lines.push(cur.trim());
+    return lines;
+  };
+  const FILL = { person: "var(--c4-person)", system: "var(--c4-sys)", container: "var(--c4-cont)", component: "var(--c4-comp)", ext: "var(--c4-ext)", db: "var(--c4-cont)", lib: "var(--c4-lib)" };
+  const KIND = { person: "Person", system: "Software system", container: "Container", component: "Component", ext: "External", db: "Container: data", lib: "Library" };
+  const draw = (host, spec) => {
+    const svg = el("svg", { viewBox: `0 0 ${spec.w} ${spec.h}`, role: "img", "aria-label": spec.label });
+    const defs = el("defs", {}, svg);
+    const mk = el("marker", { id: "arr-" + spec.id, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "8", markerHeight: "8", orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: "var(--c4-line)" }, mk);
+    (spec.bounds || []).forEach((b) => {
+      el("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14, fill: "none", stroke: "var(--c4-bound)", "stroke-dasharray": "7 5", "stroke-width": 1.5 }, svg);
+      const t = el("text", { x: b.x + 14, y: b.y + b.h - 12, fill: "var(--muted)", "font-size": 12, "font-family": "var(--body)", "font-weight": 600 }, svg);
+      t.textContent = b.label;
+    });
+    (spec.edges || []).forEach((e) => {
+      const [x1, y1] = e.from, [x2, y2] = e.to;
+      el("path", { d: e.path || `M${x1},${y1} L${x2},${y2}`, fill: "none", stroke: "var(--c4-line)", "stroke-width": 1.4, "stroke-dasharray": e.dash ? "5 4" : "", "marker-end": `url(#arr-${spec.id})` }, svg);
+      const lx = e.lx ?? (x1 + x2) / 2, ly = e.ly ?? (y1 + y2) / 2;
+      wrap(e.label, e.wrap || 26).forEach((ln, i) => {
+        const bg = el("text", { x: lx, y: ly + i * 14, "text-anchor": e.anchor || "middle", "font-size": 11.5, "font-family": "var(--body)", fill: "var(--surface)", stroke: "var(--surface)", "stroke-width": 4, "paint-order": "stroke" }, svg);
+        bg.textContent = ln;
+        const t = el("text", { x: lx, y: ly + i * 14, "text-anchor": e.anchor || "middle", "font-size": 11.5, "font-family": "var(--body)", fill: "var(--ink)" }, svg);
+        t.textContent = ln;
+      });
+    });
+    spec.nodes.forEach((n) => {
+      const g = el("g", {}, svg);
+      const on = n.kind === "lib" ? "var(--ink)" : "var(--c4-on)";
+      let top = n.y;
+      if (n.kind === "person") {
+        el("circle", { cx: n.x + n.w / 2, cy: n.y + 16, r: 16, fill: FILL.person }, g);
+        top = n.y + 26;
+        el("rect", { x: n.x, y: top, width: n.w, height: n.h - 26, rx: 22, fill: FILL.person }, g);
+      } else if (n.kind === "db") {
+        el("rect", { x: n.x, y: n.y + 8, width: n.w, height: n.h - 8, rx: 6, fill: FILL.db }, g);
+        el("ellipse", { cx: n.x + n.w / 2, cy: n.y + 8, rx: n.w / 2, ry: 9, fill: FILL.db, stroke: "var(--c4-on)", "stroke-opacity": 0.5 }, g);
+        top = n.y + 10;
+      } else {
+        el("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 8, fill: FILL[n.kind], stroke: n.kind === "lib" ? "var(--leaf)" : "none", "stroke-width": 2, "stroke-dasharray": n.kind === "lib" ? "" : "" }, g);
+      }
+      const cx = n.x + n.w / 2;
+      let y = top + 22;
+      const name = el("text", { x: cx, y, "text-anchor": "middle", "font-size": 14.5, "font-weight": 700, "font-family": "var(--display)", fill: on }, g);
+      name.textContent = n.name; y += 15;
+      const tech = el("text", { x: cx, y, "text-anchor": "middle", "font-size": 10.5, "font-family": "var(--mono)", fill: on, opacity: 0.85 }, g);
+      tech.textContent = "[" + (n.tech ? KIND[n.kind] + ": " + n.tech : KIND[n.kind]) + "]"; y += 17;
+      wrap(n.desc, Math.floor(n.w / 6.4)).forEach((ln) => {
+        const t = el("text", { x: cx, y, "text-anchor": "middle", "font-size": 11.5, "font-family": "var(--body)", fill: on }, g);
+        t.textContent = ln; y += 14;
+      });
+    });
+    host.appendChild(svg);
+    if (spec.key) {
+      const k = document.createElement("div"); k.className = "key";
+      spec.key.forEach(([kind, label]) => { const s = document.createElement("span"); s.innerHTML = `<i style="background:${FILL[kind]};${kind === "lib" ? "border:2px solid var(--leaf)" : ""}"></i>${label}`; k.appendChild(s); });
+      host.appendChild(k);
+    }
+  };
+
+  const specs = {
+    context: { id: "ctx", w: 940, h: 470, label: "System context: a gardener, a Minecraft player and a planner reach StarbornAG; ARTIE uses Claude",
+      nodes: [
+        { kind: "person", x: 30, y: 20, w: 200, h: 112, name: "Gardener", desc: "Tends beds on a phone or laptop, out in the garden" },
+        { kind: "person", x: 370, y: 20, w: 200, h: 112, name: "Minecraft player", desc: "Draws and tends the same beds in a Paper world" },
+        { kind: "person", x: 710, y: 20, w: 200, h: 112, name: "Planner", desc: "States a goal in plain words: frost tonight, 30°F" },
+        { kind: "system", x: 250, y: 230, w: 300, h: 110, name: "StarbornAG", desc: "Gardens, beds, cells, care, hoops and covers, plans, as HEART resources" },
+        { kind: "ext", x: 680, y: 230, w: 230, h: 110, name: "ARTIE", desc: "A HEART agent: follows links, fills forms, walks goals" },
+        { kind: "ext", x: 680, y: 380, w: 230, h: 80, name: "Claude", desc: "Chooses ARTIE's next move from what is offered" },
+      ],
+      edges: [
+        { from: [130, 132], to: [300, 230], label: "Tends beds in /tend [HTTPS, HAL-FORMS]", lx: 150, ly: 180, wrap: 24 },
+        { from: [470, 132], to: [440, 230], label: "/sg commands, through ARTIE in the plugin", lx: 520, ly: 175, wrap: 22 },
+        { from: [810, 132], to: [795, 230], label: "Starts a goal", lx: 845, ly: 185 },
+        { from: [680, 285], to: [550, 285], label: "Follows, acts, plans steps", lx: 615, ly: 275, wrap: 14 },
+        { from: [795, 340], to: [795, 380], label: "Asks", lx: 830, ly: 365 },
+      ],
+      key: [["person", "Person"], ["system", "StarbornAG"], ["ext", "External system"]] },
+
+    containers: { id: "cnt", w: 940, h: 560, label: "Containers: /tend, the Minecraft plugin and the server inside StarbornAG; an event store; ARTIE outside",
+      bounds: [{ x: 16, y: 16, w: 908, h: 400, label: "StarbornAG [Software system]" }],
+      nodes: [
+        { kind: "container", x: 40, y: 40, w: 250, h: 120, tech: "TypeScript, heart-ts", name: "/tend", desc: "Draws a bed from its representation; buttons are its forms" },
+        { kind: "container", x: 40, y: 230, w: 250, h: 130, tech: "Kotlin, Paper", name: "Minecraft plugin", desc: "Draws beds as blocks; reads and acts through ARTIE, carried in its jar" },
+        { kind: "container", x: 360, y: 120, w: 260, h: 150, tech: "Kotlin, Spring Boot, HEART", name: "Server", desc: "Declares each resource to HEART; serves HAL with forms, HTML, profile, OpenAPI" },
+        { kind: "db", x: 690, y: 130, w: 210, h: 120, tech: "Postgres", name: "Event store", desc: "Every bed's and plan's events; in memory on the dev server" },
+        { kind: "ext", x: 360, y: 450, w: 260, h: 96, tech: "Kotlin CLI", name: "ARTIE", desc: "Walks goals with a reasoner, or replays a kept script" },
+      ],
+      edges: [
+        { from: [290, 100], to: [360, 160], label: "GET, POST with If-Match", lx: 300, ly: 118, anchor: "start", wrap: 14 },
+        { from: [290, 295], to: [360, 240], label: "enter, follow, act", lx: 300, ly: 292, anchor: "start", wrap: 12 },
+        { from: [620, 195], to: [690, 195], label: "Append, replay", lx: 655, ly: 183, wrap: 10 },
+        { from: [490, 450], to: [490, 270], label: "Follows, acts, QUERY; plans steps", lx: 560, ly: 345, wrap: 16 },
+      ],
+      key: [["container", "Container"], ["db", "Data store"], ["ext", "External"]] },
+
+    components: { id: "cmp", w: 940, h: 560, label: "Components of the server: the HEART library calls config beans, reads declarations; application and domain below; plans replay on a scratch store",
+      bounds: [{ x: 16, y: 16, w: 908, h: 420, label: "Server [Container]" }],
+      nodes: [
+        { kind: "lib", x: 40, y: 36, w: 860, h: 82, tech: "com.artie.heart", name: "HEART library", desc: "HAL and forms, JSON Schema, hr:unavailable, ETag and If-Match, profile, search, QUERY, HTML alternate, event store" },
+        { kind: "component", x: 40, y: 170, w: 260, h: 110, tech: "declaration", name: "Resource types", desc: "ResourceType, StateView, Offers, Finding: what each is and offers" },
+        { kind: "component", x: 340, y: 170, w: 260, h: 110, tech: "config", name: "HeartResource beans", desc: "loadAt, search, query, perform, for each type" },
+        { kind: "component", x: 640, y: 170, w: 260, h: 110, tech: "config", name: "Planning", desc: "A plan's views: scratch store, open steps replayed" },
+        { kind: "component", x: 340, y: 310, w: 260, h: 110, tech: "application", name: "Beds, Plans, Protection", desc: "Each act under a lock and a transaction; all or none" },
+        { kind: "component", x: 640, y: 310, w: 260, h: 110, tech: "domain", name: "Bed, Plan, Focus, Needs", desc: "Events and evolve; plain Kotlin, no framework" },
+        { kind: "db", x: 340, y: 462, w: 260, h: 86, tech: "Postgres", name: "Event store", desc: "Append and replay" },
+      ],
+      edges: [
+        { from: [170, 118], to: [170, 170], label: "reads", lx: 190, ly: 148, anchor: "start" },
+        { from: [470, 118], to: [470, 170], label: "calls", lx: 490, ly: 148, anchor: "start" },
+        { from: [600, 225], to: [640, 225], label: "", lx: 620, ly: 215 },
+        { from: [470, 280], to: [470, 310], label: "", lx: 470, ly: 296 },
+        { from: [600, 365], to: [640, 365], label: "", lx: 620, ly: 355 },
+        { from: [770, 280], to: [770, 310], label: "replays", lx: 790, ly: 299, anchor: "start" },
+        { from: [470, 420], to: [470, 462], label: "append, read", lx: 490, ly: 446, anchor: "start" },
+      ],
+      key: [["lib", "Library"], ["component", "Component"], ["db", "Data store"]] },
+  };
+  document.querySelectorAll("[data-c4]").forEach((h) => draw(h, specs[h.dataset.c4]));
+
+  // ---------- Minecraft drawing (isometric blocks) ----------
+  const iso = document.getElementById("iso");
+  const COLS = 8, ROWS = 4, S = 22;
+  const ox = 120, oy = 70;
+  const P = (c, r, z) => [ox + (c - r) * S, oy + (c + r) * S * 0.5 - z * S * 0.9];
+  const face = (pts, fill, op) => el("polygon", { points: pts.map((p) => p.join(",")).join(" "), fill, stroke: "rgba(0,0,0,.25)", "stroke-width": 0.6, opacity: op ?? 1 }, iso);
+  const block = (c, r, top, side1, side2, h = 1) => {
+    const a = P(c, r, h), b = P(c + 1, r, h), cc = P(c + 1, r + 1, h), d = P(c, r + 1, h);
+    const b0 = P(c + 1, r, 0), c0 = P(c + 1, r + 1, 0), d0 = P(c, r + 1, 0);
+    face([d, cc, c0, d0], side1);
+    face([cc, b, b0, c0], side2);
+    face([a, b, cc, d], top);
+  };
+  const crop = {"0,0":"tomato","1,0":"tomato","2,0":"tomato","3,0":"tomato","0,1":"lettuce","1,1":"lettuce","5,2":"carrot","6,2":"carrot","7,2":"carrot","5,3":"carrot","6,3":"carrot"};
+  const wet = (c, r) => r === 1 || c > 4;
+  for (let s = 0; s <= COLS + ROWS + 2; s++) {
+    for (let c = -1; c <= COLS; c++) {
+      const r = s - c - 1;
+      if (r < -1 || r > ROWS) continue;
+      const inside = c >= 0 && c < COLS && r >= 0 && r < ROWS;
+      if (!inside) { block(c, r, "#b88a57", "#8a6440", "#a07548"); continue; }
+      const w = wet(c, r);
+      block(c, r, w ? "#4a2f1d" : "#7a5534", w ? "#3a2416" : "#5d3f26", w ? "#432a1a" : "#6a482c", 0.85);
+      const k = crop[c + "," + r];
+      if (k) {
+        const [x, y] = P(c + 0.5, r + 0.5, 0.85);
+        const col = k === "tomato" ? "#3f8a3a" : k === "lettuce" ? "#7cc35a" : "#5aa548";
+        el("ellipse", { cx: x, cy: y - 7, rx: 7, ry: 9, fill: col }, iso);
+        if (k === "tomato") el("circle", { cx: x + 3, cy: y - 9, r: 2.6, fill: "#d24a2f" }, iso);
+        if (k === "carrot") el("path", { d: `M${x - 2},${y - 2} l2,6 l2,-6 z`, fill: "#e8892b" }, iso);
+      }
+    }
+  }
+  // a hoop with frost cloth over columns 6 to 8
+  const h1 = P(5, -0.2, 0.9), h2 = P(5, ROWS + 0.2, 0.9), h3 = P(8, ROWS + 0.2, 0.9), h4 = P(8, -0.2, 0.9);
+  const lift = 46;
+  el("path", { d: `M${h1[0]},${h1[1]} C${h1[0]},${h1[1] - lift} ${h2[0]},${h2[1] - lift} ${h2[0]},${h2[1]} L${h3[0]},${h3[1]} C${h3[0]},${h3[1] - lift} ${h4[0]},${h4[1] - lift} ${h4[0]},${h4[1]} Z`, fill: "#f4f2ea", opacity: 0.55, stroke: "#e6e2d4", "stroke-width": 1 }, iso);
+  [5, 6.5, 8].forEach((c) => {
+    const a = P(c, -0.2, 0.9), b = P(c, ROWS + 0.2, 0.9);
+    el("path", { d: `M${a[0]},${a[1]} C${a[0]},${a[1] - lift} ${b[0]},${b[1] - lift} ${b[0]},${b[1]}`, fill: "none", stroke: "#fafafa", "stroke-width": 2.2 }, iso);
+  });
+  const lab = (x, y, t) => { const e = el("text", { x, y, "font-size": 11, "font-family": "var(--mono)", fill: "var(--muted)" }, iso); e.textContent = t; };
+  lab(8, 290, "spruce frame · farmland · darker = watered < 7 days");
+  lab(300, 40, "hoops + frost cloth");
+})();
+</script>
+</body>
+</html>
