@@ -53,7 +53,6 @@ Feature: ARTIE sends each act by the method its form says
       200 OK
       Content-Type: application/hal+json
       ETag: "seq-1.hsf.L0"
-      Link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile"
 
       id: 3
       label: Tea
@@ -133,3 +132,47 @@ Feature: ARTIE sends each act by the method its form says
     Then the client sent these requests after entering:
       | DELETE http://shop.test/shelves/4/actions/remove-tag?tag=sale |
     And that request had no body
+
+  Scenario: A QUERY is safe: it goes with its JSON body and no validator, and its answer is held as a read's is
+    HTTP QUERY (draft-ietf-httpbis-safe-method-w-body): a search with a body. Its answer is held at its target, so
+    its item links are followed as any list's are.
+    Given the service answers GET "http://shop.test/shelves/5" with:
+      """
+      200 OK
+      Content-Type: application/hal+json
+      ETag: "seq-2.hsf.L0"
+      Link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile"
+
+      id: 5
+      label: Cocoa
+      _forms:
+        findItems:
+          _links:
+            target: {href: /shelves/5/actions/find-items}
+          method: QUERY
+          contentType: application/json
+          schema:
+            type: object
+            properties:
+              tags: {type: array, items: {type: string}}
+      """
+    And the service answers QUERY "http://shop.test/shelves/5/actions/find-items" with:
+      """
+      200 OK
+      Content-Type: application/hal+json
+
+      count: 1
+      _links:
+        item:
+          - {href: /shelves/1, title: Tea}
+      """
+    When the client enters "http://shop.test/shelves/5"
+    And the client acts on "findItems" with:
+      """yaml
+      tags: [sale]
+      """
+    Then the client sent QUERY "http://shop.test/shelves/5/actions/find-items" with headers:
+      | Content-Type | application/json |
+    And that request had the JSON body {"tags":["sale"]}
+    And that request had no "If-Match" header
+    And the client holds "http://shop.test/shelves/5/actions/find-items"

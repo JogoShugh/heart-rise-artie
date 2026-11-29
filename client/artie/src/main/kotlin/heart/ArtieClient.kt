@@ -152,7 +152,8 @@ class ArtieClient(
     private fun send(rel: String, payload: JsonObject): HeartRepresentation {
         val held = current ?: error("enter a service before acting")
         val form = held.affordance(rel) ?: error("$rel is not offered now; nothing was sent")
-        val validator = validatorFor(held)
+        // A QUERY is safe (draft-ietf-httpbis-safe-method-w-body): it changes nothing, so it carries no validator.
+        val validator = if (form.method == QUERY) null else validatorFor(held)
         // A DELETE or a HEAD has no body: its fields fill its target's query, a template in HAL Schema Forms,
         // and the query itself in HAL-FORMS, as a GET's do (SPEC §6.2).
         val bodyless = form.method in BODYLESS
@@ -275,6 +276,7 @@ class ArtieClient(
 
         /** The methods whose acts carry no body. */
         val BODYLESS = setOf("DELETE", "HEAD")
+        const val QUERY = "QUERY"
 
         /** What an act's target answers when the form it came from is out of date: moved, or another method now. */
         val OUT_OF_DATE = setOf("404", "405", "410", "4.04", "4.05")
