@@ -9,7 +9,7 @@ plugins {
 // resource types a server declares; it needs no Spring context or web stack.
 dependencies {
     api(project(":heart-core"))
-    api(platform("org.http4k:http4k-bom:5.47.0.0"))
+    api(platform("org.http4k:http4k-bom:6.61.0.0"))
     api("org.http4k:http4k-core")
     implementation("org.http4k:http4k-server-jetty")
     // BCrypt only, for Basic credentials. The jar needs no Spring at run time.

@@ -12,7 +12,7 @@ import org.springframework.http.HttpStatus
 /** Acting on a lamp or at the bookmark, and what the answer says. */
 class ActSteps(private val http: HttpWorld) {
 
-    @When("^a client (posts|puts|patches|deletes) (.*) to \"(.+)\" as (\\S+) with If-Match \"(.*)\"$")
+    @When("^a client (posts|puts|patches|deletes|queries) (.*) to \"(.+)\" as (\\S+) with If-Match \"(.*)\"$")
     fun post(verb: String, body: String, path: String, dialect: String, ifMatch: String) {
         // A regex step keeps Gherkin's \" escapes; a validator's quotes are part of it.
         val validator = ifMatch.takeIf { it.isNotEmpty() }?.let { http.expand(it.replace("\\\"", "\"")) }
@@ -78,6 +78,7 @@ class ActSteps(private val http: HttpWorld) {
             "puts" -> "PUT"
             "patches" -> "PATCH"
             "deletes" -> "DELETE"
+            "queries" -> "QUERY"
             else -> "POST"
         }
     }

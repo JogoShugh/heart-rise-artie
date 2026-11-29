@@ -8,6 +8,8 @@ import com.artie.heart.binding.LampServer
 import com.artie.heart.binding.LampStore
 import com.artie.heart.binding.PullServer
 import com.artie.heart.binding.PullStore
+import com.artie.heart.binding.ShelfServer
+import com.artie.heart.binding.ShelfStore
 import com.artie.heart.http4k.Credentials
 import com.artie.heart.http4k.HeartHttp
 import com.artie.heart.http4k.HeartSettings
@@ -42,6 +44,13 @@ class LampBinding {
     @Bean
     fun pulls(store: PullStore): HeartResource<*, *> = PullServer.resource(store)
 
+    @Bean
+    fun shelfStore() = ShelfStore()
+
+    /** A type with an act for every method, a QUERY among them (query-acts.feature). */
+    @Bean
+    fun shelves(store: ShelfStore): HeartResource<*, *> = ShelfServer.resource(store)
+
     /** One object for the run: the binding reads it on every request, and the features change it. */
     @Bean
     fun limits() = ServingLimits(affordanceLinks = true)
@@ -53,10 +62,11 @@ class LampBinding {
     fun server(
         @Qualifier(LampServer.BEAN) lamps: HeartResource<*, *>,
         @Qualifier("pulls") pulls: HeartResource<*, *>,
+        @Qualifier("shelves") shelves: HeartResource<*, *>,
         limits: ServingLimits,
     ): Http4kServer =
         HeartHttp(
-            listOf(lamps, pulls),
+            listOf(lamps, pulls, shelves),
             Credentials.parse(LampServer.USERS, LampServer.TOKENS),
             HeartSettings(limits = limits, listings = listOf(LampServer.colours())),
         ).asServer(Jetty(0)).start()

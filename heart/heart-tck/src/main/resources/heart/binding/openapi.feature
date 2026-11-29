@@ -51,7 +51,8 @@ Feature: The OpenAPI 3.1 description, served and linked from the bookmark
     And a client gets "/openapi.json" again with the ETag it was given
     Then the response status is 304
 
-  Scenario: Every route the server serves is in the description
+  Scenario: Every route the server serves is in the description, but a QUERY act's
+    OpenAPI 3.1 has no QUERY, so the shelf's find-items has no operation.
     When a client gets "/openapi.json" with Accept "application/json"
     Then the description's operations are
       | method | path                                                |
@@ -68,6 +69,12 @@ Feature: The OpenAPI 3.1 description, served and linked from the bookmark
       | PUT    | /repos/{owner}/{repo}/pulls/{number}/actions/close  |
       | PUT    | /repos/{owner}/{repo}/pulls/{number}/actions/reopen |
       | POST   | /repos/{owner}/{repo}/pulls/{number}/actions/split  |
+      | GET    | /shelves/{id}                                       |
+      | POST   | /shelves/{id}/actions/restock                       |
+      | PATCH  | /shelves/{id}/actions/relabel                       |
+      | PUT    | /shelves/{id}/actions/set-price                     |
+      | DELETE | /shelves/{id}/actions/remove-tag                    |
+      | DELETE | /shelves/{id}/actions/retire                        |
 
   Scenario: The description says what a plain client gets, and the server answers just that
     When a client gets "/openapi.json" with Accept "application/json"

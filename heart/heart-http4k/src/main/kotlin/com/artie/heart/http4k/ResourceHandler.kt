@@ -10,6 +10,7 @@ import com.artie.heart.BadRequestException
 import com.artie.heart.Dialect
 import com.artie.heart.HeartResource
 import com.artie.heart.ItemActs
+import com.artie.heart.Match
 import com.artie.heart.Negotiation
 import com.artie.heart.Rung
 import com.artie.heart.ServiceIndex
@@ -113,6 +114,9 @@ class ResourceHandler<S, K>(
             request.method in READS && !plainJson -> target(act, request)
             !ActRequests.allowed(act, request.method.name) ->
                 Response(Status.METHOD_NOT_ALLOWED).header(ALLOW, act.method)
+            act.method == Act.QUERY -> query(act, request, pipeline, resource, mapper) {
+                resource.locate(variables(request))
+            }
             plainJson -> actPlain(act, request)
             Negotiation.wantsHtml(request.header(ACCEPT)) ->
                 html.act(act, request) { resource.locate(variables(request)) }
@@ -302,6 +306,32 @@ internal const val CONTENT_LOCATION = "Content-Location"
 internal const val IF_MATCH = "If-Match"
 internal const val IF_NONE_MATCH = "If-None-Match"
 internal const val JSON = "application/json"
+
+/**
+ * A QUERY act: safe, so no validator is asked for and nothing changes. It is answered only where the resource
+ * [locate] reads offers it (409), its body checked against its schema (422), then 200 with the matches found.
+ */
+// The parts a QUERY needs, named once each; grouping them would only rename them.
+@Suppress("LongParameterList")
+private fun <S, K> query(
+    act: Act,
+    request: Request,
+    pipeline: ActPipeline<S, K>,
+    resource: HeartResource<S, K>,
+    mapper: ObjectMapper,
+    locate: suspend () -> S,
+): Response {
+    val dialect = Negotiation.dialect(request.header(ACCEPT), request.header(Negotiation.ACCEPT_PROFILE))
+    val matches = runBlocking {
+        val state = pipeline.checkOffered(act.name, locate)
+        pipeline.run(act.name, ActRequests.input(act, request.bodyString(), request.uri.query), state) { input ->
+            checkNotNull(resource.query)(state, act.name, input)
+        }
+    }
+    return Response(Status.OK).header(CONTENT_TYPE, dialect.mediaType)
+        .body(mapper.writeValueAsString(Match.answer(matches)))
+}
+
 internal const val LINK = "Link"
 internal const val LOCATION = "Location"
 internal const val PREFER = "Prefer"

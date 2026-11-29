@@ -8,6 +8,7 @@ import com.artie.heart.Alternates
 import com.artie.heart.BadRequestException
 import com.artie.heart.Dialect
 import com.artie.heart.HeartResource
+import com.artie.heart.Match
 import com.artie.heart.Rung
 import com.artie.heart.ServiceIndex
 import com.artie.heart.ServingLimits
@@ -115,6 +116,7 @@ class HeartResourceHandler<S, K>(
             !ActRequests.allowed(act, request.method().name()) ->
                 ServerResponse.status(HttpStatus.METHOD_NOT_ALLOWED).header(HttpHeaders.ALLOW, act.method)
                     .buildAndAwait()
+            act.method == Act.QUERY -> query(act, request, pipeline, resource) { resource.locate(variables(request)) }
             plainJson -> actPlain(act, request)
             HttpNegotiation.wantsHtml(request.headers().asHttpHeaders()) ->
                 html.act(act, request) { resource.locate(variables(request)) }
@@ -293,4 +295,24 @@ class HeartResourceHandler<S, K>(
 private suspend fun input(act: Act, request: ServerRequest): String? {
     val body = if (act.method == Act.DELETE) null else request.awaitBodyOrNull<String>()
     return ActRequests.input(act, body, request.uri().rawQuery)
+}
+
+/**
+ * A QUERY act: safe, so no validator is asked for and nothing changes. It is answered only where the resource
+ * [locate] reads offers it (409), its body checked against its schema (422), then 200 with the matches found.
+ */
+private suspend fun <S, K> query(
+    act: Act,
+    request: ServerRequest,
+    pipeline: ActPipeline<S, K>,
+    resource: HeartResource<S, K>,
+    locate: suspend () -> S,
+): ServerResponse {
+    val dialect = HttpNegotiation.dialect(request.headers().asHttpHeaders())
+    val state = pipeline.checkOffered(act.name, locate)
+    val matches = pipeline.run(act.name, input(act, request), state) { input ->
+        checkNotNull(resource.query)(state, act.name, input)
+    }
+    return ServerResponse.ok().contentType(MediaType.parseMediaType(dialect.mediaType))
+        .bodyValueAndAwait(Match.answer(matches))
 }

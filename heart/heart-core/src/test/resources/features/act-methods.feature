@@ -82,6 +82,10 @@ Feature: An act says the HTTP method it is served by
       | on the resource | GET    | safe       | act tryIt can't be a GET: an act is served by POST, PUT, PATCH, DELETE or QUERY |
       | on the bookmark | PUT    | idempotent | bookmark act tryIt brings a resource into being, so it is a POST        |
 
+  Scenario: A resource whose type has a QUERY act says what it finds, or is refused
+    When a shelf resource is made with no way to answer a QUERY
+    Then the shelf resource is refused, saying "shelves: QUERY acts need query, and only they do"
+
   Scenario Outline: A DELETE act's input is its query, typed by its schema: <query>
     When the shelf act "removeTag" is asked by DELETE with the query "<query>"
     Then the act's input is <input>

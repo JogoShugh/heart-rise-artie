@@ -22,6 +22,20 @@ data class Found(
     val summary: Map<String, Any?>? = null,
 )
 
+/**
+ * One thing a QUERY act found: the resource's address and the title its `item` link carries (RFC 6573). It may be
+ * of any type, as a garden's QUERY finds its beds.
+ */
+data class Match(val href: String, val title: String) {
+    companion object {
+        /** A QUERY's answer: how many it found, and each as an `item` link, titled, as a search page lists them. */
+        fun answer(matches: List<Match>): Map<String, Any> = mapOf(
+            "count" to matches.size,
+            "_links" to mapOf("item" to matches.map { mapOf("href" to it.href, "title" to it.title) }),
+        )
+    }
+}
+
 /** One thing that happened to a resource: its number in the resource's history, its type, when, and its data. */
 data class PastEvent(val sequenceNo: Int, val type: String, val occurredAt: Instant, val event: Any)
 
@@ -73,10 +87,15 @@ class HeartResource<S, K>(
      * variables name, and throws [ResourceNotFoundException] when there is none.
      */
     val lists: Map<String, suspend (PathVariables) -> List<Found>> = emptyMap(),
+    /** What a QUERY act finds, asked of the resource as it is now with the act's checked input: its matches. */
+    val query: (suspend (current: S, act: String, input: ActInput) -> List<Match>)? = null,
 ) {
     private val type = layers.type
 
     init {
+        require(type.acts.any { it.method == Act.QUERY } == (query != null)) {
+            "${type.collection}: QUERY acts need query, and only they do"
+        }
         val declared = type.bookmarkActs.isNotEmpty()
         require(declared == (performAtBookmark != null)) {
             "${type.collection}: bookmark acts need performAtBookmark, and only they do"

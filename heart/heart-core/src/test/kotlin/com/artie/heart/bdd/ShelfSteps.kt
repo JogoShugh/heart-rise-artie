@@ -91,6 +91,7 @@ class ShelfSteps {
             load = { error("not read") },
             perform = { shelf: Shelf, _, _ -> Acted(shelf) },
             find = { _, _ -> emptyList() },
+            query = { _, _, _ -> emptyList() },
         )
         openApi = ObjectMapper().readTree(OpenApiDocument(listOf(resource), version = "1.0.0").body)
     }
@@ -141,6 +142,16 @@ class ShelfSteps {
             }
         }.exceptionOrNull()?.message
     }
+
+    @When("a shelf resource is made with no way to answer a QUERY")
+    fun madeWithoutQuery() {
+        refused = runCatching {
+            HeartResource<Shelf, String>(layers = layers, perform = { shelf, _, _ -> Acted(shelf) })
+        }.exceptionOrNull()?.message
+    }
+
+    @Then("the shelf resource is refused, saying {string}")
+    fun resourceRefused(why: String) = assertEquals(why, refused)
 
     @Then("the shelf's declaration is refused, saying {string}")
     fun declarationRefused(why: String) = assertEquals(why, refused)
