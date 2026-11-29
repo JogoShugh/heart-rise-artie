@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="How StarbornAG gardens are declared to the HEART library and tended by /tend, ARTIE and a Minecraft plugin: a season played back, event sourcing, C4 diagrams, screenshots and code.">
+<meta name="description" content="How I am teaching my garden to remember everything and to tell me each morning what it needs: StarbornAG rebuilt on HEART, from a 2024 voice prototype to plans, ARTIE and a CoderDojo.">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>StarbornAG on HEART</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,7 +110,7 @@ details.es .eyebrow { color: var(--soil); }
 .es-open::before { content: "+ "; }
 details.es[open] .es-open::before { content: "– "; }
 details.es[open] .es-open { font-size: 0; padding: 4px 12px; }
-details.es[open] .es-open::after { content: "Close the primer"; font-size: 0.85rem; }
+details.es[open] .es-open::after { content: "Close"; font-size: 0.85rem; }
 details.es[open] .es-open::before { font-size: 0.85rem; }
 .goal-text { margin-top: 18px; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--leaf); border-radius: 10px; padding: 18px 20px; }
 .goal-text p { margin: 0 0 10px; }
@@ -158,6 +158,80 @@ aside.mc .eyebrow { color: var(--soil); }
 @media (max-width: 480px) { .mc-cmds div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 #iso { width: 100%; height: auto; display: block; }
 
+.col ul, .story ul, .teach ul, ul.contrast { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+#story { margin-top: 36px; }
+.story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.story-block { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.story-block h3 { margin-top: 0; font-size: 1.05rem; }
+.story-block ul { font-size: 0.95rem; }
+.story-block.vision { border-color: var(--leaf); background: var(--leaf-soft); }
+figure.proto { max-width: 760px; }
+.shots-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 820px) { .story, .shots-3, .teach-grid { grid-template-columns: minmax(0, 1fr); } }
+.teach { margin-top: 28px; border-top: 1px dashed var(--soil); padding-top: 8px; }
+.teach h3 { margin-top: 16px; }
+.teach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin-top: 14px; }
+.teach-grid > div { min-width: 0; }
+h4 { font: 700 0.95rem/1.2 var(--display); margin: 0; color: var(--soil); }
+.teach-grid ul { font-size: 0.92rem; margin-top: 6px; }
+.morning { margin-top: 18px; max-width: 640px; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 18px; display: grid; gap: 14px; }
+.m-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.m-title { font: 700 1.1rem/1.2 var(--display); }
+.m-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+.mock { font: 600 0.68rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; border: 1px dashed var(--muted); color: var(--muted); border-radius: 4px; padding: 4px 6px; }
+.m-care { font: 600 0.75rem/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.m-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.m-group li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: 0.92rem; }
+.m-where { font-family: var(--mono); font-size: 0.82rem; }
+.m-why { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); }
+.chip { font: 600 0.7rem/1 var(--body); border-radius: 999px; padding: 3px 8px; }
+.chip.over { background: #f3d6cf; color: #8a2a17; }
+.chip.due { background: #f3e6c4; color: #6e4f0e; }
+.m-group.soon li { color: var(--muted); }
+p.cap { font-size: 0.85rem; color: var(--muted); }
+/* Parts: number, transitional title, summary blurb, notes, then code and screens, and a bridge to the next part. */
+section.part { margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--rule); }
+#story.part { margin-top: 40px; border-top: 0; padding-top: 0; }
+.part-no { font: 600 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--soil); }
+section.part > h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); margin-top: 6px; }
+.blurb { font-size: 1.12rem; line-height: 1.55; max-width: 62ch; margin-top: 12px; color: var(--ink); }
+.blurb.small { font-size: 1rem; }
+ul.notes { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+ul.notes li::marker { color: var(--leaf); }
+.part h3 { margin-top: 36px; }
+.bridge { margin-top: 32px; font: 500 1rem/1.5 var(--display); color: var(--muted); font-style: italic; max-width: 62ch; }
+.bridge a { font-style: normal; font-weight: 700; white-space: nowrap; }
+ol.toc { margin: 22px 0 0; padding-left: 22px; display: grid; gap: 4px; font-size: 0.95rem; columns: 2; display: block; }
+ol.toc li { break-inside: avoid; padding: 2px 0; }
+ol.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+ol.toc a:hover { border-color: var(--leaf); }
+@media (max-width: 640px) { ol.toc { columns: 1; } }
+.primer ul { font-size: 0.9rem; margin-top: 4px; padding-left: 18px; }
+.status ul { margin: 6px 0 0; padding-left: 18px; }
+aside.mc h3 { margin-top: 4px; }
+.m-switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; justify-self: start; }
+.m-switch button { font: 600 0.8rem var(--body); background: none; color: var(--muted); border: 0; padding: 6px 14px; cursor: pointer; }
+.m-switch button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.m-switch button:focus-visible { outline: 2px solid var(--straw); outline-offset: 2px; }
+#morning-list { display: grid; gap: 14px; }
+.m-what { font-weight: 600; }
+.chip.soon { background: var(--leaf-soft); color: var(--leaf); }
+.chip.overdue { background: #f3d6cf; color: #8a2a17; }
+.m-group.quiet .m-why { flex-basis: auto; }
+#story.part { margin-top: 48px; }
+section.part { padding-top: 32px; }
+.after-lead { margin-top: 8px; }
+blockquote { margin: 16px 0 0; padding: 12px 18px; border-left: 4px solid var(--straw); background: var(--bg); border-radius: 0 8px 8px 0; font-size: 0.98rem; line-height: 1.6; max-width: 72ch; }
+cite.src { display: block; margin-top: 10px; font-size: 0.82rem; font-style: normal; color: var(--muted); }
+details.es ul.notes ul { margin-top: 6px; padding-left: 18px; display: grid; gap: 4px; }
+.video { margin-top: 18px; display: grid; gap: 12px; max-width: 760px; }
+.video-embed:empty { display: none; }
+.video-embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 10px; }
+.video-card { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; justify-self: start; }
+.video-card:hover { border-color: var(--leaf); }
+.video-card .play { width: 44px; height: 44px; border-radius: 50%; background: var(--leaf); color: var(--bg); display: grid; place-items: center; font-size: 1rem; flex: none; }
+.video-card small { display: block; color: var(--muted); font-size: 0.82rem; }
+#minecraft .teach-grid { margin-top: 16px; }
 footer { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -167,56 +241,222 @@ footer { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 18px;
 <div class="page">
 <header class="top">
   <div>
-    <div class="eyebrow">A walk through the code</div>
+    <div class="eyebrow">StarbornAG · a walk through the code</div>
     <h1>StarbornAG on HEART</h1>
-    <p class="lede col">A square-foot garden kept as hypermedia. The server only says what each bed is and what it offers now; HEART turns that into links and forms, and three very different clients (a web page, an agent, and Minecraft) tend the same beds by following them.</p>
-    <nav class="toc" aria-label="Sections">
-      <a href="#garden">The garden</a><a href="#season">A season</a><a href="#events">Event sourcing</a><a href="#goal">The goal</a><a href="#context">Context</a><a href="#containers">Containers</a>
-      <a href="#wire">A bed on the wire</a><a href="#heart">Built on HEART</a><a href="#tend">/tend</a>
-      <a href="#plans">Plans and ARTIE</a><a href="#tests">Tests first</a><a href="#minecraft">Aside: Minecraft</a>
-    </nav>
+    <p class="lede col">How I'm teaching my garden to remember everything, and to tell me each morning what it needs.</p>
+    <ol class="toc" aria-label="Contents">
+      <li><a href="#story">Dirty Hands, Wet Paper</a></li>
+      <li><a href="#prototype">My First Try: Talking to My Garden</a></li>
+      <li><a href="#morning">Where I'm Headed: A Plan Every Morning</a></li>
+      <li><a href="#now">Where Things Stand: Rebuilt on HEART</a></li>
+      <li><a href="#season">First, Remember Everything</a></li>
+      <li><a href="#wire">Then, Let Each Bed Speak for Itself</a></li>
+      <li><a href="#heart">How I Built It: Declaring Resources</a></li>
+      <li><a href="#tend">Tending It Today: /tend</a></li>
+      <li><a href="#ahead">Planning Ahead: A Frost Night</a></li>
+      <li><a href="#routine">Back to the Morning: No Model Needed</a></li>
+      <li><a href="#minecraft">One More Client: Minecraft and a CoderDojo</a></li>
+      <li><a href="#tests">How I Know It Works</a></li>
+      <li><a href="#next">What's Next</a></li>
+    </ol>
   </div>
   <div class="legend">
     <div><b>Kotlin</b> server · Spring Boot</div>
     <div><b>HEART</b> library · HAL-FORMS</div>
     <div><b>TypeScript</b> /tend · heart-ts</div>
-    <div><b>Paper</b> plugin · ARTIE</div>
+    <div><b>ARTIE</b> generic client</div>
     <div class="theme" role="group" aria-label="Theme">
       <button type="button" data-t="system">System</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button>
     </div>
   </div>
 </header>
 
-<section id="garden">
-  <span class="cell-tag">A0</span>
-  <h2>The garden, in its own words</h2>
-  <div class="col">
-    <p>A <b>garden</b> holds <b>beds</b>. A bed is a grid of one-foot cells: rows are letters, columns are numbers, so <code>B4</code> is a cell, and <code>row B</code>, <code>column 4</code> or <code>A1 to B3</code> are places a gardener can say aloud. Every form that touches cells takes a location in those same words.</p>
-    <p>A gardener <b>plants</b>, <b>waters</b>, <b>fertilizes</b>, <b>mulches</b>, <b>harvests</b> and <b>clears</b> cells. A whole bed can also take <b>hoops</b> along its long side and a <b>cover</b> over them: frost cloth, shade cloth, insect netting. Each cell knows what it <b>needs</b> (water due, overdue, or done) from the plant catalog's care rules, each with its source (UGA B577 for garlic, for example).</p>
-    <p>Nothing is ever overwritten. Every one of those acts is kept, in order, with the day it happened. So a bed remembers its whole season, and you can watch it again.</p>
-  </div>
+<!-- 1 -->
+<section class="part" id="story">
+  <h2>Dirty Hands, Wet Paper</h2>
+  <p class="blurb">Have you ever tried to write in a garden journal with mud on your hands? I have. Many times. I'm a beginner organic gardener, a very eager one, with more raised beds than I can keep in my head, and every way I tried to keep records got in the way of the gardening.</p>
+  <ul class="notes">
+    <li><b>Paper journals</b> got dirty or wet, and I didn't like copying my notes into spreadsheets afterward.</li>
+    <li><b>OCR</b> doesn't read dirty, wet pages well either.</li>
+    <li><b>Garden apps</b> meant tapping through screen after screen and typing with soil on my fingers.</li>
+    <li>What I wanted: to <b>say out loud what I did while I did it</b>, snap a quick photo, and keep working.</li>
+  </ul>
+  <p class="bridge">So in 2024 I tried talking to my garden.</p>
 </section>
 
-<section class="seam col" id="season" aria-labelledby="season-h">
-  <h2 id="season-h">One season, played back</h2>
-  <p>Here is Tatooine, a 4 × 8 bed in the Home garden, from bare soil in August to garlic in late November. Peppers, tomatoes, carrots and lettuce go in. Hoops go up under shade cloth and insect netting, then the cloth comes off. Harvests clear rows, and garlic is sown for winter. Every frame is the bed exactly as the server says it stood at the end of that day.</p>
+<!-- 2 -->
+<section class="part" id="prototype">
+  <h2>My First Try: Talking to My Garden (2024)</h2>
+  <p class="blurb">OpenAI had just added function calling, and MCP didn't exist yet. I wanted to speak a sentence like "Planted Dark Galaxy in rows 1 and 3" and watch my bed fill in as the model worked it out. Here's what that first version looked like.</p>
+  <figure class="proto">
+    <img src="img/prototype-2024.png" alt="The 2024 prototype: a bed named Jupiter drawn as a grid of cells, tomatoes in one row and lettuce in the next, each cell with water, mulch and feed icons, filled in from spoken commands" width="2290" height="1514" loading="lazy">
+    <figcaption>The 2024 prototype: my Jupiter bed, filled in from what I said. From <a href="https://github.com/JogoShugh/StarbornAG#early-prototype" target="_blank" rel="noopener">JogoShugh/StarbornAG</a>.</figcaption>
+  </figure>
+  <h3 id="prototype-stack">How It Worked</h3>
+  <ul class="notes">
+    <li>Spring Boot with Spring AI, calling OpenAI's chat completions with my functions as JSON Schema.</li>
+    <li>Kotlin coroutines did the work in the background.</li>
+    <li>The tool calls came back as a stream. I parsed the JSON as it arrived (Actson), so each call showed up the moment it was complete.</li>
+    <li>Results went out over SSE through sse-eventbus, so one stream could reach many subscribers, each in the format it wanted.</li>
+    <li>HTMX put each result on the page, with almost no JavaScript.</li>
+  </ul>
+  <h3 id="prototype-lessons">What It Taught Me</h3>
+  <ul class="notes">
+    <li>Turning speech into structured acts works. That part I kept.</li>
+    <li>My app held every rule, though, and my page knew every address. Any new client would have to learn all of that again.</li>
+    <li>And logging was only half of what I wanted.</li>
+  </ul>
+  <p class="bridge">The other half was being told what to do.</p>
+</section>
+
+<!-- 3 -->
+<section class="part" id="morning">
+  <h2>Where I'm Headed: A Plan Waiting for Me Every Morning</h2>
+  <p class="blurb">What I really want is to walk out with my coffee and find the day's work already laid out, bed by bed. No model has to think about it: each cell knows when it was last watered, fed and mulched, and how often its plant wants each. Here is what that could look like for my Home garden this morning. It's a mock, built by hand from the real numbers my garden reported today.</p>
+  <div class="morning" id="morning-plan" role="figure" aria-labelledby="morning-cap">
+    <div class="m-head">
+      <div>
+        <div class="m-title">Home · Sunday morning, 29 Nov</div>
+        <div class="m-sub">7 beds · 6 with work · Jupiter has none</div>
+      </div>
+      <span class="mock">Mock</span>
+    </div>
+    <div class="m-switch" role="group" aria-label="Group the plan">
+      <button type="button" data-by="bed" aria-pressed="true">By bed</button><button type="button" data-by="care" aria-pressed="false">By care</button>
+    </div>
+    <div id="morning-list"></div>
+  </div>
+  <p class="cap col" id="morning-cap">A mock, built by hand from the real <code>needs</code> each Home bed reported on 29 Nov 2026.</p>
+  <script>
+  (() => {
+    // Each line: bed, care, where (in spoken words), state, plants, why. From the dev server's needs, 29 Nov 2026.
+    const L = [
+      ["Tatooine", "water", "whole bed", "overdue", "garlic, carrot, lettuce", "every 3 to 7 days (UGA B577)"],
+      ["Tatooine", "feed", "row D", "overdue", "lettuce", "every 14 to 21 days (UGA B577)"],
+      ["Tatooine", "mulch", "D3 D4", "due", "lettuce", "2 to 4 inches after planting"],
+      ["Titan", "water", "whole bed", "overdue", "lettuce, pepper, carrot", "every 3 to 7 days (UGA B577)"],
+      ["Titan", "mulch", "whole bed", "due", "lettuce, pepper, carrot", "2 to 4 inches after planting"],
+      ["Titan", "feed", "row A", "soon", "lettuce", "every 14 to 21 days (UGA B577)"],
+      ["Venus", "water", "rows A and B", "overdue", "lettuce", "every 3 to 7 days (UGA B577)"],
+      ["Venus", "feed", "rows A and B", "due", "lettuce", "every 14 to 21 days (UGA B577)"],
+      ["Venus", "mulch", "rows A and B, C1 C2", "due", "lettuce, tomato", "2 to 4 inches after planting"],
+      ["Venus", "water", "C1 C2", "soon", "tomato", "every 3 to 7 days (UGA B1271)"],
+      ["Saturn", "water", "A1 to A3", "due", "lettuce", "every 3 to 7 days (UGA B577)"],
+      ["Saturn", "mulch", "A1 A3 A4", "due", "lettuce", "2 to 4 inches after planting"],
+      ["Earth", "mulch", "row B, D1", "due", "lettuce, tomato", "2 to 4 inches after planting"],
+      ["Callisto", "mulch", "whole bed", "due", "lettuce, bell pepper, carrot", "2 to 4 inches after planting"],
+    ];
+    const CARE = { water: "💧 Water", feed: "🌿 Feed", mulch: "🍂 Mulch" };
+    const RANK = { overdue: 0, due: 1, soon: 2 };
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const list = document.getElementById("morning-list");
+    const line = (title, l) => `<li><span class="m-what">${title}</span> <span class="m-where">${esc(l[2])}</span> <span class="chip ${l[3]}">${l[3]}</span><span class="m-why">${esc(l[4])} · ${esc(l[5])}</span></li>`;
+    const draw = (by) => {
+      const key = by === "bed" ? 0 : 1;
+      const groups = [];
+      L.slice().sort((a, b) => RANK[a[3]] - RANK[b[3]]).forEach((l) => {
+        let g = groups.find((x) => x.name === l[key]);
+        if (!g) groups.push((g = { name: l[key], lines: [] }));
+        g.lines.push(l);
+      });
+      list.innerHTML = groups.map((g) =>
+        `<div class="m-group"><div class="m-care">${by === "bed" ? esc(g.name) : CARE[g.name]}</div><ul>` +
+        g.lines.map((l) => line(by === "bed" ? CARE[l[1]] : "<b>" + esc(l[0]) + "</b>", l)).join("") + "</ul></div>"
+      ).join("") + (by === "bed" ? `<div class="m-group quiet"><div class="m-care">Jupiter</div><ul><li><span class="m-why">Nothing due.</span></li></ul></div>` : "");
+      document.querySelectorAll(".m-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.by === by)));
+    };
+    document.querySelectorAll(".m-switch button").forEach((b) => b.addEventListener("click", () => draw(b.dataset.by)));
+    draw("bed");
+  })();
+  </script>
+  <ul class="notes">
+    <li>Grouped by bed, because that's how I walk the garden. "By care" makes it one watering round instead.</li>
+    <li>Every line cites where its interval comes from (UGA B577, or B1271 for tomatoes).</li>
+    <li>Each line is one form, already filled. Ticking it would record the act.</li>
+    <li>The rare cases, like a frost tonight, are different. They need judgment, so an agent plans them once, and I keep that walk to replay later.</li>
+  </ul>
+  <p class="bridge">That's the destination. For a list like that, the garden has to remember everything, and it has to say what can be done right now. Here's how far I've come.</p>
+</section>
+
+<!-- 4 -->
+<section class="part" id="now">
+  <h2>Where Things Stand: Rebuilt on HEART (2026)</h2>
+  <p class="blurb">This year I rebuilt StarbornAG on HEART, my library for hypermedia servers. Everything from here down is running today on my dev server. The screenshots and the replay are real, and the YAML was read live.</p>
+  <h3 id="done">What's Done</h3>
+  <ul class="notes">
+    <li><b>Gardens, beds and one-foot cells</b>, named the way I say them: <code>B4</code>, <code>row B</code>, <code>A1 to B3</code>.</li>
+    <li><b>Care:</b> plant, water, fertilize, mulch, harvest and clear. <b>Shelter:</b> hoops, and covers over them.</li>
+    <li><b>Needs:</b> each cell knows what's due or overdue, from the plant catalog's care rules, each rule citing its source.</li>
+    <li><b>Memory:</b> every act kept as an event, a journal for each bed, and any past day by its <code>sb:as-of</code> link.</li>
+    <li><b>Plans:</b> a copy of each bed with the plan's steps replayed on it, the real bed untouched until a step is done, and two searches (<code>sb:find-beds</code>, <code>sb:find-cells</code>).</li>
+    <li><b>Clients:</b> /tend, the page I use in the garden; ARTIE, the agent, part way through its first frost walk; and a Minecraft plugin.</li>
+  </ul>
+  <h3 id="not-yet">Not Yet</h3>
+  <ul class="notes">
+    <li>The morning plan itself.</li>
+    <li>Keeping the frost walk as a script. It waits on one more fix, for searches, in HEART or ARTIE.</li>
+  </ul>
+
+  <details class="es" id="heart-artie">
+    <summary>
+      <span class="eyebrow">Aside · if HEART and ARTIE are new to you</span>
+      <span class="es-title">What's HEART, and What's ARTIE?</span>
+      <span class="es-teaser">A browser knows nothing about banks or wikis, yet it drives both, because each page tells it what you can do next. HEART lets my garden serve its API the same way, and ARTIE is the browser for programs.</span>
+      <span class="es-open">Read the aside</span>
+    </summary>
+    <ul class="notes">
+      <li>In his 2000 dissertation, Roy Fielding named the architecture of the Web: REST. Its least-followed constraint is <i>hypermedia as the engine of application state</i>. The server tells the client what it can do next.</li>
+      <li>In 2008 he wrote <a href="https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven" target="_blank" rel="noopener">REST APIs must be hypertext-driven</a>, because most APIs calling themselves REST weren't. His first rule:</li>
+    </ul>
+    <blockquote>"A REST API should be entered with no prior knowledge beyond the initial URI (bookmark) and set of standardized media types that are appropriate for the intended audience (i.e., expected to be understood by any client that might use the API)."</blockquote>
+    <p class="col">In the comments, he answered a reader with the Web itself:</p>
+    <blockquote>"Think of it in terms of the Web. How many Web browsers are aware of the distinction between an online-banking resource and a Wiki resource? None of them. They don't need to be aware of the resource types. What they need to be aware of is the potential state transitions — the links and forms — and what semantics/actions are implied by traversing those links. A browser represents them as distinct UI controls so that a user can see potential transitions and anticipate the effect of chosen actions. A spider can follow them to the extent that the relationships are known to be safe. Typed relations, specific media types, and action-specific elements provide the guidance needed for automated agents."</blockquote>
+    <p class="col">And what he means by hypertext:</p>
+    <blockquote>"When I say hypertext, I mean the simultaneous presentation of information and controls such that the information becomes the affordance through which the user (or automaton) obtains choices and selects actions."</blockquote>
+    <cite class="src">Roy T. Fielding, <a href="https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven" target="_blank" rel="noopener">REST APIs must be hypertext-driven</a>, October 2008, the post and his comments of October 20.</cite>
+    <ul class="notes">
+      <li><b>HEART</b> is the server side of that idea. I declare each resource and what it offers in each state. HEART serves the links, the forms, the reasons a form is missing, the ETags and the profile.</li>
+      <li><b>ARTIE</b> is the client side: <b>a generic API client, as a browser is a generic client for people.</b>
+        <ul>
+          <li>It knows media types and link relations, not gardens. Nothing in it is about StarbornAG.</li>
+          <li>It enters at a bookmark, follows typed relations like <code>sb:bed</code>, and fills only the forms offered now: Fielding's "automated agents", in practice.</li>
+          <li>The same ARTIE drives other HEART servers too, like the GitHub gateway in the <a href="https://jogoshugh.github.io/heart-rise-artie/reports/" target="_blank" rel="noopener">HEART reports</a>.</li>
+          <li>With a model, it chooses each move. With a kept script, it replays them with no model.</li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <p class="bridge">The best way to see what "running today" means is to watch one bed's season.</p>
+</section>
+
+<!-- 5 -->
+<section class="part" id="season" aria-labelledby="season-h">
+  <h2 id="season-h">First, Remember Everything</h2>
+  <p class="blurb">This is Tatooine, a 4 × 8 bed in my Home garden, recorded from the running server one day per frame. It goes from bare soil in August to garlic in late November. Nothing here was staged.</p>
+  <ul class="notes">
+    <li>Peppers, tomatoes, carrots and lettuce go in.</li>
+    <li>Hoops go up under shade cloth and insect netting; later the cloth comes off.</li>
+    <li>Harvests clear rows, and garlic goes in for winter.</li>
+    <li>Each frame is the bed exactly as the server says it stood at the end of that day.</li>
+  </ul>
 </section>
 
 <figure class="lead" id="playback">
   <img src="img/playback-tatooine.gif" alt="Animated: Tatooine played from empty in August through planting tomatoes, peppers, carrots and lettuce, hoops and covers going on, harvests, and garlic planted in November, one day per frame" width="960" height="600">
-  <figcaption>Recorded in /tend from the dev server: 57 stops, from before the first event to now. Each frame is a real GET of <code>/gardens/home/beds/tatooine/as-of/{at}</code>. How can the server answer for any past day? The aside below explains.</figcaption>
+  <figcaption>Recorded in /tend: 57 stops, from before the first event to now. Each frame is a real GET of <code>/gardens/home/beds/tatooine/as-of/{at}</code>.</figcaption>
 </figure>
 
+<div class="after-lead">
 <details class="es" id="events">
   <summary>
     <span class="eyebrow">Aside · how the playback works</span>
     <span class="es-title">Event sourcing, in one cell</span>
-    <span class="es-teaser">StarbornAG never stores what a bed <i>is</i>. It stores what <i>happened</i> to it, and never changes or deletes an event. The bed you read is those events folded together. So any past day is just a shorter fold, and the version is a free ETag. A plan is a what-if fold that never touches the real bed.</span>
+    <span class="es-teaser">StarbornAG never stores what a bed <i>is</i>. It stores what <i>happened</i> to it, and never changes or deletes an event. The bed you read is those events folded together. So any past day is just a shorter fold, the version is a free ETag, and a plan is a what-if fold that never touches the real bed.</span>
     <span class="es-open">Read the primer</span>
   </summary>
-  <div class="col">
-    <p>Below is the real life of cell A1 in Tatooine since August, leaving out 29 waterings.</p>
-  </div>
+  <ul class="notes">
+    <li>Below: the real life of cell A1 in Tatooine since August, leaving out 29 waterings.</li>
+  </ul>
   <ol class="tape" aria-label="Events of cell A1, oldest first">
     <li><time>Aug 14</time>Fertilized<small>compost</small></li>
     <li class="big"><time>Aug 15</time>Planted<small>tomato · Cherokee Purple</small></li>
@@ -236,23 +476,141 @@ footer { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 18px;
   </ol>
   <div class="fold" aria-hidden="true"><span>fold with <code>evolve</code></span></div>
   <div class="now-card"><b>A1 now:</b> garlic · Music, planted Nov 8 · watered Nov 17 (overdue) · mulched Nov 10 · fed Nov 8 · last harvest 0.225 kg tomato</div>
-
   <div class="primer">
-    <div><h3>Append, never update</h3><p>Every act appends events, each with the time it happened. That time can be earlier than when it was logged ("I watered yesterday"). Hoops and covers are events on the bed; care events go on each cell.</p></div>
-    <div><h3>State is a fold</h3><p>Start from an empty cell and apply each event with <code>evolve</code>. It is a pure function in plain Kotlin, so it is tested without a database.</p></div>
-    <div><h3>Version is the ETag</h3><p>The last event's sequence number is the bed's version. HEART sends it as the ETag and asks for it back in <code>If-Match</code>. So two gardeners can't act on the same stale bed: the second one gets 412.</p></div>
-    <div><h3>Any day, for free</h3><p>Fold only the events up to a time, and you have the bed as it was then. That is the <code>sb:as-of</code> link. The journal lists every event, and its days are the stops in the playback above.</p></div>
-    <div><h3>A plan is a what-if fold</h3><p>A plan's view copies the real events into a scratch store and folds its own open steps on top. The real bed never sees them until someone does the step.</p></div>
+    <div><h3>Append, never update</h3><ul><li>Every act appends events, each with the time it happened.</li><li>That time can be earlier than when it was logged ("I watered yesterday").</li><li>Hoops and covers are bed events; care is a cell event.</li></ul></div>
+    <div><h3>State is a fold</h3><ul><li>Start from an empty cell; apply each event with <code>evolve</code>.</li><li>A pure function in plain Kotlin, tested with no database.</li></ul></div>
+    <div><h3>Version is the ETag</h3><ul><li>The last event's sequence number is the bed's version.</li><li>HEART sends it as the ETag and asks for it in <code>If-Match</code>.</li><li>Acting on a stale bed gets 412.</li></ul></div>
+    <div><h3>Any day, for free</h3><ul><li>Fold only up to a time: the bed as it was then.</li><li>That is the <code>sb:as-of</code> link; the journal's days are the playback's stops.</li></ul></div>
+    <div><h3>A plan is a what-if fold</h3><ul><li>Real events copied to a scratch store, the plan's steps folded on top.</li><li>The real bed sees nothing until a step is done.</li></ul></div>
   </div>
-
   <details class="code" data-src="k-cell" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">A cell's events and its evolve</span><span class="path">server/…/domain/BedCell.kt</span></summary></details>
   <details class="code" data-src="k-asof" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The bed as it was: fold up to a time</span><span class="path">server/…/application/Journals.kt</span></summary></details>
 </details>
 
-<section id="goal">
-  <span class="cell-tag">A3</span>
-  <h2>A goal, in plain words</h2>
-  <p class="col">The playback looks back at a season. A gardener also needs to look ahead: a frost is due tonight, and every tender bed needs covering before dark. Someone, or something, has to work out which beds those are. ARTIE takes a goal like this one and walks the garden to plan the work. Each line names relations, never URLs. With Claude as its reasoner, ARTIE chooses each move from what the server offers. The aim is to keep one walk as a script, then replay variants of it with no model at all.</p>
+  <p class="bridge">Notice that the morning list at the top comes from these same events: "watered 12 days ago, and garlic wants it every 3 to 7." Remembering isn't enough, though. The garden also has to tell a client what it can do.</p>
+</div>
+
+<!-- 6 -->
+<section class="part" id="wire">
+  <h2>Then, Let Each Bed Speak for Itself</h2>
+  <p class="blurb">When a client reads a bed, it doesn't get bare data. It gets the bed's state, links to everything near it, and forms for what can be done to it right now. Here's Tatooine, read live, shown as YAML so it's easier to read.</p>
+  <ul class="notes">
+    <li><b>Links</b> name each place to go next, by relation: <code>sb:row</code>, <code>sb:column</code>, <code>sb:journal</code>, <code>sb:as-of</code>, <code>sb:plans</code>.</li>
+    <li><b>Forms</b> are only what's allowed now. Tatooine is full, so there's no <code>sb:plant</code>.</li>
+    <li><b><code>hr:unavailable</code></b> says why a form is missing, in words I can act on.</li>
+    <li><b><code>needs</code></b> on each cell are the raw material of the morning list, and its forms are the lines.</li>
+    <li>On the wire it's <code>application/hal+json</code>. HTML, HAL-FORMS and plain JSON are offered as <code>alternate</code> links.</li>
+  </ul>
+  <details class="code" open data-src="y-bed" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">GET /gardens/home/beds/tatooine</span><span class="path">links, and the first embedded cell</span></summary></details>
+  <details class="code" data-src="y-forms" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">The forms Tatooine offers, and sb:water in full</span><span class="path">_forms</span></summary></details>
+  <details class="code" data-src="y-unavail" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">Why sb:plant is absent</span><span class="path">GET /unavailable/29d0a465226aa135</span></summary></details>
+  <p class="bridge">I didn't hand-write any of that. Here's how it's built.</p>
+</section>
+
+<!-- 7 -->
+<section class="part" id="heart">
+  <h2>How I Built It: Declaring Resources to HEART</h2>
+  <p class="blurb">I don't write controllers. I tell HEART what each resource is and what it offers in each state, and HEART turns that into every link, form, refusal and ETag. Three C4 views zoom in from the people around the system to the parts inside my server; four steps then show the Kotlin.</p>
+
+  <h3 id="context">Who Reaches the Garden</h3>
+  <ul class="notes">
+    <li>A gardener, a Minecraft player and a planner, each through a different client.</li>
+    <li>None of the clients knows my addresses ahead of time. Each starts at a bookmark and follows what the server hands over.</li>
+  </ul>
+  <div class="diagram" data-c4="context"></div>
+
+  <h3 id="containers">What Runs Where</h3>
+  <ul class="notes">
+    <li>One server. /tend and the plugin use the same HTTP interface, and neither has a StarbornAG SDK.</li>
+    <li>/tend uses heart-ts; the plugin carries ARTIE in its jar.</li>
+    <li>Events live in Postgres, or in memory on my dev server.</li>
+  </ul>
+  <div class="diagram" data-c4="containers"></div>
+
+  <h3 id="components">Inside the Server</h3>
+  <ul class="notes">
+    <li>Spring Boot, with almost no HTTP code of mine.</li>
+    <li>HEART does HAL with forms and JSON Schema, <code>hr:unavailable</code>, ETags and <code>If-Match</code>, the profile, search, HTTP <code>QUERY</code> and the HTML alternate.</li>
+    <li>Four packages. A Konsist test keeps them honest.</li>
+  </ul>
+  <div class="diagram" data-c4="components"></div>
+
+  <h3 id="declare">Step 1: Declare the Resource</h3>
+  <ul class="notes">
+    <li>A bed is a <code>ResourceType</code>.</li>
+    <li>Its <code>StateView</code> gives the id, the version (for ETags), the body, the address template and the links.</li>
+    <li><code>Finding</code> gives search and lookup forms for free.</li>
+  </ul>
+  <details class="code" data-src="k-type" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The bed's ResourceType</span><span class="path">server/…/declaration/Beds.kt</span></summary></details>
+
+  <h3 id="offers">Step 2: Say What's Offered, and Why Not</h3>
+  <ul class="notes">
+    <li>Offers are keyed by state: a bed's phase (bare, planted, full) and its shelter (room for hoops, hoops, covered).</li>
+    <li>HEART works out each key's forms once; each answer just looks its state up.</li>
+    <li>The same declaration answers "why absent".</li>
+  </ul>
+  <details class="code" data-src="k-offers" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">Hoops and covers: offered, and why absent</span><span class="path">server/…/declaration/ProtectionActs.kt</span></summary></details>
+
+  <h3 id="behaviour">Step 3: Wire It to the Application</h3>
+  <ul class="notes">
+    <li>A <code>HeartResource</code> bean joins a type to its behaviour.</li>
+    <li><code>loadAt</code> reads one; <code>search</code> lists; <code>query</code> answers HTTP QUERY; <code>perform</code> does an act.</li>
+    <li>A refusal is thrown in the rule's own words, and HEART returns it as a problem document.</li>
+  </ul>
+  <details class="code" data-src="k-bean" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The garden's HeartResource</span><span class="path">server/…/config/HeartConfig.kt</span></summary></details>
+
+  <h3 id="fold">Step 4: Fold Events into State</h3>
+  <ul class="notes">
+    <li>The domain is plain Kotlin, with no framework in it.</li>
+    <li>A bed is its events folded with <code>evolve</code>. Its last sequence number is its version, and its ETag.</li>
+  </ul>
+  <details class="code" data-src="k-evolve" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">Bed.evolve</span><span class="path">server/…/domain/Bed.kt</span></summary></details>
+  <p class="bridge">Because the server says everything, a client doesn't need to know much. My first one is the page I carry into the garden.</p>
+</section>
+
+<!-- 8 -->
+<section class="part" id="tend">
+  <h2>Tending It Today: /tend</h2>
+  <p class="blurb">/tend is what I actually use with dirt on my hands. It draws whatever the server sends, and offers whatever the bed offers, so any gardener with a phone gets the same rules I do.</p>
+  <ul class="notes">
+    <li>A TypeScript page on heart-ts. It opens a bed by the address in its hash.</li>
+    <li>Its buttons are the forms the bed offers now. No <code>sb:plant</code>, no Plant button.</li>
+    <li>Each dialog is built from its form's schema, and a refusal shows the server's own words.</li>
+  </ul>
+  <figure><img src="img/needs-desktop.png" alt="Tatooine drawn as a wooden bed of 32 cells, garlic in rows A and B, carrots in C, lettuce in D, each cell with a red dot and water badge; a side sheet lists Water, Fertilize, Mulch, Harvest, Clear, Set hoops, Cover, Uncover and Remove hoops" width="1280" height="800" loading="lazy">
+    <figcaption>Tatooine with needs on: red dots are overdue water. The sheet's buttons are exactly the bed's <code>_forms</code>.</figcaption></figure>
+  <div class="shots shots-3">
+    <figure><img src="img/tend3d-landscape.png" alt="Earth in 3D: a raised wooden bed with two runs of white hoops, shade cloth over the left half and insect netting over the right" width="1280" height="800" loading="lazy">
+      <figcaption>Earth in 3D: two runs of hoops, shade cloth and insect netting.</figcaption></figure>
+    <figure><img src="img/dialog-refused-desktop.png" alt="A Plant dialog with Cells A1 and Plant lettuce, and a red line reading A1 is already planted." width="1280" height="800" loading="lazy">
+      <figcaption>A form from its schema; the red line is the server's refusal.</figcaption></figure>
+    <figure><img src="img/jr-open-desktop.png" alt="Earth's journal: a list of acts by day, such as Row E Watered, 10 cells, and A2 to A10 Planted eggplant Black Beauty" width="1280" height="800" loading="lazy">
+      <figcaption>The journal, one line per act, from <code>sb:journal</code>.</figcaption></figure>
+  </div>
+  <details class="code" data-src="t-send" data-lang="ts"><summary><span class="lang">ts</span><span class="sum-t">Enter, submit, redraw</span><span class="path">web/src/index.ts</span></summary></details>
+  <p class="bridge">/tend records what I did. When a frost is coming tonight, I need it to help me plan what to do.</p>
+</section>
+
+<!-- 9 -->
+<section class="part" id="ahead">
+  <h2>Planning Ahead: A Frost Night</h2>
+  <p class="blurb">A frost is the rare case. Every tender bed needs covering before dark, with hoops first where there are none, and it's different every time. That's a job for judgment, so I hand it to ARTIE with a model, and keep what it does.</p>
+
+  <h3 id="plans">How a Plan Works</h3>
+  <ul class="notes">
+    <li>A plan has its own view of each garden, bed, row, column and cell: <code>/plans/{p}/gardens/{g}/beds/{b}</code>.</li>
+    <li>Each view is worked out on every read: the real bed's events in a scratch store, the plan's open steps replayed on top.</li>
+    <li>The view has the same forms as the real bed. Filling one records a step, not an act. It links back to the real bed as <code>sb:target</code>.</li>
+    <li>The order of the work comes from the server. With no hoops, the view offers no Cover, and says "set hoops first".</li>
+    <li>A step is done on the real bed. If the bed changed in the meantime, the step goes stale instead. Hoops and covers can be undone.</li>
+  </ul>
+  <details class="code" data-src="k-view" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The plan's view of a bed, and planning a step</span><span class="path">server/…/config/Planning.kt</span></summary></details>
+
+  <h3 id="goal">The Goal, in Plain Words</h3>
+  <ul class="notes">
+    <li>Every line names relations, never addresses, so the same goal works on any garden.</li>
+    <li>With Claude reasoning, ARTIE plans it once. The walk is then kept as a script, to replay next time with no model.</li>
+  </ul>
   <div class="goal-text col">
     <div class="inputs">docs/goals/frost-night.goal.md · inputs: low = 30 °F, cover = frost-cloth, volume = 2 L</div>
     <p>Plan a frost night, down to {low}°F: cover each bed growing anything frost-tender, hoops first where it has none, and leave beds of only hardy crops bare; then water every cell whose water is due, since moist soil holds heat. Plan it; people do it. Each step says why, in a few words, in its why field.</p>
@@ -263,139 +621,133 @@ footer { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 18px;
     </ul>
   </div>
   <details class="code" data-src="y-goal" data-lang="yaml"><summary><span class="lang">md</span><span class="sum-t">The whole file, with its front matter</span><span class="path">docs/goals/frost-night.goal.md</span></summary></details>
-</section>
-
-<section id="context">
-  <span class="cell-tag">C4 · 1</span>
-  <h2>System context</h2>
-  <p class="col">Three kinds of people reach the same beds. None of their clients knows StarbornAG's URLs ahead of time. Each starts at a bookmark and follows what the server hands over.</p>
-  <div class="diagram" data-c4="context"></div>
-</section>
-
-<section id="containers">
-  <span class="cell-tag">C4 · 2</span>
-  <h2>Containers</h2>
-  <p class="col">One server and three clients. The web page and the plugin are two clients over the same HTTP surface; neither has a StarbornAG SDK. The page uses heart-ts, the plugin carries ARTIE's Kotlin client in its jar.</p>
-  <div class="diagram" data-c4="containers"></div>
-</section>
-
-<section id="wire">
-  <span class="cell-tag">B2</span>
-  <h2>A bed on the wire</h2>
-  <div class="col">
-    <p>Here is Tatooine, a 4 × 8 bed in the Home garden, read live from the dev server. It comes back as HAL with forms. The JSON is shown as YAML below so it reads easier; on the wire it is <code>application/hal+json</code> (with HTML, HAL-FORMS and plain JSON as <code>alternate</code> links).</p>
-    <p>Three things to look for. <b>Links</b> name every place you can go next by relation: <code>sb:row</code>, <code>sb:column</code>, <code>sb:journal</code>, <code>sb:as-of</code>, <code>sb:plans</code>. <b>Forms</b> are only the acts allowed right now: Tatooine is full, so there is no <code>sb:plant</code>. And <b><code>hr:unavailable</code></b> says why a missing form is missing, in words a person can act on.</p>
-  </div>
-  <details class="code" open data-src="y-bed" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">GET /gardens/home/beds/tatooine</span><span class="path">links, and the first embedded cell</span></summary></details>
-  <details class="code" data-src="y-forms" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">The forms Tatooine offers, and sb:water in full</span><span class="path">_forms</span></summary></details>
-  <details class="code" data-src="y-unavail" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">Why sb:plant is absent</span><span class="path">GET /unavailable/29d0a465226aa135</span></summary></details>
-  <p class="col">The form's schema carries its own help text ("Cells as spoken: B4, A1 to B3…"). The web page draws its dialogs from that text; an agent reads the same text to decide what to type.</p>
-</section>
-
-<section id="heart">
-  <span class="cell-tag">C4 · 3</span>
-  <h2>How it is built on HEART</h2>
-  <div class="col">
-    <p>The server is a Spring Boot app, but almost none of it is HTTP code. StarbornAG <i>declares</i> each resource to the HEART library: its address, its body, its links, which acts it has, and which of those acts are offered in each state. HEART does the rest: HAL rendering, forms with JSON Schema, <code>hr:unavailable</code>, ETags and <code>If-Match</code>, the profile document, search and lookup forms, HTTP <code>QUERY</code>, the HTML alternate.</p>
-    <p>The code splits into four packages, and a Konsist test holds the boundaries between them.</p>
-  </div>
-  <div class="diagram" data-c4="components"></div>
-
-  <h3 id="declare">1 · Declare the resource</h3>
-  <p class="col">A bed is a <code>ResourceType</code>. Its <code>StateView</code> says how to read one: its id, its version (for ETags), its body, its address template and its links. <code>Finding</code> gives the search and lookup forms for free.</p>
-  <details class="code" data-src="k-type" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The bed's ResourceType</span><span class="path">server/…/declaration/Beds.kt</span></summary></details>
-
-  <h3 id="offers">2 · Say what is offered, and why not</h3>
-  <p class="col">Offers are keyed by state. For a bed, the key is its phase (bare, planted, full) and its shelter (room for hoops? hoops? covered?). HEART computes every key's forms once, so each answer just looks its state up. The same declaration answers "why absent".</p>
-  <details class="code" data-src="k-offers" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">Hoops and covers: offered, and why absent</span><span class="path">server/…/declaration/ProtectionActs.kt</span></summary></details>
-
-  <h3 id="behaviour">3 · Wire it to the application</h3>
-  <p class="col">A <code>HeartResource</code> bean joins a type to its behaviour: <code>loadAt</code> reads one, <code>search</code> lists, <code>query</code> answers HTTP QUERY, <code>perform</code> carries out an act. A refusal is thrown with the rule's own words, and HEART returns it as a problem document.</p>
-  <details class="code" data-src="k-bean" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The garden's HeartResource</span><span class="path">server/…/config/HeartConfig.kt</span></summary></details>
-
-  <h3 id="fold">4 · Fold events into state</h3>
-  <p class="col">The domain is plain Kotlin with no framework in it. A bed is its events folded with <code>evolve</code>; the event's sequence number becomes the bed's version, which becomes its ETag.</p>
-  <details class="code" data-src="k-evolve" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">Bed.evolve</span><span class="path">server/…/domain/Bed.kt</span></summary></details>
-</section>
-
-<section id="tend">
-  <span class="cell-tag">C3</span>
-  <h2>/tend: the gardener's page</h2>
-  <div class="col">
-    <p>/tend is a TypeScript page built on heart-ts. It opens a bed by the address in its hash, reads the representation, and draws it. The buttons are the forms the bed offers now: Tatooine shows no Plant button because the server sent no <code>sb:plant</code>. A dialog is built from the form's schema, and a refusal shows the server's own words.</p>
-  </div>
-  <figure><img src="img/needs-desktop.png" alt="Tatooine drawn as a wooden bed of 32 cells, garlic in rows A and B, carrots in C, lettuce in D, each cell with a red dot and water badge; a side sheet lists Water, Fertilize, Mulch, Harvest, Clear, Set hoops, Cover, Uncover and Remove hoops" width="1280" height="800" loading="lazy">
-    <figcaption>Tatooine with needs on. Red dots are overdue water, from each cell's <code>needs</code>. The sheet's buttons are exactly the bed's <code>_forms</code>; the frost cloth line is the bed's shelter.</figcaption></figure>
-  <div class="shots">
-    <figure><img src="img/tend3d-landscape.png" alt="Earth in 3D: a raised wooden bed with two runs of white hoops, shade cloth over the left half and insect netting over the right" width="1280" height="800" loading="lazy">
-      <figcaption>Earth in 3D: two runs of hoops, shade cloth and insect netting, drawn from the bed's runs.</figcaption></figure>
-    <figure><img src="img/dialog-refused-desktop.png" alt="A Plant dialog with Cells A1 and Plant lettuce, and a red line reading A1 is already planted." width="1280" height="800" loading="lazy">
-      <figcaption>A form drawn from its schema. The red line is the server's refusal, word for word.</figcaption></figure>
-    <figure><img src="img/jr-open-desktop.png" alt="Earth's journal: a list of acts by day, such as Row E Watered, 10 cells, and A2 to A10 Planted eggplant Black Beauty" width="1280" height="800" loading="lazy">
-      <figcaption>The journal: one line per act, read from the bed's <code>sb:journal</code> link.</figcaption></figure>
-    <figure class="wide"><img src="img/plan-options.png" alt="Mock of three phone layouts for plans: a checklist by bed, steps drawn on each bed's map, and one step at a time" width="3534" height="1517" loading="lazy">
-      <figcaption>Mock only, not built: three ways /tend could show a plan's steps.</figcaption></figure>
-  </div>
-  <details class="code" data-src="t-send" data-lang="ts"><summary><span class="lang">ts</span><span class="sum-t">Enter, submit, redraw</span><span class="path">web/src/index.ts</span></summary></details>
-</section>
-
-<section id="plans">
-  <span class="cell-tag">D5</span>
-  <h2>Plans, and an agent that writes them</h2>
-  <div class="col">
-    <p>Some work is done by hand, later: a frost is coming tonight, so someone must walk out with hoops and cloth. A <b>plan</b> holds those steps without touching the real beds.</p>
-    <p>A plan has its own view of each garden, bed, row, column and cell, at <code>/plans/{p}/gardens/{g}/beds/{b}</code>. Each view is computed on each read: the real bed's events go into a scratch event store, the plan's open steps are replayed on top, and the result is served with the same forms a real bed has. Filling a form there records a step instead of an act. Each view links back to the real bed as <code>sb:target</code>.</p>
-    <p>So the order of the work comes from the server, not from the client. On a bed with no hoops, the view offers <code>sb:set-hoops</code> but no <code>sb:cover</code>, and <code>hr:unavailable</code> says "No hoops stand over the bed yet: set hoops first." Once a hoops step is planned, the next read of the view offers Cover.</p>
-  </div>
-  <div class="steps col">
-    <div><p><b>Start a plan</b> from the bookmark's <code>sb:start-plan</code>. The plan links a view of each garden.</p></div>
-    <div><p><b>Find what needs work.</b> <code>sb:find-beds</code> (HTTP QUERY) finds beds growing frost-tender crops; <code>sb:find-cells</code> finds cells whose water is due.</p></div>
-    <div><p><b>Fill forms on the views.</b> Each becomes a step with an optional <code>why</code>. A step the bed's rules refuse is never kept.</p></div>
-    <div><p><b>Do the steps</b> one by one or "Do all remaining". Each is performed on the real bed. If the bed has changed since, the step goes stale instead. Hoops and covers can be undone.</p></div>
-  </div>
-  <details class="code" data-src="k-view" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">The plan's view of a bed, and planning a step</span><span class="path">server/…/config/Planning.kt</span></summary></details>
   <details class="code" data-src="y-plan" data-lang="yaml"><summary><span class="lang">yaml</span><span class="sum-t">A plan ARTIE wrote, with its first steps</span><span class="path">GET /plans/5</span></summary></details>
 
-  <p class="col">The frost goal from <a href="#goal">the top of the page</a> is what drives these steps.</p>
-  <div class="status col"><b>Where it stands, 29 Nov 2026.</b> Two walks with Claude planned real steps: 13 for Home in one, covers for Earth, Mars and Ceres in another. Both then stopped at the same place: ARTIE drops the links in a QUERY answer, so the model sees "8 cells found" but not which. A fix in ARTIE is written and waiting on review, so the kept script and its variants are still to come.</div>
+  <h3 id="frost-status">Where the Frost Walk Stands</h3>
+  <ul class="notes">
+    <li>Two walks with Claude planned real steps: 13 for Home in one, covers for Earth, Mars and Ceres in the other.</li>
+    <li>Both stopped in the same place. ARTIE dropped the links in a QUERY answer, so the model saw "8 cells found" but not which.</li>
+    <li>That's fixed: the HEART servers (heart-spring and heart-http4k) now send a QUERY answer with the same profile headers as a read.</li>
+    <li>A fourth walk, on the fix, got past that and stopped at the first search for a new reason: at its strictest level, ARTIE wants every answer to link its affordance set, and a QUERY answer doesn't yet.</li>
+    <li>So the kept script, and its variants, are still to come.</li>
+  </ul>
+  <figure><img src="img/plan-options.png" alt="Mock of three phone layouts for plans: a checklist by bed, steps drawn on each bed's map, and one step at a time" width="3534" height="1517" loading="lazy">
+    <figcaption>A mock, not built: three ways /tend could show a plan's steps.</figcaption></figure>
+  <p class="bridge">A frost is the rare case. Back to the everyday one.</p>
 </section>
 
-<section id="tests">
-  <span class="cell-tag">E1</span>
-  <h2>Tests first</h2>
-  <p class="col">Every behaviour starts as a Gherkin scenario, run red, then made green, with the full check (detekt, Konsist, coverage, feature lint) before each commit. The scenarios use the gardener's words, and the refusals they expect are the server's own sentences.</p>
-  <details class="code" data-src="g-prot" data-lang="gherkin"><summary><span class="lang">gherkin</span><span class="sum-t">Hoops and covers over a bed</span><span class="path">server/src/test/resources/features/protection.feature</span></summary></details>
+<!-- 10 -->
+<section class="part" id="routine">
+  <h2>Back to the Morning: The Same Pieces, No Model</h2>
+  <p class="blurb">Recall the morning list from the top. Every piece it needs now exists: cells that know their needs, forms that say what can be done, and plans that hold steps until I do them. What's left is gathering them each morning, and that's plain code.</p>
+  <ul class="notes">
+    <li>Read each bed's <code>needs</code>, keep what's due or overdue, and group it by bed.</li>
+    <li>Say each line in my words (<code>row D</code>, <code>whole bed</code>) as a filled form, kept as a plan step.</li>
+    <li>Same inputs, same plan. It can run before anyone's up.</li>
+  </ul>
+  <ul class="contrast">
+    <li><b>Frost night:</b> new each time. A model plans it once, and the walk is kept as a script.</li>
+    <li><b>Every morning:</b> the same rule every day. Plain code, no model, no script.</li>
+    <li><b>Both</b> end as the same kind of plan, done step by step through the same forms.</li>
+  </ul>
+  <p class="bridge">There's one more client I built, for a different reason.</p>
 </section>
 
-<aside class="mc" id="minecraft" aria-labelledby="mc-h">
-  <div class="eyebrow">Aside</div>
-  <h2 id="mc-h">The same beds, in Minecraft</h2>
+<!-- 11 -->
+<section class="part" id="minecraft">
+  <h2>One More Client: Minecraft, My Son, and a CoderDojo</h2>
+  <p class="blurb">I built a Minecraft plugin first for my son, and soon for a CoderDojo. It's ARTIE inside Minecraft: the plugin draws blocks, and ARTIE does all the talking to the garden, the way a browser would.</p>
+
+  <h3 id="dojo">Space Miner, Then and Now</h3>
+  <ul class="notes">
+    <li>This isn't my first time teaching with a game. The original Space Miner was used in Atlanta schools between 2014 and 2018 through <a href="https://mentalfitnessatl.org" target="_blank" rel="noopener">MentalFitnessATL.org</a>.</li>
+    <li>The coming CoderDojo will feature <a href="https://claude.ai/artifact/1noDTWYXzBbhfL2Jpqygcw" target="_blank" rel="noopener">Space Miner</a>, on the web and in Minecraft, alongside StarbornAG.</li>
+  </ul>
+  <div class="video">
+    <div class="video-embed" data-youtube="ZiDfQXliKos"></div>
+    <a class="video-card" href="https://youtu.be/ZiDfQXliKos" target="_blank" rel="noopener">
+      <span class="play" aria-hidden="true">▶</span>
+      <span><b>Watch the original Space Miner</b><small>In Atlanta schools, 2014 to 2018 · YouTube</small></span>
+    </a>
+  </div>
+
+  <h3 id="mc-plugin">The Same Beds, as Blocks</h3>
   <div class="mc-grid">
     <div>
-      <p>A Paper plugin draws each bed as a raised garden, one block per square foot, at x = 200 on a shared server. It has no garden model of its own. Every read and every act goes through <b>ARTIE</b>, carried inside the plugin jar as a library: each command opens a new ARTIE session that enters the garden, follows its <code>sb:bed</code> link by title, and acts through the form the bed offers now.</p>
-      <p>So the plugin is a third HEART client, not a StarbornAG integration. It works the way ARTIE works everywhere: credentials looked up by origin, shared layers checked against their integrity hash and cached, and refusals returned in the server's own words. HTTP runs off the main thread, and the drawing happens back on it.</p>
+      <ul class="notes">
+        <li>Each bed is drawn as a raised garden, one block per square foot.</li>
+        <li>No garden model in the plugin. Each command opens an ARTIE session: enter the garden, follow <code>sb:bed</code> by title, fill the form offered now.</li>
+        <li>Credentials by origin, shared layers checked by hash and cached, refusals in the server's words.</li>
+      </ul>
       <div class="mc-cmds">
-        <div><code>/sg bed Earth</code><span>draws the bed two blocks out, a block down</span></div>
-        <div><code>/sg garden</code><span>every bed in a row going east, gravel paths between</span></div>
-        <div><code>/sg water row B</code><span>acts <code>sb:water</code> on the nearest bed, then redraws it from the answer</span></div>
+        <div><code>/sg bed Earth</code><span>draws the bed beside the player</span></div>
+        <div><code>/sg garden</code><span>every bed in a row, gravel paths between</span></div>
+        <div><code>/sg water row B</code><span>acts <code>sb:water</code>, then redraws from the answer</span></div>
         <div><code>/sg plant tomato "Dark Galaxy" B4</code><span>acts <code>sb:plant</code>, with the variety</span></div>
-        <div><code>/sg timelapse</code><span>replays the season a day a second, from <code>sb:journal</code> and <code>sb:as-of</code></span></div>
-        <div><code>/sg labels</code><span>floats "B4 tomato · 💧2d" over each planted cell</span></div>
+        <div><code>/sg timelapse</code><span>replays the season, a day a second</span></div>
+        <div><code>/sg labels</code><span>"B4 tomato · 💧2d" over each planted cell</span></div>
       </div>
     </div>
     <figure style="margin:0">
       <svg id="iso" viewBox="0 0 440 300" role="img" aria-label="Drawing of a raised bed as blocks: spruce plank frame, farmland cells, wet ones darker, crops on some, and a hoop with cloth over one end"></svg>
-      <figcaption>A drawing of what <code>/sg bed</code> builds, not a screenshot. Farmland is wet if the cell was watered within 7 days. Crops are aged by days since planting over days to maturity, using the block the plant catalog names. Hoops and cloth come from the bed's runs.</figcaption>
+      <figcaption>A drawing of what <code>/sg bed</code> builds, not a screenshot. Wet farmland means watered within 7 days.</figcaption>
     </figure>
   </div>
-  <details class="code" data-src="k-mc" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">StarbornAg: ARTIE's wire and sessions inside the plugin</span><span class="path">minecraft/…/StarbornAg.kt</span></summary></details>
+
+  <h3 id="teaching">What Kids Can Learn Here</h3>
+  <p class="col">Kids already play in this world, and the beds in it are real ones: a family's, a household's, a community garden's. So what they learn rests on real food and real work.</p>
+  <div class="teach-grid">
+    <div><h4>Kotlin</h4><ul>
+      <li>A small plugin to read and change: 11 files, about 760 lines.</li>
+      <li>A command is a regex and a <code>when</code>; a bed is two loops over blocks.</li>
+      <li>Tests first: a scenario types a real <code>/sg</code> command and checks the blocks.</li></ul></div>
+    <div><h4>How the Web Works</h4><ul>
+      <li>Every command is a walk you can watch: enter, follow, fill.</li>
+      <li>Links and forms are the whole interface.</li>
+      <li>The server explains its rules: "A1 is already planted."</li></ul></div>
+    <div><h4>A First Look at AI</h4><ul>
+      <li>Give ARTIE a goal in plain words and watch it plan, with a reason for each step.</li>
+      <li>Replay the kept walk with no model, and compare.</li>
+      <li>A model for the new case; rules for the everyday.</li></ul></div>
+    <div><h4>Real Habits</h4><ul>
+      <li><b>Look</b> at what each bed needs (<code>/sg labels</code>).</li>
+      <li><b>Plan</b> before the weather turns.</li>
+      <li><b>Do</b> the work and <b>record</b> it, harvests by weight.</li>
+      <li><b>Look back</b> at the season (<code>/sg timelapse</code>).</li></ul></div>
+  </div>
+  <details class="code" data-src="k-mc" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">StarbornAg: ARTIE inside the plugin</span><span class="path">minecraft/…/StarbornAg.kt</span></summary></details>
   <details class="code" data-src="k-care" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">CareLine: chat words to a form and its fields</span><span class="path">minecraft/…/CareLine.kt</span></summary></details>
   <details class="code" data-src="k-draw" data-lang="kotlin"><summary><span class="lang">kotlin</span><span class="sum-t">BedDrawing: a representation as blocks</span><span class="path">minecraft/…/BedDrawing.kt</span></summary></details>
-  <p class="col">The plugin's features run against MockBukkit, a real Paper server in the test JVM, with a fixture HEART server behind it. So a scenario types a real <code>/sg</code> command and checks the blocks it places.</p>
-</aside>
+  <p class="bridge">So how do I know any of this actually works?</p>
+</section>
+
+<!-- 12 -->
+<section class="part" id="tests">
+  <h2>How I Know It Works</h2>
+  <p class="blurb">Every behavior on this page began as a scenario in a gardener's words, and I ran it red before writing any code.</p>
+  <ul class="notes">
+    <li>A Gherkin scenario first, a red run, then the code, then green.</li>
+    <li>The full check before every commit: detekt, Konsist, coverage and feature lint.</li>
+    <li>The refusals a scenario expects are the server's own sentences.</li>
+    <li>The Minecraft features run on MockBukkit, a real Paper server in the test JVM, against a fixture HEART server.</li>
+  </ul>
+  <details class="code" data-src="g-prot" data-lang="gherkin"><summary><span class="lang">gherkin</span><span class="sum-t">Hoops and covers over a bed</span><span class="path">server/src/test/resources/features/protection.feature</span></summary></details>
+</section>
+
+<!-- 13 -->
+<section class="part" id="next">
+  <h2>What's Next</h2>
+  <ul class="notes">
+    <li>The last search fix, so ARTIE can carry on from the cells a search found.</li>
+    <li>Keep the frost walk as a script, and replay it on other nights with no model.</li>
+    <li>Build the morning plan for real, by bed.</li>
+    <li>Then take it all to the CoderDojo.</li>
+  </ul>
+  <p class="blurb">Until then, I'll be out in the garden, talking to it.</p>
+</section>
 
 <footer>
-  Bed data read live from the dev server on 29 Nov 2026. Code excerpts are trimmed from <code>main</code> at <code>17d785f</code>. Screenshots come from headless Chrome during the build.
+  Bed data read live from my dev server on 29 Nov 2026. Code excerpts are trimmed from <code>main</code> at <code>17d785f</code>. Screenshots come from headless Chrome during the build. The 2024 story and prototype are from <a href="https://github.com/JogoShugh/StarbornAG" target="_blank" rel="noopener">JogoShugh/StarbornAG</a>.
 </footer>
 </div>
 
@@ -908,6 +1260,20 @@ private fun grow(block: Block, plant: String, plantedAt: Instant?) {
   };
   window.addEventListener("hashchange", openTarget);
   setTimeout(openTarget, 0);
+
+  // ---------- video: embedded where the host allows it (GitHub Pages, a local server); a link card everywhere ----------
+  const host = location.hostname;
+  if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(host)) {
+    document.querySelectorAll("[data-youtube]").forEach((box) => {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.youtube;
+      f.title = "The original Space Miner, in Atlanta schools 2014 to 2018";
+      f.loading = "lazy";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      box.append(f);
+    });
+  }
 
   // ---------- code samples ----------
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
