@@ -47,3 +47,11 @@ internal object Waits {
 
     private val SCALAR = Regex("true|false|null|-?[0-9]+(\\.[0-9]+)?")
 }
+
+/** A wait or a check as Kotlin, at [pad], each line where the run's script, [source], wrote it, and [why]. */
+internal fun waits(step: Step, pad: String, source: List<String>?, why: Why): List<String> =
+    Waits.of(step, source).mapIndexed { i, line ->
+        val at = (step.line ?: 0) + i
+        val copied = source?.getOrNull(at - 1)?.let { Span(at, it.length - it.trimStart().length + 1, it.trim()) }
+        pad + why.mark(why.copied(step.say, source != null), line, listOfNotNull(copied?.let(::listOf)))
+    }

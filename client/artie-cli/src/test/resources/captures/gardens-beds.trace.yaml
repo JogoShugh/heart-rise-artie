@@ -1,0 +1,472 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "open the garden Home")
+
+    act(intent = "find the frost-tender beds")
+
+    act(intent = "open the bed Earth")
+
+    act(intent = "water it with 5 liters")
+
+    act(intent = "open the bed Venus")
+
+    act(intent = "water it with 5 liters")
+
+    act(intent = "open the garden Community plot")
+
+    act(intent = "find the frost-tender beds")
+
+    act(intent = "open the bed Ceres")
+
+    act(intent = "water it with 5 liters")
+
+    act(intent = "open the bed Pluto")
+
+    act(intent = "water it with 5 liters")'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/plans/6
+opens: true
+outcome: done
+now:
+  state:
+    name: Spring plan
+  links:
+    sb:garden:
+    - Home
+    - Community plot
+---
+mode: intent
+say: open the garden Home
+line: 1
+params:
+  relation: sb:garden
+  title: Home
+values:
+  title:
+    value: Home
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Home
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: intent
+say: find the frost-tender beds
+line: 2
+within: 1
+params:
+  relation: sb:find-beds
+  frostTender: true
+values:
+  frostTender:
+    value: true
+    type: boolean
+    from:
+    - chosen
+opens: true
+chose:
+  kind: form
+  relation: sb:find-beds
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-beds
+outcome: done
+now:
+  state:
+    count: 2
+  links:
+    item:
+    - Earth
+    - Venus
+---
+mode: intent
+say: open the bed Earth
+line: 3
+within: 2
+params:
+  relation: item
+  title: Earth
+values:
+  title:
+    value: Earth
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Earth
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: intent
+say: water it with 5 liters
+line: 4
+within: 3
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 2
+---
+mode: intent
+say: open the bed Venus
+line: 5
+within: 2
+params:
+  relation: item
+  title: Venus
+values:
+  title:
+    value: Venus
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Venus
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: intent
+say: water it with 5 liters
+line: 6
+within: 5
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 2
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan
+---
+mode: intent
+say: open the garden Community plot
+line: 7
+params:
+  relation: sb:garden
+  title: Community plot
+values:
+  title:
+    value: Community plot
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Community plot
+  address: http://localhost:8395/plans/6/gardens/community-plot
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: intent
+say: find the frost-tender beds
+line: 8
+within: 7
+params:
+  relation: sb:find-beds
+  frostTender: true
+values:
+  frostTender:
+    value: true
+    type: boolean
+    from:
+    - chosen
+opens: true
+chose:
+  kind: form
+  relation: sb:find-beds
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-beds
+outcome: done
+now:
+  state:
+    count: 2
+  links:
+    item:
+    - Ceres
+    - Pluto
+---
+mode: intent
+say: open the bed Ceres
+line: 9
+within: 8
+params:
+  relation: item
+  title: Ceres
+values:
+  title:
+    value: Ceres
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Ceres
+  address: http://localhost:8395/plans/6/gardens/community-plot/beds/ceres
+outcome: done
+now:
+  state:
+    name: Ceres
+---
+mode: intent
+say: water it with 5 liters
+line: 10
+within: 9
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Ceres
+---
+mode: script
+say: return to {address}
+line: 10
+within: 9
+params:
+  address: http://localhost:8395/plans/6/gardens/community-plot/beds/ceres
+outcome: done
+now:
+  state:
+    name: Ceres
+---
+mode: script
+say: return to {address}
+line: 10
+within: 9
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 2
+---
+mode: intent
+say: open the bed Pluto
+line: 11
+within: 8
+params:
+  relation: item
+  title: Pluto
+values:
+  title:
+    value: Pluto
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Pluto
+  address: http://localhost:8395/plans/6/gardens/community-plot/beds/pluto
+outcome: done
+now:
+  state:
+    name: Pluto
+---
+mode: intent
+say: water it with 5 liters
+line: 12
+within: 11
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Pluto
+---
+mode: script
+say: return to {address}
+line: 12
+within: 11
+params:
+  address: http://localhost:8395/plans/6/gardens/community-plot/beds/pluto
+outcome: done
+now:
+  state:
+    name: Pluto
+---
+mode: script
+say: return to {address}
+line: 12
+within: 11
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 2
+---
+mode: script
+say: return to {address}
+line: 12
+within: 11
+params:
+  address: http://localhost:8395/plans/6/gardens/community-plot
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: script
+say: return to {address}
+line: 12
+within: 11
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan

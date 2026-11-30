@@ -111,6 +111,9 @@ class Derivations(private val source: List<String>?) {
         private val MARKS = Regex("[][^]*|")
 
         /** How long [text] is once its marks are taken out. */
-        fun visible(text: String): Int = text.replace(MARKS, "").length
+        fun visible(text: String): Int = plain(text).length
+
+        /** [text] with its marks taken out: what a person reads, whichever step each line was written for. */
+        fun plain(text: String): String = text.replace(MARKS, "")
     }
 }

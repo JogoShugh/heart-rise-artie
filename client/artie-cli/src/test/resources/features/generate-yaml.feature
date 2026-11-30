@@ -453,6 +453,45 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | each("garden", "sb:garden") {    |
     And the file "gen.kts" mentions "Community plot" nowhere
 
+  Scenario: Members whose steps, each its own, come out alike are a for-each with those steps once
+    Each garden the plan links holds beds of its own: Home's search found
+    Earth and Venus, Community plot's Ceres and Pluto. The run searched each
+    garden for its frost-tender beds and watered every one it found. Written
+    for one garden, at whichever garden the loop is at, its steps are the
+    other's: a search, and a for-each over what it finds. So the script goes
+    through every garden, and in each through every bed its search finds,
+    with no garden's title or bed's written into it.
+    Given the file "run.trace.yaml" is the capture "gardens-beds.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                    |
+      | - for-each: garden      |
+      | follow: sb:garden       |
+      | - act: sb:find-beds     |
+      | - for-each: bed         |
+    And the file "gen.heart.yaml" mentions "Community plot" nowhere
+    And the file "gen.heart.yaml" mentions "Ceres" nowhere
+    And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+    And the file "gen.kts" has these lines, in order
+      | line                             |
+      | each("garden", "sb:garden") {    |
+      | each("bed") {                    |
+    And the file "gen.kts" mentions "Ceres" nowhere
+
   Scenario: A list's members are written as a for-each when the run acted on one of them alone
     A goal run went through each book on a library account: The Hobbit,
     offering no renew, left; Matilda, renewed; Charlotte's Web, offering no

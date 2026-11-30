@@ -135,6 +135,23 @@ class ScriptWriter(
     private fun block(block: Block, depth: Int): List<String> {
         val pad = INDENT.repeat(depth)
         val watched = block.watched?.let { listOf("${pad}keepAs(\"$it\")") }.orEmpty()
+        listed(block, depth)?.let { return reads(block.keeps, depth) + watched + bindings.within(it.first, it.second) }
+        val decided = decided(block, capture)
+        val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
+        return reads(block.keeps.filter { it.keptAs !in inside }, depth) + watched +
+            block.statements.flatMap { walked ->
+                val kept = decided[walked] ?: return@flatMap statement(walked, depth)
+                listOf("${pad}decide {") + kept.map { "$pad${INDENT}keepAs(\"$it\")" } + statement(walked, depth + 1) +
+                    "$pad}"
+            }
+    }
+
+    /**
+     * [block], a list the run went through, at [depth], as a loop, as the script held as data writes it: the scope
+     * its members are read in, and its lines; null when it is no list.
+     */
+    private fun listed(block: Block, depth: Int): Pair<Map<Int, String>, () -> List<String>>? {
+        val pad = INDENT.repeat(depth)
 
         // A list the run went through: a whenever, each member acted on by what it offers, or its own list in turn
         // (Members.kt), as the script held as data writes it.
@@ -148,20 +165,27 @@ class ScriptWriter(
             return overMembers(at, loop.each, words, cases)
         }
         val given = { title: String -> capture.inputGiven(title) != null }
+
+        // A member's statements at whichever member the loop is at, to see they come out alike, counting nothing.
+        fun trial(loop: Loop, member: Walked.Selection): List<String> {
+            val counted = Triple(reviews, checked, looped)
+            return bindings.within(loop.scope) { block(member.block, depth + 1) }.also {
+                reviews = counted.first
+                checked = counted.second
+                looped = counted.third
+            }
+        }
+
+        // Members whose statements come out alike: an each, with them once, as the script held as data has it.
+        fun alike(loop: Loop) = listOf("$pad${loop.each} {") + block(loop.members.first().block, depth + 1) + "$pad}"
+        val plain = { lines: List<String> -> lines.map(Derivations::plain) }
         // A list whose members each act once for each entry of a list they hold, as the script held as data has it.
         val listed = firstOf(
             { listLoop(block, given, capture)?.let { it.scope to { it.enteredKotlin(depth, bindings::arguments) } } },
             { loop(block, given)?.also { looped = true }?.let { it.scope to { over(it, depth) } } },
+            { alikeMembers(block, given, plain, ::trial)?.first?.let { it.scope to { alike(it) } } },
         )
-        if (listed != null) return reads(block.keeps, depth) + watched + bindings.within(listed.first, listed.second)
-        val decided = decided(block, capture)
-        val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
-        return reads(block.keeps.filter { it.keptAs !in inside }, depth) + watched +
-            block.statements.flatMap { walked ->
-                val kept = decided[walked] ?: return@flatMap statement(walked, depth)
-                listOf("${pad}decide {") + kept.map { "$pad${INDENT}keepAs(\"$it\")" } + statement(walked, depth + 1) +
-                    "$pad}"
-            }
+        return listed
     }
 
     /** The resources [keeps] names, each kept by the name its values are read by, once however many it has. */
@@ -177,7 +201,7 @@ class ScriptWriter(
         val lines = when (walked) {
             is Walked.Selection -> selection(walked, depth)
             is Walked.Sync -> listOf("${pad}sync()")
-            is Walked.Waits -> waits(step, pad)
+            is Walked.Waits -> waits(step, pad, source, why)
             // `enter("…") { … }` or `onceAnswered("…") { … }`, as the goal's step opened it (goal-rise.feature).
             is Walked.Scope -> listOf("$pad${KOTLIN_SCOPES.getValue(walked.kind)}(\"${walked.value}\") {") +
                 block(walked.block, depth + 1) + "$pad}"
@@ -185,13 +209,6 @@ class ScriptWriter(
         return lines.mapIndexed { i, line ->
             if (i == 0) derivations.anchor("${step.number}", step.line, line) else line
         }
-    }
-
-    /** A wait or a check, each line where the run's script wrote it. */
-    private fun waits(step: Step, pad: String): List<String> = Waits.of(step, source).mapIndexed { i, line ->
-        val at = (step.line ?: 0) + i
-        val copied = source?.getOrNull(at - 1)?.let { Span(at, it.length - it.trimStart().length + 1, it.trim()) }
-        pad + why.mark(why.copied(step.say, source != null), line, listOfNotNull(copied?.let(::listOf)))
     }
 
     /** [walked] as Kotlin: its call, then its block, or what it led to kept where it stands when it opens none. */

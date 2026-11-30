@@ -126,23 +126,7 @@ class ScriptYaml(
      * before it opens a block that might read it.
      */
     private fun steps(block: Block): List<Map<String, Any?>> {
-        // A list the run went through: a for-each over it, by the name its members are read by, with what each
-        // offers, or its own list (Members.kt).
-        fun over(loop: Loop): List<Map<String, Any?>> {
-            val inside = loop.inner?.let(::over) ?: listOf(offered(loop.members))
-            return listOf(loop.opening(inside))
-        }
-
-        // A list whose members the run acted on unlike one another: each member left to the model, in the run's words.
-        fun left(loop: Loop) = listOf(loop.leftStep { text(saidAt(capture, it, names)) }).also { left++ }
-        val given = { title: String -> capture.inputGiven(title) != null }
-        val listed = firstOf(
-            // A list whose members each act once for each entry of a list they hold: a for-each over that list.
-            { listLoop(block, given, capture)?.let { keeps(block) + bindings.within(it.scope) { it.entered(::act) } } },
-            { loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } } },
-            { leftToModel(block, given)?.let { loop -> keeps(block) + left(loop) } },
-        )
-        if (listed != null) return listed
+        listed(block)?.let { return it }
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
         val made = block.statements.map { walked ->
@@ -154,6 +138,40 @@ class ScriptYaml(
             named to steps
         }
         return keeps(block).filter { it[KEEP_AS] !in inside } + scenarios(made)
+    }
+
+    /**
+     * [block], a list the run went through, as a loop: over the list each member holds; over the members, each acted
+     * on by what it offers, or its own list in turn (Members.kt); over members whose steps come out alike, with those
+     * steps once (AlikeMembers.kt); else each member left to the model. Null when it is no list.
+     */
+    private fun listed(block: Block): List<Map<String, Any?>>? {
+        fun over(loop: Loop): List<Map<String, Any?>> =
+            listOf(loop.opening(loop.inner?.let(::over) ?: listOf(offered(loop.members))))
+
+        fun left(loop: Loop) = listOf(loop.leftStep { text(saidAt(capture, it, names)) }).also { left++ }
+
+        // A member's steps at whichever member the loop is at, to see they come out alike, counting nothing.
+        fun trial(loop: Loop, member: Walked.Selection): List<Map<String, Any?>> {
+            val counted = Triple(reviews, checked, left)
+            val wasLooped = looped
+            return bindings.within(loop.scope) { steps(member.block) }.also {
+                reviews = counted.first
+                checked = counted.second
+                left = counted.third
+                looped = wasLooped
+            }
+        }
+
+        fun alike(loop: Loop) = listOf(loop.opening(bindings.within(loop.scope) { steps(loop.members.first().block) }))
+        val given = { title: String -> capture.inputGiven(title) != null }
+        val same = { steps: List<Map<String, Any?>> -> YamlText.lines(mapOf("steps" to steps)) }
+        return firstOf(
+            { listLoop(block, given, capture)?.let { keeps(block) + bindings.within(it.scope) { it.entered(::act) } } },
+            { loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } } },
+            { alikeMembers(block, given, same, ::trial)?.let { keeps(block) + alike(it.first) } },
+            { leftToModel(block, given)?.let { loop -> keeps(block) + left(loop) } },
+        )
     }
 
     /** The scenario the steps being written are in, so a scenario's own acts are not wrapped in it again. */
@@ -179,9 +197,6 @@ class ScriptYaml(
 
     /** How many lists' members are left to the model, each member on every run (LeftToModel.kt). */
     private var left = 0
-
-    private fun keeps(block: Block): List<Map<String, Any?>> =
-        (block.keeps.map { it.keptAs }.distinct() + listOfNotNull(block.watched)).map { mapOf(KEEP_AS to it) }
 
     private fun step(walked: Walked): List<Map<String, Any?>> = when (walked) {
         is Walked.Selection -> selection(walked)

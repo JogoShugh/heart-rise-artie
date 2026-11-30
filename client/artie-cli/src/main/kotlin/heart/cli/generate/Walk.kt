@@ -22,6 +22,13 @@ class Block(
     val linked: Map<String, List<String>> = emptyMap(),
 )
 
+/**
+ * The resources [block] keeps, as a script held as data keeps them: each once, by the name its values are read by,
+ * and the one a watch reads again.
+ */
+internal fun keeps(block: Block): List<Map<String, Any?>> =
+    (block.keeps.map { it.keptAs }.distinct() + listOfNotNull(block.watched)).map { mapOf("keep-as" to it) }
+
 /** This block with no reads again of its own: a scope's waits read the reply again, which the scope does itself. */
 internal fun Block.withoutSyncs() =
     Block(keeps, watched, statements.filterNot { it is Walked.Sync }, listed, opener, linked)
