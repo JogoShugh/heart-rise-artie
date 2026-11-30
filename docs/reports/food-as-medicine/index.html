@@ -104,6 +104,14 @@ code { font-size: .86em; background: var(--code-bg); padding: .05em .35em; borde
 .presenting .slide { min-height: calc(100vh - 2rem); font-size: 1.12em; }
 .present-exit { display: none; position: fixed; top: calc(.6rem + env(safe-area-inset-top, 0px)); right: calc(.6rem + env(safe-area-inset-right, 0px)); z-index: 9; }
 .presenting .present-exit { display: block; }
+/* Present mode keeps a way to move by touch: back and next at the bottom corners, and a swipe. */
+.present-nav { display: none; position: fixed; bottom: calc(.8rem + env(safe-area-inset-bottom, 0px)); z-index: 9;
+  min-width: 3rem; min-height: 3rem; font-size: 1.3rem; opacity: .75; }
+.present-nav:hover, .present-nav:focus-visible { opacity: 1; }
+.present-nav.back { left: calc(.8rem + env(safe-area-inset-left, 0px)); }
+.present-nav.next { right: calc(.8rem + env(safe-area-inset-right, 0px)); }
+.presenting .present-nav { display: block; }
+.presenting .present-nav:disabled { visibility: hidden; }
 
 /* common blocks */
 .grid { display: grid; gap: .8rem; }
@@ -316,6 +324,8 @@ svg .many-svg:hover .stack, svg .many-svg:focus .stack { stroke: var(--leaf); }
   <button class="pill" id="theme" type="button">◐ Theme</button>
 </div></header>
 <button class="pill present-exit" type="button" id="present-exit" aria-label="Leave present mode">✕</button>
+<button class="pill present-nav back" type="button" id="present-back" aria-label="Back a slide">‹</button>
+<button class="pill present-nav next" type="button" id="present-next" aria-label="Next slide">›</button>
 
 <div class="deck" id="deck">
   <nav class="outline" aria-label="Outline"><ol id="outline-list"></ol>
@@ -535,6 +545,8 @@ svg .many-svg:hover .stack, svg .many-svg:focus .stack { stroke: var(--leaf); }
     list.querySelectorAll("a").forEach((a, k) => a.setAttribute("aria-current", k === cur ? "true" : "false"));
     const prev = document.querySelector('[data-go="prev"]'), next = document.querySelector('[data-go="next"]');
     prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    document.getElementById("present-back").disabled = prev.disabled;
+    document.getElementById("present-next").disabled = next.disabled;
     prev.querySelector("b").textContent = cur ? slides[cur - 1].dataset.title : "—";
     next.querySelector("b").textContent = cur < slides.length - 1 ? slides[cur + 1].dataset.title : "—";
     document.getElementById("pos").textContent = (cur + 1) + " / " + slides.length;
@@ -561,6 +573,17 @@ svg .many-svg:hover .stack, svg .many-svg:focus .stack { stroke: var(--leaf); }
   function present(on) { document.body.classList.toggle("presenting", on); if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   document.getElementById("present").addEventListener("click", () => present(true));
   document.getElementById("present-exit").addEventListener("click", () => present(false));
+  document.getElementById("present-back").addEventListener("click", () => go(cur - 1));
+  document.getElementById("present-next").addEventListener("click", () => go(cur + 1));
+  // A swipe left or right moves a slide in present mode; a mostly vertical one is left to scroll.
+  let touchX = null, touchY = null;
+  document.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (touchX === null || !document.body.classList.contains("presenting")) { touchX = null; return; }
+    const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("presenting"); });
   const themes = ["system", "light", "dark"];
   const tb = document.getElementById("theme");
