@@ -20,7 +20,13 @@ private const val NEXT = "next"
  * A list the run went through, page after page: its [members], each opened by its item link, and, when each member
  * is a list of its own, those lists' members gone through the same way ([inner]); null when each holds an act or none.
  */
-internal class Loop(val members: List<Walked.Selection>, val inner: Loop?, private val opener: String? = null) {
+internal class Loop(
+    val members: List<Walked.Selection>,
+    val inner: Loop?,
+    private val opener: String? = null,
+    /** The loop over a list each member holds, when each member's acts are one for each of its entries (Entries.kt). */
+    val entries: Entries? = null,
+) {
     /**
      * What the loop calls each member, by which the steps inside read it: where its members live, as one of them
      * (`/members/…`, a member; `/loans/…`, a loan); else what the search that made the list names
@@ -37,7 +43,7 @@ internal class Loop(val members: List<Walked.Selection>, val inner: Loop?, priva
         }
 
     /** The list [opened] made, as this loop over its [members]. */
-    fun openedBy(opened: String?) = Loop(members, inner, opened)
+    fun openedBy(opened: String?) = Loop(members, inner, opened, entries)
 
     /**
      * Each member's visit, at every depth, by the name of the loop it is a member of: the steps inside read what the
@@ -111,7 +117,7 @@ private fun every(block: Block, page: List<Walked.Selection>): Boolean = page.al
     if (block.listed.isEmpty()) page.size >= 2 else page.map(::title).toSet() == block.listed.toSet()
 
 /** Whether [visit] opened a member by its item link, keeping nothing from it. */
-private fun opened(visit: Walked.Selection): Boolean =
+internal fun opened(visit: Walked.Selection): Boolean =
     visit.call == Call.Follow && visit.step.relation == ITEM && visit.step.opens && visit.block.keeps.isEmpty()
 
 /** Whether [visit] made one act at the member it opened, or none. */

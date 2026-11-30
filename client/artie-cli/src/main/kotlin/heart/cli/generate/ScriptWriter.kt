@@ -147,10 +147,13 @@ class ScriptWriter(
             val cases = cases(loop.members).map { it.step.relation.orEmpty() to statement(it, at + CASE_DEPTH) }
             return overMembers(at, loop.name, words, cases)
         }
-        loop(block) { capture.inputGiven(it) != null }?.let { loop ->
-            looped = true
-            return reads(block.keeps, depth) + watched + bindings.within(loop.scope) { over(loop, depth) }
-        }
+        val given = { title: String -> capture.inputGiven(title) != null }
+        // A list whose members each act once for each entry of a list they hold, as the script held as data has it.
+        val listed = firstOf(
+            { listLoop(block, given, capture)?.let { it.scope to { it.enteredKotlin(depth, bindings::arguments) } } },
+            { loop(block, given)?.also { looped = true }?.let { it.scope to { over(it, depth) } } },
+        )
+        if (listed != null) return reads(block.keeps, depth) + watched + bindings.within(listed.first, listed.second)
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
         return reads(block.keeps.filter { it.keptAs !in inside }, depth) + watched +

@@ -1,0 +1,135 @@
+package heart.cli.generate
+
+/*
+ * The acts a run made at one resource, one for each entry of a list it holds (each-in-list.feature): a bed covered
+ * once for each run of hoops it lists, each cover's place read from that run. Written as a loop over the list, a
+ * script makes as many acts as the resource lists when it runs, with no model to work out how many or where.
+ */
+
+/**
+ * A loop over the list a resource holds as [list], each entry kept as [name]: its [act] made once for each, each of
+ * [fields] read from the entry's member it names (`location` from `run`), the act's other values as the run sent.
+ */
+internal class Entries(val list: String, val name: String, val fields: Map<String, String>, val act: Walked.Selection) {
+    /** What a script held as data sends as [field], read from the entry the loop is at: `${hoop.run}`. */
+    fun reference(field: String): String = "\${$name.${fields.getValue(field).replace('/', '.')}}"
+
+    /** What a Kotlin script sends as [field], read from the entry the loop is at: `hoop["run"]`. */
+    fun read(field: String): String = fields.getValue(field).let { member ->
+        "$name[${KotlinText.quoted(if ('/' in member) "/$member" else member)}]"
+    }
+
+    /**
+     * The loop as data, its act [made] as a script held as data writes the run's first: each field read from an entry
+     * read from the entry the loop is at, and no words but the person's, which the act served, nor a check of what one
+     * entry's act changed.
+     */
+    fun data(made: Map<String, Any?>): Map<String, Any?> {
+        val act = made.filterKeys { it != "inferred" && it != "intent" && it != "then" }.toMutableMap()
+        act["fields"] = (made["fields"] as? Map<*, *>).orEmpty().mapKeys { it.key.toString() }
+            .mapValues { (field, value) -> if (field in fields) reference(field) else value }
+        return linkedMapOf("for-each" to name, "in" to list, "then" to listOf(act))
+    }
+
+    /** Whether [other] makes the same act from the same members of the same list. */
+    fun same(other: Entries): Boolean =
+        list == other.list && fields == other.fields && act.step.relation == other.act.step.relation
+}
+
+/**
+ * [block]'s acts as one loop over a list the resource [holder] led to holds: every statement an act on the same form,
+ * none opening a block; each sending, as some field, a member of entry i of the same list, i its place among the
+ * acts; as many acts as the list held; every other value the same in all. Null when [block] is anything else.
+ */
+internal fun entries(block: Block, holder: Step, capture: Capture): Entries? {
+    val acts = block.statements.filterIsInstance<Walked.Selection>()
+        .takeIf { it.isNotEmpty() && it.size == block.statements.size }
+        ?.takeIf { all -> all.all { it.call == Call.Act && it.block.statements.isEmpty() } }
+        ?.takeIf { all -> all.map { it.step.relation }.distinct().size == 1 }
+    val read = acts?.mapIndexed { i, act -> entryFields(act.step, holder, i, Sources(capture)) }
+    val list = read?.flatMap { it.values.map { (list, _) -> list } }?.distinct()?.singleOrNull()
+    val fields = read?.map { found -> found.mapValues { it.value.second } }?.distinct()?.singleOrNull()
+    val size = list?.let { (holder.read("/$it") as? List<*>)?.size }
+    val others = acts?.map { act -> act.step.params.filterKeys { it != "relation" && it !in fields.orEmpty() } }
+    val whole = size != null && size == acts?.size && others?.distinct()?.size == 1
+    val first = acts?.firstOrNull()?.takeIf { whole && !fields.isNullOrEmpty() }
+    return if (list != null && fields != null && first != null) Entries(list, one(list), fields, first) else null
+}
+
+/**
+ * This loop, its members each acting once for each entry of the list they hold, as data: a for-each over the members,
+ * and in each a for-each over its list, its act as [act] writes the run's first.
+ */
+internal fun Loop.entered(act: (Step) -> Map<String, Any?>): List<Map<String, Any?>> {
+    val inner = checkNotNull(entries) { "a loop over members, not over a list they hold" }
+    return listOf(linkedMapOf("for-each" to name, "then" to listOf(inner.data(act(inner.act.step)))))
+}
+
+/**
+ * The same loop as Kotlin, at [depth]: `each` over the members, and in each `eachIn` over its list, its act sending
+ * each field read from an entry from the entry the loop is at, every other value as [arguments] write the run's.
+ */
+internal fun Loop.enteredKotlin(depth: Int, arguments: (Step) -> List<Argument>): List<String> {
+    val inner = checkNotNull(entries) { "a loop over members, not over a list they hold" }
+    val pad = "    ".repeat(depth)
+    val pairs = arguments(inner.act.step).map { argument ->
+        val value = if (argument.field in inner.fields) inner.read(argument.field) else argument.expression
+        "$pad            ${KotlinText.quoted(argument.field)} to $value"
+    }
+    val sent = pairs.mapIndexed { i, pair -> if (i < pairs.lastIndex) "$pair," else pair }
+    return listOf(
+        "${pad}each(${KotlinText.quoted(name)}) {",
+        "$pad    eachIn(${KotlinText.quoted(inner.name)}, ${KotlinText.quoted(inner.list)}) { ${inner.name} ->",
+        "$pad        act(",
+        "$pad            ${KotlinText.quoted(inner.act.step.relation.orEmpty())},",
+    ) + sent + listOf("$pad        )", "$pad    }", "$pad}")
+}
+
+/** The first of [tries] that gives something; null when none does. */
+internal fun <T> firstOf(vararg tries: () -> T?): T? = tries.firstNotNullOfOrNull { it() }
+
+/**
+ * The list [block] went through, as one loop whose members each act once for each entry of a list they hold, the
+ * same act from the same members of it ([listed]); a member that acted on none, such as a bed with no hoops, is one
+ * the loop's list was empty at. Null when [block] is anything else.
+ */
+internal fun listLoop(block: Block, chosen: (String) -> Boolean, capture: Capture): Loop? =
+    pages(block)?.takeUnless { members -> members.any { chosen(title(it)) } }
+        ?.takeIf { members -> members.all(::opened) }
+        ?.let { members -> listed(members, capture)?.let { Loop(members, null, block.opener, it) } }
+
+/**
+ * The loop over a list each of [members] holds, when every member the run acted on made one ([entries]) and they
+ * make the same act from the same members; the first member's. Null when any acted otherwise, or none acted.
+ */
+internal fun listed(members: List<Walked.Selection>, capture: Capture): Entries? {
+    val acting = members.filter { it.block.statements.isNotEmpty() }
+    val each = acting.map { entries(it.block, it.step, capture) }
+    val first = each.firstOrNull()
+    return first?.takeIf { _ -> each.all { it != null && it.same(first) } }
+}
+
+/**
+ * Each field [step], the act at [place] among a resource's acts, sent from a member of entry [place] of a list the
+ * resource [holder] led to holds, by the list and the entry's member: `location` from `hoops`, `run`.
+ */
+private fun entryFields(step: Step, holder: Step, place: Int, sources: Sources): Map<String, Pair<String, String>> =
+    step.values.mapNotNull { (field, info) ->
+        sources.usable(info.map()["from"].list()).firstNotNullOfOrNull { (at, pointer) ->
+            ENTRY.matchEntire(pointer)?.destructured?.let { (list, entry, member) ->
+                (field.toString() to (list to member)).takeIf { at == holder.number && entry.toInt() == place }
+            }
+        }
+    }.toMap()
+
+/** One of [many]: hoops a hoop, entries an entry. */
+private fun one(many: String): String = when {
+    many.endsWith(IES) -> many.dropLast(IES.length) + "y"
+    many.endsWith("s") -> many.dropLast(1)
+    else -> "$many-entry"
+}
+
+private const val IES = "ies"
+
+/** A pointer to a member of an entry of a list: `/hoops/0/run`, the list, the entry's place, and the member. */
+private val ENTRY = Regex("""^/([^/]+)/(\d+)/(.+)$""")

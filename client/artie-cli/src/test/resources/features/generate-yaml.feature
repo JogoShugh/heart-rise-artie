@@ -379,14 +379,12 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | GET form | miller-members.trace.yaml       |
       | QUERY    | miller-members-query.trace.yaml |
 
-  Scenario: A list's members the run acted on unlike one another are a for-each that leaves each member to the model, as often as it needs
+  Scenario: A list's members each acted on once for each entry of a list they hold are a for-each over that list, with no model
     A frost night: the run covered Earth twice, once for each run of hoops
-    it holds, Venus once, and Pluto, holding none, not at all, each run
-    worked out from the bed. No one act fits every member, and each title
-    names a bed this run met alone. So each member is left to the model, in
-    the words the run acted on there, acted again until nothing more is
-    asked at that bed, at most twice as often again as any bed needed. Not a
-    title, nor a run of hoops, one bed held, is written into the script.
+    it holds, Venus once, and Pluto, holding none, not at all, each cover's
+    place read from the bed's own list. So the script goes through every bed
+    the search finds, and through every run of hoops each bed lists then,
+    covering each: no model, and no bed's title or run written into it.
     Given the file "run.trace.yaml" is the capture "frost-beds.trace.yaml"
     When artie is run with
       | argument       |
@@ -396,17 +394,30 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | gen.heart.yaml |
       | --format       |
       | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
     Then artie exits 0
     And the file "gen.heart.yaml" has these lines
-      | line                                                                         |
-      | # 1 step calls the model on every run: artie run needs --reasoner.           |
-      | - for-each: bed                                                              |
-      | - intent: "Each bed it finds: cover every run of hoops it holds with frost cloth" |
-      | reasoned: true                                                               |
-      | repeat: 4                                                                    |
+      | line                                                                      |
+      | # Every selection as that run made it, nested as it nested, with no model. |
+      | - for-each: bed                                                           |
+      | - for-each: hoop                                                          |
+      | in: hoops                                                                 |
+      | - act: sb:cover                                                           |
+      | location: ${hoop.run}                                                     |
     And the file "gen.heart.yaml" mentions "title: Earth" nowhere
     And the file "gen.heart.yaml" mentions "1 to 4" nowhere
+    And the file "gen.heart.yaml" mentions "reasoned" nowhere
     And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+    And the file "gen.kts" has these lines
+      | line                                     |
+      | eachIn("hoop", "hoops") { hoop ->        |
+      | "location" to hoop["run"]                |
+    And the file "gen.kts" mentions "1 to 4" nowhere
 
   Scenario: A list's members are written as a for-each when the run acted on one of them alone
     A goal run went through each book on a library account: The Hobbit,

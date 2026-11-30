@@ -136,8 +136,12 @@ class ScriptYaml(
         // A list whose members the run acted on unlike one another: each member left to the model, in the run's words.
         fun left(loop: Loop) = listOf(loop.leftStep { text(saidAt(capture, it, names)) }).also { left++ }
         val given = { title: String -> capture.inputGiven(title) != null }
-        val listed = loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } }
-            ?: leftToModel(block, given)?.let { loop -> keeps(block) + left(loop) }
+        val listed = firstOf(
+            // A list whose members each act once for each entry of a list they hold: a for-each over that list.
+            { listLoop(block, given, capture)?.let { keeps(block) + bindings.within(it.scope) { it.entered(::act) } } },
+            { loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } } },
+            { leftToModel(block, given)?.let { loop -> keeps(block) + left(loop) } },
+        )
         if (listed != null) return listed
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
