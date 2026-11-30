@@ -135,9 +135,13 @@ class ScriptWriter(
     private fun block(block: Block, depth: Int): List<String> {
         val pad = INDENT.repeat(depth)
         val watched = block.watched?.let { listOf("${pad}keepAs(\"$it\")") }.orEmpty()
-        // A list as a whole; else passes through a list, each a loop of its own (Passes.kt).
+        // A list as a whole; else passes through a list, each a loop of its own (Passes.kt); else acts after a search,
+        // one for each place its answer listed, a loop over that list of the search (Answered.kt).
         val whole = listed(block, depth)?.let { bindings.within(it.first, it.second) }
             ?: passes(block)?.flatMap { block(it, depth) }
+            ?: answered(block, capture)?.let { found ->
+                found.before.flatMap { statement(it, depth) } + found.entries.kotlin(depth, bindings::arguments)
+            }
         if (whole != null) return reads(block.keeps, depth) + watched + whole
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()

@@ -548,6 +548,48 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | "location" to uncoveredEntry["run"]                       |
     And the file "gen.kts" has 1 line that reads 'eachIn("uncoveredEntry", "uncovered") { uncoveredEntry ->'
 
+  Scenario: Acts after a search, one for each place its answer listed, are a loop over that answer's list at the resource searched
+    Walk 9 of frost night again. Each bed's search for cells to water
+    answered with the places it found, in toTend, and offered no act of its
+    own; the model went back to the bed and watered each place there. Venus
+    and Titan had one place each, the other beds none. So each bed is
+    searched, and back at the bed each place the search's answer listed is
+    watered: every garden, every bed, and no model, nor any bed's or
+    garden's name.
+    Given the file "run.trace.yaml" is the capture "frost-night-walk-9.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                              |
+      | - act: sb:find-cells              |
+      | - for-each: toTendEntry           |
+      | in: toTend                        |
+      | of: sb:find-cells                 |
+      | - act: sb:water                   |
+      | location: ${toTendEntry.location} |
+    And the file "gen.heart.yaml" has 3 lines that read "- for-each: garden"
+    And the file "gen.heart.yaml" mentions "reasoned: true" nowhere
+    And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+    And the file "gen.kts" has these lines, in order
+      | line                                                                    |
+      | eachIn("toTendEntry", "toTend", of = "sb:find-cells") { toTendEntry -> |
+      | "location" to toTendEntry["location"],                                  |
+    And the file "gen.kts" has 3 lines that read 'each("garden", "sb:garden") {'
+    And the file "gen.kts" mentions "Community plot" nowhere
+
   Scenario: Members whose steps, each its own, come out alike are a for-each with those steps once
     Each garden the plan links holds beds of its own: Home's search found
     Earth and Venus, Community plot's Ceres and Pluto. The run searched each

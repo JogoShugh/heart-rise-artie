@@ -70,11 +70,13 @@ internal fun loopsInLines(lines: List<String>): List<Any?> {
 /**
  * Whether any act at [members], however deep, sends a value read from a member the loop is at ([scope], the steps
  * that visited them) through an entry of a list by its place, the second run of hoops: the run's choice of entry,
- * which at a member listing fewer, or more, would be another entry, or none.
+ * which at a member listing fewer, or more, would be another entry, or none. A value an input gave is read from the
+ * input, whatever else it matched: 2 L of water is the volume asked for, not a bed's count of hoops.
  */
 internal fun byPlace(members: List<Walked.Selection>, scope: Set<Int>): Boolean = members.any { visit ->
     visit.step.values.values.any { info ->
-        info.map()["from"].list().any { source ->
+        val from = info.map()["from"].list()
+        from.none { it.map().containsKey("input") } && from.any { source ->
             // Only a member a script reads again counts: never an embedded resource's, which it doesn't (Sources.kt).
             val pointer = source.map()["pointer"]?.toString().orEmpty()
             (source.map()["step"] as? Number)?.toInt() in scope && PLACED.containsMatchIn(pointer) &&

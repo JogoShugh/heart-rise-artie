@@ -126,8 +126,14 @@ class ScriptYaml(
      * before it opens a block that might read it.
      */
     private fun steps(block: Block): List<Map<String, Any?>> {
-        // A list as a whole; else passes through a list, each a loop of its own (Passes.kt).
-        (listed(block) ?: passes(block)?.let { parts -> keeps(block) + parts.flatMap(::steps) })?.let { return it }
+        // A list as a whole; else passes through a list, each a loop of its own (Passes.kt); else acts after a search,
+        // one for each place its answer listed, a loop over that list of the search (Answered.kt).
+        (
+            listed(block) ?: passes(block)?.let { parts -> keeps(block) + parts.flatMap(::steps) }
+                ?: answered(block, capture)?.let { found ->
+                    keeps(block) + found.before.flatMap(::step) + found.entries.data(act(found.entries.act.step))
+                }
+            )?.let { return it }
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
         val made = block.statements.map { walked ->

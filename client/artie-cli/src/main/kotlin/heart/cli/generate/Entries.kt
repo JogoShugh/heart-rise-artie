@@ -10,7 +10,14 @@ package heart.cli.generate
  * A loop over the list a resource holds as [list], each entry kept as [name]: its [act] made once for each, each of
  * [fields] read from the entry's member it names (`location` from `run`), the act's other values as the run sent.
  */
-internal class Entries(val list: String, val name: String, val fields: Map<String, String>, val act: Walked.Selection) {
+internal class Entries(
+    val list: String,
+    val name: String,
+    val fields: Map<String, String>,
+    val act: Walked.Selection,
+    /** The act whose last answer holds the list, read back where it was made (Answered.kt); null for the resource's. */
+    val of: String? = null,
+) {
     /** What a script held as data sends as [field], read from the entry the loop is at: `${hoop.run}`. */
     fun reference(field: String): String = "\${$name.${fields.getValue(field).replace('/', '.')}}"
 
@@ -28,12 +35,16 @@ internal class Entries(val list: String, val name: String, val fields: Map<Strin
         val act = made.filterKeys { it != "inferred" && it != "intent" && it != "then" }.toMutableMap()
         act["fields"] = (made["fields"] as? Map<*, *>).orEmpty().mapKeys { it.key.toString() }
             .mapValues { (field, value) -> if (field in fields) reference(field) else value }
-        return linkedMapOf("for-each" to name, "in" to list, "then" to listOf(act))
+        return linkedMapOf<String, Any?>("for-each" to name, "in" to list).also { loop ->
+            of?.let { loop["of"] = it }
+            loop["then"] = listOf(act)
+        }
     }
 
     /** Whether [other] makes the same act from the same members of the same list. */
     fun same(other: Entries): Boolean =
-        list == other.list && fields == other.fields && act.step.relation == other.act.step.relation
+        list == other.list && of == other.of && fields == other.fields &&
+            act.step.relation == other.act.step.relation
 }
 
 /**
@@ -99,7 +110,8 @@ internal fun Entries.kotlin(depth: Int, arguments: (Step) -> List<Argument>): Li
     }
     val sent = pairs.mapIndexed { i, pair -> if (i < pairs.lastIndex) "$pair," else pair }
     return listOf(
-        "${pad}eachIn(${KotlinText.quoted(name)}, ${KotlinText.quoted(list)}) { $name ->",
+        "${pad}eachIn(${KotlinText.quoted(name)}, ${KotlinText.quoted(list)}" +
+            (of?.let { ", of = ${KotlinText.quoted(it)}" } ?: "") + ") { $name ->",
         "$pad    act(",
         "$pad        ${KotlinText.quoted(act.step.relation.orEmpty())},",
     ) + sent + listOf("$pad    )", "$pad}")
