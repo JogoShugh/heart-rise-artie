@@ -33,6 +33,40 @@ internal fun compared(lines: List<String>): List<String> {
 }
 
 /**
+ * The loops over a list an answer holds in [steps], as data, with no words: each `for-each … in` a member wrote. A
+ * member with none ran nothing there, its list empty; two that wrote one must have written the same.
+ */
+internal fun loopsIn(steps: Any?): List<Any?> = when (steps) {
+    is Map<*, *> -> if ("in" in steps) {
+        listOf(compared(steps.filterKeys { it != "in" } + ("over" to steps["in"])))
+    } else {
+        steps.values.flatMap(::loopsIn)
+    }
+    is List<*> -> steps.flatMap(::loopsIn)
+    else -> emptyList()
+}
+
+/** The same of [lines], Kotlin: each `eachIn` block, its lines with no words. */
+internal fun loopsInLines(lines: List<String>): List<Any?> {
+    val loops = mutableListOf<Any?>()
+    var open: Pair<String, MutableList<String>>? = null
+    lines.map { WORDED.replace(it, "") }.forEach { line ->
+        val current = open
+        when {
+            current != null -> {
+                current.second += line
+                if (line == "${current.first}}") {
+                    loops.add(current.second.toList())
+                    open = null
+                }
+            }
+            line.trimStart().startsWith("eachIn(") -> open = line.takeWhile { it == ' ' } to mutableListOf(line)
+        }
+    }
+    return loops
+}
+
+/**
  * Whether any act at [members], however deep, sends a value read from a member the loop is at ([scope], the steps
  * that visited them) through an entry of a list by its place, the second run of hoops: the run's choice of entry,
  * which at a member listing fewer, or more, would be another entry, or none.
@@ -40,8 +74,10 @@ internal fun compared(lines: List<String>): List<String> {
 internal fun byPlace(members: List<Walked.Selection>, scope: Set<Int>): Boolean = members.any { visit ->
     visit.step.values.values.any { info ->
         info.map()["from"].list().any { source ->
-            (source.map()["step"] as? Number)?.toInt() in scope &&
-                PLACED.containsMatchIn(source.map()["pointer"]?.toString().orEmpty())
+            // Only a member a script reads again counts: never an embedded resource's, which it doesn't (Sources.kt).
+            val pointer = source.map()["pointer"]?.toString().orEmpty()
+            (source.map()["step"] as? Number)?.toInt() in scope && PLACED.containsMatchIn(pointer) &&
+                UNREAD.none { pointer.startsWith(it) }
         }
     } || byPlace(visit.block.statements.filterIsInstance<Walked.Selection>(), scope)
 }
@@ -57,6 +93,7 @@ internal fun <T> alikeMembers(
     block: Block,
     chosen: (String) -> Boolean,
     same: (T) -> Any?,
+    loops: (T) -> List<Any?>,
     write: (Loop, Walked.Selection) -> T,
 ): Pair<Loop, Walked.Selection>? {
     val members = pages(block)?.takeUnless { all -> all.any { chosen(title(it)) } }
@@ -69,13 +106,18 @@ internal fun <T> alikeMembers(
     }
     val written = loop?.takeUnless { byPlace(it.members, it.scope.keys) }
         ?.let { found -> found.members.map { member -> member to write(found, member) } }
+    // Alike but for loops over lists some answers held empty; where two wrote such a loop, the same one.
     val most = written?.takeIf { all -> all.map { same(it.second) }.distinct().size == 1 }
+        ?.takeIf { all -> all.map { loops(it.second) }.filter { it.isNotEmpty() }.distinct().size <= 1 }
         ?.maxBy { it.second.toString().length }?.first
     return if (loop != null && most != null) loop to most else null
 }
 
 /** A pointer through an entry of a list by its place: `/hoops/1/run`. */
 private val PLACED = Regex("""/\d+(/|$)""")
+
+/** Members a script doesn't read with state: the address's own, and embedded resources'. */
+private val UNREAD = listOf("/hr:", "/_embedded/")
 
 private val WORDS = setOf("intent", "inferred", "from-intent")
 private val WORDED = Regex("""(,\s*)?\b(?:intent|inferred|fromIntent) = (?:"(?:\\.|[^"\\])*"|""${'"'}.*?""${'"'})""")

@@ -126,7 +126,8 @@ class ScriptYaml(
      * before it opens a block that might read it.
      */
     private fun steps(block: Block): List<Map<String, Any?>> {
-        listed(block)?.let { return it }
+        // A list as a whole; else passes through a list, each a loop of its own (Passes.kt).
+        (listed(block) ?: passes(block)?.let { parts -> keeps(block) + parts.flatMap(::steps) })?.let { return it }
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
         val made = block.statements.map { walked ->
@@ -170,7 +171,10 @@ class ScriptYaml(
         return firstOf(
             { listLoop(block, given, capture)?.let { keeps(block) + bindings.within(it.scope) { it.entered(::act) } } },
             { loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } } },
-            { alikeMembers(block, given, same, ::trial)?.let { (loop, most) -> keeps(block) + alike(loop, most) } },
+            {
+                alikeMembers(block, given, same, { steps: List<Map<String, Any?>> -> loopsIn(steps) }, ::trial)
+                    ?.let { (loop, most) -> keeps(block) + alike(loop, most) }
+            },
             { leftToModel(block, given)?.let { loop -> keeps(block) + left(loop) } },
         )
     }

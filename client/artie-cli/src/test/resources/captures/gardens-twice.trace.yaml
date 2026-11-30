@@ -1,0 +1,268 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "open the garden Home")
+
+    act(intent = "water it all with 5 liters")
+
+    act(intent = "open the garden Community plot")
+
+    act(intent = "water it all with 5 liters")
+
+    act(intent = "open the garden Home")
+
+    act(intent = "mulch it all with straw")
+
+    act(intent = "open the garden Community plot")
+
+    act(intent = "mulch it all with straw")'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/plans/6
+opens: true
+outcome: done
+now:
+  state:
+    name: Spring plan
+  links:
+    sb:garden:
+    - Home
+    - Community plot
+---
+mode: intent
+say: follow the sb:garden link "Home"
+line: 1
+params:
+  relation: sb:garden
+  title: Home
+values:
+  title:
+    value: Home
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Home
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: intent
+say: water it all with 5 liters
+line: 2
+within: 1
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: script
+say: return to {address}
+line: 2
+within: 1
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan
+---
+mode: intent
+say: open the garden "Community plot"
+line: 3
+params:
+  relation: sb:garden
+  title: Community plot
+values:
+  title:
+    value: Community plot
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Community plot
+  address: http://localhost:8395/plans/6/gardens/community-plot
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: intent
+say: water it all with 5 liters
+line: 4
+within: 3
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan
+---
+mode: intent
+say: follow the garden link "Home"
+line: 5
+params:
+  relation: sb:garden
+  title: Home
+values:
+  title:
+    value: Home
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Home
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: intent
+say: mulch it all with straw
+line: 6
+within: 5
+params:
+  relation: sb:mulch
+  material: straw
+values:
+  material:
+    value: straw
+    type: string
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:mulch
+  method: POST
+guard:
+  rung: L0
+  form: sha256-mulch
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan
+---
+mode: intent
+say: follow the sb:garden link "Community plot"
+line: 7
+params:
+  relation: sb:garden
+  title: Community plot
+values:
+  title:
+    value: Community plot
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Community plot
+  address: http://localhost:8395/plans/6/gardens/community-plot
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: intent
+say: mulch it all with straw
+line: 8
+within: 7
+params:
+  relation: sb:mulch
+  material: straw
+values:
+  material:
+    value: straw
+    type: string
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:mulch
+  method: POST
+guard:
+  rung: L0
+  form: sha256-mulch
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan

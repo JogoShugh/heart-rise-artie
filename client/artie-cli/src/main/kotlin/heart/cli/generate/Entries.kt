@@ -46,14 +46,26 @@ internal fun entries(block: Block, holder: Step, capture: Capture): Entries? {
         .takeIf { it.isNotEmpty() && it.size == block.statements.size }
         ?.takeIf { all -> all.all { it.call == Call.Act && it.block.statements.isEmpty() } }
         ?.takeIf { all -> all.map { it.step.relation }.distinct().size == 1 }
-    val read = acts?.mapIndexed { i, act -> entryFields(act.step, holder, i, Sources(capture)) }
-    val list = read?.flatMap { it.values.map { (list, _) -> list } }?.distinct()?.singleOrNull()
-    val fields = read?.map { found -> found.mapValues { it.value.second } }?.distinct()?.singleOrNull()
-    val size = list?.let { (holder.read("/$it") as? List<*>)?.size }
-    val others = acts?.map { act -> act.step.params.filterKeys { it != "relation" && it !in fields.orEmpty() } }
-    val whole = size != null && size == acts?.size && others?.distinct()?.size == 1
-    val first = acts?.firstOrNull()?.takeIf { whole && !fields.isNullOrEmpty() }
-    return if (list != null && fields != null && first != null) Entries(list, one(list), fields, first) else null
+    val read = acts?.mapIndexed { i, act -> entryFields(act.step, holder, i, Sources(capture)) }.orEmpty()
+    // Each list the acts could be one for each entry of: its fields, the same in every act, from that list alone.
+    val lists = read.flatMap { found -> found.flatMap { (_, from) -> from.map { it.first } } }.distinct()
+        .mapNotNull { list ->
+            val fields = read.map { found ->
+                found.mapNotNull { (field, from) -> from.firstOrNull { it.first == list }?.let { field to it.second } }
+                    .toMap()
+            }.distinct().singleOrNull()?.takeIf { it.isNotEmpty() }
+            val size = (holder.read("/$list") as? List<*>)?.size
+            val others = acts?.map { act -> act.step.params.filterKeys { it != "relation" && it !in fields.orEmpty() } }
+            fields?.takeIf { size == acts?.size && others?.distinct()?.size == 1 }?.let { list to it }
+        }
+    // Where two lists fit, the one the words the act served say it is in (cover each run the bed lists in uncovered);
+    // else the one they name; else the first.
+    val words = acts?.firstOrNull()?.step?.let { listOfNotNull(it.fromIntent, capture.marks(it)["fromIntent"]) }
+        .orEmpty().joinToString(" ")
+    fun said(list: String, before: String) = Regex("$before\\b${Regex.escape(list)}\\b").containsMatchIn(words)
+    val (list, fields) = lists.firstOrNull { said(it.first, "\\bin (?:its |the )?`?") }
+        ?: lists.firstOrNull { said(it.first, "") } ?: lists.firstOrNull() ?: return null
+    return Entries(list, one(list), fields, checkNotNull(acts).first())
 }
 
 /**
@@ -129,14 +141,19 @@ internal fun listed(members: List<Walked.Selection>, capture: Capture): Entries?
  * Each field [step], the act at [place] among a resource's acts, sent from a member of entry [place] of a list the
  * resource [holder] led to holds, by the list and the entry's member: `location` from `hoops`, `run`.
  */
-private fun entryFields(step: Step, holder: Step, place: Int, sources: Sources): Map<String, Pair<String, String>> =
-    step.values.mapNotNull { (field, info) ->
-        sources.usable(info.map()["from"].list()).firstNotNullOfOrNull { (at, pointer) ->
+private fun entryFields(
+    step: Step,
+    holder: Step,
+    place: Int,
+    sources: Sources,
+): Map<String, List<Pair<String, String>>> =
+    step.values.entries.associate { (field, info) ->
+        field.toString() to sources.usable(info.map()["from"].list()).mapNotNull { (at, pointer) ->
             ENTRY.matchEntire(pointer)?.destructured?.let { (list, entry, member) ->
-                (field.toString() to (list to member)).takeIf { at == holder.number && entry.toInt() == place }
+                (list to member).takeIf { at == holder.number && entry.toInt() == place }
             }
         }
-    }.toMap()
+    }.filterValues { it.isNotEmpty() }
 
 /** One of [many]: hoops a hoop, entries an entry. */
 private fun one(many: String): String = when {

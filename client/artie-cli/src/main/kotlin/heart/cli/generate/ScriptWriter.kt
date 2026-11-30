@@ -135,7 +135,10 @@ class ScriptWriter(
     private fun block(block: Block, depth: Int): List<String> {
         val pad = INDENT.repeat(depth)
         val watched = block.watched?.let { listOf("${pad}keepAs(\"$it\")") }.orEmpty()
-        listed(block, depth)?.let { return reads(block.keeps, depth) + watched + bindings.within(it.first, it.second) }
+        // A list as a whole; else passes through a list, each a loop of its own (Passes.kt).
+        val whole = listed(block, depth)?.let { bindings.within(it.first, it.second) }
+            ?: passes(block)?.flatMap { block(it, depth) }
+        if (whole != null) return reads(block.keeps, depth) + watched + whole
         val decided = decided(block, capture)
         val inside = decided.values.flatten().toSet().takeIf { movable(block, decided.keys) }.orEmpty()
         return reads(block.keeps.filter { it.keptAs !in inside }, depth) + watched +
@@ -180,11 +183,15 @@ class ScriptWriter(
         fun alike(loop: Loop, most: Walked.Selection) =
             listOf("$pad${loop.each} {") + block(most.block, depth + 1) + "$pad}"
         val plain = { lines: List<String> -> compared(lines.map(Derivations::plain)) }
+        val loops = { lines: List<String> -> loopsInLines(lines.map(Derivations::plain)) }
         // A list whose members each act once for each entry of a list they hold, as the script held as data has it.
         val listed = firstOf(
             { listLoop(block, given, capture)?.let { it.scope to { it.enteredKotlin(depth, bindings::arguments) } } },
             { loop(block, given)?.also { looped = true }?.let { it.scope to { over(it, depth) } } },
-            { alikeMembers(block, given, plain, ::trial)?.let { (loop, most) -> loop.scope to { alike(loop, most) } } },
+            {
+                alikeMembers(block, given, plain, loops, ::trial)
+                    ?.let { (loop, most) -> loop.scope to { alike(loop, most) } }
+            },
         )
         return listed
     }

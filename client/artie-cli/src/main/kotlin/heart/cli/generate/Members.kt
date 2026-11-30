@@ -123,7 +123,11 @@ internal fun pages(block: Block): List<Walked.Selection>? {
 private fun every(block: Block, page: List<Walked.Selection>): Boolean {
     val rel = page.firstOrNull()?.step?.relation
     val titles = page.map(::title).toSet()
-    return rel != null && rel != NEXT && page.all { it.call == Call.Follow && it.step.relation == rel } && when {
+    // Each member a relation of its own links once: a run through them twice is two passes (Passes.kt), not one
+    // list. Items may share a title, as two copies of one book on loan do.
+    val once = rel == ITEM || titles.size == page.size
+    val followed = page.all { it.call == Call.Follow && it.step.relation == rel }
+    return rel != null && rel != NEXT && once && followed && when {
         rel == ITEM && block.listed.isEmpty() -> page.size >= 2
         rel == ITEM -> titles == block.listed.toSet()
         else -> page.size >= 2 && titles == block.linked[rel].orEmpty().toSet()

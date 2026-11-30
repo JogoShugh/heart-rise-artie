@@ -453,6 +453,62 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | each("garden", "sb:garden") {    |
     And the file "gen.kts" mentions "Community plot" nowhere
 
+  Scenario: A run that went through every member twice, a pass for each, is a for-each for each pass
+    The run watered every garden the plan links, then mulched every one:
+    Home, Community plot, Home, Community plot, each followed in its own
+    words. Each pass opened every garden once. So the script goes through
+    every garden to water it, then through every garden again to mulch it,
+    with no garden's title written into it.
+    Given the file "run.trace.yaml" is the capture "gardens-twice.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has 2 lines that read "- for-each: garden"
+    And the file "gen.heart.yaml" has these lines, in order
+      | line            |
+      | - act: sb:water |
+      | - act: sb:mulch |
+    And the file "gen.heart.yaml" mentions "Community plot" nowhere
+    And the file "gen.kts" has 2 lines that read 'each("garden", "sb:garden") {'
+    And the file "gen.kts" mentions "Community plot" nowhere
+
+  Scenario: A frost night walked by the model, its plan's gardens gone through three times, is three loops over them
+    Walk 8 of frost night (StarbornAG): the model set hoops over each bare
+    stretch of every frost-tender bed of each garden the plan links, then
+    covered them, then watered every bed. Each pass opened every garden,
+    each in its own words. However each pass's steps come out, the script
+    names no garden: each pass is a for-each over the plan's gardens.
+    Given the file "run.trace.yaml" is the capture "frost-night-walk-8.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                            |
+      | - for-each: bareEntry           |
+      | location: ${bareEntry.run}      |
+      | - for-each: uncoveredEntry      |
+      | location: ${uncoveredEntry.run} |
+    And the file "gen.heart.yaml" has 3 lines that read "- for-each: garden"
+    And the file "gen.heart.yaml" mentions "title: Community plot" nowhere
+
   Scenario: Members whose steps, each its own, come out alike are a for-each with those steps once
     Each garden the plan links holds beds of its own: Home's search found
     Earth and Venus, Community plot's Ceres and Pluto. The run searched each
