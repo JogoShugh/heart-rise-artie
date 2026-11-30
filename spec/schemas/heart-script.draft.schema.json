@@ -282,15 +282,17 @@
       "properties": { "whenever": { "$ref": "#/$defs/steps" } }
     },
     "for-each": {
-      "description": "each(named) { … }: the steps, for each member the list held links under follow (item unless it says), page after page, the member kept by this name while they run: ${name.field}. With in, eachIn(named, in) { … }: for each entry of the list the resource holds as that member, as it held it when the loop began, the entry kept by this name, and the resource read again after each.",
+      "description": "each(named) { … }: the steps, for each member the list held links under follow (item unless it says), page after page, the member kept by this name while they run: ${name.field}. With in, eachIn(named, in) { … }: for each entry of the list the resource holds as that member, as it held it when the loop began, the entry kept by this name, and the resource read again after each; with of, eachIn(named, in, of) { … }: the list the last answer to that act held.",
       "type": "object", "required": ["for-each"], "additionalProperties": false,
       "not": { "required": ["follow", "in"] },
       "properties": {
         "for-each": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$" },
         "follow": { "$ref": "#/$defs/relation" },
         "in": { "type": "string", "minLength": 1, "description": "The member of the resource that holds the list, such as hoops or bare." },
+        "of": { "$ref": "#/$defs/relation", "description": "With in: the list is the one the last answer to this act held, read back where the act was made, such as a bed's sb:find-cells answer's toTend." },
         "then": { "$ref": "#/$defs/steps" }
-      }
+      },
+      "dependentRequired": { "of": ["in"] }
     },
     "has": {
       "type": "object", "required": ["has"], "additionalProperties": false,

@@ -112,13 +112,18 @@ fun Here.each(named: String, rel: String = "item", block: Here.() -> Unit) {
  * Run [block] once for each entry of the list the held resource holds as [list] (each-in-list.feature), as it held
  * it when the loop began: each entry kept as [named] while it runs, `${named.field}` in a script held as data, and
  * given to [block]. After each entry the resource is read again, so the next act is made on it as it is now; a list
- * that is missing or empty runs nothing.
+ * that is missing or empty runs nothing. With [of], the list is the one the last answer to that act held, read back
+ * where the act was made: a bed's search answers with places, and the bed waters them (each-in-answer.feature).
  */
-fun Here.eachIn(named: String, list: String, block: Here.(State) -> Unit) {
+fun Here.eachIn(named: String, list: String, of: String? = null, block: Here.(State) -> Unit) {
     val step = ++run.step
     val start = held.address
     val outer = run.kept[named]
-    val entries = (state.root[list] as? JsonArray).orEmpty().map { entry ->
+    // Of an act's last answer, read where the act was made (each-in-answer.feature); else of the resource held.
+    val holder = of?.let { rel ->
+        run.answered[rel] ?: throw ScriptStopped(step, "\"$list\"", "\"no answer to $rel yet to read $list of\"")
+    } ?: state
+    val entries = (holder.root[list] as? JsonArray).orEmpty().map { entry ->
         entry as? JsonObject ?: JsonObject(mapOf("value" to entry))
     }
     entries.forEach { entry ->

@@ -30,6 +30,7 @@ internal fun Here.acted(
     // The step just traced is this act's: it keeps what the act is for.
     run.trace.lastOrNull()?.said(said)
     if (answer is Answer.Refused && fallsBack(said, answer)) return reasoned(step, said, block)
+    if (answer is Answer.Done) run.answered[rel] = State(answer.now.state)
     go(step, "\"$rel\"", answer, block)
 }
 
