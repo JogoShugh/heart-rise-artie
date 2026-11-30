@@ -131,7 +131,7 @@ class ScriptYaml(
         (
             listed(block) ?: passes(block)?.let { parts -> keeps(block) + parts.flatMap(::steps) }
                 ?: answered(block, capture)?.let { found ->
-                    keeps(block) + found.before.flatMap(::step) + found.entries.data(act(found.entries.act.step))
+                    keeps(block) + found.before.flatMap(::step) + entered(found.entries)
                 }
             )?.let { return it }
         val decided = decided(block, capture)
@@ -175,7 +175,11 @@ class ScriptYaml(
         val given = { title: String -> capture.inputGiven(title) != null }
         val same = { steps: List<Map<String, Any?>> -> compared(steps) }
         return firstOf(
-            { listLoop(block, given, capture)?.let { keeps(block) + bindings.within(it.scope) { it.entered(::act) } } },
+            {
+                listLoop(block, given, capture)?.let { loop ->
+                    keeps(block) + bindings.within(loop.scope) { loop.entered(entered) }
+                }
+            },
             { loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } } },
             {
                 alikeMembers(block, given, same, { steps: List<Map<String, Any?>> -> loopsIn(steps) }, ::trial)
@@ -272,7 +276,7 @@ class ScriptYaml(
             else -> {
                 // A resource made new is read again first; then what the act changed is checked, then the steps in it.
                 // What it led to lists, one act made for each entry: a loop over that list (Entries.kt).
-                val inside = entriesOr(selection.block, step, capture, { listOf(it.data(act(it.act.step))) }) {
+                val inside = entriesOr(selection.block, step, capture, { listOf(entered(it)) }) {
                     steps(selection.block)
                 }
                 made["then"] = (
@@ -287,10 +291,16 @@ class ScriptYaml(
     /** The names a later step acts as of, or a Verify: fact reads: each kept where its step named it. */
     private val readByName: Set<String> by lazy { namesRead(capture) }
 
-    /** An act as the run made it: its relation, each value it sent, and its words. */
-    private fun act(step: Step): Map<String, Any?> {
+    /**
+     * A loop over a list's [entries], its act as the run made it first: a field read from the entry the loop is at
+     * is no value the reasoner chose, whatever the first act's note said, so it is no value to review.
+     */
+    private val entered = { entries: Entries -> entries.data(act(entries.act.step, entries.fields.keys)) }
+
+    /** An act as the run made it: its relation, each value it sent, and its words; each of [read] read again. */
+    private fun act(step: Step, read: Set<String> = emptySet()): Map<String, Any?> {
         val arguments = bindings.arguments(step)
-        reviews += arguments.count { it.review != null }
+        reviews += arguments.count { it.review != null && it.field !in read }
         val act = linkedMapOf<String, Any?>("act" to step.relation)
         if (arguments.isNotEmpty()) act["fields"] = arguments.associate { it.field to noted(it) }
         words(capture, step, names, arguments, bindings.titles(capture, step))?.let { act.putAll(said(it)) }

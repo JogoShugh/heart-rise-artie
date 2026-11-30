@@ -16,15 +16,16 @@ internal class Answered(val before: List<Walked>, val entries: Entries)
  * reads by an entry's place. Null when [block] ends otherwise.
  */
 internal fun answered(block: Block, capture: Capture): Answered? {
+    val statements = withoutLookAgain(block.statements)
     // The acts on one form the block ends with, every one made after the search.
-    val last = block.statements.lastOrNull()?.step?.relation
-    val acts = block.statements.takeLastWhile { walked ->
+    val last = statements.lastOrNull()?.step?.relation
+    val acts = statements.takeLastWhile { walked ->
         walked is Walked.Selection && walked.call == Call.Act && walked.block.statements.isEmpty() &&
             walked.step.relation == last
     }
     // The bed read again on the way back from the search's answer is no statement between them.
-    val at = block.statements.dropLast(acts.size).indexOfLast { it !is Walked.Sync }
-    val search = (block.statements.getOrNull(at) as? Walked.Selection)
+    val at = statements.dropLast(acts.size).indexOfLast { it !is Walked.Sync }
+    val search = (statements.getOrNull(at) as? Walked.Selection)
         ?.takeIf { acts.isNotEmpty() && it.call == Call.Act && it.step.opens }
     val found = search?.let { entries(Block(emptyList(), null, acts), it.step, capture) } ?: return null
     // What the search kept for the acts, read by an entry's place, the loop reads by the entry it is at.
@@ -37,5 +38,18 @@ internal fun answered(block: Block, capture: Capture): Answered? {
         Block(keeps, inner.watched, inner.statements, inner.listed, inner.opener, inner.linked),
     )
     val of = Entries(found.list, found.name, found.fields, found.act, search.step.relation)
-    return Answered(block.statements.take(at) + kept, of)
+    return Answered(statements.take(at) + kept, of)
+}
+
+/**
+ * [statements] without the search made again after the acts, to see they were done: the same act with the same
+ * values as one before it, opening nothing. It only looked, and nothing read its answer (walk 11 of frost night).
+ */
+private fun withoutLookAgain(statements: List<Walked>): List<Walked> {
+    val all = statements.dropLastWhile { it is Walked.Sync }
+    val again = all.lastOrNull() as? Walked.Selection
+    val looked = again != null && again.block.statements.isEmpty() && all.dropLast(1).any {
+        it is Walked.Selection && it.step.relation == again.step.relation && it.step.params == again.step.params
+    }
+    return if (looked) all.dropLast(1).dropLastWhile { it is Walked.Sync } else statements
 }

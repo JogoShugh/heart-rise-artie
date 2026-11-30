@@ -548,6 +548,68 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | "location" to uncoveredEntry["run"]                       |
     And the file "gen.kts" has 1 line that reads 'eachIn("uncoveredEntry", "uncovered") { uncoveredEntry ->'
 
+  Scenario: A search made again after the acts it led to, to see they were done, is no step of the loop
+    Walk 11 of frost night. After watering each place a bed's search
+    listed, the model searched the bed again, found nothing more due, and
+    moved on. The second search only looked: it changed nothing and
+    nothing read its answer. So each bed is searched once and its places
+    watered, every garden and bed in one loop, with no model; and every
+    open run is covered, Callisto's six as well as Venus's one.
+    Given the file "run.trace.yaml" is the capture "frost-night-walk-11.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has 3 lines that read "- for-each: garden"
+    And the file "gen.heart.yaml" has 1 line that reads "- act: sb:find-cells"
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                              |
+      | in: openToFrost                   |
+      | location: ${openToFrostEntry.run} |
+      | of: sb:find-cells                 |
+      | location: ${toTendEntry.location} |
+    And the file "gen.heart.yaml" mentions "reasoned: true" nowhere
+    And the file "gen.kts" has 3 lines that read 'each("garden", "sb:garden") {'
+    And the file "gen.kts" mentions "Callisto" nowhere
+
+  Scenario: A truth the goal's words name, by its field, is the goal's, with nothing to review
+    Walk 11 of frost night again. Each bed search sent frostTender true,
+    and the goal says each bed its sb:find-beds finds frostTender: the
+    person named the field, so the truth sent is theirs, not one the model
+    chose. The script sends it as the goal's, and no value is left to
+    review before it is kept.
+    Given the file "run.trace.yaml" is the capture "frost-night-walk-11.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has 2 lines that read "frostTender: true"
+    And the file "gen.heart.yaml" mentions "review:" nowhere
+    And the file "gen.kts" has 2 lines that read '"frostTender" to true'
+    And the file "gen.kts" mentions "review:" nowhere
+
   Scenario: Acts after a search, one for each place its answer listed, are a loop over that answer's list at the resource searched
     Walk 9 of frost night again. Each bed's search for cells to water
     answered with the places it found, in toTend, and offered no act of its

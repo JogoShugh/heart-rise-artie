@@ -81,11 +81,11 @@ internal fun entries(block: Block, holder: Step, capture: Capture): Entries? {
 
 /**
  * This loop, its members each acting once for each entry of the list they hold, as data: a for-each over the members,
- * and in each a for-each over its list, its act as [act] writes the run's first.
+ * and in each a for-each over its list, as [data] writes it.
  */
-internal fun Loop.entered(act: (Step) -> Map<String, Any?>): List<Map<String, Any?>> {
+internal fun Loop.entered(data: (Entries) -> Map<String, Any?>): List<Map<String, Any?>> {
     val inner = checkNotNull(entries) { "a loop over members, not over a list they hold" }
-    return listOf(opening(listOf(inner.data(act(inner.act.step)))))
+    return listOf(opening(listOf(data(inner))))
 }
 
 /**

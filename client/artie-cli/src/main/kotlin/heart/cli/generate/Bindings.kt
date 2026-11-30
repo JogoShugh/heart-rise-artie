@@ -114,6 +114,11 @@ class Bindings(
         val held = sources.first(from, scope.keys)
         val marked = Marked(source, step, field, why)
         val data = data(value, type)
+        val said = if (capture.source != null) {
+            "words" in from || capture.goalNames(step, field, value)
+        } else {
+            literal(step, field, text)
+        }
         return when {
             input != null ->
                 Argument(field, marked.input(input, inputAs(input, type)), value = inputReference(input, type))
@@ -123,7 +128,7 @@ class Bindings(
                 value = inputReference(field, type),
             )
             // A goal run's step words are the planner's: what the person said is the goal, its "words" source.
-            if (capture.source != null) "words" in from else literal(step, field, text) ->
+            said ->
                 Argument(field, marked.words(text, constant(value, type)), value = data)
             held != null -> variable(held.first, held.second).let { variable ->
                 val tie = tie(from, held)
