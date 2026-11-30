@@ -5,9 +5,12 @@ import java.io.PrintStream
 import java.nio.file.Files
 import java.nio.file.Path
 
-/** The format `--format` asks for, kts unless it says yaml; a report shows only a Kotlin script beside its source. */
-internal fun format(options: Map<String, String>, report: String?): String {
-    val format = options["--format"] ?: "kts"
+/**
+ * The format `--format` asks for; without it, yaml for a [script] named NAME.heart.yaml, else kts. A report shows only
+ * a Kotlin script beside its source.
+ */
+internal fun format(options: Map<String, String>, report: String?, script: String): String {
+    val format = options["--format"] ?: if (script.endsWith(".heart.yaml")) "yaml" else "kts"
     if (format != "kts" && format != "yaml") throw BadArguments("--format is kts or yaml")
     if (format == "yaml" && report != null) {
         throw BadArguments("--report shows a Kotlin script: leave out --format yaml")

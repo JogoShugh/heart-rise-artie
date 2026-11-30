@@ -19,7 +19,7 @@ fun generate(args: List<String>, folder: Path, out: PrintStream, builder: Path? 
     asked(report == null || sourceName != null) {
         "--report needs --script: the report shows the run's script beside the one generated"
     }
-    val format = format(options, report)
+    val format = format(options, report, script)
     val capture = Capture(captureName, Files.readString(existing(folder, captureName, "capture")))
     if (BARE in options) return bare(capture, options, folder, script, out)
     // A script as data is NAME.heart.yaml; its lock file is NAME.pins.yaml, as a Kotlin script's is.

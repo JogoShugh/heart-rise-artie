@@ -628,6 +628,24 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.kts" has 1 line that reads "heart(plan) {"
     And the file "gen.kts" mentions "by kept(" nowhere
 
+  Scenario: A script written to a .heart.yaml is a script as data, with no --format
+    The name a script is written to says what it is: NAME.heart.yaml is a
+    script held as data, as artie run reads one. So --out alone is enough,
+    and no Kotlin is written into a file named as data.
+    Given the file "run.trace.yaml" is the capture "frost-night-walk-11.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines, in order
+      | line           |
+      | heart: 1       |
+      | start: ${plan} |
+    And the file "gen.heart.yaml" mentions "heart(plan) {" nowhere
+
   Scenario: Acts after a search, one for each place its answer listed, are a loop over that answer's list at the resource searched
     Walk 9 of frost night again. Each bed's search for cells to water
     answered with the places it found, in toTend, and offered no act of its
