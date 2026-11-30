@@ -26,6 +26,13 @@ internal class Citations(step: TraceStep, run: Run) {
     fun whole(value: String): List<JsonElement> = cited.filter { it.value == value }.map { it.source }
 
     /**
+     * The pointer of each member the words cite, `{issue.title}` /title, held or not yet: what a value holds of one
+     * is read where the run held it.
+     */
+    val pointers: List<String> = CITED.findAll(listOfNotNull(step.fromIntent, step.intent, run.goal).joinToString(" "))
+        .map { "/${it.groupValues[2]}" }.distinct().toList()
+
+    /**
      * Each scalar of [text], a JSON object or array sent, that a cited member gave, by its pointer: the one whose
      * name is most like the member it is sent as (`passed` is `passing`), where more than one holds that value.
      */

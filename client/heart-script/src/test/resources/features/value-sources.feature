@@ -71,6 +71,42 @@ Feature: Each value a step sends says where it came from, and a reason step its 
       | crop            | basil | input crop     |
       | state["number"] | 7     | step 2 /number |
 
+  Scenario: A value the model built from parts of the state it held names those parts, as the model cited them
+    Given the reasoner chooses, citing where each value came from
+      | intent                    | selection | relation | fields                     | sources                         |
+      | note the label as retired | act       | sow      | {"note": "Herbs, retired"} | {"note": "{/label}, retired"}   |
+    And the script is
+      """kotlin
+      heart("scripted://service/") {
+          act("bed-get", "id" to 1)
+          act(intent = "note the label as retired")
+      }
+      """
+    When the script runs unattended, allowed a reasoner, given
+      | input | value |
+    Then the script finished
+    And trace step 3's values came from
+      | field | value          | from                                        |
+      | note  | Herbs, retired | parts the model cited: Herbs from step 2 /label |
+
+  Scenario: Parts of a model's value that only happen to match an earlier answer are no source: the value is its choice
+    Given the reasoner chooses
+      | intent                   | selection | relation | fields                  |
+      | note that the bed is due | act       | sow      | {"note": "row 7 ready"} |
+    And the script is
+      """kotlin
+      heart("scripted://service/") {
+          act("bed-get", "id" to 1)
+          act(intent = "note that the bed is due")
+      }
+      """
+    When the script runs unattended, allowed a reasoner, given
+      | input | value |
+    Then the script finished
+    And trace step 3's values came from
+      | field | value       | from   |
+      | note  | row 7 ready | chosen |
+
   Scenario: A reason step written as a raw string keeps its quotes in its template, as words, not escapes
     Given the reasoner chooses
       | intent                                  | selection | relation | fields                                |

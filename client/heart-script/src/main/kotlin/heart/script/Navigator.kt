@@ -279,12 +279,17 @@ fun interface Writes {
     fun write(intent: String): String?
 }
 
-/** What a reasoner chose: an act on the form [relation] with [fields], or a link [relation] titled [title]. */
+/**
+ * What a reasoner chose: an act on the form [relation] with [fields], or a link [relation] titled [title]. Each of
+ * [sources] is a field's value as the model built it, each part it copied from the state it held a JSON Pointer in
+ * braces: `{/label}, retired`.
+ */
 class Choice(
     val relation: String,
     val fields: Map<String, Any?> = emptyMap(),
     val follow: Boolean = false,
     val title: String? = null,
+    val sources: Map<String, String> = emptyMap(),
 )
 
 /**

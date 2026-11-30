@@ -107,6 +107,18 @@ Feature: L6: the Reason step picks; deterministic code acts
       | "one sentence" is one sentence                                                          |
       | nothing added that the intent doesn't ask for                                           |
 
+  Scenario: The Claude reasoner is asked where each value came from, and keeps what the model cited
+    A script made from the run reads a value again from where the model took
+    it, not from any earlier answer that happens to hold the same text. So the
+    model says it: each part of a value it copied from the state, as a JSON
+    Pointer in braces.
+    Given the Claude API will answer with a tool call citing {"milliliters": "{/planned}"}, selecting "waterCell" with {"milliliters": 300}
+    When the Claude reasoner reasons about "water bed 2 as planned" over the manifest of "http://garden.test/beds/2"
+    Then the Claude request's system prompt says
+      | part                                                                          |
+      | each part you copied from <state> written as its JSON Pointer in braces       |
+    And the Claude reasoner said it built "milliliters" as "{/planned}"
+
   Scenario: The model may answer in words instead of the tool, and that is a question
     Current Claude models refuse a forced tool call ("tool_choice: type tool
     and any are not supported for this model"), so the request lets the model

@@ -216,11 +216,15 @@ class Bindings(
                 held != null -> names[value] = variable(held.first, held.second).name
             }
         }
-        from.flatMap { it.map()["parts"].map().entries }.forEach { (part, source) ->
-            source.map()["input"]?.let { names.putIfAbsent(part.toString(), it.toString()) }
-            // A goal run has no script of its own to have named it: an earlier answer's part is its variable.
-            sources.first(listOf(source))?.takeIf { it in slotted || capture.source != null }
-                ?.let { names.putIfAbsent(part.toString(), variable(it.first, it.second).name) }
+        from.forEach { parted ->
+            // A model's value holds an earlier answer's part only where the model, or the goal's words, said so.
+            val named = step.mode != "intent" || parted.map()["by"] != null
+            parted.map()["parts"].map().forEach { (part, source) ->
+                source.map()["input"]?.let { names.putIfAbsent(part.toString(), it.toString()) }
+                // A goal run has no script of its own to have named it: an earlier answer's part is its variable.
+                sources.first(listOf(source))?.takeIf { it in slotted || capture.source != null && named }
+                    ?.let { names.putIfAbsent(part.toString(), variable(it.first, it.second).name) }
+            }
         }
         return names
     }

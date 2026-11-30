@@ -26,7 +26,16 @@ data class LinkOffer(val rel: String, val title: String?, val state: JsonObject?
 
 /** The Reason step's entire output space (SPEC §6.8). It has no field for a URI, method, header or precondition. */
 sealed interface Selection {
-    data class Act(val affordance: String, val fields: JsonObject) : Selection
+    /**
+     * An act on [affordance] with [fields]. Each of [sources] is a field's value as the model says it built it, each
+     * part it copied from the state a JSON Pointer in braces (`{/label}, retired`), so a script made from the run
+     * reads it there again; never sent.
+     */
+    data class Act(
+        val affordance: String,
+        val fields: JsonObject,
+        val sources: Map<String, String> = emptyMap(),
+    ) : Selection
     data class Follow(val rel: String, val title: String?) : Selection
 
     /** Ask for an offered form's ALPS descriptor before choosing (SPEC §6.8). Deterministic code fetches it. */

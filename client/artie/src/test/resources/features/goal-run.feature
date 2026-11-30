@@ -61,13 +61,13 @@ Feature: A goal in plain words, planned move by move, becomes a script with no m
       | sentence                                                 |
       | Open issue 10 of acme/rockets.                           |
       | Comment "Fixed in 1.2, see #10." on it, then close it.   |
-    When artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
+    And artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
     Then the script "goal-gen.kts" nests its acts as
       | relation          | depth |
       | github:issues-get | 1     |
       | github:comment    | 2     |
       | github:close      | 2     |
-    When "goal-gen.kts" runs with ARTIE, captured in "gen.trace.yaml", given
+    And "goal-gen.kts" runs with ARTIE, captured in "gen.trace.yaml", given
       | name   | value   |
       | owner  | acme    |
       | repo   | rockets |
@@ -98,7 +98,7 @@ Feature: A goal in plain words, planned move by move, becomes a script with no m
       | name   | value |
       | number | 10    |
     Then the run finished
-    When artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
+    And artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
     Then the script "goal-gen.kts" nests its acts as
       | relation          | depth |
       | github:issues-get | 1     |
@@ -136,17 +136,17 @@ Feature: A goal in plain words, planned move by move, becomes a script with no m
       | done   |                                          | 2        |       |                              |
       | finish |                                          |          |       |                              |
     And ARTIE's reasoner will choose, in order
-      | form              | fields                                                   |
-      | github:repos-get  | {"owner": "acme", "repo": "rockets"}                     |
-      | github:open-issue | {"title": "Beam drifts 2026"}                            |
-      | github:issues-get | {"owner": "acme", "repo": "rockets", "issue_number": 12} |
-      | github:comment    | {"body": "Fixed in 2.12 for #12 in 2026."}               |
-      | github:close      | {}                                                       |
+      | form              | fields                                                   | sources                                             |
+      | github:repos-get  | {"owner": "acme", "repo": "rockets"}                     |                                                     |
+      | github:open-issue | {"title": "Beam drifts 2026"}                            |                                                     |
+      | github:issues-get | {"owner": "acme", "repo": "rockets", "issue_number": 12} |                                                     |
+      | github:comment    | {"body": "Fixed in 2.12 for #12 in 2026."}               | {"body": "Fixed in 2.12 for #{/number} in 2026."}   |
+      | github:close      | {}                                                       |                                                     |
     When the goal "open.goal.md" runs with ARTIE, captured in "open.trace.yaml", given
       | name | value |
     Then the run finished
     And issue 12 of "acme/rockets" is now "closed" on the small GitHub
-    When artie generated "open-gen.kts" from "open.trace.yaml" and "open.goal.md"
+    And artie generated "open-gen.kts" from "open.trace.yaml" and "open.goal.md"
     Then the script "open-gen.kts" has a line with "{ long(\"number\") }"
     And the script "open-gen.kts" has no line with "var "
     And the script "open-gen.kts" has no line with "to 12"
@@ -182,7 +182,7 @@ Feature: A goal in plain words, planned move by move, becomes a script with no m
       | name   | value |
       | number | 10    |
     Then the run finished
-    When artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
+    And artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
     Then the script "goal-gen.kts" nests its acts as
       | relation          | depth |
       | github:issues-get | 1     |
@@ -213,7 +213,7 @@ Feature: A goal in plain words, planned move by move, becomes a script with no m
     Then the run finished
     And the planner was told "finish it off: refused"
     And issue 10 of "acme/rockets" is now "closed" on the small GitHub
-    When artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
+    And artie generated "goal-gen.kts" from "goal.trace.yaml" and "close.goal.md"
     Then the script "goal-gen.kts" nests its acts as
       | relation          | depth |
       | github:issues-get | 1     |

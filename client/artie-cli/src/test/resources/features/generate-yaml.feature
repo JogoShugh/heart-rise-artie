@@ -1082,6 +1082,7 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
                 ring bearer:
                   step: 3
                   pointer: /role
+              by: model
       reason:
         template: add retired to his role
         slots: {}
@@ -1132,6 +1133,102 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
                         inferred: add retired to his role
       """
     And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+
+  Scenario: Parts of a model's value no one cited are the value as sent, not pieces of earlier answers
+    A trace made before the model said where each value came from, or one
+    whose model didn't say, still names the parts of a value that earlier
+    answers happen to hold: the plan's number 6, a bed's 8 columns, the word
+    columns. Read again, they would send another bed's numbers spliced in. A
+    model's value is read from an earlier answer only where the model, or the
+    goal's words, said it came from there.
+    Given the file "run.trace.yaml" is
+      """
+      ---
+      run:
+        inputs: {}
+        source: |-
+          act(intent = "open the bed Ceres")
+          act(intent = "set hoops over columns 6 to 8")
+      ---
+      mode: script
+      say: enter {entry}
+      params:
+        entry: http://localhost:8395/
+      opens: true
+      outcome: done
+      address: http://localhost:8395/
+      ---
+      mode: intent
+      say: open the bed Ceres
+      line: 1
+      params:
+        relation: sb:bed
+        title: Ceres
+      values:
+        title:
+          value: Ceres
+          from:
+            - words
+      opens: true
+      chose:
+        kind: link
+        relation: sb:bed
+        target: http://localhost:8395/beds/ceres
+      outcome: done
+      address: http://localhost:8395/beds/ceres
+      now:
+        state:
+          name: Ceres
+          plan: 6
+          columns: 8
+          hoops:
+            - run: columns 1 to 5
+              along: columns
+      ---
+      mode: intent
+      say: set hoops over columns 6 to 8
+      line: 2
+      within: 1
+      params:
+        relation: sb:set-hoops
+        location: columns 6 to 8
+      values:
+        location:
+          value: columns 6 to 8
+          type: string
+          from:
+            - parts:
+                '6':
+                  step: 2
+                  pointer: /plan
+                '8':
+                  step: 2
+                  pointer: /columns
+                columns:
+                  step: 2
+                  pointer: /hoops/0/along
+      chose:
+        kind: form
+        relation: sb:set-hoops
+      guard:
+        rung: L2
+        form: sha256-set-hoops
+      outcome: done
+      address: http://localhost:8395/beds/ceres
+      """
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines
+      | line                     |
+      | location: columns 6 to 8 |
+    And the file "gen.heart.yaml" mentions "${" nowhere
 
   Scenario: After an act, what it changed is checked, as the run saw it: what it sent, and text it changed to
     A kept script made from a run that did only part of its work, or run
@@ -1207,6 +1304,7 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
                 ring bearer:
                   step: 2
                   pointer: /role
+              by: model
       reason:
         template: retire him, adding retired to his role
         slots: {}
@@ -1335,6 +1433,7 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
                 ring bearer:
                   step: 2
                   pointer: /role
+              by: model
       reason:
         template: retire him, adding retired to his role
         slots: {}

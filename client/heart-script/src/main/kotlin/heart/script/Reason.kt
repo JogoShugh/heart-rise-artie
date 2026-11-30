@@ -193,5 +193,5 @@ private fun Here.again(step: Int, chosen: Choice, said: Said, block: (Here.() ->
 internal fun reasonAsked(intent: String, chosen: Choice?): TraceStep.Asked {
     val title = chosen?.title?.let { mapOf("title" to it) }.orEmpty()
     val values = chosen?.let { mapOf("relation" to it.relation) + it.fields + title }.orEmpty()
-    return TraceStep.Asked(intent, values, mode = "intent")
+    return TraceStep.Asked(intent, values, mode = "intent", cited = chosen?.sources.orEmpty())
 }

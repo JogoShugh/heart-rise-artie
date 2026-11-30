@@ -198,6 +198,19 @@ class ScriptSteps {
         )
     }
 
+    @Given("the reasoner chooses, citing where each value came from")
+    fun reasonerChoosesCiting(table: DataTable) = table.asMaps().forEach { row ->
+        fun strings(column: String) = (kotlinx.serialization.json.Json.parseToJsonElement(row.getValue(column))
+            as kotlinx.serialization.json.JsonObject)
+            .mapValues { (_, v) -> (v as kotlinx.serialization.json.JsonPrimitive).content }
+        service.reasons[row.getValue("intent")] = Choice(
+            row.getValue("relation"),
+            strings("fields"),
+            follow = row.getValue("selection") == "follow",
+            sources = strings("sources"),
+        )
+    }
+
     @Given("the reasoner chooses, by the state it holds")
     fun reasonerChoosesHolding(table: DataTable) = table.asMaps().forEach { row ->
         val fields = kotlinx.serialization.json.Json.parseToJsonElement(row.getValue("fields"))

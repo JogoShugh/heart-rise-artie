@@ -95,7 +95,13 @@ class GoalSteps(
         choices = table.asMaps().map { row ->
             // A row with a link to follow, in place of a form.
             row["follow"]?.takeIf { it.isNotBlank() }?.let { Selection.Follow(it, null) }
-                ?: Selection.Act(row.getValue("form"), Json.parseToJsonElement(row.getValue("fields")) as JsonObject)
+                ?: Selection.Act(
+                    row.getValue("form"),
+                    Json.parseToJsonElement(row.getValue("fields")) as JsonObject,
+                    // Where the model says it took each value from, when a row says.
+                    row["sources"]?.takeIf { it.isNotBlank() }?.let { Json.parseToJsonElement(it) as JsonObject }
+                        ?.mapValues { (_, v) -> v.jsonPrimitive.content }.orEmpty(),
+                )
         }
     }
 

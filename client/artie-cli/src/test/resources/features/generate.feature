@@ -61,7 +61,7 @@ Feature: artie generate: a run's capture, made a script with no model in it
       | --trace                     |
       | run.trace.yaml              |
     Then artie exits 0
-    When artie is run with
+    And artie is run with
       | argument       |
       | generate       |
       | run.trace.yaml |
@@ -98,7 +98,7 @@ Feature: artie generate: a run's capture, made a script with no model in it
           }
       }
       """
-    When artie is run with
+    And artie is run with
       | argument                    |
       | run                         |
       | gen.kts                     |
@@ -138,7 +138,7 @@ Feature: artie generate: a run's capture, made a script with no model in it
       | --trace                     |
       | run.trace.yaml              |
     Then artie exits 0
-    When artie is run with
+    And artie is run with
       | argument       |
       | generate       |
       | run.trace.yaml |
@@ -680,6 +680,7 @@ Feature: artie generate: a run's capture, made a script with no model in it
                 ring bearer:
                   step: 2
                   pointer: /role
+              by: model
       reason:
         template: retire him, adding retired to his role
         slots: {}

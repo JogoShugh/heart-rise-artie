@@ -3,6 +3,7 @@ package heart
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonArray
@@ -120,6 +121,8 @@ class ClaudeReasoner(
             else -> Selection.Act(
                 affordance = text("affordance").orEmpty(),
                 fields = input["fields"] as? JsonObject ?: JsonObject(emptyMap()),
+                sources = (input["sources"] as? JsonObject).orEmpty()
+                    .mapNotNull { (field, built) -> (built as? JsonPrimitive)?.content?.let { field to it } }.toMap(),
             )
         }
     }
@@ -168,6 +171,10 @@ class ClaudeReasoner(
             - When a field takes words the intent describes, write them exactly as it describes them:
               its length, its tone, what they say. "one sentence" is one sentence, never two, and has
               nothing added that the intent doesn't ask for.
+            - For each field value you copied, whole or in part, from <state>, also give it in "sources":
+              the value with each part you copied from <state> written as its JSON Pointer in braces,
+              such as {"note": "{/label}, retired"} or {"location": "{/bare/0/run}"}. Leave out values
+              you did not copy.
             - If the intent is served by going to another resource first, answer action "follow"
               with the exact rel and title of one link in <links>.
             - If no offered action or link matches, or the intent is ambiguous, or a required value is
@@ -191,6 +198,7 @@ class ClaudeReasoner(
                     }
                     putJsonObject("affordance") { put("type", "string") }
                     putJsonObject("fields") { put("type", "object") }
+                    putJsonObject("sources") { put("type", "object") }
                     putJsonObject("rel") { put("type", "string") }
                     putJsonObject("title") { put("type", "string") }
                     putJsonObject("question") { put("type", "string") }

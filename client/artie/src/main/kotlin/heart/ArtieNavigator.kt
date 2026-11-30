@@ -262,7 +262,8 @@ private fun refusal(client: HeartRiseClient, what: String, refused: RuntimeExcep
 
 /** A reasoner's selection, as a script's trace records the choice. */
 private fun choice(selection: Selection): Choice? = when (selection) {
-    is Selection.Act -> Choice(selection.affordance, selection.fields.mapValues { (_, v) -> plain(v) })
+    is Selection.Act ->
+        Choice(selection.affordance, selection.fields.mapValues { (_, v) -> plain(v) }, sources = selection.sources)
     is Selection.Follow -> Choice(selection.rel, follow = true, title = selection.title)
     else -> null
 }

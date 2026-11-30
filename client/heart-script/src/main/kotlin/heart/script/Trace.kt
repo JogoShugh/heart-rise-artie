@@ -79,7 +79,13 @@ class TraceStep(
      * What a step asked: a sentence with `{name}` for each value, and the values. A script step's sentence
      * names the selection; an intent's ([mode] "intent") is the words as said, its values the choice made.
      */
-    class Asked(val say: String, val params: Map<String, Any?>, val mode: String = "script")
+    class Asked(
+        val say: String,
+        val params: Map<String, Any?>,
+        val mode: String = "script",
+        /** Each value as the model said it built it from the state it held ([Choice.sources]). */
+        val cited: Map<String, String> = emptyMap(),
+    )
 
     fun json(): JsonObject = buildJsonObject {
         put("at", began.at.toString())

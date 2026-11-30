@@ -87,7 +87,9 @@ class SourceSteps(private val steps: ScriptSteps) {
             "input" in source.jsonObject -> "input ${text(source.jsonObject.getValue("input"))}"
             "step" in source.jsonObject -> "step ${text(source.jsonObject.getValue("step"))} " +
                 text(source.jsonObject.getValue("pointer"))
-            "parts" in source.jsonObject -> "parts: " + source.jsonObject.getValue("parts").jsonObject.entries
+            "parts" in source.jsonObject ->
+                (if ("by" in source.jsonObject) "parts the model cited: " else "parts: ") +
+                    source.jsonObject.getValue("parts").jsonObject.entries
                 .joinToString("; ") { (part, from) -> "$part from ${sources(JsonArray(listOf(from)))}" }
             else -> source.toString()
         }

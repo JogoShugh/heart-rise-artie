@@ -28,7 +28,8 @@ internal object Sources {
                     put("value", element(value))
                     // Its type, as the form's schema says: a generator writes "91" sent for an integer as 91.
                     step.used?.types?.get(name)?.let { put("type", it) }
-                    put("from", JsonArray(cited.whole(text(value)) + of(text(value), run, earlier, words)))
+                    val named = Named.of(step.asked.cited[name], text(value), states(earlier), cited)
+                    put("from", JsonArray(cited.whole(text(value)) + of(text(value), run, earlier, words, named)))
                     cited.members(text(value)).takeIf { it.isNotEmpty() }?.let { put("cited", JsonObject(it)) }
                 }
             )
@@ -66,22 +67,33 @@ internal object Sources {
 
     /**
      * Every source of [value]: inputs, earlier states, the [words]; else its parts; else a constant or a choice. In
-     * a goal run a step's words are the planner's, not the person's: the person's are the goal's.
+     * a goal run a step's words are the planner's, not the person's: the person's are the goal's. What the model
+     * [named] the value of, as it cited it (ModelCited), comes first: the member it is, or its parts.
      */
-    private fun of(value: String, run: Run, earlier: List<TraceStep>, words: String?): List<JsonElement> {
+    private fun of(
+        value: String,
+        run: Run,
+        earlier: List<TraceStep>,
+        words: String?,
+        named: Named = Named.NONE,
+    ): List<JsonElement> {
+        val built = named.parts
         val none = listOf(JsonPrimitive(if (words != null) "chosen" else "constant"))
         val said = if (run.place != null) words?.let { run.goal } else words
-        val whole = inputs(run).filter { it.second == value }.map { input(it.first) } +
+        val whole = listOfNotNull(built[value]) + inputs(run).filter { it.second == value }.map { input(it.first) } +
             states(earlier).filter { it.value == value }.map { it.source } +
             listOfNotNull(JsonPrimitive("words").takeIf { said != null && Words.whole(value).containsMatchIn(said) })
-        val parts = (inputs(run).map { it.second to input(it.first) } + states(earlier).map { it.value to it.source })
+        // A model's value names the parts it took from what it held itself; any other earlier value it happens to
+        // hold is chance, not a source. A script's value is the script's own text, so its parts are.
+        val held = if (words == null) states(earlier).map { it.value to it.source } else emptyList()
+        val parts = (built.toList() + inputs(run).map { it.second to input(it.first) } + held)
             .filter { (part, _) -> part.isNotEmpty() && part != value && Words.whole(part).containsMatchIn(value) }
             .distinctBy { it.first }
         return when {
             value.isEmpty() -> none
             whole.isNotEmpty() -> whole.distinct()
             said != null && Words.paraphrases(value, said) -> listOf(JsonPrimitive("paraphrase"))
-            parts.isNotEmpty() -> listOf(buildJsonObject { put("parts", JsonObject(parts.toMap())) })
+            parts.isNotEmpty() -> listOf(named.source(parts.toMap()))
             else -> none
         }
     }
@@ -96,7 +108,7 @@ internal object Sources {
      * state of each resource it embeds, by pointer into `_embedded`. A check, an until or a block end's re-read
      * of what was already held brings nothing in (spec/PLAN-SCRIPT-GENERATOR.md).
      */
-    private fun states(earlier: List<TraceStep>): List<Held> =
+    internal fun states(earlier: List<TraceStep>): List<Held> =
         earlier.withIndex().filter { (_, step) -> step.used != null || step.asked.say.startsWith("enter") }
             .flatMap { (i, step) ->
                 val now = step.now ?: return@flatMap emptyList()
@@ -126,7 +138,7 @@ internal object Sources {
     }
 
     /** One scalar an earlier step held, and where: that step, by JSON Pointer. */
-    private class Held(val value: String, step: Int, pointer: String) {
+    internal class Held(val value: String, step: Int, val pointer: String) {
         val source: JsonObject = buildJsonObject {
             put("step", step)
             put("pointer", pointer)

@@ -345,6 +345,22 @@ class ReasonSteps(private val ctx: ClientContext) {
         assertFalse(raw.contains("/beds/2/actions") || raw.contains("garden.test"), raw)
     }
 
+    @Given("the Claude API will answer with a tool call citing {}, selecting {string} with {}")
+    fun claudeAnswersCiting(sources: String, affordance: String, fields: String) {
+        val body = """{"id":"msg_1","type":"message","role":"assistant","content":[""" +
+            """{"type":"tool_use","id":"t1","name":"select","input":""" +
+            """{"action":"act","affordance":"$affordance","fields":$fields,"sources":$sources}}],""" +
+            """"stop_reason":"tool_use"}"""
+        ctx.transport.respond("POST", ClaudeReasoner.ENDPOINT, HeartResponse(OK, emptyMap(), body))
+    }
+
+    @Then("the Claude reasoner said it built {string} as {string}")
+    fun claudeBuilt(field: String, built: String) {
+        // Read from the selection as it prints, so the step holds before and after the selection keeps its sources.
+        val chosen = assertIs<Selection.Act>(selection).toString()
+        assertTrue("$field=$built" in chosen, "selection: $chosen")
+    }
+
     @Then("the Claude reasoner selected {string} with {}")
     fun claudeSelected(affordance: String, fields: String) {
         val chosen = assertIs<Selection.Act>(selection)
