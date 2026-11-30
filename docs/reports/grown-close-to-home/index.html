@@ -104,6 +104,28 @@ code { font-size: .86em; background: var(--code-bg); padding: .05em .35em; borde
 .presenting .slide { min-height: calc(100vh - 2rem); font-size: 1.12em; }
 .present-exit { display: none; position: fixed; top: calc(.6rem + env(safe-area-inset-top, 0px)); right: calc(.6rem + env(safe-area-inset-right, 0px)); z-index: 9; }
 .presenting .present-exit { display: block; }
+/* Present mode keeps a way to move by touch: back and next at the bottom corners, and a swipe. */
+.present-nav { display: none; position: fixed; bottom: calc(.8rem + env(safe-area-inset-bottom, 0px)); z-index: 9;
+  min-width: 3rem; min-height: 3rem; font-size: 1.3rem; opacity: .75; }
+.present-nav:hover, .present-nav:focus-visible { opacity: 1; }
+.present-nav.back { left: calc(.8rem + env(safe-area-inset-left, 0px)); }
+.present-nav.next { right: calc(.8rem + env(safe-area-inset-right, 0px)); }
+.presenting .present-nav { display: block; }
+.presenting .present-nav:disabled { visibility: hidden; }
+/* many: a role or place that stands for several kinds, shown as a stack; click for the list */
+.many { cursor: pointer; position: relative; margin: 0 8px 8px 0;
+  box-shadow: 4px 4px 0 -1px var(--paper), 4px 4px 0 0 var(--rule), 8px 8px 0 -1px var(--paper), 8px 8px 0 0 var(--rule); }
+.many:hover, .many:focus-visible { border-color: var(--leaf); }
+.many-n { position: absolute; top: .45rem; right: .5rem; font: 600 .66rem var(--mono); color: var(--leaf); background: var(--leaf-bg); border-radius: 999px; padding: .05rem .45rem; }
+svg .many-svg { cursor: pointer; }
+svg .many-svg:hover .stack, svg .many-svg:focus .stack { stroke: var(--leaf); }
+.stack { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.kinds { max-width: min(26rem, calc(100vw - 32px)); border: 1px solid var(--rule); border-radius: 12px; padding: .9rem 1.1rem; background: var(--surface); color: var(--fg); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.kinds::backdrop { background: rgba(0,0,0,.25); }
+.kinds h3 { margin: 0 0 .4rem; font: 650 1.05rem var(--display); }
+.kinds ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; font-size: .92rem; }
+.kinds li span { color: var(--muted); }
+.kinds .x { float: right; border: 1px solid var(--rule); background: var(--surface); color: var(--fg); border-radius: 999px; padding: .05rem .5rem; cursor: pointer; }
 
 /* common blocks */
 .grid { display: grid; gap: .8rem; }
@@ -294,13 +316,15 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
 
 <header class="bar"><div class="bar-in">
   <button class="pill" id="outline-toggle" type="button" aria-pressed="true" title="Outline (O)">☰ Outline</button>
-  <div class="brand"><b>Grown Close to Home</b><span>Food as medicine, from a container to a neighbor's plate</span></div>
+  <div class="brand"><b>Grown Close to Home</b><span>Food as medicine, from a garden to a neighbor's plate</span></div>
   <span class="mock-chip" title="Screens, runs and numbers from runs are illustrations of a product not yet built">Mockup</span>
   <button class="pill" id="notes-toggle" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
   <button class="pill" id="present" type="button" title="Present (P, Esc to leave)">⛶ Present</button>
   <button class="pill" id="theme" type="button">◐ Theme</button>
 </div></header>
 <button class="pill present-exit" type="button" id="present-exit" aria-label="Leave present mode">✕</button>
+<button class="pill present-nav back" type="button" id="present-back" aria-label="Back a slide">‹</button>
+<button class="pill present-nav next" type="button" id="present-next" aria-label="Next slide">›</button>
 
 <div class="deck" id="deck">
   <nav class="outline" aria-label="Outline"><ol id="outline-list"></ol>
@@ -315,7 +339,7 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
 <!-- P1 -->
 <section class="slide" id="title" data-part="Part One · The Story" data-tone="dark" data-title="Grown Close to Home"
   data-say="Picture a pepper plant on a third-floor balcony rail. The peppers are ripe, and they've been ripe for two days, because the person who grew them is having a hard week. I don't want that pepper to go to waste, and I don't want that person to feel alone with it. That's what this whole thing is about.">
-  <p class="kicker">Food as medicine, one container at a time</p>
+  <p class="kicker">Food as medicine, one garden at a time</p>
   <h1>Grown Close to Home</h1>
   <p class="goal-line">A pepper on a balcony rail shouldn’t go to waste, and the person who grew it shouldn’t feel alone.</p>
   <div class="hero">
@@ -331,9 +355,9 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
       <g fill="#d23a2a"><path d="M292 140 q7 0 6 18 q-4 9 -7 0 z"/><path d="M318 134 q7 0 6 18 q-4 9 -7 0 z"/><path d="M428 136 q7 0 6 18 q-4 9 -7 0 z"/><path d="M402 132 q7 0 6 18 q-4 9 -7 0 z"/><path d="M308 156 q6 0 5 14 q-3 7 -6 0 z"/></g>
     </svg>
     <div class="grid">
-      <div class="card"><b>Grow a little at home</b><span>A rail, a stoop, a windowsill. Five minutes a morning.</span></div>
-      <div class="card"><b>Neighbors help when life gets in the way</b><span>Asked gently, and only after the grower is asked first.</span></div>
-      <div class="card"><b>Nothing good goes to waste</b><span>What can’t be picked in time becomes a hot meal down the street.</span></div>
+      <div class="card"><b>Grow a little where you live</b><span>A rail, a raised bed, or a plot in a community garden. Five minutes a morning.</span></div>
+      <div class="card"><b>Neighbors help when life gets in the way</b><span>The grower lines up a neighbor; when nobody could, the neighborhood is asked.</span></div>
+      <div class="card"><b>Nothing good goes to waste</b><span>A licensed kitchen turns it into meals at a community supper and at seniors’ doors.</span></div>
     </div>
   </div>
   <p class="muted small">A mockup of a program and a tool not yet built. The research on the next slide is real; every person, screen and week in this deck is illustrative.</p>
@@ -344,7 +368,7 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
   data-say="I want to start with why food belongs in mental health care at all, because this isn't a hunch. People with serious depression who got help changing what they ate got well about four times as often. People handed a garden plot felt less stressed. Teenagers without enough to eat carry two to three times the odds of depression. And healthy prepared meals go with fewer hospital stays. The science is real, and it's younger than it should be.">
   <p class="kicker">This is real science, and it’s younger than it should be</p>
   <h2>Why Food Matters for the Mind</h2>
-  <div class="pic" data-steps="4" data-intro="Press play: four findings, one at a time." data-captions='["Adults with serious depression who saw a dietitian seven times, on top of their usual care, got well about four times as often as those who didn’t (32 in 100 against 8 in 100).","Adults given a community garden plot felt less stressed and less anxious than those waiting for one, and the most stressed felt it most.","Teens who don’t have enough food carry two to three times the odds of depression and anxiety. That doesn’t prove one causes the other, but it’s consistent across countries.","People who got healthy prepared meals, delivered on a doctor’s referral, went to the hospital less, and their care cost about a sixth less."]'>
+  <div class="pic" data-steps="4" data-intro="Press play: four findings, one at a time." data-captions='["Adults with serious depression who saw a dietitian seven times, on top of their usual care, got well about four times as often as those who didn’t (32 in 100 against 8 in 100).","Adults given a community garden plot felt less stressed and less anxious than those waiting for one, and the most stressed felt it most.","Teens who don’t have enough food carry two to three times the odds of depression and anxiety. That doesn’t prove one causes the other, but it’s consistent across countries.","People who got healthy prepared meals, designed by a dietitian for their condition and delivered on a referral, went to the hospital less, and their care cost about a sixth less. Here, the dietitian can order such meals for patient growers who need them."]'>
     <div class="grid g4">
       <div class="card stat keep" data-at="1"><b>4×</b><span>as many got well from serious depression with help changing what they ate</span><a class="src" href="https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-017-0791-y" target="_blank" rel="noopener">SMILES trial, 2017</a></div>
       <div class="card stat keep" data-at="2"><b>Calmer</b><span>people given a garden plot felt less stress and anxiety</span><a class="src" href="https://www.colorado.edu/today/2023/01/05/scientific-reasons-you-should-resolve-start-gardening-2023" target="_blank" rel="noopener">Community gardening trial, 2023</a></div>
@@ -358,58 +382,96 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
 
 <!-- P3 -->
 <section class="slide" id="people" data-part="Part One · The Story" data-title="The People"
-  data-say="Six roles. Most of them ask an hour a week or less. The grower might be a patient, a teenager or a whole family. The care circle is the people already in their corner. The gatherer is a neighbor with a car or a wagon. The cook turns lots of small harvests into one big pot. The kitchen host lends a licensed kitchen. And the neighbor at the table gets a meal, and is asked for nothing at all.">
-  <p class="kicker">Six roles · most need an hour a week or less</p>
+  data-say="Seven roles. Most of them ask an hour a week or less. The grower might be a patient, a teenager or a whole family, growing in containers, a garden bed, a raised bed or a community garden plot. Community gardens lend plots to growers without space, and send raw surplus to a food pantry. The care circle is the people already in their corner, and the dietitian can order medically tailored meals for a patient grower who needs them. Neighbors who collect pick up from a porch box or a garden plot. The cook holds a food handler card and works under a certified food manager. The kitchen is licensed, with a health permit. And the people who eat are asked for nothing at all. A stacked card stands for several kinds: click it to see them.">
+  <p class="kicker">Seven roles · most need an hour a week or less</p>
   <h2>The People</h2>
-  <div class="pic" data-steps="6" data-intro="Press play: meet each role." data-captions='["The grower: a patient, a teen or a family, tending one to three containers.","The care circle: a parent, the clinician and the dietitian, cheering and guiding.","The gatherer: a neighbor who picks up what a grower can’t get to in time.","The cook: turns many small harvests into one big pot.","The kitchen host: a church, a school or a restaurant after hours, lending a licensed kitchen.","The neighbor at the table: a senior, a family from the pantry, or the growers themselves."]'>
+  <p class="small muted">A stacked card stands for several kinds. Click it to see them.</p>
+  <div class="pic" data-steps="7" data-intro="Press play: meet each role." data-captions='["The grower: a patient, a teen or a family, growing in containers, a garden bed, a raised bed or a community garden plot.","Community gardens: stewards and plot holders lend plots to growers without space, host pickups, and send raw surplus to a food pantry.","The care circle: a parent, the clinician and the dietitian, cheering and guiding. The dietitian can order medically tailored meals for patient growers who need them.","Neighbors who collect: the grower messages one, or the neighborhood is asked when nobody could. They pick up from a porch box or a garden plot.","The cook: volunteer or paid, with a food handler card, under a certified food manager. Turns many small harvests into one big pot.","The kitchen provider: a licensed kitchen with a health permit, lent after hours by a church, a school, a shared kitchen or a restaurant.","The people who eat: guests at a community supper, seniors who get meals delivered, and the growers themselves."]'>
     <div class="people">
-      <div class="role keep" data-at="1"><svg viewBox="0 0 40 52" style="color:var(--sb)"><use href="#who"/></svg><div><b>The grower</b><span class="does">Tends one to three containers; picks when ripe.</span><span class="sees">Sees: their own plants and a short morning list.</span><span class="time">About 5 minutes a day</span></div></div>
-      <div class="role keep" data-at="2"><svg viewBox="0 0 40 52" style="color:var(--gate)"><use href="#who"/></svg><div><b>The care circle</b><span class="does">A parent, the clinician, the dietitian: cheer, guide, suggest recipes.</span><span class="sees">Sees: only what the grower allows.</span><span class="time">As much as they choose</span></div></div>
-      <div class="role keep" data-at="3"><svg viewBox="0 0 40 52" style="color:var(--vol)"><use href="#who"/></svg><div><b>The gatherer</b><span class="does">Picks up what a grower can’t get to, and drops it at the kitchen.</span><span class="sees">Sees: a pickup spot, a time, a weight.</span><span class="time">About one evening a month</span></div></div>
-      <div class="role keep" data-at="4"><svg viewBox="0 0 40 52" style="color:var(--kit)"><use href="#who"/></svg><div><b>The cook</b><span class="does">Volunteer or paid; plans a batch and cooks it.</span><span class="sees">Sees: what’s coming, and how much.</span><span class="time">One afternoon a week</span></div></div>
-      <div class="role keep" data-at="5"><svg viewBox="0 0 40 52" style="color:var(--pot)"><use href="#who"/></svg><div><b>The kitchen host</b><span class="does">A church, school or restaurant lends a licensed kitchen.</span><span class="sees">Sees: the cooking calendar.</span><span class="time">A few hours a week of space</span></div></div>
-      <div class="role keep" data-at="6"><svg viewBox="0 0 40 52" style="color:var(--artie)"><use href="#who"/></svg><div><b>The neighbor at the table</b><span class="does">A senior, a pantry family, the growers themselves.</span><span class="sees">Gets a hot meal.</span><span class="time">Asked for nothing</span></div></div>
+      <div class="role keep many" data-at="1" data-kinds="k-growers" tabindex="0" role="button" aria-label="The grower: see where growers grow"><span class="many-n">4 kinds</span><svg viewBox="0 0 40 52" style="color:var(--sb)"><use href="#who"/></svg><div><b>The grower</b><span class="does">Grows in containers, a garden bed, a raised bed or a community plot; picks when ripe.</span><span class="sees">Sees: their own plants and a short morning list.</span><span class="time">About 5 minutes a day</span></div></div>
+      <div class="role keep" data-at="2"><svg viewBox="0 0 40 52" style="color:var(--leaf)"><use href="#who"/></svg><div><b>Community gardens</b><span class="does">Stewards and plot holders lend plots, host pickups, and send raw surplus to a food pantry.</span><span class="sees">Sees: which plots are in the program, and what’s ready.</span><span class="time">A few hours a month</span></div></div>
+      <div class="role keep" data-at="3"><svg viewBox="0 0 40 52" style="color:var(--gate)"><use href="#who"/></svg><div><b>The care circle</b><span class="does">A parent, the clinician, the dietitian: cheer, guide, suggest recipes; order tailored meals where needed.</span><span class="sees">Sees: only what the grower allows.</span><span class="time">As much as they choose</span></div></div>
+      <div class="role keep many" data-at="4" data-kinds="k-pickup" tabindex="0" role="button" aria-label="Neighbors who collect: see the pickup spots"><span class="many-n">3 spots</span><svg viewBox="0 0 40 52" style="color:var(--vol)"><use href="#who"/></svg><div><b>Neighbors who collect</b><span class="does">Get a message from a grower, pick up from a porch box or a plot, and drop the harvest at the kitchen.</span><span class="sees">Sees: a pickup spot, a time, a weight.</span><span class="time">About one evening a month</span></div></div>
+      <div class="role keep" data-at="5"><svg viewBox="0 0 40 52" style="color:var(--kit)"><use href="#who"/></svg><div><b>The cook</b><span class="does">Volunteer or paid, with a food handler card, under a certified food manager.</span><span class="sees">Sees: what’s coming, and how much.</span><span class="time">One afternoon a week</span></div></div>
+      <div class="role keep many" data-at="6" data-kinds="k-kitchens" tabindex="0" role="button" aria-label="The kitchen provider: see the kinds"><span class="many-n">4 kinds</span><svg viewBox="0 0 40 52" style="color:var(--pot)"><use href="#who"/></svg><div><b>The kitchen provider</b><span class="does">A licensed kitchen with a health permit, lent after hours.</span><span class="sees">Sees: the cooking calendar.</span><span class="time">A few hours a week of space</span></div></div>
+      <div class="role keep many" data-at="7" data-kinds="k-eaters" tabindex="0" role="button" aria-label="The people who eat: see who"><span class="many-n">4 kinds</span><svg viewBox="0 0 40 52" style="color:var(--artie)"><use href="#who"/></svg><div><b>The people who eat</b><span class="does">Guests at a community supper, seniors who get meals delivered, and the growers themselves.</span><span class="sees">Get a hot meal.</span><span class="time">Asked for nothing</span></div></div>
     </div>
   </div>
-  <p class="bridge">Most of these people don’t know each other yet. Here’s how they connect.</p>
+  <p class="bridge">How much time does each of them give? Here it is, person by person.</p>
+</section>
+
+<section class="slide" id="time" data-part="Part One · The Story" data-title="Time Each Role Takes"
+  data-say="Rough estimates for one neighborhood of about thirty growing households, over one month, for every role. Each block in a bar is one person, household or kitchen, so you can see how the hours are shared. Growers spend the most time, a few minutes a day on their own gardens, which is part of the care. The twelve people and kitchens helping them add up to about fifty hours a month, and nobody among them gives more than eight. The clinical part is about four. The people who eat give no time and receive about a hundred and sixty meals.">
+  <h2>Time Each Role Takes</h2>
+  <p>Every role, for one neighborhood of about thirty growing households, over one month. Each block is one person, household or kitchen. Rough estimates.</p>
+  <div class="pic" data-steps="7" data-intro="Press play to go through each role." data-captions='["Growers: 30 households, each about 5 minutes a day, so about 2½ hours a month each and 75 hours together. Each block is one household. This is their own gardening, and it is part of the care.","Community garden stewards: 2 stewards, about 3 hours each.","Clinicians and dietitians: one clinician and one dietitian, about 2 hours each for a monthly review.","Neighbors who collect: 4 neighbors, each doing 2 pickups of about an hour and a half.","Cooks: 2 cooks, each cooking 2 large batches of about 4 hours.","Kitchen providers: 2 licensed kitchens, such as a church kitchen with a health permit and a shared-use kitchen, each open for 2 sessions of about 3 hours.","The people who eat: no time asked. They receive about 160 meals (4 batches of 40), at a community supper and delivered to seniors. Help from everyone besides the growers comes to about 50 hours."]'>
+    <svg class="pic-svg" viewBox="0 0 980 428" role="img" aria-label="Hours per month for each of the seven roles, split into one block per person">
+      <g class="t-s"><text x="20" y="20">Role</text><text x="300" y="20">Hours a month, one block per person</text></g>
+      <g data-at="1" class="keep"><text x="20" y="52" class="t-b">Growers</text><text x="20" y="70" class="t-s">30 households × 2½ h, their own gardening</text><rect x="300" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="320" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="340" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="360" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="380" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="400" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="420" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="440" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="460" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="480" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="500" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="520" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="540" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="560" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="580" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="600" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="620" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="640" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="660" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="680" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="700" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="720" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="740" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="760" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="780" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="800" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="820" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="840" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="860" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><rect x="880" y="34" width="18" height="30" rx="3" fill="var(--sb)" opacity=".6"/><text x="908" y="55" class="t-b">~75 h</text></g>
+      <g data-at="2" class="keep"><text x="20" y="107" class="t-b">Community garden stewards</text><text x="20" y="125" class="t-s">2 stewards × 3 h</text><rect x="300" y="89" width="22" height="30" rx="3" fill="var(--leaf)"/><rect x="324" y="89" width="22" height="30" rx="3" fill="var(--leaf)"/><text x="356" y="110" class="t-b">~6 h</text></g>
+      <g data-at="3" class="keep"><text x="20" y="162" class="t-b">Clinicians and dietitians</text><text x="20" y="180" class="t-s">1 clinician 2 h, 1 dietitian 2 h</text><rect x="300" y="144" width="14" height="30" rx="3" fill="var(--gate)"/><rect x="316" y="144" width="14" height="30" rx="3" fill="var(--gate)"/><text x="340" y="165" class="t-b">~4 h</text></g>
+      <g data-at="4" class="keep"><text x="20" y="217" class="t-b">Neighbors who collect</text><text x="20" y="235" class="t-s">4 neighbors × 2 pickups × 1½ h</text><rect x="300" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><rect x="324" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><rect x="348" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><rect x="372" y="199" width="22" height="30" rx="3" fill="var(--vol)"/><text x="404" y="220" class="t-b">~12 h</text></g>
+      <g data-at="5" class="keep"><text x="20" y="272" class="t-b">Cooks</text><text x="20" y="290" class="t-s">2 cooks × 2 batches × 4 h</text><rect x="300" y="254" width="62" height="30" rx="3" fill="var(--kit)"/><rect x="364" y="254" width="62" height="30" rx="3" fill="var(--kit)"/><text x="436" y="275" class="t-b">~16 h</text></g>
+      <g data-at="6" class="keep"><text x="20" y="327" class="t-b">Kitchen providers</text><text x="20" y="345" class="t-s">2 kitchens × 2 sessions × 3 h</text><rect x="300" y="309" width="46" height="30" rx="3" fill="var(--pot)"/><rect x="348" y="309" width="46" height="30" rx="3" fill="var(--pot)"/><text x="404" y="330" class="t-b">~12 h</text></g>
+      <g data-at="7" class="keep"><text x="20" y="382" class="t-b">The people who eat</text><text x="20" y="400" class="t-s">no time asked</text><text x="300" y="385" class="t-b">0 h · receive ~160 meals</text>
+        <line x1="20" y1="414" x2="960" y2="414" stroke="var(--rule)"/><text x="960" y="408" text-anchor="end" class="t-s">Help from everyone besides the growers: about 50 hours, from 12 people and kitchens</text></g>
+    </svg>
+  </div>
+  <p class="bridge">Most of them don’t know each other yet. Here’s how they connect.</p>
 </section>
 
 <!-- P4 -->
 <section class="slide" id="neighborhood" data-part="Part One · The Story" data-title="The Neighborhood"
-  data-say="Here's the same six roles on a street map. Watch the lines. The clinic gives JD a grow kit and a little coaching. JD's parent and clinician hear how it's going, and only with their say-so. When JD can't get to a harvest, a neighbor named Tay grabs it and drops it at Grace kitchen. Marcus cooks, and a hot meal reaches Ms. Ruth's door and the pantry. Then the kitchen tells JD where their peppers went. That last line matters as much as any of the others.">
+  data-say="Here are the same roles on a street map. Watch the lines. The clinic gives growers a grow kit and a little coaching: JD on an apartment balcony, Ana at a house with a raised bed, and others in community garden plots. JD's parent and clinician hear how it's going, and only with JD's say-so. When JD and Ana can't bring their harvests in, they message Tay, who is making a kitchen run anyway. Tay stops at a garden plot, Ana's porch box and the box by JD's door, then drops it all at Grace kitchen, a licensed church kitchen. Marcus cooks, and meals go to a community supper and to Ms. Ruth's door. Raw surplus from the garden goes to the food pantry. Then everyone who grew something hears where it went. That last line matters as much as any of the others. Stacked places stand for several kinds: click one to see them.">
   <p class="kicker">Who helps whom, drawn as a street map</p>
   <h2>The Neighborhood</h2>
-  <div class="pic" data-steps="6" data-intro="Press play: the connections, one at a time." data-captions='["The clinic gives JD a grow kit and a little coaching.","JD’s care circle hears how it’s going, but only what JD allows.","When JD can’t get to a harvest in time, Tay, two blocks over, is asked to grab it.","Tay drops it at Grace kitchen.","Marcus cooks, and hot meals go to Ms. Ruth’s door and to the food pantry.","And the kitchen tells JD where their peppers went."]'>
-    <svg class="pic-svg" viewBox="0 0 960 460" role="img" aria-label="A neighborhood map of who helps whom">
+  <p class="small muted">A stacked place stands for several kinds. Click it to see them.</p>
+  <div class="pic" data-steps="8" data-intro="Press play: the connections, one at a time." data-captions='["The clinic gives growers a grow kit and a little coaching: JD on an apartment balcony, Ana at a house with a raised bed, others in community garden plots.","JD’s care circle hears how it’s going, but only what JD allows.","JD and Ana each message Tay, who is making a kitchen run anyway. First stop: a community garden plot, where the steward lets Tay in.","Next: Ana’s porch box. Ana left the harvest out, so no one goes inside.","Then JD’s building, where JD left the peppers in a box by the door.","Tay drops it all at Grace kitchen, a licensed church kitchen.","Marcus cooks. Meals go to a community supper and to Ms. Ruth’s door. Raw surplus from the garden goes to the food pantry.","Everyone who grew something hears where it went."]'>
+    <svg class="pic-svg" viewBox="0 0 960 460" role="img" aria-label="A neighborhood map of how the roles connect, with Tay's pickup run from three growers to the kitchen">
       <rect width="960" height="460" rx="14" fill="var(--paper)"/>
-      <g stroke="var(--rule)" stroke-width="26" stroke-linecap="round" fill="none"><path d="M20 230 L940 230"/><path d="M420 20 L420 440"/></g>
-      <g class="place"><rect x="60" y="50" width="130" height="90" rx="8" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="113" y="70" width="24" height="8" fill="var(--bad)"/><rect x="121" y="62" width="8" height="24" fill="var(--bad)"/><text x="125" y="122" text-anchor="middle" class="t-b">Clinic</text></g>
-      <g class="place"><rect x="250" y="30" width="110" height="150" rx="6" fill="var(--wall)" stroke="var(--rule)" stroke-width="2"/><g fill="var(--surface)"><rect x="265" y="45" width="30" height="24"/><rect x="315" y="45" width="30" height="24"/><rect x="265" y="85" width="30" height="24"/><rect x="315" y="85" width="30" height="24"/></g><rect x="312" y="108" width="40" height="8" fill="var(--pot)"/><circle cx="322" cy="104" r="5" fill="var(--pepper)"/><circle cx="340" cy="104" r="5" fill="var(--pepper)"/><text x="305" y="160" text-anchor="middle" class="t-b">JD’s balcony</text></g>
-      <g class="place"><path d="M540 80 L600 40 L660 80Z" fill="var(--pot-2)"/><rect x="550" y="80" width="100" height="70" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="560" y="140" width="22" height="18" fill="var(--vol)"/><rect x="590" y="140" width="22" height="18" fill="var(--vol)" opacity=".7"/><text x="600" y="180" text-anchor="middle" class="t-b">Ana’s stoop</text></g>
-      <g class="place"><path d="M760 80 L820 40 L880 80Z" fill="var(--rail)"/><rect x="770" y="80" width="100" height="70" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="772" y="160" width="60" height="22" rx="8" fill="var(--vol)"/><circle cx="785" cy="184" r="6" fill="var(--fg)"/><circle cx="819" cy="184" r="6" fill="var(--fg)"/><text x="840" y="210" text-anchor="middle" class="t-b">Tay’s house</text></g>
-      <g class="place"><path d="M150 300 L210 260 L270 300Z" fill="var(--kit)"/><rect x="205" y="246" width="10" height="20" fill="var(--kit)"/><rect x="160" y="300" width="100" height="80" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><text x="210" y="405" text-anchor="middle" class="t-b">Grace kitchen</text></g>
-      <g class="place"><rect x="510" y="290" width="90" height="90" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="545" y="335" width="22" height="45" fill="var(--pot-2)"/><text x="555" y="405" text-anchor="middle" class="t-b">Ms. Ruth’s door</text></g>
-      <g class="place"><rect x="750" y="290" width="130" height="90" rx="6" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><text x="815" y="330" text-anchor="middle" style="font:700 13px var(--body);fill:var(--muted)">FOOD</text><text x="815" y="348" text-anchor="middle" style="font:700 13px var(--body);fill:var(--muted)">PANTRY</text><text x="815" y="405" text-anchor="middle" class="t-b">Food pantry</text></g>
+      <g stroke="var(--rule)" stroke-width="26" stroke-linecap="round" fill="none"><path d="M20 230 L940 230"/><path d="M460 20 L460 440"/></g>
+      <g><rect x="30" y="50" width="125" height="90" rx="8" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="80" y="70" width="24" height="8" fill="var(--bad)"/><rect x="88" y="62" width="8" height="24" fill="var(--bad)"/><text x="92" y="122" text-anchor="middle" class="t-b">Clinic</text></g>
+      <g><rect x="180" y="30" width="100" height="150" rx="6" fill="var(--wall)" stroke="var(--rule)" stroke-width="2"/><g fill="var(--surface)"><rect x="192" y="45" width="30" height="24"/><rect x="238" y="45" width="30" height="24"/><rect x="192" y="85" width="30" height="24"/><rect x="238" y="85" width="30" height="24"/></g><rect x="232" y="116" width="40" height="8" fill="var(--pot)"/><circle cx="242" cy="112" r="5" fill="var(--pepper)"/><circle cx="260" cy="112" r="5" fill="var(--pepper)"/><text x="230" y="152" text-anchor="middle" class="t-b">JD</text><text x="230" y="170" text-anchor="middle" class="t-s">apartment balcony</text></g>
+      <g><path d="M300 98 L355 62 L410 98Z" fill="var(--rail)"/><rect x="308" y="98" width="94" height="62" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="346" y="128" width="16" height="32" fill="var(--pot-2)"/><rect x="368" y="146" width="18" height="14" rx="2" fill="var(--kit)"/><rect x="300" y="164" width="54" height="14" rx="2" fill="var(--soil)"/><g fill="var(--pepper)"><circle cx="312" cy="164" r="5"/><circle cx="327" cy="163" r="5"/><circle cx="342" cy="164" r="5"/></g><text x="355" y="196" text-anchor="middle" class="t-b">Ana</text><text x="355" y="212" text-anchor="middle" class="t-s">house · raised bed</text></g>
+      <g><rect x="510" y="60" width="190" height="110" rx="8" fill="var(--leaf-bg)" stroke="var(--sb)" stroke-width="2" stroke-dasharray="6 4"/>
+        <g fill="var(--soil)"><rect x="525" y="75" width="70" height="35" rx="3"/><rect x="615" y="75" width="70" height="35" rx="3"/><rect x="525" y="120" width="70" height="35" rx="3"/><rect x="615" y="120" width="70" height="35" rx="3"/></g>
+        <g fill="var(--pepper)"><circle cx="540" cy="88" r="6"/><circle cx="560" cy="92" r="6"/><circle cx="580" cy="88" r="6"/><circle cx="630" cy="90" r="6"/><circle cx="650" cy="88" r="6"/><circle cx="540" cy="134" r="6"/><circle cx="565" cy="138" r="6"/><circle cx="640" cy="136" r="6"/><circle cx="668" cy="134" r="6"/></g>
+        <g fill="var(--red)"><circle cx="560" cy="98" r="3"/><circle cx="650" cy="95" r="3"/></g>
+        <text x="605" y="190" text-anchor="middle" class="t-b">Community garden</text><text x="605" y="208" class="t-s" text-anchor="middle">plots · raw surplus to the food pantry</text></g>
+      <g><path d="M760 80 L820 40 L880 80Z" fill="var(--rail)"/><rect x="770" y="80" width="100" height="70" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><text x="840" y="210" text-anchor="middle" class="t-b">Tay’s house</text></g>
+      <g class="many-svg" data-kinds="k-kitchens" tabindex="0" role="button" aria-label="Grace kitchen: see the kinds of licensed kitchen"><rect class="stack" x="168" y="308" width="100" height="80"/><rect class="stack" x="164" y="304" width="100" height="80"/><path d="M150 300 L210 260 L270 300Z" fill="var(--kit)"/><rect x="205" y="246" width="10" height="20" fill="var(--kit)"/><rect x="160" y="300" width="100" height="80" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><text x="210" y="405" text-anchor="middle" class="t-b">Grace kitchen</text><text x="210" y="423" text-anchor="middle" class="t-s">licensed · Marcus cooks</text></g>
+      <g class="many-svg" data-kinds="k-delivered" tabindex="0" role="button" aria-label="Ms. Ruth's door: see who gets meals delivered"><rect class="stack" x="518" y="298" width="90" height="90"/><rect class="stack" x="514" y="294" width="90" height="90"/><rect x="510" y="290" width="90" height="90" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><rect x="545" y="335" width="22" height="45" fill="var(--pot-2)"/><text x="555" y="405" text-anchor="middle" class="t-b">Ms. Ruth’s door</text><text x="555" y="423" text-anchor="middle" class="t-s">meals delivered</text></g>
+      <g class="many-svg" data-kinds="k-meals" tabindex="0" role="button" aria-label="Community supper: see the kinds"><rect class="stack" x="758" y="298" width="130" height="90" rx="6"/><rect class="stack" x="754" y="294" width="130" height="90" rx="6"/><rect x="750" y="290" width="130" height="90" rx="6" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/><text x="815" y="330" text-anchor="middle" style="font:700 13px var(--body);fill:var(--muted)">COMMUNITY</text><text x="815" y="348" text-anchor="middle" style="font:700 13px var(--body);fill:var(--muted)">SUPPER</text><text x="815" y="405" text-anchor="middle" class="t-b">Community supper</text><text x="815" y="423" text-anchor="middle" class="t-s">served on site</text></g>
       <g fill="none" stroke-width="3.5">
-        <g data-at="1" class="keep"><path d="M190 95 C220 95 230 100 250 100" stroke="var(--bad)" marker-end="url(#arrow2)"/><text x="62" y="30" class="lbl">a grow kit, a little coaching →</text></g>
-        <g data-at="2" class="keep"><path d="M255 150 C220 170 200 160 180 140" stroke="var(--gate)" stroke-dasharray="7 5" marker-end="url(#arrow2)"/><text x="40" y="215" class="lbl">how it’s going, if JD allows</text></g>
-        <g data-at="3" class="keep"><path d="M360 120 C500 10 680 10 770 110" stroke="var(--vol)" marker-end="url(#arrow2)"/><text x="470" y="28" class="lbl">“can you grab these?”</text></g>
-        <g data-at="4" class="keep"><path d="M790 190 C640 260 380 230 262 320" stroke="var(--vol)" marker-end="url(#arrow2)"/><text x="610" y="258" class="lbl">dropped at the kitchen</text></g>
-        <g data-at="5" class="keep"><path d="M260 360 C360 380 440 360 508 340" stroke="var(--kit)" marker-end="url(#arrow2)"/><path d="M260 375 C450 450 650 440 748 350" stroke="var(--kit)" marker-end="url(#arrow2)"/><text x="330" y="440" class="lbl">a hot meal</text></g>
-        <g data-at="6" class="keep"><path d="M230 298 C240 250 280 230 300 182" stroke="var(--sb)" marker-end="url(#arrow2)"/><text x="40" y="262" class="lbl">“here’s where your peppers went”</text></g>
+        <g data-at="1" class="keep"><path d="M155 95 C165 95 170 100 178 100" stroke="var(--bad)" marker-end="url(#arrow2)"/><path d="M120 48 C170 4 320 6 352 58" stroke="var(--bad)" marker-end="url(#arrow2)"/><text x="30" y="30" class="lbl">a grow kit, a little coaching</text></g>
+        <g data-at="2" class="keep"><path d="M185 150 C170 168 150 162 140 144" stroke="var(--gate)" stroke-dasharray="7 5" marker-end="url(#arrow2)"/><text x="20" y="196" class="lbl">how it’s going, if JD allows</text></g>
+        <g data-at="3" class="keep"><path d="M412 92 C520 8 690 8 772 108" stroke="var(--vol)" stroke-dasharray="7 5" marker-end="url(#arrow2)"/><text x="490" y="28" class="lbl">JD and Ana: “can you collect?”</text></g>
+        <g stroke="var(--vol)" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round">
+          <path data-at="3" class="keep" d="M780 180 L780 230 L612 230"/>
+          <path data-at="4" class="keep" d="M598 230 L368 230"/>
+          <path data-at="5" class="keep" d="M342 230 L243 230"/>
+          <path data-at="6" class="keep" d="M226 238 C240 262 262 278 272 300"/>
+        </g>
+        <g data-at="3" class="keep"><circle cx="605" cy="254" r="11" class="num"/><text x="605" y="258" text-anchor="middle" class="num-t" stroke="none">1</text></g>
+        <g data-at="4" class="keep"><circle cx="355" cy="254" r="11" class="num"/><text x="355" y="258" text-anchor="middle" class="num-t" stroke="none">2</text></g>
+        <g data-at="5" class="keep"><circle cx="230" cy="254" r="11" class="num"/><text x="230" y="258" text-anchor="middle" class="num-t" stroke="none">3</text></g>
+        <g data-at="6" class="keep"><text x="300" y="300" class="lbl">dropped at the kitchen</text></g>
+        <g data-at="7" class="keep"><path d="M260 360 C360 380 440 360 508 340" stroke="var(--kit)" marker-end="url(#arrow2)"/><path d="M260 375 C450 450 650 440 748 350" stroke="var(--kit)" marker-end="url(#arrow2)"/><text x="330" y="450" class="lbl">hot meals</text></g>
+        <g data-at="8" class="keep"><path d="M180 300 C150 260 175 210 200 184" stroke="var(--sb)" marker-end="url(#arrow2)"/><path d="M250 300 C300 270 340 250 352 220" stroke="var(--sb)" marker-end="url(#arrow2)"/><path d="M270 318 C420 300 520 260 560 214" stroke="var(--sb)" marker-end="url(#arrow2)"/><text x="20" y="262" class="lbl">“here’s where it went”</text></g>
       </g>
+      <g class="walker" data-pos="[[802,170],[802,170],[802,170],[605,226],[355,226],[230,226],[355,328],[355,328],[355,328]]"><rect x="-30" y="-11" width="60" height="22" rx="8" fill="var(--vol)"/><circle cx="-17" cy="13" r="6" fill="var(--fg)"/><circle cx="17" cy="13" r="6" fill="var(--fg)"/></g>
     </svg>
   </div>
-  <p class="bridge">It all starts small, with something that fits on a rail.</p>
+  <p class="bridge">It all starts small, with something that fits on a rail, in a bed or in a plot.</p>
 </section>
 
-<section class="slide" id="containers" data-part="Part One · The Story" data-title="Growing at Home"
-  data-say="Most people in this program won&#39;t have a yard. They&#39;ll have a rail, a stoop or a windowsill, and that&#39;s plenty. Every morning there&#39;s a short list, three things and not ten, grouped by where things grow. On a hard week the list gets shorter, not longer. Notice the peppers marked two days late. That little tag is where our story begins.">
-  <p class="kicker">No yard needed: a rail, a stoop or a windowsill is enough</p>
-  <h2>Growing at Home</h2>
+<section class="slide" id="containers" data-part="Part One · The Story" data-title="Growing Where You Live"
+  data-say="Growers grow wherever they have room. Many won&#39;t have a yard: a rail or a stoop is plenty. Others have a garden bed or a raised bed, and anyone without space can get a plot in a community garden. Every morning there&#39;s a short list, three things and not ten, grouped by where things grow. On a hard week the list gets shorter, not longer. Notice the peppers marked two days late. That little tag is where our story begins.">
+  <p class="kicker">A rail, a stoop, a raised bed, or a plot in a community garden</p>
+  <h2>Growing Where You Live</h2>
   <div class="containers">
-    <div class="pic" data-steps="3" data-intro="Press play: three places to grow, none of them a yard." data-captions='["Rail planter, third floor: two jalapeño plants. Ripe date August 11; today is the 13th, and 2.1 lb still hang there.","Two buckets on the stoop: Swiss chard and green onions. Water every day in August; ripe next week.","The windowsill: three pots of basil, indoors. No frost risk, and the first thing a ten-year-old can harvest."]'>
-      <svg class="pic-svg" viewBox="0 0 640 400" role="img" aria-label="Three container gardens: a rail planter of peppers, buckets of chard on a stoop, basil on a windowsill">
+    <div class="pic" data-steps="3" data-intro="Press play: three places to grow." data-captions='["Rail planter, third floor: two jalapeño plants. Ripe date August 11; today is the 13th, and 2.1 lb still hang there.","Two buckets on the stoop: Swiss chard and green onions. Water every day in August; ripe next week.","A raised bed out back, or the same in a community garden plot: tomatoes and basil, the first thing a ten-year-old can harvest."]'>
+      <svg class="pic-svg" viewBox="0 0 640 400" role="img" aria-label="Three places to grow: a rail planter of peppers, buckets of chard on a stoop, a raised bed of tomatoes and basil">
         <rect x="0" y="0" width="640" height="400" rx="12" fill="var(--sky)"/>
         <g data-at="1" class="keep">
           <rect x="20" y="40" width="250" height="200" fill="var(--wall)"/>
@@ -435,12 +497,12 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
           <text x="380" y="330" text-anchor="middle" class="t-b">Stoop buckets</text><text x="380" y="348" text-anchor="middle" class="t-s">chard · green onions · ripe next week</text>
         </g>
         <g data-at="3" class="keep">
-          <rect x="490" y="40" width="130" height="150" fill="var(--surface)" stroke="var(--rail)" stroke-width="3"/>
-          <line x1="555" y1="40" x2="555" y2="190" stroke="var(--rail)" stroke-width="2"/><line x1="490" y1="115" x2="620" y2="115" stroke="var(--rail)" stroke-width="2"/>
-          <rect x="482" y="190" width="146" height="10" fill="var(--rail)"/>
-          <g fill="var(--pot)" stroke="var(--pot-2)"><path d="M497 165 L523 165 L520 190 L500 190Z"/><path d="M542 165 L568 165 L565 190 L545 190Z"/><path d="M587 165 L613 165 L610 190 L590 190Z"/></g>
-          <g fill="var(--basil)"><circle cx="505" cy="152" r="9"/><circle cx="516" cy="148" r="9"/><circle cx="550" cy="150" r="10"/><circle cx="561" cy="146" r="8"/><circle cx="595" cy="152" r="9"/><circle cx="606" cy="149" r="8"/></g>
-          <text x="555" y="226" text-anchor="middle" class="t-b">Windowsill</text><text x="555" y="244" text-anchor="middle" class="t-s">basil ×3 · indoors</text>
+          <rect x="482" y="238" width="150" height="46" rx="4" fill="var(--pot-2)"/><rect x="488" y="232" width="138" height="12" fill="var(--soil)"/>
+          <g stroke="var(--pepper)" stroke-width="3"><line x1="505" y1="234" x2="503" y2="180"/><line x1="535" y1="234" x2="538" y2="170"/><line x1="565" y1="234" x2="563" y2="182"/></g>
+          <g fill="var(--pepper)"><ellipse cx="500" cy="180" rx="11" ry="6"/><ellipse cx="541" cy="170" rx="12" ry="6"/><ellipse cx="560" cy="184" rx="10" ry="6"/></g>
+          <g fill="var(--red)"><circle cx="512" cy="196" r="7"/><circle cx="530" cy="190" r="7"/><circle cx="548" cy="200" r="6"/></g>
+          <g fill="var(--basil)"><circle cx="595" cy="222" r="9"/><circle cx="608" cy="218" r="9"/><circle cx="600" cy="208" r="8"/></g>
+          <text x="557" y="310" text-anchor="middle" class="t-b">Raised bed</text><text x="557" y="328" text-anchor="middle" class="t-s">tomatoes · basil</text>
         </g>
       </svg>
     </div>
@@ -454,7 +516,7 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
       <div class="ph-group"><b>Stoop buckets <span>front steps</span></b>
         <div class="ph-task"><i></i>Water both, 2 qt<span class="tag soon">today</span></div>
         <div class="ph-task"><i></i>Feed the chard<span class="tag soon">due Sat</span></div></div>
-      <div class="ph-group"><b>Windowsill <span>kitchen</span></b>
+      <div class="ph-group"><b>Raised bed <span>back yard</span></b>
         <div class="ph-task done"><i></i>Pinch the basil tips<span class="tag ok">done</span></div></div>
       <p class="mock-note">Mock screen. Three tasks, not ten: the routine shrinks on a hard week.</p>
     </div>
@@ -462,40 +524,40 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
   <p class="bridge">That little “late” tag is where our story begins.</p>
 </section>
 
+
 <!-- P6 -->
 <section class="slide" id="dees-week" data-part="Part One · The Story" data-title="A Week in the Life: JD’s Peppers"
-  data-say="Here's one ordinary week when life got in the way. Monday morning JD's peppers are two days past ripe, so JD gets a gentle message. All day, nothing happens, and nobody nags. At six, they're still not picked, so Tay gets asked, and says yes. Tay grabs them from the door at six-thirty, and JD doesn't even have to be home. Thursday, Marcus cooks chili for forty with JD's peppers in the pot. Ms. Ruth gets a bowl. And Thursday night JD gets a note telling them where their peppers went. Nobody scolded anybody, and nothing went to waste.">
+  data-say="Here's one ordinary week when life got in the way. Monday morning JD's peppers are two days past ripe, and JD gets a reminder. JD has a long day ahead, so at lunch they pick the peppers, leave them in the box by the door, and message Tay, who's making a kitchen run that evening. Tay says yes. At six-thirty Tay grabs them from the box, and JD doesn't even have to be home. Thursday, Marcus cooks chili for forty at Grace kitchen with JD's peppers in the pot. It's served at the community supper, and Ms. Ruth, down the street, gets a bowl delivered. And Thursday night JD gets a note telling them where their peppers went. JD stayed in charge the whole way, and nothing went to waste.">
   <p class="kicker">One ordinary week, when life got in the way</p>
   <h2>A Week in the Life: JD’s Peppers</h2>
-  <div class="pic" data-steps="7" data-intro="Press play: Monday morning to Thursday night." data-captions='["Monday, 8 am. JD’s peppers are two days past ripe. JD is asked first, gently.","Monday, all day. Nothing happens. JD’s having a long week, and nobody nags.","Monday, 6 pm. Still not picked. Tay, two blocks over, is asked, and says yes.","Monday, 6:30 pm. Tay picks them up at the door. JD doesn’t have to be home.","Thursday afternoon. Marcus cooks chili for forty at Grace kitchen, with JD’s peppers in the pot.","Thursday, 6 pm. Ms. Ruth, down the street, gets a bowl.","Thursday night. JD hears where their peppers went."]'>
-    <div class="story">
+  <div class="pic" data-steps="6" data-intro="Press play: Monday morning to Thursday night." data-captions='["Monday, 8 am. JD’s peppers are two days past ripe, and JD gets a reminder.","Monday, lunch. JD has a long day ahead, so they pick the peppers, leave them in the box by the door, and message Tay, who is making a kitchen run.","Monday, 6:30 pm. Tay picks them up from the box. JD doesn’t have to be home.","Thursday afternoon. Marcus cooks chili for forty at Grace kitchen, a licensed church kitchen, with JD’s peppers in the pot.","Thursday, 6 pm. It’s served at the community supper, and Ms. Ruth, down the street, gets a bowl delivered.","Thursday night. JD hears where their peppers went."]'>
+    <div class="story s3">
       <div class="panel keep" data-at="1"><p class="when">Mon · 8:00 am</p><svg viewBox="0 0 120 70"><path d="M20 40 L100 40 L95 55 L25 55Z" fill="var(--pot)"/><g fill="var(--red)"><path d="M45 18 q6 0 5 16 q-3 8 -6 0z"/><path d="M70 14 q6 0 5 16 q-3 8 -6 0z"/></g><g stroke="var(--pepper)" stroke-width="3"><line x1="48" y1="40" x2="48" y2="16"/><line x1="73" y1="40" x2="73" y2="12"/></g></svg>
-        <p class="bubble to">Your jalapeños are ready. Can you pick them by this evening? 🌶️</p><p class="who">to JD</p></div>
-      <div class="panel keep" data-at="2"><p class="when">Mon · all day</p><svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="24" fill="none" stroke="var(--muted)" stroke-width="3"/><line x1="60" y1="35" x2="60" y2="20" stroke="var(--muted)" stroke-width="3"/><line x1="60" y1="35" x2="72" y2="42" stroke="var(--muted)" stroke-width="3"/></svg>
-        <p class="quiet">A long week. No reply, and no reminders piling up.</p></div>
-      <div class="panel keep" data-at="3"><p class="when">Mon · 6:00 pm</p><svg viewBox="0 0 120 70" style="color:var(--vol)"><use href="#who" x="40" y="8" width="40" height="52"/></svg>
-        <p class="bubble to">Pickup on Maple Row, about 2 lb of peppers, by 6:30?</p><p class="bubble from">On my way 👍</p><p class="who">Tay, two blocks over</p></div>
-      <div class="panel keep" data-at="4"><p class="when">Mon · 6:30 pm</p><svg viewBox="0 0 120 70"><rect x="15" y="30" width="62" height="22" rx="8" fill="var(--vol)"/><circle cx="28" cy="54" r="6" fill="var(--fg)"/><circle cx="64" cy="54" r="6" fill="var(--fg)"/><rect x="86" y="14" width="22" height="40" fill="var(--pot-2)"/></svg>
-        <p class="quiet">Picked up at the door. JD doesn’t have to be home.</p></div>
-      <div class="panel keep" data-at="5"><p class="when">Thu · afternoon</p><svg viewBox="0 0 120 70"><path d="M25 30 L95 30 L90 60 L30 60Z" fill="var(--rail)"/><rect x="20" y="25" width="80" height="7" rx="3" fill="var(--fg)"/><g stroke="var(--muted)" stroke-width="2" fill="none"><path d="M45 20 q5 -8 0 -14"/><path d="M60 20 q5 -8 0 -14"/><path d="M75 20 q5 -8 0 -14"/></g></svg>
+        <p class="bubble to">Your jalapeños are ready to pick. 🌶️</p><p class="who">to JD</p></div>
+      <div class="panel keep" data-at="2"><p class="when">Mon · lunch</p>
+        <p class="bubble from">Long day today. Jalapeños are in the box by my door. Can you take them on your kitchen run?</p><p class="who">JD to Tay</p>
+        <p class="bubble to">Sure, around 6:30 👍</p><p class="who">Tay, two blocks over</p></div>
+      <div class="panel keep" data-at="3"><p class="when">Mon · 6:30 pm</p><svg viewBox="0 0 120 70"><rect x="15" y="30" width="62" height="22" rx="8" fill="var(--vol)"/><circle cx="28" cy="54" r="6" fill="var(--fg)"/><circle cx="64" cy="54" r="6" fill="var(--fg)"/><rect x="86" y="14" width="22" height="40" fill="var(--pot-2)"/><rect x="88" y="40" width="18" height="14" rx="2" fill="var(--kit)"/></svg>
+        <p class="quiet">Picked up from the box, as arranged. JD doesn’t have to be home.</p></div>
+      <div class="panel keep" data-at="4"><p class="when">Thu · afternoon</p><svg viewBox="0 0 120 70"><path d="M25 30 L95 30 L90 60 L30 60Z" fill="var(--rail)"/><rect x="20" y="25" width="80" height="7" rx="3" fill="var(--fg)"/><g stroke="var(--muted)" stroke-width="2" fill="none"><path d="M45 20 q5 -8 0 -14"/><path d="M60 20 q5 -8 0 -14"/><path d="M75 20 q5 -8 0 -14"/></g></svg>
         <p class="quiet">Marcus cooks chili for forty at Grace kitchen. JD’s peppers are in it.</p></div>
-      <div class="panel keep" data-at="6"><p class="when">Thu · 6:00 pm</p><svg viewBox="0 0 120 70"><ellipse cx="60" cy="45" rx="36" ry="14" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><ellipse cx="60" cy="42" rx="26" ry="8" fill="var(--red)" opacity=".75"/></svg>
-        <p class="quiet">Ms. Ruth, down the street, gets a bowl.</p></div>
-      <div class="panel keep" data-at="7"><p class="when">Thu · night</p><svg viewBox="0 0 120 70"><rect x="38" y="6" width="44" height="60" rx="8" fill="none" stroke="var(--fg)" stroke-width="3"/><rect x="44" y="18" width="32" height="14" rx="4" fill="var(--leaf-bg)" stroke="var(--leaf)"/></svg>
+      <div class="panel keep" data-at="5"><p class="when">Thu · 6:00 pm</p><svg viewBox="0 0 120 70"><ellipse cx="60" cy="45" rx="36" ry="14" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><ellipse cx="60" cy="42" rx="26" ry="8" fill="var(--red)" opacity=".75"/></svg>
+        <p class="quiet">Served at the community supper. Ms. Ruth gets a bowl delivered.</p></div>
+      <div class="panel keep" data-at="6"><p class="when">Thu · night</p><svg viewBox="0 0 120 70"><rect x="38" y="6" width="44" height="60" rx="8" fill="none" stroke="var(--fg)" stroke-width="3"/><rect x="44" y="18" width="32" height="14" rx="4" fill="var(--leaf-bg)" stroke="var(--leaf)"/></svg>
         <p class="bubble to">Your peppers went into Thursday’s chili at Grace kitchen. Forty people ate tonight. Thank you, JD.</p><p class="who">to JD</p></div>
     </div>
   </div>
-  <p class="bridge">That was a hard week. Most weeks are simpler than that.</p>
+  <p class="bridge">JD lined that up. Most weeks are simpler still.</p>
 </section>
 
 <!-- P7 -->
 <section class="slide" id="got-it" data-part="Part One · The Story" data-title="When the Grower Says “I’ve Got It”"
-  data-say="Most weeks go like this. Same message, and JD answers that they'll pick them tonight, and they do. Nobody else is bothered. Tay's evening stays free, and JD's morning list shows a harvest they made themselves. Asking first is how the grower stays in charge of their own garden.">
-  <p class="kicker">Asking first keeps the grower in charge</p>
+  data-say="Most weeks go like this. Same reminder, and JD answers that they'll pick them tonight, and they do. Nobody else is bothered. Tay's evening stays free, and JD's morning list shows a harvest they made themselves. The grower decides, every time: pick it, line up a neighbor, or let it go to the kitchen.">
+  <p class="kicker">The grower stays in charge of their own garden</p>
   <h2>When the Grower Says “I’ve Got It”</h2>
   <div class="pic" data-steps="3" data-intro="Press play: the simple week." data-captions='["Same message, a different week.","JD answers, and picks them that evening.","Nobody else is asked. JD’s list shows a harvest they made themselves."]'>
     <div class="story s3">
-      <div class="panel keep" data-at="1"><p class="when">Mon · 8:00 am</p><p class="bubble to">Your jalapeños are ready. Can you pick them by this evening? 🌶️</p><p class="who">to JD</p></div>
+      <div class="panel keep" data-at="1"><p class="when">Mon · 8:00 am</p><p class="bubble to">Your jalapeños are ready to pick. 🌶️</p><p class="who">to JD</p></div>
       <div class="panel keep" data-at="2"><p class="when">Mon · 8:20 am</p><p class="bubble from">I’ll pick them tonight!</p><p class="who">from JD</p></div>
       <div class="panel keep" data-at="3"><p class="when">Mon · 7:10 pm</p><div class="ph-task done" style="justify-content:flex-start"><i></i>Picked the jalapeños · 2.1 lb<span class="tag ok">your harvest</span></div><p class="quiet">Tay’s evening stays free. No one else is bothered.</p></div>
     </div>
@@ -505,10 +567,10 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
 
 <!-- P8 -->
 <section class="slide" id="hot-week" data-part="Part One · The Story" data-title="The Hot Week"
-  data-say="Then there's the week a heat wave hits. Three gardens ripen early, all at once. Two of the growers can't get to theirs in time. So two gatherers split the route, and Grace kitchen takes what it can. The zucchini, because there's always too much zucchini, goes on to a second kitchen. Nobody had to organize that by phone tree.">
-  <p class="kicker">A heat wave ripens three gardens early, and the neighborhood absorbs it</p>
+  data-say="Then there's the week a heat wave hits. Three gardens ripen early, all at once. Ana picks hers. JD and Sam can't, and this time neither has anyone lined up. That's when the neighborhood steps in: JD and Sam are asked first, and when evening comes with no answer, two neighbors who collect split the route. Grace kitchen takes what it can cook. The extra zucchini, because there's always too much zucchini, goes raw to the food pantry. Nobody had to organize that by phone tree.">
+  <p class="kicker">When nobody could line up a pickup, the neighborhood steps in</p>
   <h2>The Hot Week</h2>
-  <div class="pic" data-steps="5" data-intro="Press play: a hot week on Maple Row." data-captions='["The forecast says a heat wave.","Three gardens ripen two days early: JD’s peppers, Ana’s tomatoes, Sam’s zucchini.","Ana picks the tomatoes in time. JD and Sam can’t get to theirs in time.","Two gatherers split the route: Tay takes JD’s, and Lee, who lives on Sam’s street, takes Sam’s.","Grace kitchen takes the peppers and 6 lb of zucchini; the other 5 lb go on to the school kitchen."]'>
+  <div class="pic" data-steps="5" data-intro="Press play: a hot week on Maple Row." data-captions='["The forecast says a heat wave.","Three gardens ripen two days early: JD’s peppers, Ana’s tomatoes, Sam’s zucchini.","Ana picks the tomatoes in time. JD and Sam can’t, and neither has anyone lined up. They’re asked first; by evening, no answer.","So two neighbors who collect split the route: Tay takes JD’s, and Lee, who lives on Sam’s street, takes Sam’s.","Grace kitchen cooks the peppers and 6 lb of zucchini; the other 5 lb go raw to the food pantry."]'>
     <svg class="pic-svg" viewBox="0 0 960 380" role="img" aria-label="A hot week on the neighborhood map">
       <rect width="960" height="380" rx="14" fill="var(--paper)"/>
       <g data-at="1" class="keep"><circle cx="890" cy="60" r="30" fill="#f2a33a"/><g stroke="#f2a33a" stroke-width="4"><line x1="890" y1="14" x2="890" y2="2"/><line x1="890" y1="106" x2="890" y2="118"/><line x1="844" y1="60" x2="832" y2="60"/></g><text x="890" y="140" text-anchor="middle" class="t-b">98°F all week</text></g>
@@ -518,9 +580,9 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
       <g data-at="2" class="keep" fill="none" stroke="#f2a33a" stroke-width="5"><rect x="56" y="36" width="128" height="88" rx="10"/><rect x="256" y="36" width="128" height="88" rx="10"/><rect x="456" y="36" width="128" height="88" rx="10"/></g>
       <g data-at="3" class="keep"><text x="320" y="88" text-anchor="middle" style="font:700 24px var(--body);fill:var(--leaf)">✓ picked</text><text x="120" y="88" text-anchor="middle" style="font:600 14px var(--body);fill:var(--bad)">can’t this week</text><text x="520" y="88" text-anchor="middle" style="font:600 14px var(--body);fill:var(--bad)">can’t this week</text></g>
       <g><rect x="120" y="260" width="160" height="80" rx="8" class="gbox"/><text x="200" y="305" text-anchor="middle" class="t-b">Grace kitchen</text>
-         <rect x="560" y="260" width="160" height="80" rx="8" class="gbox"/><text x="640" y="305" text-anchor="middle" class="t-b">School kitchen</text></g>
+         <rect x="560" y="260" width="160" height="80" rx="8" class="gbox"/><text x="640" y="305" text-anchor="middle" class="t-b">Food pantry</text></g>
       <g data-at="4" class="keep" fill="none" stroke="var(--vol)" stroke-width="4"><path d="M120 150 C120 200 180 220 190 256" marker-end="url(#arrow2)"/><path d="M520 150 C500 210 300 225 250 256" marker-end="url(#arrow2)"/></g><g data-at="4" class="keep"><text x="60" y="205" class="lbl">Tay</text><text x="470" y="185" class="lbl">Lee</text></g>
-      <g data-at="5" class="keep"><path d="M280 300 L556 300" fill="none" stroke="var(--kit)" stroke-width="4" marker-end="url(#arrow2)"/><text x="418" y="290" text-anchor="middle" class="lbl">5 lb of zucchini, onward</text></g>
+      <g data-at="5" class="keep"><path d="M280 300 L556 300" fill="none" stroke="var(--kit)" stroke-width="4" marker-end="url(#arrow2)"/><text x="418" y="290" text-anchor="middle" class="lbl">5 lb of zucchini, raw</text></g>
     </svg>
   </div>
   <p class="bridge">All of this only works if people trust it. So, who sees what?</p>
@@ -543,9 +605,9 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
       <dl>
         <div data-for="dee parent clinician cook"><dt>What</dt><dd>Jalapeños, about 2 lb</dd></div>
         <div data-for="dee"><dt>Who grew them</dt><dd>JD</dd></div>
-        <div data-for="dee"><dt>Where</dt><dd>Apt 3C, rail planter; leave at the door</dd></div>
+        <div data-for="dee"><dt>Where</dt><dd>Apt 3C, rail planter; in the box by the door</dd></div>
         <div data-for="cook"><dt>Where</dt><dd>Maple Row neighborhood</dd></div>
-        <div data-for="dee"><dt>JD’s note</dt><dd>“Couldn’t get to them, long week.”</dd></div>
+        <div data-for="dee"><dt>JD’s note</dt><dd>“Long day. Tay’s taking them tonight.”</dd></div>
         <div data-for="dee parent clinician"><dt>This week</dt><dd>Watered 5 of 7 mornings</dd></div>
         <div data-for="dee parent cook"><dt>Went to</dt><dd>Thursday’s chili, Grace kitchen</dd></div>
         <div data-for="clinician"><dt>Shared with the clinic</dt><dd>Yes, JD agreed on Aug 2</dd></div>
@@ -576,11 +638,11 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
 
 <!-- P11 -->
 <section class="slide" id="further" data-part="Part One · The Story" data-title="Close to Home, Then Further"
-  data-say="It starts with one neighborhood: one clinic, one pantry, a couple of church kitchens, and a CoderDojo where kids build the very tools they use. Then the country. Some health plans already pay for healthy meals, and food benefits can already buy seeds. Then the world, in crowded cities where a pot on a rail is the only garden there is.">
-  <p class="kicker">One neighborhood first, then a city, then wherever people grow in pots</p>
+  data-say="It starts with one neighborhood: one clinic, a community garden, a licensed church kitchen, a monthly community supper, a food pantry for the raw surplus, and a CoderDojo where kids build the very tools they use. Then the country. Some health plans already pay for medically tailored meals, and food benefits can already buy seeds. Then the world, in crowded cities where a pot on a rail is the only garden there is.">
+  <p class="kicker">One neighborhood first, then a city, then wherever people grow food</p>
   <h2>Close to Home, Then Further</h2>
-  <div class="rings pic" data-steps="3" data-intro="Press play: local, then national, then global." data-captions='["Local first: the clinic, the pantry, church and school kitchens, senior housing, and a CoderDojo where kids build the tools.","Across the country: some health plans already pay for healthy meals; food benefits can already buy seeds and food plants; and a real study.","Around the world, later: crowded cities where a pot on a rail is the only garden."]'>
-    <div class="card keep" data-at="1" style="border-color:var(--sb)"><b>Our neighborhood</b><span>Clinic · dietitian · food pantry · extension service · church and school kitchens · senior housing · CoderDojo</span></div>
+  <div class="rings pic" data-steps="3" data-intro="Press play: local, then national, then global." data-captions='["Local first: the clinic and its dietitian, a community garden, licensed church and school kitchens, a community supper, senior meal delivery, a food pantry for raw surplus, and a CoderDojo where kids build the tools.","Across the country: some health plans already pay for medically tailored meals; food benefits can already buy seeds and food plants; and a real study.","Around the world, later: crowded cities where a pot on a rail is the only garden."]'>
+    <div class="card keep" data-at="1" style="border-color:var(--sb)"><b>Our neighborhood</b><span>Clinic · dietitian · community garden · licensed kitchens · community supper · senior meal delivery · food pantry · CoderDojo</span></div>
     <div class="card keep" data-at="2" style="border-color:var(--vol)"><b>The country</b><span>Health plans that pay for healthy meals · food benefits that buy seeds · a real study</span></div>
     <div class="card keep" data-at="3" style="border-color:var(--kit)"><b>The world</b><span>Crowded cities, container gardens, each community running its own</span></div>
   </div>
@@ -603,7 +665,8 @@ th { font: 600 .7rem var(--body); letter-spacing: .07em; text-transform: upperca
   data-say="That's the story. From here on, it's for the people who build it. Everything you just saw happens again, underneath, as the technology sees it: the same week, the same people, told in links and forms.">
   <p class="kicker">Part Two · for the people who build it</p>
   <h1>How It Works Underneath</h1>
-  <p class="lead">Everything in Part One, again, as the builders see it. The same week, the same people, told in links, forms and runs.</p>
+  <p class="lead">Everything in Part One, again, as the builders see it. The same people, told in links, forms and runs.</p>
+  <p class="muted">Part Two follows the hot week’s path: a grower who hasn’t lined up a pickup is asked first, and by evening a neighbor who collects is found. When a grower arranges it themselves, as JD did, the service only records it.</p>
   <div class="grid g3">
     <div class="card"><b>The one sentence</b><span>JD’s week, written as a plain-text goal that a client can follow</span></div>
     <div class="card"><b>The client and the protocol</b><span>ARTIE and HEART, and where they meet three systems</span></div>
@@ -987,6 +1050,20 @@ Content-Type: application/hal+json   ETag: "p-41"</span><span>{</span><span>  <i
   <p class="muted">This deck is a mockup of a product not yet built, on HEART and StarbornAG as they stand. Research cited on slide 2 is real; every run, screen and count is illustrative.</p>
 </section>
 
+    <div class="kinds" id="k-growers" popover><button class="x" type="button" popovertarget="k-growers" popovertargetaction="hide" aria-label="Close">✕</button><h3>Where growers grow</h3><ul>
+      <li>Containers on a balcony, a rail or a stoop</li><li>A garden bed in a yard</li><li>A raised bed</li><li>A plot in a community garden <span>for growers without space</span></li></ul></div>
+    <div class="kinds" id="k-pickup" popover><button class="x" type="button" popovertarget="k-pickup" popovertargetaction="hide" aria-label="Close">✕</button><h3>Where neighbors pick up</h3><ul>
+      <li>A community garden plot <span>the steward lets them in</span></li><li>A porch box at the grower’s house <span>the grower leaves the harvest out; no one goes inside</span></li><li>A box by an apartment door or lobby <span>left out the same way</span></li></ul></div>
+    <div class="kinds" id="k-kitchens" popover><button class="x" type="button" popovertarget="k-kitchens" popovertargetaction="hide" aria-label="Close">✕</button><h3>Licensed kitchens</h3><ul>
+      <li>A church kitchen with a health permit</li><li>A school kitchen, after hours</li><li>A shared-use commercial kitchen <span>rented by the hour</span></li><li>A restaurant on a closed day</li></ul>
+      <p class="small muted">Each has a certified food manager on site; cooks hold a food handler card.</p></div>
+    <div class="kinds" id="k-eaters" popover><button class="x" type="button" popovertarget="k-eaters" popovertargetaction="hide" aria-label="Close">✕</button><h3>The people who eat</h3><ul>
+      <li>Guests at a community supper</li><li>Seniors who get meals delivered</li><li>Patient growers on medically tailored meals <span>ordered by the dietitian</span></li><li>The growers’ own households</li></ul>
+      <p class="small muted">Raw surplus, not cooked meals, goes to a food pantry.</p></div>
+    <div class="kinds" id="k-delivered" popover><button class="x" type="button" popovertarget="k-delivered" popovertargetaction="hide" aria-label="Close">✕</button><h3>Meals delivered to</h3><ul>
+      <li>Seniors at home</li><li>Neighbors home after a hospital stay</li><li>Patient growers on medically tailored meals <span>designed for their condition</span></li></ul></div>
+    <div class="kinds" id="k-meals" popover><button class="x" type="button" popovertarget="k-meals" popovertargetaction="hide" aria-label="Close">✕</button><h3>Meals served on site</h3><ul>
+      <li>A church supper</li><li>A soup kitchen</li><li>A meal service at a shelter</li></ul></div>
     <aside class="say" id="say" hidden></aside>
     <nav class="foot" aria-label="Back and on">
       <button type="button" data-go="prev"><small>Back</small><b>—</b></button>
@@ -1051,6 +1128,8 @@ Content-Type: application/hal+json   ETag: "p-41"</span><span>{</span><span>  <i
     list.querySelectorAll("a").forEach((a, k) => a.setAttribute("aria-current", k === cur ? "true" : "false"));
     const prev = document.querySelector('[data-go="prev"]'), next = document.querySelector('[data-go="next"]');
     prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    document.getElementById("present-back").disabled = prev.disabled;
+    document.getElementById("present-next").disabled = next.disabled;
     prev.querySelector("b").textContent = cur ? slides[cur - 1].dataset.title : "—";
     next.querySelector("b").textContent = cur < slides.length - 1 ? slides[cur + 1].dataset.title : "—";
     document.getElementById("pos").textContent = (cur + 1) + " / " + slides.length;
@@ -1077,6 +1156,23 @@ Content-Type: application/hal+json   ETag: "p-41"</span><span>{</span><span>  <i
   function present(on) { document.body.classList.toggle("presenting", on); if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   document.getElementById("present").addEventListener("click", () => present(true));
   document.getElementById("present-exit").addEventListener("click", () => present(false));
+  document.getElementById("present-back").addEventListener("click", () => go(cur - 1));
+  document.getElementById("present-next").addEventListener("click", () => go(cur + 1));
+  // A swipe left or right moves a slide in present mode; a mostly vertical one is left to scroll.
+  let touchX = null, touchY = null;
+  document.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (touchX === null || !document.body.classList.contains("presenting")) { touchX = null; return; }
+    const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  // Kinds: a stacked role or place opens the list of kinds it stands for
+  document.querySelectorAll("[data-kinds]").forEach((el) => {
+    const open = () => { const p = document.getElementById(el.dataset.kinds); if (p && p.showPopover) p.showPopover(); };
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); open(); } });
+  });
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("presenting"); });
   const themes = ["system", "light", "dark"];
   const tb = document.getElementById("theme");
@@ -1107,6 +1203,7 @@ Content-Type: application/hal+json   ETag: "p-41"</span><span>{</span><span>  <i
 
   // Keys
   document.addEventListener("keydown", (e) => {
+    try { if (document.querySelector(".kinds:popover-open")) return; } catch (err) {}
     if (e.target.matches("input, select, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
     const here = [...pics].filter(([el]) => slides[cur].contains(el)).map(([, st]) => st);
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(cur + 1); }
