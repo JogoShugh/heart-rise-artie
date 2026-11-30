@@ -59,7 +59,11 @@ class ScriptWriter(
         kept = reasoned(walked)
         val body = block(walked, 1)
         val entry = capture.steps.first()
-        val heart = "heart(${KotlinText.quoted(capture.entry)}) {"
+        // A start the run was given as an input is that input, as the script held as data has it.
+        val heart = "heart(${capture.inputGiven(capture.entry) ?: KotlinText.quoted(capture.entry)}) {"
+        val watched = watch.lines(1, options.intents)
+        val code = codeOf(body + watched)
+        val read = bindings.variables.values.filter { reads(code, it.name) }
         return derivations.strip(
             buildString {
                 header().forEach { appendLine(it) }
@@ -67,16 +71,16 @@ class ScriptWriter(
                 inputs().forEach { appendLine(it) }
                 appendLine()
                 appendLine(derivations.anchor("${entry.number}", entry.line, heart))
-                bindings.variables.values.forEach {
+                read.forEach {
                     val declared = derivations.lines(Regex("^\\s*va[rl]\\s+${it.name}\\b"))
                     val line = why.mark(why.answer(it, null), it.declared, listOf(declared))
                     val from = if (it.looped) "each ${it.keptAs}'s" else "step ${it.step}'s"
                     appendLine("$INDENT$line // $from ${it.pointer}")
                 }
-                if (bindings.variables.isNotEmpty()) appendLine()
+                if (read.isNotEmpty()) appendLine()
                 body.forEach { appendLine(it) }
                 // A goal run's watch, as its decisions amount to, after the steps before it.
-                watch.lines(1, options.intents).forEach { appendLine(it) }
+                watched.forEach { appendLine(it) }
                 appendLine("}")
             },
         )

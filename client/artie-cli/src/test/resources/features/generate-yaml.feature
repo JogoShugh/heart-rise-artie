@@ -610,6 +610,24 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.kts" has 2 lines that read '"frostTender" to true'
     And the file "gen.kts" mentions "review:" nowhere
 
+  Scenario: Walk 11 as Kotlin starts at the plan it is given, and keeps nothing it never reads
+    Walk 11 of frost night was given its plan as an input. The script held
+    as data starts at ${plan}, so the next run goes through whichever plan
+    it is given; the Kotlin script starts there too. Each garden, bed and
+    place the walk read is read in its loop from the entry the loop is at,
+    so the Kotlin script keeps no value outside the loops that nothing
+    reads.
+    Given the file "run.trace.yaml" is the capture "frost-night-walk-11.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.kts" has 1 line that reads "heart(plan) {"
+    And the file "gen.kts" mentions "by kept(" nowhere
+
   Scenario: Acts after a search, one for each place its answer listed, are a loop over that answer's list at the resource searched
     Walk 9 of frost night again. Each bed's search for cells to water
     answered with the places it found, in toTend, and offered no act of its
