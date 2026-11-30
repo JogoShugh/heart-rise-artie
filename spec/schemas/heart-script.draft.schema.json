@@ -282,11 +282,13 @@
       "properties": { "whenever": { "$ref": "#/$defs/steps" } }
     },
     "for-each": {
-      "description": "each(named) { … }: the steps, for each member the list held links under follow (item unless it says), page after page, the member kept by this name while they run: ${name.field}.",
+      "description": "each(named) { … }: the steps, for each member the list held links under follow (item unless it says), page after page, the member kept by this name while they run: ${name.field}. With in, eachIn(named, in) { … }: for each entry of the list the resource holds as that member, as it held it when the loop began, the entry kept by this name, and the resource read again after each.",
       "type": "object", "required": ["for-each"], "additionalProperties": false,
+      "not": { "required": ["follow", "in"] },
       "properties": {
         "for-each": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$" },
         "follow": { "$ref": "#/$defs/relation" },
+        "in": { "type": "string", "minLength": 1, "description": "The member of the resource that holds the list, such as hoops or bare." },
         "then": { "$ref": "#/$defs/steps" }
       }
     },

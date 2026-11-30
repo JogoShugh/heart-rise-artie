@@ -1,5 +1,7 @@
 package heart.script
 
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -102,6 +104,28 @@ fun Here.each(named: String, rel: String = "item", block: Here.() -> Unit) {
     members(rel) {
         keepAs(named)
         block()
+    }
+    if (outer == null) run.kept.remove(named) else run.kept[named] = outer
+}
+
+/**
+ * Run [block] once for each entry of the list the held resource holds as [list] (each-in-list.feature), as it held
+ * it when the loop began: each entry kept as [named] while it runs, `${named.field}` in a script held as data, and
+ * given to [block]. After each entry the resource is read again, so the next act is made on it as it is now; a list
+ * that is missing or empty runs nothing.
+ */
+fun Here.eachIn(named: String, list: String, block: Here.(State) -> Unit) {
+    val step = ++run.step
+    val start = held.address
+    val outer = run.kept[named]
+    val entries = (state.root[list] as? JsonArray).orEmpty().map { entry ->
+        entry as? JsonObject ?: JsonObject(mapOf("value" to entry))
+    }
+    entries.forEach { entry ->
+        val kept = State(entry)
+        run.kept[named] = Run.Kept(start, kept, inPlace = true)
+        block(kept)
+        held = arrived(step, "\"$list\"", navigator.visit(start))
     }
     if (outer == null) run.kept.remove(named) else run.kept[named] = outer
 }

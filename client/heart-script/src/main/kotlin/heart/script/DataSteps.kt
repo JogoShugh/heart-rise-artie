@@ -206,8 +206,15 @@ internal val MAKERS: Map<String, Maker> = linkedMapOf(
         }
     },
     "whenever" to Maker(setOf("whenever")) { step, reading -> whenever { inner(step, "whenever", reading) } },
-    FOR_EACH to Maker(setOf(FOR_EACH, "follow", "then")) { step, reading ->
-        each(step[FOR_EACH].toString(), step["follow"]?.toString() ?: "item") { inner(step, "then", reading) }
+    // `in: LIST`, each entry of a list the resource holds (each-in-list.feature); else each member its links list.
+    FOR_EACH to Maker(setOf(FOR_EACH, "follow", "in", "then")) { step, reading ->
+        val named = step[FOR_EACH].toString()
+        val list = step["in"]?.toString()
+        if (list != null) {
+            eachIn(named, list) { inner(step, "then", reading) }
+        } else {
+            each(named, step["follow"]?.toString() ?: "item") { inner(step, "then", reading) }
+        }
     },
     "has" to Maker(setOf("has")) { step, reading -> has(facts(step["has"], reading)) },
     MADE_BY to Maker(setOf(MADE_BY)) { step, reading -> madeBy(reading.text(step[MADE_BY].toString())) },
