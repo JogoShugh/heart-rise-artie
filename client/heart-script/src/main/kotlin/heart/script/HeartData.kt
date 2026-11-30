@@ -42,7 +42,9 @@ internal fun Here.made(steps: List<*>, why: String?) =
 
 /** [step], made by the maker its key names (DataSteps.kt), once its keys are all that maker's. */
 private fun Here.made(step: Map<*, *>, why: String?) {
-    val key = MAKERS.keys.firstOrNull { it in step }
+    // The maker whose keys hold all the step's: a for-each that follows a relation is a for-each, not a follow.
+    val key = MAKERS.keys.firstOrNull { it in step && step.keys.all { k -> k.toString() in MAKERS.getValue(it).keys } }
+        ?: MAKERS.keys.firstOrNull { it in step }
     val maker = key?.let(MAKERS::getValue)
         ?: REASONED.takeIf { "intent" in step || "inferred" in step }
         ?: stop("not a step a script can make: ${step.keys.joinToString(", ")}")
