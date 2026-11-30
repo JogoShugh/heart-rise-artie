@@ -1,0 +1,240 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "find the frost-tender beds")
+
+    act(intent = "open the bed Earth")
+
+    act(intent = "find the cells that need water")
+
+    act(intent = "water A1 to A3")
+
+    act(intent = "open the bed Pluto")
+
+    act(intent = "find the cells that need water")'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/
+opens: true
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: intent
+say: find the frost-tender beds
+line: 1
+params:
+  relation: sb:find-beds
+opens: true
+chose:
+  kind: form
+  relation: sb:find-beds
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-beds
+outcome: done
+now:
+  state:
+    count: 2
+  links:
+    item:
+    - Earth
+    - Pluto
+---
+mode: intent
+say: open the bed Earth
+line: 2
+within: 1
+params:
+  relation: item
+  title: Earth
+values:
+  title:
+    value: Earth
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Earth
+  address: http://localhost:8395/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: intent
+say: find the cells that need water
+line: 3
+within: 2
+params:
+  relation: sb:find-cells
+  needs: sb:water
+values:
+  needs:
+    value: sb:water
+    type: string
+    from:
+    - chosen
+opens: true
+chose:
+  kind: form
+  relation: sb:find-cells
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-cells
+outcome: done
+now:
+  state:
+    count: 3
+    toWater:
+    - location: A1 to A3
+---
+mode: intent
+say: water A1 to A3
+line: 4
+within: 3
+params:
+  relation: sb:water
+  location: A1 to A3
+values:
+  location:
+    value: A1 to A3
+    type: string
+    from:
+    - step: 4
+      pointer: /toWater/0/location
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/beds/earth/cells?needs=sb:water
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 2
+---
+mode: intent
+say: open the bed Pluto
+line: 5
+within: 1
+params:
+  relation: item
+  title: Pluto
+values:
+  title:
+    value: Pluto
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Pluto
+  address: http://localhost:8395/beds/pluto
+outcome: done
+now:
+  state:
+    name: Pluto
+---
+mode: intent
+say: find the cells that need water
+line: 6
+within: 5
+params:
+  relation: sb:find-cells
+  needs: sb:water
+values:
+  needs:
+    value: sb:water
+    type: string
+    from:
+    - chosen
+opens: true
+chose:
+  kind: form
+  relation: sb:find-cells
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-cells
+outcome: done
+now:
+  state:
+    count: 0
+    toWater: []
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/beds/pluto
+outcome: done
+now:
+  state:
+    name: Pluto
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 2
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/
+outcome: done
+now:
+  state:
+    name: Home

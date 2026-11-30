@@ -177,13 +177,14 @@ class ScriptWriter(
         }
 
         // Members whose statements come out alike: an each, with them once, as the script held as data has it.
-        fun alike(loop: Loop) = listOf("$pad${loop.each} {") + block(loop.members.first().block, depth + 1) + "$pad}"
-        val plain = { lines: List<String> -> unworded(lines.map(Derivations::plain)) }
+        fun alike(loop: Loop, most: Walked.Selection) =
+            listOf("$pad${loop.each} {") + block(most.block, depth + 1) + "$pad}"
+        val plain = { lines: List<String> -> compared(lines.map(Derivations::plain)) }
         // A list whose members each act once for each entry of a list they hold, as the script held as data has it.
         val listed = firstOf(
             { listLoop(block, given, capture)?.let { it.scope to { it.enteredKotlin(depth, bindings::arguments) } } },
             { loop(block, given)?.also { looped = true }?.let { it.scope to { over(it, depth) } } },
-            { alikeMembers(block, given, plain, ::trial)?.first?.let { it.scope to { alike(it) } } },
+            { alikeMembers(block, given, plain, ::trial)?.let { (loop, most) -> loop.scope to { alike(loop, most) } } },
         )
         return listed
     }
@@ -227,8 +228,10 @@ class ScriptWriter(
         }
         // A resource made new is read again first; then what the act changed is checked, then the steps in it.
         val checks = listOfNotNull(facts?.let { "${INDENT.repeat(depth + 1)}check($it)" })
-        val inner = listOfNotNull("${INDENT.repeat(depth + 1)}sync()".takeIf { walked.fresh }) + checks +
-            block(walked.block, depth + 1)
+        // What it led to lists, one act made for each entry: a loop over that list (Entries.kt).
+        val steps = entries(walked.block, step, capture)?.kotlin(depth + 1, bindings::arguments)
+            ?: block(walked.block, depth + 1)
+        val inner = listOfNotNull("${INDENT.repeat(depth + 1)}sync()".takeIf { walked.fresh }) + checks + steps
         return when {
             !step.opens && checks.isEmpty() -> call + reads(walked.block.keeps, depth)
             !step.opens -> call.dropLast(1) + (call.last() + " {") + checks + "$pad}" + reads(walked.block.keeps, depth)

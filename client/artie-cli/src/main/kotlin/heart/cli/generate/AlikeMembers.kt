@@ -1,28 +1,36 @@
 package heart.cli.generate
 
 /**
- * The list [block] went through, every member it links opened by that link, when each member's steps, written by
- * [write] at whichever member the loop is at, come out the same as every other's ([same] tells): each garden a plan
- * links searched for its own beds, and each bed found watered. The loop, and the steps once, as the first member's;
- * null when [block] is anything else, a member was chosen by an input's title ([chosen]), or one member's steps differ.
+ * [steps], as data, as two members' steps are compared: with no words, which say what a step serves, not what it does
+ * (one garden's search may carry the goal's words and the other's not); and with no loop over a list an answer holds,
+ * which runs nothing where that list is empty (one bed's search found cells to water, another's none).
  */
-/**
- * [steps], as data, with no words: what each step does, not what it was said to serve. One garden's search may carry
- * the goal's words and the other's not, and they are still the same search.
- */
-internal fun unworded(steps: Any?): Any? = when (steps) {
-    is Map<*, *> -> steps.filterKeys { it !in WORDS }.mapValues { unworded(it.value) }
-    is List<*> -> steps.map(::unworded)
-    is Noted -> unworded(steps.value)
+internal fun compared(steps: Any?): Any? = when (steps) {
+    is Map<*, *> -> steps.filterKeys { it !in WORDS }.mapValues { compared(it.value) }
+    is List<*> -> steps.filterNot { it is Map<*, *> && "in" in it }.map(::compared)
+    is Noted -> compared(steps.value)
     else -> steps
 }
 
 /**
- * [lines], Kotlin, with no words: each `intent = …`, `inferred = …` and `fromIntent = …` taken out, and a line left
- * with nothing but its comma with it.
+ * [lines], Kotlin, compared as [compared] compares data: each `intent = …`, `inferred = …` and `fromIntent = …`
+ * taken out, a line left with nothing but its comma with it, each `eachIn` over a list taken out, and a block left
+ * empty written as one.
  */
-internal fun unworded(lines: List<String>): List<String> =
-    lines.map { WORDED.replace(it, "") }.filter { it.trim() !in setOf("", ",") }
+internal fun compared(lines: List<String>): List<String> {
+    val out = mutableListOf<String>()
+    var skipping: String? = null
+    lines.map { WORDED.replace(it, "") }.filter { it.trim() !in setOf("", ",") }.forEach { line ->
+        val indent = line.takeWhile { it == ' ' }
+        when {
+            skipping != null -> if (line == "$skipping}") skipping = null
+            line.trimStart().startsWith("eachIn(") -> skipping = indent
+            line.trim() == "}" && out.lastOrNull()?.endsWith("{") == true -> out[out.lastIndex] = out.last() + "}"
+            else -> out += line
+        }
+    }
+    return out
+}
 
 /**
  * Whether any act at [members], however deep, sends a value read from a member the loop is at ([scope], the steps
@@ -38,18 +46,19 @@ internal fun byPlace(members: List<Walked.Selection>, scope: Set<Int>): Boolean 
     } || byPlace(visit.block.statements.filterIsInstance<Walked.Selection>(), scope)
 }
 
-/** A pointer through an entry of a list by its place: `/hoops/1/run`. */
-private val PLACED = Regex("""/\d+(/|$)""")
-
-private val WORDS = setOf("intent", "inferred", "from-intent")
-private val WORDED = Regex("""(,\s*)?\b(?:intent|inferred|fromIntent) = (?:"(?:\\.|[^"\\])*"|""${'"'}.*?""${'"'})""")
-
+/**
+ * The list [block] went through, every member it links opened by that link, when each member's steps, written by
+ * [write] at whichever member the loop is at, come out the same as every other's ([same] tells): each garden a plan
+ * links searched for its own beds, and each bed found watered. The loop, and the member whose steps say the most, as
+ * the steps to write once: a bed whose search found cells to water, not one whose found none. Null when [block] is
+ * anything else, a member was chosen by an input's title ([chosen]), or one member's steps differ.
+ */
 internal fun <T> alikeMembers(
     block: Block,
     chosen: (String) -> Boolean,
     same: (T) -> Any?,
     write: (Loop, Walked.Selection) -> T,
-): Pair<Loop, T>? {
+): Pair<Loop, Walked.Selection>? {
     val members = pages(block)?.takeUnless { all -> all.any { chosen(title(it)) } }
         ?.takeIf { all -> all.all { it.block.statements.isNotEmpty() } }
     // Each member kept by the loop's name alone, as the loop keeps whichever member it is at, and nothing else.
@@ -59,6 +68,14 @@ internal fun <T> alikeMembers(
         }
     }
     val written = loop?.takeUnless { byPlace(it.members, it.scope.keys) }
-        ?.let { found -> found.members.map { member -> write(found, member) } }
-    return written?.takeIf { all -> all.map(same).distinct().size == 1 }?.let { loop to it.first() }
+        ?.let { found -> found.members.map { member -> member to write(found, member) } }
+    val most = written?.takeIf { all -> all.map { same(it.second) }.distinct().size == 1 }
+        ?.maxBy { it.second.toString().length }?.first
+    return if (loop != null && most != null) loop to most else null
 }
+
+/** A pointer through an entry of a list by its place: `/hoops/1/run`. */
+private val PLACED = Regex("""/\d+(/|$)""")
+
+private val WORDS = setOf("intent", "inferred", "from-intent")
+private val WORDED = Regex("""(,\s*)?\b(?:intent|inferred|fromIntent) = (?:"(?:\\.|[^"\\])*"|""${'"'}.*?""${'"'})""")

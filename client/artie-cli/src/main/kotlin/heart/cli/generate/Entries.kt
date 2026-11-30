@@ -72,17 +72,25 @@ internal fun Loop.entered(act: (Step) -> Map<String, Any?>): List<Map<String, An
 internal fun Loop.enteredKotlin(depth: Int, arguments: (Step) -> List<Argument>): List<String> {
     val inner = checkNotNull(entries) { "a loop over members, not over a list they hold" }
     val pad = "    ".repeat(depth)
-    val pairs = arguments(inner.act.step).map { argument ->
-        val value = if (argument.field in inner.fields) inner.read(argument.field) else argument.expression
-        "$pad            ${KotlinText.quoted(argument.field)} to $value"
+    return listOf("$pad$each {") + inner.kotlin(depth + 1, arguments) + "$pad}"
+}
+
+/**
+ * This loop over a list as Kotlin, at [depth]: `eachIn` over the list, its act sending each field read from an entry
+ * from the entry the loop is at, every other value as [arguments] write the run's.
+ */
+internal fun Entries.kotlin(depth: Int, arguments: (Step) -> List<Argument>): List<String> {
+    val pad = "    ".repeat(depth)
+    val pairs = arguments(act.step).map { argument ->
+        val value = if (argument.field in fields) read(argument.field) else argument.expression
+        "$pad        ${KotlinText.quoted(argument.field)} to $value"
     }
     val sent = pairs.mapIndexed { i, pair -> if (i < pairs.lastIndex) "$pair," else pair }
     return listOf(
-        "$pad$each {",
-        "$pad    eachIn(${KotlinText.quoted(inner.name)}, ${KotlinText.quoted(inner.list)}) { ${inner.name} ->",
-        "$pad        act(",
-        "$pad            ${KotlinText.quoted(inner.act.step.relation.orEmpty())},",
-    ) + sent + listOf("$pad        )", "$pad    }", "$pad}")
+        "${pad}eachIn(${KotlinText.quoted(name)}, ${KotlinText.quoted(list)}) { $name ->",
+        "$pad    act(",
+        "$pad        ${KotlinText.quoted(act.step.relation.orEmpty())},",
+    ) + sent + listOf("$pad    )", "$pad}")
 }
 
 /** The loop as data opens it, by the name its members are kept by, following [Loop.follow] when it is not item. */
@@ -95,9 +103,6 @@ internal fun Loop.opening(then: List<Any?>): Map<String, Any?> = linkedMapOf<Str
 internal val Loop.each: String
     get() = "each(${KotlinText.quoted(name)}" +
         (if (follow != "item") ", ${KotlinText.quoted(follow)}" else "") + ")"
-
-/** The first of [tries] that gives something; null when none does. */
-internal fun <T> firstOf(vararg tries: () -> T?): T? = tries.firstNotNullOfOrNull { it() }
 
 /**
  * The list [block] went through, as one loop whose members each act once for each entry of a list they hold, the
@@ -137,7 +142,8 @@ private fun entryFields(step: Step, holder: Step, place: Int, sources: Sources):
 private fun one(many: String): String = when {
     many.endsWith(IES) -> many.dropLast(IES.length) + "y"
     many.endsWith("s") -> many.dropLast(1)
-    else -> "$many-entry"
+    // A name a Kotlin script can declare too: toWater's entry is toWaterEntry, never to-water-entry.
+    else -> "${many}Entry"
 }
 
 private const val IES = "ies"

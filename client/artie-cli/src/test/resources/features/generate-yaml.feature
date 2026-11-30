@@ -497,6 +497,45 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | each("bed") {                    |
     And the file "gen.kts" mentions "Ceres" nowhere
 
+  Scenario: What a search found, listed in its answer, is a for-each in it, and a member whose search found nothing is alike
+    Each bed's search for the cells that need water lists them in its
+    answer, in the words the water form takes: Earth's found A1 to A3,
+    Pluto's nothing. The run watered what Earth's found. So the script
+    goes through every bed, searches it, and waters each spot its answer
+    lists then: no model, and no bed watered where nothing was found.
+    Given the file "run.trace.yaml" is the capture "water-found.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                              |
+      | - for-each: bed                   |
+      | - act: sb:find-cells              |
+      | - for-each: toWaterEntry          |
+      | in: toWater                       |
+      | - act: sb:water                   |
+      | location: ${toWaterEntry.location} |
+    And the file "gen.heart.yaml" mentions "A1 to A3" nowhere
+    And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+    And the file "gen.kts" has these lines, in order
+      | line                                                |
+      | each("bed") {                                       |
+      | eachIn("toWaterEntry", "toWater") { toWaterEntry -> |
+      | "location" to toWaterEntry["location"]              |
+    And the file "gen.kts" mentions "A1 to A3" nowhere
+
   Scenario: Members acted on by one entry of a list each holds are no loop that reads that entry by its place
     The run covered the second run of hoops of each bed it found, Earth's
     and Venus's. Read by its place, the second, a loop would cover whatever

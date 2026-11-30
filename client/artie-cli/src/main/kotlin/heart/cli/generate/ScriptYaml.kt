@@ -163,13 +163,14 @@ class ScriptYaml(
             }
         }
 
-        fun alike(loop: Loop) = listOf(loop.opening(bindings.within(loop.scope) { steps(loop.members.first().block) }))
+        fun alike(loop: Loop, most: Walked.Selection) =
+            listOf(loop.opening(bindings.within(loop.scope) { steps(most.block) }))
         val given = { title: String -> capture.inputGiven(title) != null }
-        val same = { steps: List<Map<String, Any?>> -> unworded(steps) }
+        val same = { steps: List<Map<String, Any?>> -> compared(steps) }
         return firstOf(
             { listLoop(block, given, capture)?.let { keeps(block) + bindings.within(it.scope) { it.entered(::act) } } },
             { loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } } },
-            { alikeMembers(block, given, same, ::trial)?.let { keeps(block) + alike(it.first) } },
+            { alikeMembers(block, given, same, ::trial)?.let { (loop, most) -> keeps(block) + alike(loop, most) } },
             { leftToModel(block, given)?.let { loop -> keeps(block) + left(loop) } },
         )
     }
@@ -260,9 +261,13 @@ class ScriptYaml(
                 (listOfNotNull(named) + selection.block.keeps.map { mapOf(KEEP_AS to it.keptAs) }).distinct()
             else -> {
                 // A resource made new is read again first; then what the act changed is checked, then the steps in it.
+                // What it led to lists, one act made for each entry: a loop over that list (Entries.kt).
+                val inside = entriesOr(selection.block, step, capture, { listOf(it.data(act(it.act.step))) }) {
+                    steps(selection.block)
+                }
                 made["then"] = (
                     listOfNotNull(mapOf("sync" to true).takeIf { selection.fresh }, named) +
-                        (made["then"] as? List<*>).orEmpty() + steps(selection.block)
+                        (made["then"] as? List<*>).orEmpty() + inside
                     ).distinct()
                 listOf(made)
             }
