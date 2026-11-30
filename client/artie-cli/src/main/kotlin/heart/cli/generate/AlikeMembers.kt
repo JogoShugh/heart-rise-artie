@@ -14,13 +14,14 @@ internal fun compared(steps: Any?): Any? = when (steps) {
 
 /**
  * [lines], Kotlin, compared as [compared] compares data: each `intent = …`, `inferred = …` and `fromIntent = …`
- * taken out, a line left with nothing but its comma with it, each `eachIn` over a list taken out, and a block left
- * empty written as one.
+ * taken out, a line left with nothing but its comma with it, each `// review:` note taken out (the words the model
+ * was asked differ from garden to garden; what it chose doesn't), each `eachIn` over a list taken out, and a block
+ * left empty written as one.
  */
 internal fun compared(lines: List<String>): List<String> {
     val out = mutableListOf<String>()
     var skipping: String? = null
-    lines.map { WORDED.replace(it, "") }.filter { it.trim() !in setOf("", ",") }.forEach { line ->
+    lines.map { REVIEWED.replace(WORDED.replace(it, ""), "") }.filter { it.trim() !in setOf("", ",") }.forEach { line ->
         val indent = line.takeWhile { it == ' ' }
         when {
             skipping != null -> if (line == "$skipping}") skipping = null
@@ -118,6 +119,9 @@ private val PLACED = Regex("""/\d+(/|$)""")
 
 /** Members a script doesn't read with state: the address's own, and embedded resources'. */
 private val UNREAD = listOf("/hr:", "/_embedded/")
+
+/** A note a Kotlin script carries on a value the reasoner chose: `// review: …, asked "…"`. */
+private val REVIEWED = Regex("""\s*// review: .*$""")
 
 private val WORDS = setOf("intent", "inferred", "from-intent")
 private val WORDED = Regex("""(,\s*)?\b(?:intent|inferred|fromIntent) = (?:"(?:\\.|[^"\\])*"|""${'"'}.*?""${'"'})""")

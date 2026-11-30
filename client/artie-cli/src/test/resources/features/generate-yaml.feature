@@ -509,6 +509,45 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.heart.yaml" has 3 lines that read "- for-each: garden"
     And the file "gen.heart.yaml" mentions "title: Community plot" nowhere
 
+  Scenario: A frost night walked again, its covers in some beds asked in the goal's words, is the same loops in YAML and in Kotlin
+    Walk 9 of frost night (StarbornAG). The model covered Ceres's second
+    run of hoops with only the goal's words to go on, and the value it sent
+    was also the first pass's bare stretch; Venus's run was both its first
+    hoop and its first uncovered entry. The goal says the cover goes over
+    each run the bed lists in its uncovered list. So each garden's covers
+    are one loop over uncovered, in YAML and in Kotlin alike, and no cover
+    is left to the model.
+    Given the file "run.trace.yaml" is the capture "frost-night-walk-9.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                            |
+      | - for-each: garden              |
+      | - for-each: bareEntry           |
+      | - for-each: uncoveredEntry      |
+      | location: ${uncoveredEntry.run} |
+    And the file "gen.heart.yaml" has 1 line that reads "- for-each: uncoveredEntry"
+    And the file "gen.kts" has these lines, in order
+      | line                                                      |
+      | each("garden", "sb:garden") {                             |
+      | eachIn("bareEntry", "bare") { bareEntry ->                |
+      | eachIn("uncoveredEntry", "uncovered") { uncoveredEntry -> |
+      | "location" to uncoveredEntry["run"]                       |
+    And the file "gen.kts" has 1 line that reads 'eachIn("uncoveredEntry", "uncovered") { uncoveredEntry ->'
+
   Scenario: Members whose steps, each its own, come out alike are a for-each with those steps once
     Each garden the plan links holds beds of its own: Home's search found
     Earth and Venus, Community plot's Ceres and Pluto. The run searched each
