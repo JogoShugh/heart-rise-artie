@@ -458,9 +458,11 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     Earth and Venus, Community plot's Ceres and Pluto. The run searched each
     garden for its frost-tender beds and watered every one it found. Written
     for one garden, at whichever garden the loop is at, its steps are the
-    other's: a search, and a for-each over what it finds. So the script goes
-    through every garden, and in each through every bed its search finds,
-    with no garden's title or bed's written into it.
+    other's: a search, and a for-each over what it finds. Home's search
+    carries the goal's words and Community plot's doesn't; words say what a
+    step serves, not what it does, so the steps are still alike. So the
+    script goes through every garden, and in each through every bed its
+    search finds, with no garden's title or bed's written into it.
     Given the file "run.trace.yaml" is the capture "gardens-beds.trace.yaml"
     When artie is run with
       | argument       |
@@ -483,6 +485,9 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | follow: sb:garden       |
       | - act: sb:find-beds     |
       | - for-each: bed         |
+    And the file "gen.heart.yaml" has these lines
+      | line                                                                          |
+      | intent: "Each garden the plan links: find its frost-tender beds and water each" |
     And the file "gen.heart.yaml" mentions "Community plot" nowhere
     And the file "gen.heart.yaml" mentions "Ceres" nowhere
     And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
@@ -491,6 +496,23 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | each("garden", "sb:garden") {    |
       | each("bed") {                    |
     And the file "gen.kts" mentions "Ceres" nowhere
+
+  Scenario: Members acted on by one entry of a list each holds are no loop that reads that entry by its place
+    The run covered the second run of hoops of each bed it found, Earth's
+    and Venus's. Read by its place, the second, a loop would cover whatever
+    run is second on a bed with one run, or three. Which run it was is the
+    run's choice, so the script never reads it by place.
+    Given the file "run.trace.yaml" is the capture "second-runs.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    Then artie exits 0
+    And the file "gen.heart.yaml" mentions "hoops.1" nowhere
 
   Scenario: A list's members are written as a for-each when the run acted on one of them alone
     A goal run went through each book on a library account: The Hobbit,

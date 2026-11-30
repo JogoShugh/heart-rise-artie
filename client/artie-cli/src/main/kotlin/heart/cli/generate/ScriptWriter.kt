@@ -178,7 +178,7 @@ class ScriptWriter(
 
         // Members whose statements come out alike: an each, with them once, as the script held as data has it.
         fun alike(loop: Loop) = listOf("$pad${loop.each} {") + block(loop.members.first().block, depth + 1) + "$pad}"
-        val plain = { lines: List<String> -> lines.map(Derivations::plain) }
+        val plain = { lines: List<String> -> unworded(lines.map(Derivations::plain)) }
         // A list whose members each act once for each entry of a list they hold, as the script held as data has it.
         val listed = firstOf(
             { listLoop(block, given, capture)?.let { it.scope to { it.enteredKotlin(depth, bindings::arguments) } } },

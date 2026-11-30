@@ -147,6 +147,7 @@ private fun acted(visit: Walked.Selection): Boolean {
  */
 private fun alike(loop: Loop): Boolean {
     val scope = loop.scope
+    if (byPlace(loop.members, scope.keys)) return false
     fun sent(step: Step): Map<*, *> = (step.params - "relation").mapValues { (field, value) ->
         step.values[field].map()["from"].list().firstNotNullOfOrNull { source ->
             scope[(source.map()["step"] as? Number)?.toInt()]?.let { name -> name + source.map()["pointer"] }

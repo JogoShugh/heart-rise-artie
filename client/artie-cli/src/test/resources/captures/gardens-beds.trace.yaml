@@ -24,6 +24,9 @@ run:
     act(intent = "open the bed Pluto")
 
     act(intent = "water it with 5 liters")'
+  marks:
+    '3':
+      fromIntent: 'Each garden the plan links: find its frost-tender beds and water each'
 ---
 mode: script
 say: enter {entry}

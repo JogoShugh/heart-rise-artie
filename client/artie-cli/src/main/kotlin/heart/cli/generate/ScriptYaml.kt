@@ -165,7 +165,7 @@ class ScriptYaml(
 
         fun alike(loop: Loop) = listOf(loop.opening(bindings.within(loop.scope) { steps(loop.members.first().block) }))
         val given = { title: String -> capture.inputGiven(title) != null }
-        val same = { steps: List<Map<String, Any?>> -> YamlText.lines(mapOf("steps" to steps)) }
+        val same = { steps: List<Map<String, Any?>> -> unworded(steps) }
         return firstOf(
             { listLoop(block, given, capture)?.let { keeps(block) + bindings.within(it.scope) { it.entered(::act) } } },
             { loop(block, given)?.let { loop -> keeps(block) + bindings.within(loop.scope) { over(loop) } } },
