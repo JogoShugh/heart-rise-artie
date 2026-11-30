@@ -20,7 +20,7 @@ internal fun leftToModel(block: Block, chosen: (String) -> Boolean): Loop? =
 internal fun Loop.leftStep(said: (Step) -> String): Map<String, Any?> {
     val most = members.maxOf { it.block.statements.size } * 2
     val step = linkedMapOf<String, Any?>("intent" to said(acts.first().step), "reasoned" to true, "repeat" to most)
-    return linkedMapOf("for-each" to name, "then" to listOf(step))
+    return opening(listOf(step))
 }
 
 /** The words of the person's goal [step] served, else the words it was asked in, else what it said. */

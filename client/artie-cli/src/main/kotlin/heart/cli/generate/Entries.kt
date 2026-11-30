@@ -62,7 +62,7 @@ internal fun entries(block: Block, holder: Step, capture: Capture): Entries? {
  */
 internal fun Loop.entered(act: (Step) -> Map<String, Any?>): List<Map<String, Any?>> {
     val inner = checkNotNull(entries) { "a loop over members, not over a list they hold" }
-    return listOf(linkedMapOf("for-each" to name, "then" to listOf(inner.data(act(inner.act.step)))))
+    return listOf(opening(listOf(inner.data(act(inner.act.step)))))
 }
 
 /**
@@ -78,12 +78,23 @@ internal fun Loop.enteredKotlin(depth: Int, arguments: (Step) -> List<Argument>)
     }
     val sent = pairs.mapIndexed { i, pair -> if (i < pairs.lastIndex) "$pair," else pair }
     return listOf(
-        "${pad}each(${KotlinText.quoted(name)}) {",
+        "$pad$each {",
         "$pad    eachIn(${KotlinText.quoted(inner.name)}, ${KotlinText.quoted(inner.list)}) { ${inner.name} ->",
         "$pad        act(",
         "$pad            ${KotlinText.quoted(inner.act.step.relation.orEmpty())},",
     ) + sent + listOf("$pad        )", "$pad    }", "$pad}")
 }
+
+/** The loop as data opens it, by the name its members are kept by, following [Loop.follow] when it is not item. */
+internal fun Loop.opening(then: List<Any?>): Map<String, Any?> = linkedMapOf<String, Any?>("for-each" to name).also {
+    if (follow != "item") it["follow"] = follow
+    it["then"] = then
+}
+
+/** The loop as Kotlin opens it: `each("bed")`, or `each("garden", "sb:garden")` by a relation of its own. */
+internal val Loop.each: String
+    get() = "each(${KotlinText.quoted(name)}" +
+        (if (follow != "item") ", ${KotlinText.quoted(follow)}" else "") + ")"
 
 /** The first of [tries] that gives something; null when none does. */
 internal fun <T> firstOf(vararg tries: () -> T?): T? = tries.firstNotNullOfOrNull { it() }

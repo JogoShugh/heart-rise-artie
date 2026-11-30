@@ -110,6 +110,10 @@ class Step(val number: Int, private val doc: Map<*, *>) {
     /** The titles of the items the step's answer linked (RFC 6573 `item`), in order: a list's members. */
     val items: List<String> = doc["now"].map()["links"].map()["item"].list().map { it.toString() }
 
+    /** The titles of the links the step's answer offered, by relation: a plan's gardens as `sb:garden`. */
+    val linked: Map<String, List<String>> = doc["now"].map()["links"].map().entries
+        .associate { (rel, titles) -> rel.toString() to titles.list().filterNotNull().map { it.toString() } }
+
     /** The traceparent of each request the step sent, when the run kept its exchanges (`--exchanges`). */
     val traceparents: List<String> = (doc["exchanges"] as? List<*>).orEmpty()
         .mapNotNull { it.map()["request"].map()["headers"].map()["traceparent"]?.toString() }

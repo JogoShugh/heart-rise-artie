@@ -1,0 +1,175 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "open the garden Home")
+
+    act(intent = "water it all with 5 liters")
+
+    act(intent = "open the garden Community plot")
+
+    act(intent = "water it all with 5 liters")'
+  marks:
+    '1':
+      fromIntent: 'Each garden the plan links: water it all with 5 liters'
+    '2':
+      fromIntent: 'Each garden the plan links: water it all with 5 liters'
+    '3':
+      fromIntent: 'Each garden the plan links: water it all with 5 liters'
+    '4':
+      fromIntent: 'Each garden the plan links: water it all with 5 liters'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/plans/6
+opens: true
+outcome: done
+now:
+  state:
+    name: Spring plan
+  links:
+    sb:garden:
+    - Home
+    - Community plot
+    self:
+    - null
+---
+mode: intent
+say: open the garden Home
+line: 1
+params:
+  relation: sb:garden
+  title: Home
+values:
+  title:
+    value: Home
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Home
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: intent
+say: water it all with 5 liters
+line: 2
+within: 1
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: script
+say: return to {address}
+line: 2
+within: 1
+params:
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: script
+say: return to {address}
+line: 2
+within: 1
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan
+---
+mode: intent
+say: open the garden Community plot
+line: 3
+params:
+  relation: sb:garden
+  title: Community plot
+values:
+  title:
+    value: Community plot
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:garden
+  title: Community plot
+  address: http://localhost:8395/plans/6/gardens/community-plot
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: intent
+say: water it all with 5 liters
+line: 4
+within: 3
+params:
+  relation: sb:water
+  volume: 5
+values:
+  volume:
+    value: 5
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6/gardens/community-plot
+outcome: done
+now:
+  state:
+    name: Community plot
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6
+outcome: done
+now:
+  state:
+    name: Spring plan

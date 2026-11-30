@@ -18,10 +18,13 @@ class Block(
     val listed: List<String> = emptyList(),
     /** The relation of the step that opened it, such as the search that made the list. */
     val opener: String? = null,
+    /** The titles of every link the resource it was opened at offered, by relation: a plan's gardens, `sb:garden`. */
+    val linked: Map<String, List<String>> = emptyMap(),
 )
 
 /** This block with no reads again of its own: a scope's waits read the reply again, which the scope does itself. */
-internal fun Block.withoutSyncs() = Block(keeps, watched, statements.filterNot { it is Walked.Sync }, listed, opener)
+internal fun Block.withoutSyncs() =
+    Block(keeps, watched, statements.filterNot { it is Walked.Sync }, listed, opener, linked)
 
 /** The marks by which a goal's step opened a block of its own (goal-rise.feature). */
 internal val SCOPES = listOf("enter", "once-answered", "run-script", "given")

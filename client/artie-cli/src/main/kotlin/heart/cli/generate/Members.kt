@@ -45,6 +45,10 @@ internal class Loop(
     /** The list [opened] made, as this loop over its [members]. */
     fun openedBy(opened: String?) = Loop(members, inner, opened, entries)
 
+    /** The relation the list links its members by, as the loop follows it: `item`, or one of its own. */
+    val follow: String
+        get() = members.first().step.relation ?: ITEM
+
     /**
      * Each member's visit, at every depth, by the name of the loop it is a member of: the steps inside read what the
      * run read from it by that name. A member whose name a loop inside it reuses is hidden there, so it is in none.
@@ -112,13 +116,23 @@ internal fun pages(block: Block): List<Walked.Selection>? {
     return if (page == null || next != null && rest == null) null else page + rest.orEmpty()
 }
 
-/** Whether [page] is every member [block]'s list links; where the list isn't known, two at least, as a list has. */
-private fun every(block: Block, page: List<Walked.Selection>): Boolean = page.all { it.step.relation == ITEM } &&
-    if (block.listed.isEmpty()) page.size >= 2 else page.map(::title).toSet() == block.listed.toSet()
+/**
+ * Whether [page] is every member [block]'s list links, all by one relation: its items, or the links of a relation of
+ * its own (a plan's gardens, `sb:garden`), two at least, as a list has; items where the list isn't known, two at least.
+ */
+private fun every(block: Block, page: List<Walked.Selection>): Boolean {
+    val rel = page.firstOrNull()?.step?.relation
+    val titles = page.map(::title).toSet()
+    return rel != null && rel != NEXT && page.all { it.call == Call.Follow && it.step.relation == rel } && when {
+        rel == ITEM && block.listed.isEmpty() -> page.size >= 2
+        rel == ITEM -> titles == block.listed.toSet()
+        else -> page.size >= 2 && titles == block.linked[rel].orEmpty().toSet()
+    }
+}
 
-/** Whether [visit] opened a member by its item link, keeping nothing from it. */
+/** Whether [visit] opened a member by the link its list names it by, keeping nothing from it. */
 internal fun opened(visit: Walked.Selection): Boolean =
-    visit.call == Call.Follow && visit.step.relation == ITEM && visit.step.opens && visit.block.keeps.isEmpty()
+    visit.call == Call.Follow && visit.step.opens && visit.block.keeps.isEmpty()
 
 /** Whether [visit] made one act at the member it opened, or none. */
 private fun acted(visit: Walked.Selection): Boolean {

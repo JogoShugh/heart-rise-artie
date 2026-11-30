@@ -140,12 +140,12 @@ class ScriptWriter(
         // (Members.kt), as the script held as data writes it.
         fun over(loop: Loop, at: Int): List<String> {
             val padded = INDENT.repeat(at)
-            val opened = "${padded}each(${KotlinText.quoted(loop.name)}) {"
+            val opened = "$padded${loop.each} {"
             loop.inner?.let { return listOf(opened) + over(it, at + 1) + "$padded}" }
             val words = words(capture, loop.members.first().step, names, emptyList())
                 ?.let { it.fromIntent ?: it.intent }
             val cases = cases(loop.members).map { it.step.relation.orEmpty() to statement(it, at + CASE_DEPTH) }
-            return overMembers(at, loop.name, words, cases)
+            return overMembers(at, loop.each, words, cases)
         }
         val given = { title: String -> capture.inputGiven(title) != null }
         // A list whose members each act once for each entry of a list they hold, as the script held as data has it.
@@ -286,7 +286,8 @@ internal class Walker(
             .distinctBy { it.keptAs }
         // A resource the watch reads again and a value read from it are kept once, by the one name.
         val watched = watch.kept(node.step).takeIf { keeps.isEmpty() }
-        return Block(keeps, watched, node.children.mapNotNull(::walked), node.step.items, node.step.relation)
+        val children = node.children.mapNotNull(::walked)
+        return Block(keeps, watched, children, node.step.items, node.step.relation, node.step.linked)
     }
 
     /** What [node]'s step is in the script: a selection, a sync, a wait or a check; null for none of these. */

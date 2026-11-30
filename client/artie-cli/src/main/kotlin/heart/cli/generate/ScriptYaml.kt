@@ -130,7 +130,7 @@ class ScriptYaml(
         // offers, or its own list (Members.kt).
         fun over(loop: Loop): List<Map<String, Any?>> {
             val inside = loop.inner?.let(::over) ?: listOf(offered(loop.members))
-            return listOf(linkedMapOf("for-each" to loop.name, "then" to inside))
+            return listOf(loop.opening(inside))
         }
 
         // A list whose members the run acted on unlike one another: each member left to the model, in the run's words.

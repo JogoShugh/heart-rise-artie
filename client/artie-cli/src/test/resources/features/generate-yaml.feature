@@ -419,6 +419,40 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | "location" to hoop["run"]                |
     And the file "gen.kts" mentions "1 to 4" nowhere
 
+  Scenario: Members a resource links by a relation of its own, every one followed, are a for-each that follows that relation
+    A plan links each of its gardens as sb:garden, not as item. The run
+    opened every garden the plan linked, Home and Community plot, by its
+    title, and watered each. The script goes through every garden the plan
+    links when it runs, by that relation: a garden added or renamed is
+    watered too, and no garden's title is written into it.
+    Given the file "run.trace.yaml" is the capture "gardens.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines
+      | line                    |
+      | - for-each: garden      |
+      | follow: sb:garden       |
+      | - act: sb:water         |
+    And the file "gen.heart.yaml" mentions "Community plot" nowhere
+    And the file "gen.heart.yaml" is a script as data, by spec/schemas/heart-script.draft.schema.json
+    And the file "gen.kts" has these lines
+      | line                             |
+      | each("garden", "sb:garden") {    |
+    And the file "gen.kts" mentions "Community plot" nowhere
+
   Scenario: A list's members are written as a for-each when the run acted on one of them alone
     A goal run went through each book on a library account: The Hobbit,
     offering no renew, left; Matilda, renewed; Charlotte's Web, offering no
