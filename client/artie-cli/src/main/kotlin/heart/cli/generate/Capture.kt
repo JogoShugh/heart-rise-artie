@@ -47,6 +47,29 @@ class Capture(val name: String, text: String) {
     /** The marks on [step]'s line of a goal run's script, if it has any. */
     fun marks(step: Step): Map<*, *> = step.line?.takeIf { source != null }?.let { marks[it] }.orEmpty()
 
+    /**
+     * Why the model made each move of a goal run, by its line of [source]: the reason it gave just before the move.
+     * None when the moves are not one for each line, so no reason is put to a move it wasn't given for.
+     */
+    private val whys: Map<Int, String> = run {
+        val moves = (documents.firstOrNull()?.get("run") as? Map<*, *>)?.get("moves") as? List<*> ?: emptyList<Any?>()
+        var said: String? = null
+        val each = mutableListOf<String?>()
+        moves.map { it.toString() }.forEach { move ->
+            when {
+                move.startsWith(WHY) -> said = move.removePrefix(WHY)
+                move.startsWith("back to ") || move.startsWith("done: ") -> Unit
+                else -> each += said.also { said = null }
+            }
+        }
+        val lines = source?.lines()?.count { it.isNotBlank() }
+        val byLine = each.withIndex().mapNotNull { (i, why) -> why?.let { i + 1 to it } }.toMap()
+        if (each.size == lines) byLine else emptyMap()
+    }
+
+    /** Why the model made [step], in its own words, when a goal run's moves say. */
+    fun why(step: Step): String? = step.line?.let { whys[it] }
+
     /** The step [number]; the generator only names steps the capture holds. */
     fun step(number: Int): Step? = steps.getOrNull(number - 1)
 
@@ -176,6 +199,8 @@ internal fun Any?.map(): Map<*, *> = this as? Map<*, *> ?: emptyMap<Any?, Any?>(
  * every other, so a member that held true says nothing of where the true sent came from. Left with no source, it is
  * the reasoner's choice on a step of [mode] intent, else a constant.
  */
+private const val WHY = "why: "
+
 private fun unmatched(value: Map<*, *>, mode: String): Map<*, *> {
     val truth = value["value"] is Boolean || value["value"]?.toString() in setOf("true", "false")
     if (!truth) return value

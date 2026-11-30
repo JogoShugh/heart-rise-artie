@@ -69,14 +69,22 @@ internal fun entries(block: Block, holder: Step, capture: Capture): Entries? {
             val others = acts?.map { act -> act.step.params.filterKeys { it != "relation" && it !in fields.orEmpty() } }
             fields?.takeIf { size == acts?.size && others?.distinct()?.size == 1 }?.let { list to it }
         }
-    // Where two lists fit, the one the words the act served say it is in (cover each run the bed lists in uncovered);
-    // else the one they name; else the first.
-    val words = acts?.firstOrNull()?.step?.let { listOfNotNull(it.fromIntent, capture.marks(it)["fromIntent"]) }
+    // Where two lists fit, the one the goal's words the act served name; else the one the model's reasons for the acts
+    // name, as it walked (Venus's openToFrost lists columns 1 to 4); else the first. Settled once, here.
+    val goal = acts?.firstOrNull()?.step?.let { listOfNotNull(it.fromIntent, capture.marks(it)["fromIntent"]) }
         .orEmpty().joinToString(" ")
-    fun said(list: String, before: String) = Regex("$before\\b${Regex.escape(list)}\\b").containsMatchIn(words)
-    val (list, fields) = lists.firstOrNull { said(it.first, "\\bin (?:its |the )?`?") }
-        ?: lists.firstOrNull { said(it.first, "") } ?: lists.firstOrNull() ?: return null
+    val reasons = acts.orEmpty().mapNotNull { capture.why(it.step) }.joinToString(" ")
+    val (list, fields) = named(lists, goal) ?: named(lists, reasons) ?: lists.firstOrNull() ?: return null
     return Entries(list, one(list), fields, checkNotNull(acts).first())
+}
+
+/**
+ * Of [lists], the one [words] say the acts are in (cover each run the bed lists in uncovered); else the one they
+ * name. Null when they name none.
+ */
+private fun <T> named(lists: List<Pair<String, T>>, words: String): Pair<String, T>? {
+    fun said(list: String, before: String) = Regex("$before\\b${Regex.escape(list)}\\b").containsMatchIn(words)
+    return lists.firstOrNull { said(it.first, "\\bin (?:its |the )?`?") } ?: lists.firstOrNull { said(it.first, "") }
 }
 
 /**

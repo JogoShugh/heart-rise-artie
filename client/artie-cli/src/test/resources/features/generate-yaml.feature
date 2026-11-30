@@ -419,6 +419,37 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | "location" to hoop["run"]                |
     And the file "gen.kts" mentions "1 to 4" nowhere
 
+  Scenario: Where two lists a bed holds fit its acts and the goal names neither, the list is the one the walk's reasons name
+    A frost night again, each bed holding hoops and openToFrost, that night
+    the same runs in both. The goal says only to cover each run left open
+    to frost, and each act's own words only where; but the model said why
+    it covered each run: Earth's openToFrost lists 1 to 4. So the loop goes
+    through openToFrost, settled once from the walk, and no later run asks
+    the model which list it is.
+    Given the file "run.trace.yaml" is the capture "frost-beds-open.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+      | --format       |
+      | yaml           |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                              |
+      | - for-each: bed                   |
+      | in: openToFrost                   |
+      | location: ${openToFrostEntry.run} |
+    And the file "gen.heart.yaml" mentions "in: hoops" nowhere
+    And the file "gen.kts" has 1 line that reads 'eachIn("openToFrostEntry", "openToFrost") { openToFrostEntry ->'
+
   Scenario: Members a resource links by a relation of its own, every one followed, are a for-each that follows that relation
     A plan links each of its gardens as sb:garden, not as item. The run
     opened every garden the plan linked, Home and Community plot, by its

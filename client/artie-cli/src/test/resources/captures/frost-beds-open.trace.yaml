@@ -1,0 +1,336 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "find the frost-tender beds")
+
+    act(intent = "open the bed Earth")
+
+    act(intent = "cover the hoops over 1 to 4")
+
+    act(intent = "cover the hoops over 6 to 9")
+
+    act(intent = "open the bed Venus")
+
+    act(intent = "cover the hoops over 2 to 5")
+
+    act(intent = "open the bed Pluto")'
+  marks:
+    '1':
+      intent: Find the frost-tender beds
+    '2':
+      fromIntent: 'Each bed it finds: cover each run left open to frost with frost cloth'
+    '3':
+      fromIntent: 'Each bed it finds: cover each run left open to frost with frost cloth'
+    '4':
+      fromIntent: 'Each bed it finds: cover each run left open to frost with frost cloth'
+    '5':
+      fromIntent: 'Each bed it finds: cover each run left open to frost with frost cloth'
+    '6':
+      fromIntent: 'Each bed it finds: cover each run left open to frost with frost cloth'
+    '7':
+      fromIntent: 'Each bed it finds: cover each run left open to frost with frost cloth'
+  moves:
+    - 'why: Find the frost-tender beds to cover tonight.'
+    - 'find the frost-tender beds: acted sb:find-beds, done'
+    - 'why: Open Earth, the first bed found, to see its openToFrost runs.'
+    - 'open the bed Earth: followed item, done'
+    - 'why: Earth''s openToFrost lists 1 to 4 first, so cover that run.'
+    - 'cover the hoops over 1 to 4: acted sb:cover, done'
+    - 'why: Earth''s openToFrost still lists 6 to 9, so cover that run too.'
+    - 'cover the hoops over 6 to 9: acted sb:cover, done'
+    - back to the beds found
+    - 'why: Open Venus, the next bed found, to see its openToFrost runs.'
+    - 'open the bed Venus: followed item, done'
+    - 'why: Venus''s openToFrost lists 2 to 5, so cover it.'
+    - 'cover the hoops over 2 to 5: acted sb:cover, done'
+    - back to the beds found
+    - 'why: Open Pluto, the last bed found, to see its openToFrost runs.'
+    - 'open the bed Pluto: followed item, done'
+    - 'done: Pluto''s openToFrost is empty; every bed is covered.'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/
+opens: true
+outcome: done
+now:
+  state:
+    name: Home
+    hr:manifest:
+      forms:
+        sb:find-beds:
+        - sha256-find-beds
+        sb:cover:
+        - sha256-cover
+      digest: sha256-every-form
+---
+mode: intent
+say: find the frost-tender beds
+line: 1
+params:
+  relation: sb:find-beds
+  frostTender: true
+values:
+  frostTender:
+    value: true
+    type: boolean
+    from:
+    - chosen
+opens: true
+chose:
+  kind: form
+  relation: sb:find-beds
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-beds
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: intent
+say: open the bed Earth
+line: 2
+within: 1
+params:
+  relation: item
+  title: Earth
+values:
+  title:
+    value: Earth
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Earth
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+    hoops:
+    - run: 1 to 4
+    - run: 6 to 9
+    openToFrost:
+    - run: 1 to 4
+    - run: 6 to 9
+---
+mode: intent
+say: cover the hoops over 1 to 4
+line: 3
+within: 2
+params:
+  relation: sb:cover
+  location: 1 to 4
+values:
+  location:
+    value: 1 to 4
+    type: string
+    from:
+    - step: 3
+      pointer: /hoops/0/run
+    - step: 3
+      pointer: /openToFrost/0/run
+opens: true
+chose:
+  kind: form
+  relation: sb:cover
+  method: POST
+guard:
+  rung: L0
+  form: sha256-cover
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 3
+within: 2
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: intent
+say: cover the hoops over 6 to 9
+line: 4
+within: 2
+params:
+  relation: sb:cover
+  location: 6 to 9
+values:
+  location:
+    value: 6 to 9
+    type: string
+    from:
+    - step: 3
+      pointer: /hoops/1/run
+    - step: 3
+      pointer: /openToFrost/1/run
+opens: true
+chose:
+  kind: form
+  relation: sb:cover
+  method: POST
+guard:
+  rung: L0
+  form: sha256-cover
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 4
+within: 2
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 4
+within: 2
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: intent
+say: open the bed Venus
+line: 5
+within: 1
+params:
+  relation: item
+  title: Venus
+values:
+  title:
+    value: Venus
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Venus
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+    hoops:
+    - run: 2 to 5
+    openToFrost:
+    - run: 2 to 5
+---
+mode: intent
+say: cover the hoops over 2 to 5
+line: 6
+within: 5
+params:
+  relation: sb:cover
+  location: 2 to 5
+values:
+  location:
+    value: 2 to 5
+    type: string
+    from:
+    - step: 9
+      pointer: /hoops/0/run
+    - step: 9
+      pointer: /openToFrost/0/run
+opens: true
+chose:
+  kind: form
+  relation: sb:cover
+  method: POST
+guard:
+  rung: L0
+  form: sha256-cover
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: intent
+say: open the bed Pluto
+line: 7
+within: 1
+params:
+  relation: item
+  title: Pluto
+values:
+  title:
+    value: Pluto
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Pluto
+  address: http://localhost:8395/plans/6/gardens/home/beds/pluto
+outcome: done
+now:
+  state:
+    name: Pluto
+    hoops: []
+    openToFrost: []
+---
+mode: script
+say: return to {address}
+line: 7
+within: 1
+params:
+  address: http://localhost:8395/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: script
+say: return to {address}
+line: 7
+within: 1
+params:
+  address: http://localhost:8395/
+outcome: done
+now:
+  state:
+    name: Home
