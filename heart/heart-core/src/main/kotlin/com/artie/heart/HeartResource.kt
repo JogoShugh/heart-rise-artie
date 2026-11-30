@@ -28,11 +28,16 @@ data class Found(
  */
 data class Match(val href: String, val title: String) {
     companion object {
-        /** A QUERY's answer: how many it found, and each as an `item` link, titled, as a search page lists them. */
-        fun answer(matches: List<Match>): Map<String, Any> = mapOf(
-            "count" to matches.size,
-            "_links" to mapOf("item" to matches.map { mapOf("href" to it.href, "title" to it.title) }),
-        )
+        /**
+         * A QUERY's answer: how many it found, what the domain says of them [beside] the links (a garden's cells to
+         * water, named in the words its water form takes), and each as an `item` link, titled, as a search page lists
+         * them. The count and the links are the binding's: [beside] can name neither.
+         */
+        fun answer(matches: List<Match>, beside: Map<String, Any?> = emptyMap()): Map<String, Any?> =
+            linkedMapOf<String, Any?>("count" to matches.size).also { answer ->
+                answer.putAll(beside.filterKeys { it != "count" && it != "_links" })
+                answer["_links"] = mapOf("item" to matches.map { mapOf("href" to it.href, "title" to it.title) })
+            }
     }
 }
 
@@ -89,6 +94,11 @@ class HeartResource<S, K>(
     val lists: Map<String, suspend (PathVariables) -> List<Found>> = emptyMap(),
     /** What a QUERY act finds, asked of the resource as it is now with the act's checked input: its matches. */
     val query: (suspend (current: S, act: String, input: ActInput) -> List<Match>)? = null,
+    /**
+     * What a QUERY's answer holds beside its matches, asked of the resource as it is now with what [query] found:
+     * members of the answer's state, such as a garden's cells to water in the words its water form takes.
+     */
+    val alongside: (suspend (current: S, act: String, matches: List<Match>) -> Map<String, Any?>)? = null,
 ) {
     private val type = layers.type
 

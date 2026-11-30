@@ -322,17 +322,18 @@ private fun <S, K> query(
     locate: suspend () -> S,
 ): Response {
     val dialect = Negotiation.dialect(request.header(ACCEPT), request.header(Negotiation.ACCEPT_PROFILE))
-    val matches = runBlocking {
+    val answer = runBlocking {
         val state = pipeline.checkOffered(act.name, locate)
-        pipeline.run(act.name, ActRequests.input(act, request.bodyString(), request.uri.query), state) { input ->
-            checkNotNull(resource.query)(state, act.name, input)
+        val matches = pipeline.run(act.name, ActRequests.input(act, request.bodyString(), request.uri.query), state) {
+            checkNotNull(resource.query)(state, act.name, it)
         }
+        Match.answer(matches, resource.alongside?.invoke(state, act.name, matches).orEmpty())
     }
     // The answer names its dialect, as a read's does: one that names no profile is data only, its links dropped.
     return Response(Status.OK).header(CONTENT_TYPE, dialect.mediaType)
         .header(LINK, Negotiation.profileLinks(dialect))
         .header(Negotiation.CONTENT_PROFILE, Negotiation.contentProfile(dialect))
-        .body(mapper.writeValueAsString(Match.answer(matches)))
+        .body(mapper.writeValueAsString(answer))
 }
 
 internal const val LINK = "Link"

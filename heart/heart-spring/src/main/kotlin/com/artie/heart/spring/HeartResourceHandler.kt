@@ -319,5 +319,5 @@ private suspend fun <S, K> query(
             it.set(HttpHeaders.LINK, HttpNegotiation.profileLinks(dialect))
             HttpNegotiation.contentProfile(it, dialect)
         }
-        .bodyValueAndAwait(Match.answer(matches))
+        .bodyValueAndAwait(Match.answer(matches, resource.alongside?.invoke(state, act.name, matches).orEmpty()))
 }

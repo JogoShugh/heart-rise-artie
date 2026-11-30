@@ -32,5 +32,7 @@ object ShelfServer {
                 .filter { shelf -> shelf.price <= most }
                 .map { Match("/shelves/${it.id}", it.label) }
         },
+        // Beside its matches, the answer names their labels, as a garden's names its cells to water.
+        alongside = { _, _, matches -> mapOf("labels" to matches.joinToString(", ") { it.title }) },
     )
 }

@@ -42,6 +42,18 @@ Feature: A QUERY act: a search with a JSON body, answered with its matches
       | hal-schema-forms | application/hal+json           | https://w3id.org/heart-rise/hal-schema-forms |
       | hal-forms        | application/prs.hal-forms+json | https://w3id.org/heart-rise/hal-forms        |
 
+  Scenario: A QUERY's answer holds, beside its matches, what the domain says of them
+    The domain may say more of what it found than its links do: a garden's
+    search for the cells that need water names them in the words its water
+    form takes, so a client sends them on with nothing to work out.
+    When a client queries {"tags":["loose"]} to "/shelves/2/actions/find-items" as hal-schema-forms with If-Match ""
+    Then the response status is 200
+    And the response member "labels" is "Tea, Cocoa"
+    And the response lists these items
+      | href       | title |
+      | /shelves/1 | Tea   |
+      | /shelves/3 | Cocoa |
+
   Scenario: A QUERY changes nothing
     When a client queries {"tags":["sale"]} to "/shelves/2/actions/find-items" as hal-schema-forms with If-Match ""
     And a client gets "/shelves/2" as hal-schema-forms
