@@ -98,6 +98,24 @@ class OptionSteps {
         assertEquals(table.asMaps(), shown)
     }
 
+    /** Each property's HAL-FORMS min and max, blank where it has none. */
+    @Then("the template {string} has these bounds")
+    fun bounds(template: String, table: DataTable) {
+        val expected = table.asMaps().map { row -> listOf("property", "min", "max").map { row[it].orEmpty() } }
+        val shown = expected.map { (property) ->
+            val shown = halFormsProperty(template, property)
+            listOf(property, shown.path("min").asText(""), shown.path("max").asText(""))
+        }
+        assertEquals(expected, shown)
+    }
+
+    @Then("the {string} act asks for {string} in a number box")
+    fun numberBox(act: String, field: String) {
+        val relation = layers.type.act(act).relation
+        val control = checkNotNull(page).select("dialog form[data-rel$=:$relation] [name=$field]")
+        assertEquals(listOf("input" to "number"), control.map { it.tagName() to it.attr("type") }, control.outerHtml())
+    }
+
     @Then("the template {string} property {string} has an options link {string}")
     fun optionsLink(template: String, property: String, href: String) =
         assertEquals(href, halFormsProperty(template, property).path("options").path("link").path("href").asText())

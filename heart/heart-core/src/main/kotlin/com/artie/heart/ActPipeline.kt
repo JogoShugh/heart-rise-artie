@@ -147,9 +147,8 @@ class ActPipeline<S, K>(
         val stateBody: JsonNode = mapper.valueToTree(type.state.bodyOf(state))
         val violations = act.options.mapNotNull { (property, options) ->
             val sent = body.get(property) ?: return@mapNotNull null
-            val allowed = options.choices(state, stateBody, body).map { it.value }.toSet()
-            val values = if (sent.isArray) sent.toList() else listOf(sent)
-            values.firstOrNull { it !in allowed }?.let { Violation("/$property", "$it is not one of the choices now") }
+            val outside = options.outside(sent, state, stateBody, body) ?: return@mapNotNull null
+            Violation("/$property", "$outside is not one of the choices now")
         }
         if (violations.isNotEmpty()) throw UnprocessableContentException(violations)
     }

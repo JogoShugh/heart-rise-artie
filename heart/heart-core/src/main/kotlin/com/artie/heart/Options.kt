@@ -48,6 +48,13 @@ sealed class Options(val pick: Pick) {
             }
         }
 
+    /** The first of the [sent] values that is not one of the choices now; null when every one is. */
+    open fun outside(sent: JsonNode, state: Any?, body: JsonNode, fields: JsonNode): JsonNode? {
+        val allowed = choices(state, body, fields).map { it.value }.toSet()
+        val values = if (sent.isArray) sent.toList() else listOf(sent)
+        return values.firstOrNull { it !in allowed }
+    }
+
     private fun kept(item: JsonNode): Boolean =
         pick.where.all { (name, wanted) -> item.path(name) == MAPPER.valueToTree<JsonNode>(wanted) }
 
@@ -68,13 +75,8 @@ sealed class Options(val pick: Pick) {
 
         override fun prose(property: String) = "$property: one of the values at $pointer in its state"
 
-        override fun items(state: Any?, body: JsonNode, fields: JsonNode): List<JsonNode> {
-            val path = VARIABLE.replace(pointer) { escape(fields.path(it.groupValues[1]).asText()) }
-            return body.at(path).takeIf { it.isArray }?.toList().orEmpty()
-        }
-
-        /** RFC 6901: a value inside a pointer escapes `~` and `/`. */
-        private fun escape(text: String) = text.replace("~", "~0").replace("/", "~1")
+        override fun items(state: Any?, body: JsonNode, fields: JsonNode): List<JsonNode> =
+            body.at(pointerFilled(pointer, fields)).takeIf { it.isArray }?.toList().orEmpty()
     }
 
     /**
@@ -176,7 +178,9 @@ sealed class Options(val pick: Pick) {
             if (act.options.isEmpty()) return emptyMap()
             val tree = MAPPER.valueToTree<JsonNode>(body)
             val schema = MAPPER.readTree(act.schema)
-            return act.options.mapValues { (_, options) -> halForms(options, state, tree, schema) }
+            // A range has no list: HAL-FORMS says it as the property's min and max (RangeOptions.halForms).
+            return act.options.filterValues { it !is RangeOptions }
+                .mapValues { (_, options) -> halForms(options, state, tree, schema) }
         }
 
         /**
@@ -199,6 +203,7 @@ sealed class Options(val pick: Pick) {
                     val filled = choices.choices(state, body, JsonNodeFactory.instance.objectNode())
                     put("inline", filled.map(::inlineOption))
                 }
+                is RangeOptions -> Unit
             }
             choices.pick.minItems?.let { put("minItems", it) }
             choices.pick.maxItems?.let { put("maxItems", it) }
@@ -213,10 +218,11 @@ sealed class Options(val pick: Pick) {
             if (act.options.isEmpty()) return emptyMap()
             val tree = MAPPER.valueToTree<JsonNode>(body)
             val schema = MAPPER.readTree(act.schema)
-            return act.options.mapValues { (_, options) ->
+            // A range has no list to fill in: a page asks for its number in a number box.
+            return act.options.filterValues { it !is RangeOptions }.mapValues { (_, options) ->
                 when (options) {
                     is FromState -> combined(options, state, tree, schema)
-                    is FromLink -> options.choices(state, tree, JsonNodeFactory.instance.objectNode())
+                    else -> options.choices(state, tree, JsonNodeFactory.instance.objectNode())
                 }
             }
         }
@@ -238,6 +244,12 @@ sealed class Options(val pick: Pick) {
         }
     }
 }
+
+private val FIELD = Regex("""\{([^}]+)}""")
+
+/** [pointer] with each `{name}` filled from [fields], escaped as RFC 6901 asks (`~` and `/`). */
+internal fun pointerFilled(pointer: String, fields: JsonNode): String =
+    FIELD.replace(pointer) { fields.path(it.groupValues[1]).asText().replace("~", "~0").replace("/", "~1") }
 
 /** A choice as an inline HAL-FORMS option: plain values, not JSON trees, as the validator canonicalizes. */
 private fun inlineOption(choice: Choice): Map<String, Any?> =

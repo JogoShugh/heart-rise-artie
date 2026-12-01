@@ -25,13 +25,18 @@ object HalFormsProperties {
 
     /**
      * The properties of [schema]. A property in [choices] takes those HAL-FORMS
-     * `options` (HAL-SCHEMA-FORMS-HR Rule 8), resolved for one resource.
+     * `options` (HAL-SCHEMA-FORMS-HR Rule 8), resolved for one resource; one in
+     * [bounds], a range's `min` and `max`, resolved the same way.
      */
-    fun of(schema: String, choices: Map<String, Map<String, Any?>> = emptyMap()): List<Map<String, Any>> {
+    fun of(
+        schema: String,
+        choices: Map<String, Map<String, Any?>> = emptyMap(),
+        bounds: Map<String, Map<String, Any>> = emptyMap(),
+    ): List<Map<String, Any>> {
         val root = mapper.readTree(schema)
         val required = root.path("required").map { it.asText() }.toSet()
         return root.path("properties").properties().map { (name, property) ->
-            val base = property(name, property, name in required)
+            val base = property(name, property, name in required) + bounds[name].orEmpty()
             choices[name]?.let { base + ("options" to it) } ?: base
         }
     }

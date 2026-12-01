@@ -150,10 +150,16 @@ class Layers<S, K>(val type: ResourceType<S, K>) {
                 put("method", act.method)
                 act.contentType?.let { put("contentType", it) }
                 put("target", act.target(item))
-                // HAL-SCHEMA-FORMS-HR Rule 8: each property's choices for this state, as HAL-FORMS options.
+                // HAL-SCHEMA-FORMS-HR Rule 8: each property's choices for this state, as HAL-FORMS options, and
+                // each range's bounds as its min and max.
+                val body = type.state.bodyOf(state)
                 put(
                     "properties",
-                    HalFormsProperties.of(act.schema, Options.halForms(act, state, type.state.bodyOf(state))),
+                    HalFormsProperties.of(
+                        act.schema,
+                        Options.halForms(act, state, body),
+                        Options.halFormsBounds(act, body),
+                    ),
                 )
             }
         }
