@@ -80,8 +80,10 @@ class ScriptedService : Navigator, Wire, Writes, Reads {
             val sent = Sent("POST", "scripted://service$held/actions/$rel", emptyMap(), json(fields))
             kept += Exchange(java.time.Instant.now(), 1, sent, Received(200, emptyMap(), null))
         }
+        // An act that ends the resource it was offered on: a stretch hooped over is a run, the stretch no more.
+        if (form.outcome.endsWith(ENDING)) resources.remove(held)
         val now = representation(form.to).also { held = form.to }
-        return if (form.outcome == "new resource") Answer.NewResource(now, used) else Answer.Done(now, used)
+        return if (form.outcome.startsWith("new resource")) Answer.NewResource(now, used) else Answer.Done(now, used)
     }
 
     override fun follow(rel: String, title: String?): Answer {
@@ -210,7 +212,11 @@ class ScriptedService : Navigator, Wire, Writes, Reads {
         return Reasoned(chosen, answer, listOf(ModelCall("scripted-1", "intent: $intent", "chose: ${chosen.relation}")))
     }
 
-    private fun at(address: String): Answer = Answer.Done(representation(address).also { held = address })
+    private fun at(address: String): Answer = if (address !in resources) {
+        Answer.Refused(Refusal.NotFound, Side.SERVER, "$address: read was refused (404)")
+    } else {
+        Answer.Done(representation(address).also { held = address })
+    }
 
     private fun representation(address: String): Representation {
         val values = resources.getValue(address)
@@ -247,3 +253,6 @@ class ScriptedService : Navigator, Wire, Writes, Reads {
         else -> JsonPrimitive(value.toString())
     }
 }
+
+/** The end of a form's outcome when its act ends the resource it was offered on. */
+private const val ENDING = "ending it"

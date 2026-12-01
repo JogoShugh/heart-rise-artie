@@ -174,8 +174,22 @@ class Here internal constructor(
         val from = held.address
         // The step just traced is this selection's: it opens the block.
         run.trace.lastOrNull()?.opens = true
-        Here(navigator, run, now).inside(block) { held = arrived(step, what, navigator.recall(from)) }
+        Here(navigator, run, now).inside(block) { held = back(step, what, from, answer to now) }
     }
+}
+
+/**
+ * Back at [from] after the block an answer opened, [led] the answer and what it led to. An act may end the resource it
+ * was offered on: a stretch hooped over is a run of hoops, the stretch no more. Where it is not found again after an
+ * act, the script goes on from what the act led to, and says so; after a follow, which ends nothing, it stops.
+ */
+private fun Here.back(step: Int, what: String, from: String, led: Pair<Answer, Representation>): Representation {
+    val (answer, now) = led
+    val again = navigator.recall(from)
+    val ended = again is Answer.Refused && again.kind == Refusal.NotFound && answer.used?.kind == "form"
+    if (!ended) return arrived(step, what, again)
+    note("$from is gone, ended by ${answer.used?.relation}: going on from ${now.address}")
+    return now
 }
 
 /** Run [block] here, then [back], whether it ran to its end or a guard ended it on its way out. */
