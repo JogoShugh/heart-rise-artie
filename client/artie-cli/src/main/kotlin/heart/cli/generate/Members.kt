@@ -153,8 +153,11 @@ private fun acted(visit: Walked.Selection): Boolean {
 private fun alike(loop: Loop): Boolean {
     val scope = loop.scope
     if (byPlace(loop.members, scope.keys)) return false
+    // A value an input gave is the input's, whatever a member happened to hold: frost cloth asked for, though a bed's
+    // other run already lies under it.
     fun sent(step: Step): Map<*, *> = (step.params - "relation").mapValues { (field, value) ->
-        step.values[field].map()["from"].list().firstNotNullOfOrNull { source ->
+        val from = step.values[field].map()["from"].list()
+        from.firstNotNullOfOrNull { it.map()["input"] } ?: from.firstNotNullOfOrNull { source ->
             scope[(source.map()["step"] as? Number)?.toInt()]?.let { name -> name + source.map()["pointer"] }
         } ?: value
     }

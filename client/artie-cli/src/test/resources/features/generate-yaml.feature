@@ -520,6 +520,26 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.kts" mentions "columns 2 to 5" nowhere
     And the file "gen.heart.yaml" mentions "location" nowhere
 
+  Scenario: A cover an input gave, though each bed's state also lists it at its own place, is the same cover at every bed
+    Frost night walk 12: the run covered each run with the cover input,
+    frost cloth. Frost cloth also lay over another run of each bed, at its
+    own place in each bed's hoops, Earth's second and Venus's first. An input
+    wins over what a bed happened to hold, so every bed sent the same cover
+    and its runs are one loop.
+    Given the file "run.trace.yaml" is the capture "frost-runs-input.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.kts" has these lines, in order
+      | line                       |
+      | each("bed") {              |
+      | each("run", "sb:run") {    |
+      | "cover" to cover           |
+
   Scenario: Runs the goal's words say to go through each of are a for-each over every run a bed links, though the run skipped some
     Frost night walk 12b (StarbornAG): the goal said "for each run the bed
     links (sb:run), cover it … if covering is offered". The model opened
