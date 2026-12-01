@@ -520,6 +520,28 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.kts" mentions "columns 2 to 5" nowhere
     And the file "gen.heart.yaml" mentions "location" nowhere
 
+  Scenario: Runs the goal's words say to go through each of are a for-each over every run a bed links, though the run skipped some
+    Frost night walk 12b (StarbornAG): the goal said "for each run the bed
+    links (sb:run), cover it … if covering is offered". The model opened
+    only the runs the frost would reach: Earth links three runs and it
+    opened two, covering the one that offered cover. The goal's words
+    settle what the walk left open, once: the script goes through every
+    run each bed links, and a run that offers no cover is covered by no
+    one, as the model left it.
+    Given the file "run.trace.yaml" is the capture "frost-runs-told.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.kts" has these lines
+      | line                       |
+      | each("run", "sb:run") {    |
+      | case("sb:cover") {         |
+    And the file "gen.kts" mentions "columns 1 to 4" nowhere
+
   Scenario: Beds a garden links, one whose search found cells to water and one whose found none, are one for-each over its beds
     Frost night's water line (StarbornAG): the run opened every bed the
     garden links by sb:bed and searched each for cells whose water is due.

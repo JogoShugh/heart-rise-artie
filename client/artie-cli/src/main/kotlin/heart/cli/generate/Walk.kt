@@ -19,8 +19,25 @@ class Block(
     /** The relation of the step that opened it, such as the search that made the list. */
     val opener: String? = null,
     /** The titles of every link the resource it was opened at offered, by relation: a plan's gardens, `sb:garden`. */
-    val linked: Map<String, List<String>> = emptyMap(),
+    val linked: Links = Links(),
 )
+
+/**
+ * The titles of every link a resource offered, by relation, and the relations the goal's words say to go through each
+ * of what they link ([told]), though the run opened only some: "for each run the bed links (sb:run)".
+ */
+class Links(private val titles: Map<String, List<String>> = emptyMap(), val told: Set<String> = emptySet()) {
+    operator fun get(rel: String): List<String>? = titles[rel]
+
+    /**
+     * Whether [opened] are every member [rel] links; or, where the goal's words say to go through each of them, some
+     * of them: the run opened only the runs the frost would reach, and the script goes through them all.
+     */
+    fun goneThrough(rel: String, opened: Set<String>): Boolean {
+        val all = titles[rel].orEmpty().toSet()
+        return opened == all || rel in told && all.containsAll(opened)
+    }
+}
 
 /**
  * The resources [block] keeps, as a script held as data keeps them: each once, by the name its values are read by,

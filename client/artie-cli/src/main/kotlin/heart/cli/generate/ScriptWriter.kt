@@ -322,7 +322,8 @@ internal class Walker(
         // A resource the watch reads again and a value read from it are kept once, by the one name.
         val watched = watch.kept(node.step).takeIf { keeps.isEmpty() }
         val children = node.children.mapNotNull(::walked)
-        return Block(keeps, watched, children, node.step.items, node.step.relation, node.step.linked)
+        val told = node.children.mapNotNull { capture.toldEach(it.step) }.toSet()
+        return Block(keeps, watched, children, node.step.items, node.step.relation, Links(node.step.linked, told))
     }
 
     /** What [node]'s step is in the script: a selection, a sync, a wait or a check; null for none of these. */

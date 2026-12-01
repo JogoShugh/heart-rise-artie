@@ -131,7 +131,7 @@ private fun every(block: Block, page: List<Walked.Selection>, within: Boolean): 
     return rel != null && rel != NEXT && once && followed && when {
         rel == ITEM && block.listed.isEmpty() -> page.size >= 2
         rel == ITEM -> titles == block.listed.toSet()
-        else -> page.size >= (if (within) 1 else 2) && titles == block.linked[rel].orEmpty().toSet()
+        else -> page.size >= (if (within) 1 else 2) && block.linked.goneThrough(rel, titles)
     }
 }
 

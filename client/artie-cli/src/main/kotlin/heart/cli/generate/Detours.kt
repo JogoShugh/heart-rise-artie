@@ -13,9 +13,13 @@ internal object Detours {
     fun trimmed(root: Node, capture: Capture): Node {
         val used = used(capture) + named(capture)
         val scope = { step: Step -> SCOPES.any { it in capture.marks(step) } }
+        told = { step -> capture.toldEach(step) != null }
         prune(root, used, { capture.marks(it)["scenario"] != null }, scope, inScope = false)
         return root
     }
+
+    /** Whether the goal's words a follow served say to go through each of what its relation links. */
+    private var told: (Step) -> Boolean = { false }
 
     /**
      * A scenario's selections are never a detour: in a smoke test, reading is the test (goal-scenarios.feature). Nor
@@ -46,7 +50,9 @@ internal object Detours {
             .flatMap { (rel, visits) ->
                 val listed = if (rel == ITEM) node.step.items else node.step.linked[rel].orEmpty()
                 val opened = visits.mapNotNull { it.step.chose["title"]?.toString() }.toSet()
-                val every = listed.isNotEmpty() && opened == listed.toSet()
+                // Every one; or some, where the goal's words say to go through each of them.
+                val some = visits.any { told(it.step) } && listed.containsAll(opened)
+                val every = listed.isNotEmpty() && (opened == listed.toSet() || some)
                 if (every && visits.any { needed(it, used) }) visits else emptyList()
             }.toSet()
 
