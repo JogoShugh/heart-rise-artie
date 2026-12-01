@@ -2,21 +2,38 @@ package heart.cli.generate
 
 /**
  * [steps], as data, as two members' steps are compared: with no words, which say what a step serves, not what it does
- * (one garden's search may carry the goal's words and the other's not); and with no loop over a list an answer holds,
- * which runs nothing where that list is empty (one bed's search found cells to water, another's none).
+ * (one garden's search may carry the goal's words and the other's not); and with no loop, over a list an answer holds
+ * or over the members an answer links, which runs nothing where that list is empty (one bed's search found cells to
+ * water, another's none).
  */
 internal fun compared(steps: Any?): Any? = when (steps) {
     is Map<*, *> -> steps.filterKeys { it !in WORDS }.mapValues { compared(it.value) }
-    is List<*> -> steps.filterNot { it is Map<*, *> && "in" in it }.map(::compared)
+    is List<*> -> steps.filterNot { it is Map<*, *> && LOOP in it }.map(::compared)
     is Noted -> compared(steps.value)
     else -> steps
+}
+
+/** [steps] with no words, loops and all. */
+private fun unworded(steps: Any?): Any? = when (steps) {
+    is Map<*, *> -> steps.filterKeys { it !in WORDS }.mapValues { unworded(it.value) }
+    is List<*> -> steps.map(::unworded)
+    is Noted -> unworded(steps.value)
+    else -> steps
+}
+
+/** Whether [steps] act anywhere: a loop that acts nowhere did what an empty one does. */
+private fun acts(steps: Any?): Boolean = when (steps) {
+    is Map<*, *> -> "act" in steps || steps.values.any(::acts)
+    is List<*> -> steps.any(::acts)
+    is Noted -> acts(steps.value)
+    else -> false
 }
 
 /**
  * [lines], Kotlin, compared as [compared] compares data: each `intent = …`, `inferred = …` and `fromIntent = …`
  * taken out, a line left with nothing but its comma with it, each `// review:` note taken out (the words the model
- * was asked differ from garden to garden; what it chose doesn't), each `eachIn` over a list taken out, and a block
- * left empty written as one.
+ * was asked differ from garden to garden; what it chose doesn't), each loop, `eachIn` over a list or `each` over
+ * members, taken out, and a block left empty written as one.
  */
 internal fun compared(lines: List<String>): List<String> {
     val out = mutableListOf<String>()
@@ -25,7 +42,7 @@ internal fun compared(lines: List<String>): List<String> {
         val indent = line.takeWhile { it == ' ' }
         when {
             skipping != null -> if (line == "$skipping}") skipping = null
-            line.trimStart().startsWith("eachIn(") -> skipping = indent
+            looping(line) -> skipping = indent
             line.trim() == "}" && out.lastOrNull()?.endsWith("{") == true -> out[out.lastIndex] = out.last() + "}"
             else -> out += line
         }
@@ -34,38 +51,51 @@ internal fun compared(lines: List<String>): List<String> {
 }
 
 /**
- * The loops over a list an answer holds in [steps], as data, with no words: each `for-each … in` a member wrote. A
- * member with none ran nothing there, its list empty; two that wrote one must have written the same.
+ * The loops in [steps] that act, as data, with no words: each `for-each … in` over a list an answer holds, and each
+ * `for-each` over members, a member wrote. A member with none ran nothing there, its list empty, or its members
+ * offering nothing to do; two that wrote one must have written the same.
  */
 internal fun loopsIn(steps: Any?): List<Any?> = when (steps) {
-    is Map<*, *> -> if ("in" in steps) {
-        listOf(compared(steps.filterKeys { it != "in" } + ("over" to steps["in"])))
-    } else {
-        steps.values.flatMap(::loopsIn)
+    is Map<*, *> -> when {
+        "in" in steps -> listOf(compared(steps.filterKeys { it != "in" } + ("over" to steps["in"])))
+        LOOP in steps -> if (acts(steps)) listOf(unworded(steps)) else emptyList()
+        else -> steps.values.flatMap(::loopsIn)
     }
     is List<*> -> steps.flatMap(::loopsIn)
+    is Noted -> loopsIn(steps.value)
     else -> emptyList()
 }
 
-/** The same of [lines], Kotlin: each `eachIn` block, its lines with no words. */
+/** The same of [lines], Kotlin: each `eachIn` block, and each `each` block that acts, its lines with no words. */
 internal fun loopsInLines(lines: List<String>): List<Any?> {
+    // As [compared] reads lines: no words, no review notes, no line left with nothing but its comma.
+    val plain = lines.map { REVIEWED.replace(WORDED.replace(it, ""), "") }.filter { it.trim() !in setOf("", ",") }
     val loops = mutableListOf<Any?>()
-    var open: Pair<String, MutableList<String>>? = null
-    lines.map { WORDED.replace(it, "") }.forEach { line ->
-        val current = open
-        when {
-            current != null -> {
-                current.second += line
-                if (line == "${current.first}}") {
-                    loops.add(current.second.toList())
-                    open = null
-                }
-            }
-            line.trimStart().startsWith("eachIn(") -> open = line.takeWhile { it == ' ' } to mutableListOf(line)
-        }
+    var at = 0
+    while (at < plain.size) {
+        val end = if (looping(plain[at]) && !plain[at].endsWith("{}")) closing(plain, at) else at
+        // A loop over a list an answer holds counts, and one over members that acts.
+        val loop = plain.subList(at, end + 1)
+        val counts = loop.first().trimStart().startsWith(LIST_LOOP) || loop.any { ACT in it }
+        if (end > at && counts) loops.add(loop.toList())
+        at = end + 1
     }
     return loops
 }
+
+/** Where the block [lines] open at [from] closes: the next line that is its indent and a brace. */
+private fun closing(lines: List<String>, from: Int): Int {
+    val close = lines[from].takeWhile { it == ' ' } + "}"
+    return (from + 1 until lines.size).firstOrNull { lines[it] == close } ?: lines.lastIndex
+}
+
+/** Whether [line] opens a loop: `eachIn(` over a list an answer holds, or `each(` over members. */
+private fun looping(line: String): Boolean = line.trimStart().let { it.startsWith(LIST_LOOP) || it.startsWith(EACH) }
+
+private const val LOOP = "for-each"
+private const val LIST_LOOP = "eachIn("
+private const val EACH = "each("
+private const val ACT = "act("
 
 /**
  * Whether any act at [members], however deep, sends a value read from a member the loop is at ([scope], the steps

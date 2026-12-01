@@ -520,6 +520,40 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.kts" mentions "columns 2 to 5" nowhere
     And the file "gen.heart.yaml" mentions "location" nowhere
 
+  Scenario: Beds a garden links, one whose search found cells to water and one whose found none, are one for-each over its beds
+    Frost night's water line (StarbornAG): the run opened every bed the
+    garden links by sb:bed and searched each for cells whose water is due.
+    Venus's answer linked A1 and A2, and the run watered each; Titan's
+    linked none. A loop over an answer's members runs nothing where the
+    answer is empty, so the two beds did the same: the script goes through
+    every bed the garden links, by sb:bed, waters every cell each search
+    finds, and names no bed and no cell.
+    Given the file "run.trace.yaml" is the capture "beds-water.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+    Then artie exits 0
+    And the file "gen.kts" has these lines, in order
+      | line                       |
+      | each("bed", "sb:bed") {    |
+      | each("cell") {             |
+      | case("sb:water") {         |
+    And the file "gen.heart.yaml" has these lines
+      | line                  |
+      | - for-each: bed       |
+      | follow: sb:bed        |
+      | - for-each: cell      |
+    And the file "gen.kts" mentions "Titan" nowhere
+
   Scenario: A run that went through every member twice, a pass for each, is a for-each for each pass
     The run watered every garden the plan links, then mulched every one:
     Home, Community plot, Home, Community plot, each followed in its own

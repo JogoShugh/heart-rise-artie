@@ -1,0 +1,324 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "open the bed Venus")
+
+    act(intent = "find the cells whose water is due")
+
+    act(intent = "open the item A1")
+
+    act(intent = "water it with 2 L")
+
+    act(intent = "open the item A2")
+
+    act(intent = "water it with 2 L")
+
+    act(intent = "open the bed Titan")
+
+    act(intent = "find the cells whose water is due")'
+  marks:
+    '1':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+    '2':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+    '3':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+    '4':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+    '5':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+    '6':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+    '7':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+    '8':
+      fromIntent: 'Each of its beds: find the cells whose water is due, then for each cell the answer links, water it with 2 L there'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/plans/6/gardens/home
+opens: true
+outcome: done
+now:
+  state:
+    name: Home
+  links:
+    sb:bed:
+    - Venus
+    - Titan
+---
+mode: intent
+say: open the bed Venus
+line: 1
+params:
+  relation: sb:bed
+  title: Venus
+values:
+  title:
+    value: Venus
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:bed
+  title: Venus
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: intent
+say: find the cells whose water is due
+line: 2
+within: 1
+params:
+  relation: sb:find-cells
+  needs: sb:water
+values:
+  needs:
+    value: sb:water
+    type: string
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:find-cells
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-cells
+outcome: done
+now:
+  state:
+    count: 2
+  links:
+    item:
+    - A1
+    - A2
+---
+mode: intent
+say: open the item A1
+line: 3
+within: 2
+params:
+  relation: item
+  title: A1
+values:
+  title:
+    value: A1
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: A1
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus/cell/A1
+outcome: done
+now:
+  state:
+    key: A1
+---
+mode: intent
+say: water it with 2 L
+line: 4
+within: 3
+params:
+  relation: sb:water
+  volume: 2
+values:
+  volume:
+    value: 2
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    key: A1
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus/cell/A1
+outcome: done
+now:
+  state:
+    key: A1
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus/actions/find-cells
+outcome: done
+now:
+  state:
+    count: 2
+---
+mode: intent
+say: open the item A2
+line: 5
+within: 2
+params:
+  relation: item
+  title: A2
+values:
+  title:
+    value: A2
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: A2
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus/cell/A2
+outcome: done
+now:
+  state:
+    key: A2
+---
+mode: intent
+say: water it with 2 L
+line: 6
+within: 5
+params:
+  relation: sb:water
+  volume: 2
+values:
+  volume:
+    value: 2
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:water
+  method: POST
+guard:
+  rung: L0
+  form: sha256-water
+outcome: done
+now:
+  state:
+    key: A2
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus/cell/A2
+outcome: done
+now:
+  state:
+    key: A2
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
+---
+mode: intent
+say: open the bed Titan
+line: 7
+params:
+  relation: sb:bed
+  title: Titan
+values:
+  title:
+    value: Titan
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:bed
+  title: Titan
+  address: http://localhost:8395/plans/6/gardens/home/beds/titan
+outcome: done
+now:
+  state:
+    name: Titan
+---
+mode: intent
+say: find the cells whose water is due
+line: 8
+within: 7
+params:
+  relation: sb:find-cells
+  needs: sb:water
+values:
+  needs:
+    value: sb:water
+    type: string
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:find-cells
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-cells
+outcome: done
+now:
+  state:
+    count: 0
+---
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/titan
+outcome: done
+now:
+  state:
+    name: Titan
+---
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home
