@@ -484,6 +484,42 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | each("garden", "sb:garden") {    |
     And the file "gen.kts" mentions "Community plot" nowhere
 
+  Scenario: A bed's runs, each followed by sb:run and covered where cover is offered, are a for-each in each bed, one run or many
+    Frost night with runs as resources (StarbornAG): each frost-tender bed
+    links each run of its hoops as sb:run, and a run offers sb:cover only
+    while tonight's low reaches it, so the cover asks for no location. The
+    run opened every run each bed linked: Earth's two, of which it covered
+    the one offering cover, Venus's one, which it covered, and Pluto, which
+    links none. So the script goes through every run of every bed it finds,
+    by sb:run, and covers each one that offers it, whichever runs a bed has
+    that night: no run's title and no location is written into it.
+    Given the file "run.trace.yaml" is the capture "frost-runs.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    And artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+    Then artie exits 0
+    And the file "gen.kts" has these lines, in order
+      | line                       |
+      | each("bed") {              |
+      | each("run", "sb:run") {    |
+      | case("sb:cover") {         |
+    And the file "gen.heart.yaml" has these lines, in order
+      | line                  |
+      | - for-each: run       |
+      | follow: sb:run        |
+      | - act: sb:cover       |
+    And the file "gen.kts" mentions "columns 2 to 5" nowhere
+    And the file "gen.heart.yaml" mentions "location" nowhere
+
   Scenario: A run that went through every member twice, a pass for each, is a for-each for each pass
     The run watered every garden the plan links, then mulched every one:
     Home, Community plot, Home, Community plot, each followed in its own

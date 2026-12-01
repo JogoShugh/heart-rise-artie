@@ -99,20 +99,21 @@ private fun over(members: List<Walked.Selection>): Loop? = when {
 
 /** The members of the lists [members] are, all together; null when one holds anything but a list. */
 private fun listsOf(members: List<Walked.Selection>): List<Walked.Selection>? {
-    val lists = members.filter { it.block.statements.isNotEmpty() }.map { pages(it.block) }
+    // Within a loop, a member's list may hold one: Venus links one run, Earth two, and the loop goes through each.
+    val lists = members.filter { it.block.statements.isNotEmpty() }.map { pages(it.block, within = true) }
     return if (lists.any { it == null }) null else lists.filterNotNull().flatten()
 }
 
 /**
  * The members [block]'s page and the pages after it list, when the run opened every one of them and followed the next
- * page from the last; null otherwise.
+ * page from the last; null otherwise. [within] a loop, one member by a relation of its own is a list.
  */
-internal fun pages(block: Block): List<Walked.Selection>? {
+internal fun pages(block: Block, within: Boolean = false): List<Walked.Selection>? {
     val selections = block.statements.filterIsInstance<Walked.Selection>()
         .takeIf { it.isNotEmpty() && it.size == block.statements.size }
     val next = selections?.last()?.takeIf { it.call == Call.Follow && it.step.relation == NEXT }
-    val page = selections?.let { if (next == null) it else it.dropLast(1) }?.takeIf { every(block, it) }
-    val rest = next?.let { pages(it.block) }
+    val page = selections?.let { if (next == null) it else it.dropLast(1) }?.takeIf { every(block, it, within) }
+    val rest = next?.let { pages(it.block, within) }
     return if (page == null || next != null && rest == null) null else page + rest.orEmpty()
 }
 
@@ -120,7 +121,7 @@ internal fun pages(block: Block): List<Walked.Selection>? {
  * Whether [page] is every member [block]'s list links, all by one relation: its items, or the links of a relation of
  * its own (a plan's gardens, `sb:garden`), two at least, as a list has; items where the list isn't known, two at least.
  */
-private fun every(block: Block, page: List<Walked.Selection>): Boolean {
+private fun every(block: Block, page: List<Walked.Selection>, within: Boolean): Boolean {
     val rel = page.firstOrNull()?.step?.relation
     val titles = page.map(::title).toSet()
     // Each member a relation of its own links once: a run through them twice is two passes (Passes.kt), not one
@@ -130,7 +131,7 @@ private fun every(block: Block, page: List<Walked.Selection>): Boolean {
     return rel != null && rel != NEXT && once && followed && when {
         rel == ITEM && block.listed.isEmpty() -> page.size >= 2
         rel == ITEM -> titles == block.listed.toSet()
-        else -> page.size >= 2 && titles == block.linked[rel].orEmpty().toSet()
+        else -> page.size >= (if (within) 1 else 2) && titles == block.linked[rel].orEmpty().toSet()
     }
 }
 

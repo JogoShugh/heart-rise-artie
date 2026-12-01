@@ -37,16 +37,18 @@ internal object Detours {
     }
 
     /**
-     * The members of the list [node]'s answer linked, when the run opened every one of them and acted in one at
-     * least: each is kept, acted on or not, so the script goes through the list each time it runs. A run that opened
-     * some of them only looked around.
+     * The members of a list [node]'s answer linked, by its items or by a relation of its own (a bed's runs, sb:run),
+     * when the run opened every one of them and acted in one at least: each is kept, acted on or not, so the script
+     * goes through the list each time it runs. A run that opened some of them only looked around.
      */
-    private fun members(node: Node, used: Set<Int>): Set<Node> {
-        val visits = node.children.filter { it.step.follows && it.step.relation == ITEM }
-        val opened = visits.mapNotNull { it.step.chose["title"]?.toString() }.toSet()
-        val every = node.step.items.isNotEmpty() && opened == node.step.items.toSet()
-        return if (every && visits.any { needed(it, used) }) visits.toSet() else emptySet()
-    }
+    private fun members(node: Node, used: Set<Int>): Set<Node> =
+        node.children.filter { it.step.follows && it.step.relation != null }.groupBy { it.step.relation }
+            .flatMap { (rel, visits) ->
+                val listed = if (rel == ITEM) node.step.items else node.step.linked[rel].orEmpty()
+                val opened = visits.mapNotNull { it.step.chose["title"]?.toString() }.toSet()
+                val every = listed.isNotEmpty() && opened == listed.toSet()
+                if (every && visits.any { needed(it, used) }) visits else emptyList()
+            }.toSet()
 
     private fun needed(node: Node, used: Set<Int>): Boolean = steps(node).any { it.number in used || acts(it) }
 
