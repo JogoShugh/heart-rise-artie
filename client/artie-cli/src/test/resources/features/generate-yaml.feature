@@ -520,6 +520,20 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.kts" mentions "columns 2 to 5" nowhere
     And the file "gen.heart.yaml" mentions "location" nowhere
 
+  Scenario: A loop over stretches calls each one a stretch
+    A bed links each bare stretch as sb:stretch, at …/stretches/6-10. The
+    loop over them is named for one of them: a stretch, as one of the
+    branches is a branch and one of the boxes a box.
+    Given the file "run.trace.yaml" is the capture "frost-stretches.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.kts" has 1 lines that read 'each("stretch", "sb:stretch") {'
+
   Scenario: Runs followed by a title each bed's hoops also list, at its own place, are still one loop over every bed
     Frost night walk 12: each run's link is titled in the run's words, and
     the bed's hoops list the same words: Earth's first and second, Venus's

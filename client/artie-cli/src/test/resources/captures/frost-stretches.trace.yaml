@@ -1,0 +1,389 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "find the frost-tender beds")
+
+    act(intent = "open the bed Earth")
+
+    act(intent = "open the stretch columns 1 to 4")
+
+    act(intent = "set hoops there")
+
+    act(intent = "open the stretch columns 6 to 9")
+
+    act(intent = "open the bed Venus")
+
+    act(intent = "open the stretch columns 2 to 5")
+
+    act(intent = "set hoops there")
+
+    act(intent = "open the bed Pluto")'
+  marks:
+    '1':
+      intent: Find the frost-tender beds
+    '2':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+    '3':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+    '4':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+    '5':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+    '6':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+    '7':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+    '8':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+    '9':
+      fromIntent: 'Each bed it finds: for each stretch the bed links (sb:stretch), set hoops there if setting hoops is offered'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/plans/6/gardens/home
+opens: true
+outcome: done
+now:
+  state:
+    name: Home
+    hr:manifest:
+      forms:
+        sb:find-beds:
+        - sha256-find-beds
+      digest: sha256-home-forms
+---
+mode: intent
+say: find the frost-tender beds
+line: 1
+params:
+  relation: sb:find-beds
+  frostTender: true
+values:
+  frostTender:
+    value: true
+    type: boolean
+    from:
+    - chosen
+opens: true
+chose:
+  kind: form
+  relation: sb:find-beds
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-beds
+outcome: done
+now:
+  state:
+    count: 3
+  links:
+    item:
+    - Earth
+    - Venus
+    - Pluto
+---
+mode: intent
+say: open the bed Earth
+line: 2
+within: 1
+params:
+  relation: item
+  title: Earth
+values:
+  title:
+    value: Earth
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Earth
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+  links:
+    sb:stretch:
+    - columns 1 to 4
+    - columns 6 to 9
+---
+mode: intent
+say: open the stretch columns 1 to 4
+line: 3
+within: 2
+params:
+  relation: sb:stretch
+  title: columns 1 to 4
+values:
+  title:
+    value: columns 1 to 4
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:stretch
+  title: columns 1 to 4
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth/stretches/1-4
+outcome: done
+now:
+  state:
+    run: columns 1 to 4
+    cover: null
+    exposedTonight: true
+---
+mode: intent
+say: set hoops there
+line: 4
+within: 3
+params:
+  relation: sb:set-hoops
+  count: 2
+values:
+  count:
+    value: 2
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:set-hoops
+  method: POST
+guard:
+  rung: L0
+  form: sha256-set-hoops
+outcome: done
+now:
+  state:
+    run: columns 1 to 4
+    exposedTonight: false
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth/stretches/1-4
+outcome: done
+now:
+  state:
+    run: columns 1 to 4
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: intent
+say: open the stretch columns 6 to 9
+line: 5
+within: 2
+params:
+  relation: sb:stretch
+  title: columns 6 to 9
+values:
+  title:
+    value: columns 6 to 9
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:stretch
+  title: columns 6 to 9
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth/stretches/6-9
+outcome: done
+now:
+  state:
+    run: columns 6 to 9
+    cover:
+      cover: frost-cloth-heavy
+    exposedTonight: false
+---
+mode: script
+say: return to {address}
+line: 5
+within: 2
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 5
+within: 2
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: intent
+say: open the bed Venus
+line: 6
+within: 1
+params:
+  relation: item
+  title: Venus
+values:
+  title:
+    value: Venus
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Venus
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+  links:
+    sb:stretch:
+    - columns 2 to 5
+---
+mode: intent
+say: open the stretch columns 2 to 5
+line: 7
+within: 6
+params:
+  relation: sb:stretch
+  title: columns 2 to 5
+values:
+  title:
+    value: columns 2 to 5
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:stretch
+  title: columns 2 to 5
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus/stretches/2-5
+outcome: done
+now:
+  state:
+    run: columns 2 to 5
+    cover: null
+    exposedTonight: true
+---
+mode: intent
+say: set hoops there
+line: 8
+within: 7
+params:
+  relation: sb:set-hoops
+  count: 2
+values:
+  count:
+    value: 2
+    type: number
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:set-hoops
+  method: POST
+guard:
+  rung: L0
+  form: sha256-set-hoops
+outcome: done
+now:
+  state:
+    run: columns 2 to 5
+    exposedTonight: false
+---
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus/stretches/2-5
+outcome: done
+now:
+  state:
+    run: columns 2 to 5
+---
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: intent
+say: open the bed Pluto
+line: 9
+within: 1
+params:
+  relation: item
+  title: Pluto
+values:
+  title:
+    value: Pluto
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Pluto
+  address: http://localhost:8395/plans/6/gardens/home/beds/pluto
+outcome: done
+now:
+  state:
+    name: Pluto
+---
+mode: script
+say: return to {address}
+line: 9
+within: 1
+params:
+  address: http://localhost:8395/plans/6/gardens/home/beds?frostTender=true
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: script
+say: return to {address}
+line: 9
+within: 1
+params:
+  address: http://localhost:8395/plans/6/gardens/home
+outcome: done
+now:
+  state:
+    name: Home

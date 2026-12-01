@@ -67,9 +67,13 @@ internal class Loop(
         const val SEARCH = "search-"
         const val PLURAL_IES = 3
 
-        /** One of [many]: members a member, entries an entry. */
+        /** A plural that adds "es" after a hiss: stretches, boxes, branches, wishes, glasses. */
+        val SIBILANT_ES = Regex("(?:ch|sh|x|ss|z)es$")
+
+        /** One of [many]: members a member, entries an entry, stretches a stretch. */
         fun one(many: String): String = when {
             many.endsWith("ies") -> many.dropLast(PLURAL_IES) + "y"
+            SIBILANT_ES.containsMatchIn(many) -> many.dropLast(2)
             many.endsWith("s") -> many.dropLast(1)
             else -> many
         }
