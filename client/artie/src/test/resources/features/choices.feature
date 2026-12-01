@@ -4,7 +4,10 @@ Feature: ARTIE's own side of choices from state: the reasoner sees the closed se
   Here, what is ARTIE's own: it shows the reasoner the closed set, with each
   choice's prompt, and rejects a selection outside it.
 
-  Background:
+  Scenario: The reasoner is shown the closed set, and a selection outside it is rejected, naming the choices there are now
+    A kept script refused this way stops with what it could choose instead
+    (frost night at 24 °F: frost cloth no longer holds, heavy frost cloth
+    does), so the person decides once and the script keeps the answer.
     Given the service answers GET "http://league.test/matches/1" with:
       """
       200 OK
@@ -45,9 +48,7 @@ Feature: ARTIE's own side of choices from state: the reasoner sees the closed se
                   maxItems: 1
             required: [team, playerNumber]
       """
-
-  Scenario: The reasoner is shown the closed set, and a selection outside it is rejected
-    Given the reasoner will select "foul" with {"team": "home", "playerNumber": 7}
+    And the reasoner will select "foul" with {"team": "home", "playerNumber": 7}
     When the agent handles "foul by Bea" at "http://league.test/matches/1"
     Then the reasoner was shown "foul"'s "playerNumber" with the choices "when team is home: 4 (Ana); when team is away: 5 (Cy), 9 (Dee)"
-    And the agent rejected the selection because "playerNumber: 7 is not one of the choices"
+    And the agent rejected the selection because "playerNumber: 7 is not one of the choices now: 4 (Ana)"

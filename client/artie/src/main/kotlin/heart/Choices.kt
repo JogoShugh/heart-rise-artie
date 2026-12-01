@@ -94,13 +94,21 @@ object Choices {
             return@mapNotNull "$property has no choices now"
         }
         fields[property]?.let { sent ->
-            val allowed = of(options, owner, fields, read).map { it.value }
+            val choices = of(options, owner, fields, read)
+            val allowed = choices.map { it.value }
             val values = if (sent is JsonArray) sent.toList() else listOf(sent)
-            // Said as every client says it: a text value bare, as it reads, not quoted as JSON.
+            // Said as every client says it: a text value bare, as it reads, not quoted as JSON. With the choices
+            // there are now, so whoever reads it can choose once: heavy frost cloth, where frost cloth won't hold.
+            val now = choices.joinToString { choice ->
+                said(choice.value).let { if (choice.prompt == it) it else "$it (${choice.prompt})" }
+            }
             values.firstOrNull { it !in allowed }
-                ?.let { "$property: ${(it as? JsonPrimitive)?.contentOrNull ?: it} is not one of the choices" }
+                ?.let { "$property: ${said(it)} is not one of the choices now: ${now.ifEmpty { "none" }}" }
         }
     }
+
+    /** [value] as it reads: a text value bare, not quoted as JSON. */
+    private fun said(value: JsonElement): String = (value as? JsonPrimitive)?.contentOrNull ?: value.toString()
 
     /**
      * [form]'s schema as the reasoner is shown it: each property with choices
