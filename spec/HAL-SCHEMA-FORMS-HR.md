@@ -1,6 +1,6 @@
 # HAL Schema Forms, H.E.A.R.T. profile
 
-**Status:** draft, 2026-10-08; Rules 6 and 7 added 2026-10-10; Rule 8 added 2026-10-15; Rule 11 added 2026-10-25. Differences only.
+**Status:** draft, 2026-10-08; Rules 6 and 7 added 2026-10-10; Rule 8 added 2026-10-15, its ranges 2026-12-01; Rule 11 added 2026-10-25. Differences only.
 
 **Profile:** `https://w3id.org/heart-rise/hal-schema-forms`
 
@@ -262,7 +262,7 @@ resource, or from a resource the client reads when it fills the form.
 
 Its members:
 
-- **`pointer`** or **`link`**, exactly one. A `pointer` is a JSON Pointer
+- **`pointer`**, **`link`** or **`range`**, exactly one. A `pointer` is a JSON Pointer
   (RFC 6901) into the owning resource's JSON body, resolved as Rule 1
   resolves template pointers. A `link` is an object like a HAL link, with
   `href` and `templated`; the client reads it with GET, and it follows the
@@ -289,6 +289,41 @@ What resolves to nothing, or to something other than a list, gives no
 choices. A client SHALL offer only the choices it resolved, and SHALL NOT send
 a form whose required property has none: the act cannot be filled now.
 
+### Ranges
+
+A number whose bounds depend on state is a `range`: the choices are every
+number between its bounds, too many to list. JSON Schema's `minimum` and
+`maximum` are fixed numbers, so they cannot say "no further than this
+stretch's last column" in a form shared by every stretch.
+
+```json
+"from": {
+  "type": "integer",
+  "hr:options": { "range": { "minimum": "/first", "maximum": "/last" } }
+},
+"to": {
+  "type": "integer",
+  "hr:options": { "range": { "minimum": "{from}", "maximum": "/last" } }
+}
+```
+
+- **Bounds.** `range` has up to four members, as JSON Schema names them:
+  `minimum`, `exclusiveMinimum`, `maximum` and `exclusiveMaximum`. Each is a
+  JSON Pointer into the owning resource's state, which MAY be a Level 1
+  template over the form's other properties as a `pointer` is, or `{name}`
+  alone: the value of the same form's property `name`.
+- **The choices.** A value is a choice when it is a number, no less than each
+  `minimum`, greater than each `exclusiveMinimum`, no more than each `maximum`
+  and less than each `exclusiveMaximum`. A `range` with no bounds admits any
+  number.
+- **What resolves to nothing.** A `{name}` bound whose property is not filled
+  is left out. A pointer bound that resolves to nothing, or to something other
+  than a number, gives no choices, and so do bounds no number can meet.
+- `items`, `valueField`, `promptField` and `where` do not apply to a `range`.
+
+A client checks a range before sending as it checks listed choices, and says
+a value outside it the same way, as not one of the choices.
+
 A server SHALL refuse a value that is not among the choices it computes when
 the act arrives, with 422 and the `invalid-input` problem type, at that
 property (SPEC §6.2). For a `pointer`, it computes them from the state the
@@ -298,7 +333,9 @@ read it; the refusal says so.
 
 A HAL-FORMS rendering of the same form (SPEC §6.10.6) carries the choices as
 HAL-FORMS `options`: those from a `pointer` inline, resolved from the owning
-resource, and those from a `link` as `options.link`.
+resource, and those from a `link` as `options.link`. A `range` it carries as
+the property's `min` and `max`, from the inclusive bounds that point into the
+owning resource; the server still checks the bounds HAL-FORMS cannot say.
 
 ## Rule 9: embedded resources carry no forms
 

@@ -1,6 +1,9 @@
 # Idea: ranges from state, inside `hr:options`
 
-**Status:** idea only, 2026-11-30. Raised while auditing Starborn's frost-night forms. No code, no spec text.
+**Status:** idea, 2026-11-30. Raised while auditing Starborn's frost-night forms. No code, no spec text.
+Decided 2026-12-01: ranges go inside `hr:options` (question 1 below), not a keyword of their own. Now in
+`spec/HAL-SCHEMA-FORMS-HR.md` Rule 8, "Ranges", with `{name}` for another field (question 2); numbers only for now
+(question 3 stays open).
 The proposal page with use cases and a replay walkthrough: https://claude.ai/artifact/7mCi8cjHp8krkAocTHNkxP
 
 ## The gap

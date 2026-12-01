@@ -126,6 +126,13 @@ class ReasonSteps(private val ctx: ClientContext) {
         assertFalse(shown.containsKey("hr:options"), "the reasoner was shown hr:options: $shown")
     }
 
+    @Then("the reasoner was shown {string}'s {string} as {}")
+    fun shownProperty(name: String, property: String, expected: String) {
+        val offer = (reasoner as ScriptedReasoner).shown.last().single { it.name == name }
+        val shown = offer.schema["properties"]?.jsonObject?.get(property) ?: error("no $property shown")
+        assertEquals(Json.parseToJsonElement(expected), shown)
+    }
+
     @Then("the reasoner was last shown {string} with the detail {string}")
     fun shownDetail(name: String, detail: String) {
         val offer = (reasoner as ScriptedReasoner).shown.last().single { it.name == name }

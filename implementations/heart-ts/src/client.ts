@@ -3,6 +3,7 @@
 import { Choice, choicesAmong, declared, misfit, requiredOf } from "./choices";
 import { IntegrityFailure, NotAChoice, OutsideSchema, Refused } from "./errors";
 import { templatesOf } from "./halforms";
+import { rangeMisfit } from "./ranges";
 import { Json, JsonObject, isObject, objectOf, parseJson, resolve, stringMembers, stringOf } from "./json";
 import { needsRereading, refusalOf } from "./refusal";
 import { addressOf, fill, fillPointer } from "./template";
@@ -177,8 +178,10 @@ export class HeartClient {
         const required = requiredOf(form.schema);
         const misfits: string[] = [];
         for (const [property, options] of declared(form.schema)) {
-            const choices = await this.resolveChoices(options, held, fields);
-            const found = misfit({ property, sent: fields[property], required: required.has(property), choices });
+            const check = { property, sent: fields[property], required: required.has(property) };
+            const found = isObject(options.range)
+                ? rangeMisfit({ ...check, range: options.range, state: held.state, fields })
+                : misfit({ ...check, choices: await this.resolveChoices(options, held, fields) });
             if (found) misfits.push(found);
         }
         if (misfits.length) {

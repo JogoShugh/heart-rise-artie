@@ -89,6 +89,9 @@ object Choices {
         read: (String) -> JsonElement?,
     ): List<String> = declared(form.schema).mapNotNull { (property, options) ->
         val required = (form.schema["required"] as? JsonArray).orEmpty().any { it.jsonPrimitive.content == property }
+        (options[Ranges.RANGE] as? JsonObject)?.let { range ->
+            return@mapNotNull Ranges.violation(property, range, owner.state, fields, required)
+        }
         // A required property with no choices now cannot be filled: the act cannot be sent now.
         if (fields[property] == null && required && of(options, owner, fields, read).isEmpty()) {
             return@mapNotNull "$property has no choices now"
@@ -113,6 +116,10 @@ object Choices {
         if (declared.isEmpty()) return form.schema
         val properties = (form.schema["properties"] as JsonObject).toMutableMap()
         declared.forEach { (property, options) ->
+            (options[Ranges.RANGE] as? JsonObject)?.let { range ->
+                properties[property] = Ranges.shown(properties.getValue(property).jsonObject, range, owner.state)
+                return@forEach
+            }
             val groups = groups(options, form.schema, owner, read)
             val described = groups.joinToString("; ") { (label, choices) ->
                 (label?.let { "$it: " } ?: "") + choices.joinToString(", ") { "${it.value} (${it.prompt})" }
@@ -148,9 +155,13 @@ object Choices {
         }
     }
 
-    /** The pointer with each `{name}` filled from [fields], escaped as RFC 6901 asks. */
+    /** The options' pointer with each `{name}` filled from [fields]. */
     private fun pointer(options: JsonObject, fields: JsonObject): String =
-        variable.replace(options.getValue("pointer").jsonPrimitive.content) { match ->
+        fill(options.getValue("pointer").jsonPrimitive.content, fields)
+
+    /** [pointer] with each `{name}` filled from [fields], escaped as RFC 6901 asks. */
+    internal fun fill(pointer: String, fields: JsonObject): String =
+        variable.replace(pointer) { match ->
             (fields[match.groupValues[1]] as? JsonPrimitive)?.content.orEmpty().replace("~", "~0").replace("/", "~1")
         }
 
