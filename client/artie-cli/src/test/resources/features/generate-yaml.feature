@@ -520,6 +520,26 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     And the file "gen.kts" mentions "columns 2 to 5" nowhere
     And the file "gen.heart.yaml" mentions "location" nowhere
 
+  Scenario: Runs followed by a title each bed's hoops also list, at its own place, are still one loop over every bed
+    Frost night walk 12: each run's link is titled in the run's words, and
+    the bed's hoops list the same words: Earth's first and second, Venus's
+    first. A loop follows every run a bed links by its relation, and names
+    none, so where the title is also found in the bed is no choice the run
+    made: Earth and Venus are one loop over the beds, each over its runs.
+    Given the file "run.trace.yaml" is the capture "frost-runs-titled.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.kts        |
+    Then artie exits 0
+    And the file "gen.kts" has these lines, in order
+      | line                       |
+      | each("bed") {              |
+      | each("run", "sb:run") {    |
+    And the file "gen.kts" has 1 lines that read 'each("run", "sb:run") {'
+
   Scenario: A cover an input gave, though each bed's state also lists it at its own place, is the same cover at every bed
     Frost night walk 12: the run covered each run with the cover input,
     frost cloth. Frost cloth also lay over another run of each bed, at its

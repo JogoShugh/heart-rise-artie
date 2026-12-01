@@ -104,7 +104,8 @@ private const val ACT = "act("
  * input, whatever else it matched: 2 L of water is the volume asked for, not a bed's count of hoops.
  */
 internal fun byPlace(members: List<Walked.Selection>, scope: Set<Int>): Boolean = members.any { visit ->
-    visit.step.values.values.any { info ->
+    // A follow's title names the link, which a loop goes through by its relation: no value a script sends.
+    visit.step.values.filterKeys { !(visit.step.follows && it == "title") }.values.any { info ->
         val from = info.map()["from"].list()
         from.none { it.map().containsKey("input") } && from.any { source ->
             // Only a member a script reads again counts: never an embedded resource's, which it doesn't (Sources.kt).
