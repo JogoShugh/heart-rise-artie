@@ -110,15 +110,12 @@ class Bindings(
         val text = value?.toString().orEmpty()
         val (type, from) = typedSources(info, text)
         val input = from.firstNotNullOfOrNull { it.map()["input"]?.toString() }
-        // Inside a loop, a value its member gave is read from that member, whichever the loop is at.
-        val held = sources.first(from, scope.keys)
+        // A value the resource the act is sent from holds is read from there; inside a loop, a value its member gave
+        // is read from that member, whichever the loop is at.
+        val held = sources.first(from, scope.keys, sources.own(step))
         val marked = Marked(source, step, field, why)
         val data = data(value, type)
-        val said = if (capture.source != null) {
-            "words" in from || capture.goalNames(step, field, value)
-        } else {
-            literal(step, field, text)
-        }
+        val said = said(step, field, value, from)
         return when {
             input != null ->
                 Argument(field, marked.input(input, inputAs(input, type)), value = inputReference(input, type))
@@ -142,7 +139,8 @@ class Bindings(
                 "the reasoner chose it, asked \"${step.say}\"",
                 value = data,
             )
-            value is String -> names(step, text, from).let {
+            // A whole number, a number or a truth the run sent as text is the constant it was, of the form's type.
+            value is String && type !in SCALARS -> names(step, text, from).let {
                 val written = structured(text, type, it) ?: KotlinText.templated(text, it)
                 val read = filled(text, type, it) { name -> referenceOf(name) }
                 Argument(field, marked.string(written, it.values, from), named = it, value = read)
@@ -193,8 +191,13 @@ class Bindings(
         return if (base in taken) "$base$step" else base
     }
 
-    /** Rule 2.2: text the script wrote literally, outside any slot of its reason template, or in its own line. */
-    private fun literal(step: Step, field: String, text: String): Boolean {
+    /**
+     * Whether [value] is what was said: in a goal run, the goal's words (the step words are the planner's); else, rule
+     * 2.2, text the script wrote literally, outside any slot of its reason template, or in its own line.
+     */
+    private fun said(step: Step, field: String, value: Any?, from: List<*>): Boolean {
+        if (capture.source != null) return "words" in from || capture.goalNames(step, field, value)
+        val text = value?.toString().orEmpty()
         val words = step.template?.let(KotlinText::plain)
         val written = Written(source, step).takeIf { step.mode == "script" }?.expression(field)
         return when {
@@ -244,13 +247,16 @@ class Bindings(
     private fun constant(value: Any?, type: String?): String = when {
         value == null -> "null"
         value is Number || value is Boolean -> value.toString()
-        value is String && type in setOf("integer", "number", "boolean") -> value
+        value is String && type in SCALARS -> value
         value is String -> structured(value, type, emptyMap()) ?: KotlinText.quoted(value)
         else -> throw BadArguments("can't write a value that is a ${value::class.simpleName} yet: $value")
     }
 
     private companion object {
         val IDENTIFIER = Regex("[A-Za-z_][A-Za-z0-9_]*")
+
+        /** The types a value sent as text is written as the constant of, not as text. */
+        val SCALARS = setOf("integer", "number", "boolean")
 
         /** A kept reason step's call as the script wrote it, its words a raw string or a plain one. */
         val KEPT = Regex("act\\(intent = (?:\"\"\".*?\"\"\"(?!\")|\"(?:\\\\.|[^\"\\\\])*\")\\)")

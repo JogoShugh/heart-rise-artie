@@ -77,16 +77,21 @@ internal object Detours {
         }.keys.map { it.number }.toSet()
     }
 
-    /** The steps a later value is read from, as the generator binds it: an input wins; else the earliest answer. */
+    /**
+     * The steps a later value is read from, as the generator binds it: an input wins; else, for a value sent, the
+     * resource it is sent from; else the earliest answer.
+     */
     private fun used(capture: Capture): Set<Int> {
         val sources = Sources(capture)
-        fun read(from: List<*>): List<Int> {
+        fun read(from: List<*>, own: Int?): List<Int> {
             if (from.any { it.map()["input"] != null }) return emptyList()
             val parts = from.flatMap { it.map()["parts"].map().values }.filter { it.map()["input"] == null }
-            return listOfNotNull(sources.first(from)?.first) + parts.mapNotNull { sources.first(listOf(it))?.first }
+            return listOfNotNull(sources.first(from, own = own)?.first) +
+                parts.mapNotNull { sources.first(listOf(it))?.first }
         }
         return capture.steps.flatMap { step ->
-            (step.values.values + step.slots.values).flatMap { read(it.map()["from"].list()) }
+            step.values.values.flatMap { read(it.map()["from"].list(), sources.own(step)) } +
+                step.slots.values.flatMap { read(it.map()["from"].list(), null) }
         }.toSet()
     }
 }

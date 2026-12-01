@@ -24,7 +24,10 @@ it.
       titles);
    3. a member of an earlier answer: a variable, set in the block of the step that **brought it into the run**
       (the earliest selection step whose state holds it, never a block end's re-read), from its pointer, and
-      read where it is used (`issue = state["number"]` in step 3's block);
+      read where it is used (`issue = state["number"]` in step 3's block). When the resource the act is sent
+      from holds it, it is read from there first, before any earlier step (decided 2026-12-01): a stretch's
+      first column comes from the stretch, not from an earlier count that happened to be the same number, and
+      a merge's sha from the branch it merges, not from the repository's head;
    4. the reason words: a constant.
 3. **Inside a string**, every slot value and input value is put back as its variable: `"fix-reasoned-$stamp.md"`,
    `"Relates to #$issue"`, `"Fixed in 1.2 by #$pull."`.

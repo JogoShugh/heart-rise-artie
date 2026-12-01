@@ -5,16 +5,23 @@ package heart.cli.generate
  * run, the entry or a selection (never a wait's, a check's or a block end's re-read, which an older capture may
  * still name), and of the state's own members, not the address's (`/hr:address`) or an embedded resource's.
  */
-internal class Sources(capture: Capture) {
+internal class Sources(private val capture: Capture) {
     private val bringing: Set<Int> = capture.steps
         .filter { it.relation != null || it.say.startsWith("enter") }.map { it.number }.toSet()
 
     /**
-     * The source in [from] a script can read again from the earliest step, whatever order the capture lists; one at
-     * a step of [preferred] first, a loop's member the script is inside.
+     * The source in [from] a script can read again: one at [own] first, the step that led to the resource the act is
+     * sent from; then one at a step of [preferred], a loop's member the script is inside; else the earliest step's,
+     * whatever order the capture lists.
      */
-    fun first(from: Any?, preferred: Set<Int> = emptySet()): Pair<Int, String>? =
-        usable(from.list()).let { all -> all.firstOrNull { it.first in preferred } ?: all.firstOrNull() }
+    fun first(from: Any?, preferred: Set<Int> = emptySet(), own: Int? = null): Pair<Int, String>? =
+        usable(from.list()).let { all ->
+            all.firstOrNull { it.first == own } ?: all.firstOrNull { it.first in preferred } ?: all.firstOrNull()
+        }
+
+    /** The step that led to the resource [step] is sent from: the latest before it that opened the block it is in. */
+    fun own(step: Step): Int? =
+        capture.steps.take(step.number - 1).lastOrNull { it.opens && it.line == step.within }?.number
 
     /** Every source in [from] a script can read again, the earliest step first; one step's in the capture's order. */
     fun usable(from: List<*>): List<Pair<Int, String>> = from.mapNotNull { source ->

@@ -12,19 +12,21 @@ internal fun decided(block: Block, capture: Capture): Map<Walked, Set<String>> {
     return block.statements.filterIsInstance<Walked.Selection>().filter { it.call == Call.Act }
         .associateWith { act ->
             val intent = act.step.mode == "intent"
-            act.step.values.values.flatMap { read(capture, sources, it.map(), intent) }.flatMap { kept[it].orEmpty() }
-                .toSet()
+            val own = sources.own(act.step)
+            act.step.values.values.flatMap { read(capture, sources, it.map(), intent, own) }
+                .flatMap { kept[it].orEmpty() }.toSet()
         }
         .filterValues { it.isNotEmpty() }
 }
 
 /**
  * The steps a value is read again from, as the bindings read it (Bindings.kt): none for an input or a goal run's
- * words; else its first source, or the source of each of its parts: of an [intent]'s, only the parts someone named.
+ * words; else its first source, the one at [own] first, or the source of each of its parts: of an [intent]'s, only
+ * the parts someone named.
  */
-private fun read(capture: Capture, sources: Sources, value: Map<*, *>, intent: Boolean): List<Int> {
+private fun read(capture: Capture, sources: Sources, value: Map<*, *>, intent: Boolean, own: Int?): List<Int> {
     val from = value["from"].list()
-    val held = sources.first(from)?.first
+    val held = sources.first(from, own = own)?.first
     return when {
         from.any { it.map()["input"] != null } || (capture.source != null && "words" in from) -> emptyList()
         held != null -> listOf(held)

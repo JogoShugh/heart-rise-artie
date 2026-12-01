@@ -169,10 +169,11 @@ Feature: artie generate: a run's capture, made a script with no model in it
       """
 
   Scenario: Without the script, inputs, waits and checks come from the capture; the lock file pins what was offered
-    A value two answers hold is read from the earlier one, the step that
-    brought it into the run, whatever order the capture lists them in. The
-    lock file keeps the digest of every form the server declared, from the
-    entry's manifest, for look-then-leap's look at everything.
+    A value two answers hold is read from the resource the act is sent from:
+    the merge's sha from the branch it started, not the repository's head,
+    in a decide that reads the branch again. The lock file keeps the digest
+    of every form the server declared, from the entry's manifest, for
+    look-then-leap's look at everything.
     Given the file "run.trace.yaml" is
       """
       ---
@@ -386,18 +387,20 @@ Feature: artie generate: a run's capture, made a script with no model in it
       val stamp by input(default = "1018-2200")
 
       heart("http://localhost:8392/") {
-          val headSha by kept("headSha") { text("head_sha") } // step 2's /head_sha
+          val sha by kept("sha") { text("sha") } // step 4's /sha
 
           act("repos-get", "owner" to owner, intent = "open the repository $owner") {
-              keepAs("headSha")
               follow("branches", intent = "follow its branches")
               act("start-branch", "name" to "fix-$stamp", intent = "start a branch named fix-$stamp") {
                   sync()
                   until { offers("merge") }
-                  act("merge", intent = "merge it", fields = {
-                      "sha" to headSha
-                      "merge_method" to "squash" // review: the reasoner chose it, asked "merge it"
-                  })
+                  decide {
+                      keepAs("sha")
+                      act("merge", intent = "merge it", fields = {
+                          "sha" to sha
+                          "merge_method" to "squash" // review: the reasoner chose it, asked "merge it"
+                      })
+                  }
                   check("merged" eq true)
               }
           }
@@ -728,3 +731,115 @@ Feature: artie generate: a run's capture, made a script with no model in it
           }
       }
       """
+
+  Scenario: A value the resource an act is sent from holds is read from there, and a whole number is written as one
+    Rule 2.3: the beds found number 6, and the stretch the act is sent from
+    starts at column 6. The stretch is where the act's from is read, though
+    the count came earlier. The 7 is in no answer: it stays the constant it
+    was, written as the whole number the form asks for, not as text.
+    Given the file "run.trace.yaml" is
+      """
+      ---
+      run:
+        inputs: {}
+        source: |-
+          act(intent = "find beds growing lettuce")
+          act(intent = "follow the stretch columns 6 to 10")
+          act(intent = "set hoops from column 6 to column 7")
+      ---
+      mode: script
+      say: enter {entry}
+      params:
+        entry: http://localhost:8392/
+      opens: true
+      outcome: done
+      ---
+      mode: intent
+      say: find beds growing lettuce
+      line: 1
+      params:
+        relation: find-beds
+        plantType: lettuce
+      values:
+        plantType:
+          value: lettuce
+          type: string
+          from:
+            - words
+      reason:
+        template: find beds growing lettuce
+        slots: {}
+      opens: true
+      chose:
+        kind: form
+        relation: find-beds
+      outcome: done
+      now:
+        state:
+          count: 6
+      ---
+      mode: intent
+      say: follow the stretch columns 6 to 10
+      line: 2
+      within: 1
+      params:
+        relation: stretch
+        title: columns 6 to 10
+      values:
+        title:
+          value: columns 6 to 10
+          from:
+            - words
+      reason:
+        template: follow the stretch columns 6 to 10
+        slots: {}
+      opens: true
+      chose:
+        kind: link
+        relation: stretch
+      outcome: done
+      now:
+        state:
+          first: 6
+          last: 10
+      ---
+      mode: intent
+      say: set hoops from column 6 to column 7
+      line: 3
+      within: 2
+      params:
+        relation: set-hoops
+        from: '6'
+        to: '7'
+      values:
+        from:
+          value: '6'
+          type: integer
+          from:
+            - step: 2
+              pointer: /count
+            - step: 3
+              pointer: /first
+        to:
+          value: '7'
+          type: integer
+          from: []
+      reason:
+        template: set hoops from column 6 to column 7
+        slots: {}
+      chose:
+        kind: form
+        relation: set-hoops
+      outcome: done
+      """
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | gen.heart.yaml |
+    Then artie exits 0
+    And the file "gen.heart.yaml" has these lines
+      | line                 |
+      | from: ${first.first} |
+      | to: 7                |

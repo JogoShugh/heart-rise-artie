@@ -1300,7 +1300,8 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
     follow that opens nothing stands alone; the block of an act that made a
     resource reads it again first, sync; the wait and the check are the
     capture's, never the Kotlin of a script: until a relation is offered,
-    and a member's value checked.
+    and a member's value checked. The merge's sha is read from the branch
+    the merge is sent from, in a decide that keeps the branch again.
     Given the file "run.trace.yaml" is
       """
       ---
@@ -1525,7 +1526,6 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
             owner: ${owner}
           intent: open the repository ${owner}
           then:
-            - keep-as: headSha
             - follow: branches
               intent: follow its branches
             - act: start-branch
@@ -1536,11 +1536,14 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
                 - sync: true
                 - until:
                     offered: merge
-                - act: merge
-                  fields:
-                    sha: ${headSha.head_sha}
-                    merge_method: squash # review: the reasoner chose it, asked "merge it"
-                  intent: merge it
+                - decide:
+                    steps:
+                      - keep-as: sha
+                      - act: merge
+                        fields:
+                          sha: ${sha.sha}
+                          merge_method: squash # review: the reasoner chose it, asked "merge it"
+                        intent: merge it
                 - check:
                     - field: merged
                       is: true
