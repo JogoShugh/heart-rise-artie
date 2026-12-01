@@ -5,7 +5,7 @@ Feature: An act that ends the resource it was offered on
   resource it acted on is gone, instead of stopping at a resource the act
   itself ended.
 
-  Scenario: Back from an act that ended the stretch it was offered on, the script goes on from the run it made
+  Background:
     Given a service holds these resources
       | address      | title           | state |
       | /            | Bed             |       |
@@ -17,6 +17,8 @@ Feature: An act that ends the resource it was offered on
     And these forms
       | at           | relation  | leads to | outcome                 |
       | /stretches/1 | set-hoops | /runs/1  | new resource, ending it |
+
+  Scenario: Back from an act that ended the stretch it was offered on, the script goes on from the run it made
     When this script runs
       """kotlin
       heart("scripted://service/") {
@@ -27,3 +29,20 @@ Feature: An act that ends the resource it was offered on
       """
     Then the script finished
     And the script noted "/stretches/1 is gone, ended by set-hoops: going on from /runs/1"
+
+  Scenario: The trace says the stretch was gone when the script came back to it, not that the read was refused
+    When this script runs, written to a trace
+      """kotlin
+      heart("scripted://service/") {
+          each("stretch", "stretch") {
+              act("set-hoops") {}
+          }
+      }
+      """
+    Then the trace has these steps
+      | step | say                             | outcome      | at           |
+      | 1    | enter {entry}                   | done         | /            |
+      | 2    | follow {relation}, titled {title} | done       | /stretches/1 |
+      | 3    | act {relation}                  | new resource | /runs/1      |
+      | 4    | return to {address}             | gone         | /runs/1      |
+      | 5    | return to {address}             | done         | /            |

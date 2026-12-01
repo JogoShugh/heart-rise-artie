@@ -18,7 +18,8 @@ import java.time.Instant
 class TraceStep(
     val began: Began,
     val asked: Asked,
-    val outcome: String,
+    /** The outcome by meaning; `gone` where a read again found the resource an act of the run had ended. */
+    var outcome: String,
     val address: String,
     val now: Representation?,
     val refused: Answer.Refused? = null,

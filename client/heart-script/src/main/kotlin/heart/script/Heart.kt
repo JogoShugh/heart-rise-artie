@@ -188,9 +188,14 @@ private fun Here.back(step: Int, what: String, from: String, led: Pair<Answer, R
     val again = navigator.recall(from)
     val ended = again is Answer.Refused && again.kind == Refusal.NotFound && answer.used?.kind == "form"
     if (!ended) return arrived(step, what, again)
+    // Not refused: the resource is gone, as the act made it, and the run goes on.
+    run.trace.lastOrNull()?.takeIf { it.refused === again }?.outcome = GONE
     note("$from is gone, ended by ${answer.used?.relation}: going on from ${now.address}")
     return now
 }
+
+/** A read again finding the resource an act of the run ended: not refused, the run goes on. */
+private const val GONE = "gone"
 
 /** Run [block] here, then [back], whether it ran to its end or a guard ended it on its way out. */
 internal fun Here.inside(block: Here.() -> Unit, back: () -> Unit) {
