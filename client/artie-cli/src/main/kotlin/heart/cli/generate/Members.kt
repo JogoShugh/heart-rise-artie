@@ -59,9 +59,11 @@ internal class Loop(
             return inside + if (name in inside.values) emptyMap() else members.associate { it.step.number to name }
         }
 
-    /** The acts made on the members of the loop at its heart, in the order the run made them. */
-    val acts: List<Walked.Selection>
-        get() = inner?.acts ?: members.flatMap { it.block.statements }.filterIsInstance<Walked.Selection>()
+    /** The acts made on the members of the loop at its heart, each with the member it was sent from, in run order. */
+    val acts: List<Pair<Walked.Selection, Walked.Selection>>
+        get() = inner?.acts ?: members.flatMap { member ->
+            member.block.statements.filterIsInstance<Walked.Selection>().map { member to it }
+        }
 
     private companion object {
         const val SEARCH = "search-"
@@ -158,14 +160,17 @@ private fun alike(loop: Loop): Boolean {
     val scope = loop.scope
     if (byPlace(loop.members, scope.keys)) return false
     // A value an input gave is the input's, whatever a member happened to hold: frost cloth asked for, though a bed's
-    // other run already lies under it.
-    fun sent(step: Step): Map<*, *> = (step.params - "relation").mapValues { (field, value) ->
+    // other run already lies under it. Else it is read where the bindings read it (rule 2.3, Sources.kt): at the
+    // member the act was sent from first, a stretch's first column from the stretch, though the bed's cells hold it
+    // too; then at a member of a loop it is in.
+    fun sent(own: Int, step: Step): Map<*, *> = (step.params - "relation").mapValues { (field, value) ->
         val from = step.values[field].map()["from"].list()
-        from.firstNotNullOfOrNull { it.map()["input"] } ?: from.firstNotNullOfOrNull { source ->
-            scope[(source.map()["step"] as? Number)?.toInt()]?.let { name -> name + source.map()["pointer"] }
-        } ?: value
+        val read = readIn(from, own, scope.keys)
+        from.firstNotNullOfOrNull { it.map()["input"] } ?: read?.let { (at, pointer) -> scope[at] + pointer } ?: value
     }
-    return loop.acts.groupBy { it.step.relation }.values.all { same -> same.map { sent(it.step) }.distinct().size == 1 }
+    return loop.acts.groupBy { it.second.step.relation }.values.all { same ->
+        same.map { (member, act) -> sent(member.step.number, act.step) }.distinct().size == 1
+    }
 }
 
 /** The title [visit] followed its item link by. */

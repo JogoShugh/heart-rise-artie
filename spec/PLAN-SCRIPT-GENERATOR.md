@@ -27,7 +27,10 @@ it.
       read where it is used (`issue = state["number"]` in step 3's block). When the resource the act is sent
       from holds it, it is read from there first, before any earlier step (decided 2026-12-01): a stretch's
       first column comes from the stretch, not from an earlier count that happened to be the same number, and
-      a merge's sha from the branch it merges, not from the repository's head;
+      a merge's sha from the branch it merges, not from the repository's head. A loop is judged by the same
+      source (decided 2026-12-01): members sent alike when each act's source read this way is the same member of
+      whichever member the loop is at, and a list entry by its place stops a loop only when it is that source, not
+      when another bed's hoops happen to list the same number;
    4. the reason words: a constant.
 3. **Inside a string**, every slot value and input value is put back as its variable: `"fix-reasoned-$stamp.md"`,
    `"Relates to #$issue"`, `"Fixed in 1.2 by #$pull."`.

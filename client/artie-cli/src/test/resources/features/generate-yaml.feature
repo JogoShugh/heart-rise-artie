@@ -1123,6 +1123,41 @@ Feature: artie generate --format yaml: a run's capture, made a script held as da
       | yaml | gen.heart.yaml | - for-each: member | - for-each: loan | - act: library:renew-for-member    | ${member.id}                                  | card: ${member.id} | keep-as: |
       | kts  | gen.heart.kts  | each("member") {   | each("loan") {   | case("library:renew-for-member") { | val memberId by kept("member") { long("id") } | "card" to memberId | keepAs(  |
 
+  Scenario Outline: Acts each stretch sends its own first and last are one loop over every bed's stretches: <form>
+    Frost night walk 14: at each stretch, set hoops over the whole stretch,
+    from its first column to its last. Each value is also found earlier in
+    the capture's order: 6 as Earth's sixth cell, 10 as Earth's columns, 2
+    as Venus's second cell, and as the last column of Earth's first run of
+    hoops, at its place in Earth's list. The act is sent from the stretch,
+    so, as rule 2.3 reads them, its values come from the stretch, and every
+    bed sent the same: one loop over the beds, each over its stretches, each
+    value read from whichever stretch the loop is at, and no bed named. A
+    place in a list the script never reads is no reason not to loop.
+    Given the file "run.trace.yaml" is the capture "frost-stretches-read.trace.yaml"
+    When artie is run with
+      | argument       |
+      | generate       |
+      | run.trace.yaml |
+      | --out          |
+      | <out>          |
+      | --format       |
+      | <form>         |
+    Then artie exits 0
+    And the file "<out>" has these lines, in order
+      | line        |
+      | <beds>      |
+      | <stretches> |
+      | <act>       |
+      | <from>      |
+      | <to>        |
+    And the file "<out>" mentions '<read>'
+    And the file "<out>" mentions "Venus" nowhere
+
+    Examples:
+      | form | out            | beds            | stretches                       | act                    | from                   | to                  | read                                                   |
+      | yaml | gen.heart.yaml | - for-each: bed | - for-each: stretch             | - act: sb:set-hoops    | from: ${stretch.first} | to: ${stretch.last} | follow: sb:stretch                                     |
+      | kts  | gen.heart.kts  | each("bed") {   | each("stretch", "sb:stretch") { | case("sb:set-hoops") { | "from" to stretchFirst | "to" to stretchLast | val stretchFirst by kept("stretch") { long("first") }  |
+
   Scenario: The company script, held as data, is a script as data
     Given the file "run.trace.yaml" is the capture "library-company.trace.yaml"
     When artie is run with

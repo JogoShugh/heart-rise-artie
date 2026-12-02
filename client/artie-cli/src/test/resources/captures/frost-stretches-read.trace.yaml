@@ -1,0 +1,384 @@
+---
+run:
+  inputs: {}
+  source: 'act(intent = "find beds growing lettuce")
+
+    act(intent = "open the bed Earth")
+
+    act(intent = "open the stretch columns 6 to 10")
+
+    act(intent = "set hoops over the whole stretch, from column 6 to column 10")
+
+    act(intent = "open the bed Venus")
+
+    act(intent = "open the stretch columns 2 to 5")
+
+    act(intent = "set hoops over the whole stretch, from column 2 to column 5")
+
+    act(intent = "open the bed Pluto")'
+  marks:
+    '1':
+      intent: Find beds growing lettuce
+    '2':
+      fromIntent: 'Each bed it finds: follow each stretch the bed links (sb:stretch), and where it offers sb:set-hoops, set hoops over the whole stretch, from its first column to its last'
+    '3':
+      fromIntent: 'Each bed it finds: follow each stretch the bed links (sb:stretch), and where it offers sb:set-hoops, set hoops over the whole stretch, from its first column to its last'
+    '4':
+      fromIntent: 'Each bed it finds: follow each stretch the bed links (sb:stretch), and where it offers sb:set-hoops, set hoops over the whole stretch, from its first column to its last'
+    '5':
+      fromIntent: 'Each bed it finds: follow each stretch the bed links (sb:stretch), and where it offers sb:set-hoops, set hoops over the whole stretch, from its first column to its last'
+    '6':
+      fromIntent: 'Each bed it finds: follow each stretch the bed links (sb:stretch), and where it offers sb:set-hoops, set hoops over the whole stretch, from its first column to its last'
+    '7':
+      fromIntent: 'Each bed it finds: follow each stretch the bed links (sb:stretch), and where it offers sb:set-hoops, set hoops over the whole stretch, from its first column to its last'
+    '8':
+      fromIntent: 'Each bed it finds: follow each stretch the bed links (sb:stretch), and where it offers sb:set-hoops, set hoops over the whole stretch, from its first column to its last'
+---
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8395/plans/41/gardens/home
+opens: true
+outcome: done
+now:
+  state:
+    name: Home
+    hr:manifest:
+      forms:
+        sb:find-beds:
+        - sha256-find-beds
+      digest: sha256-home-forms
+---
+mode: intent
+say: find beds growing lettuce
+line: 1
+params:
+  relation: sb:find-beds
+  plantType: lettuce
+values:
+  plantType:
+    value: lettuce
+    type: string
+    from:
+    - words
+opens: true
+chose:
+  kind: form
+  relation: sb:find-beds
+  method: QUERY
+guard:
+  rung: L0
+  form: sha256-find-beds
+outcome: done
+now:
+  state:
+    count: 3
+  links:
+    item:
+    - Earth
+    - Venus
+    - Pluto
+---
+mode: intent
+say: open the bed Earth
+line: 2
+within: 1
+params:
+  relation: item
+  title: Earth
+values:
+  title:
+    value: Earth
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Earth
+  address: http://localhost:8395/plans/41/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+    columns: 10
+    hoops:
+    - run: columns 1 to 2
+      first: 1
+      last: 2
+    _embedded:
+      sb:cell: [{id: 1}, {id: 2}, {id: 3}, {id: 4}, {id: 5}, {id: 6}, {id: 7}, {id: 8}, {id: 9}, {id: 10}]
+  links:
+    sb:stretch:
+    - columns 6 to 10
+---
+mode: intent
+say: open the stretch columns 6 to 10
+line: 3
+within: 2
+params:
+  relation: sb:stretch
+  title: columns 6 to 10
+values:
+  title:
+    value: columns 6 to 10
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:stretch
+  title: columns 6 to 10
+  address: http://localhost:8395/plans/41/gardens/home/beds/earth/stretches/6-10
+outcome: done
+now:
+  state:
+    run: columns 6 to 10
+    first: 6
+    last: 10
+---
+mode: intent
+say: set hoops over the whole stretch, from column 6 to column 10
+line: 4
+within: 3
+params:
+  relation: sb:set-hoops
+  from: '6'
+  to: '10'
+values:
+  from:
+    value: '6'
+    type: integer
+    from:
+    - step: 3
+      pointer: /_embedded/sb:cell/5/id
+    - step: 4
+      pointer: /first
+  to:
+    value: '10'
+    type: integer
+    from:
+    - step: 3
+      pointer: /columns
+    - step: 4
+      pointer: /last
+opens: true
+chose:
+  kind: form
+  relation: sb:set-hoops
+  method: POST
+guard:
+  rung: L0
+  form: sha256-set-hoops
+outcome: done
+now:
+  state:
+    run: columns 6 to 10
+    first: 6
+    last: 10
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/41/gardens/home/beds/earth/stretches/6-10
+outcome: done
+now:
+  state:
+    run: columns 6 to 10
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/41/gardens/home/beds/earth
+outcome: done
+now:
+  state:
+    name: Earth
+---
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8395/plans/41/gardens/home/beds?plantType=lettuce
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: intent
+say: open the bed Venus
+line: 5
+within: 1
+params:
+  relation: item
+  title: Venus
+values:
+  title:
+    value: Venus
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Venus
+  address: http://localhost:8395/plans/41/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+    columns: 6
+    _embedded:
+      sb:cell: [{id: 1}, {id: 2}, {id: 3}, {id: 4}, {id: 5}, {id: 6}]
+  links:
+    sb:stretch:
+    - columns 2 to 5
+---
+mode: intent
+say: open the stretch columns 2 to 5
+line: 6
+within: 5
+params:
+  relation: sb:stretch
+  title: columns 2 to 5
+values:
+  title:
+    value: columns 2 to 5
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: sb:stretch
+  title: columns 2 to 5
+  address: http://localhost:8395/plans/41/gardens/home/beds/venus/stretches/2-5
+outcome: done
+now:
+  state:
+    run: columns 2 to 5
+    first: 2
+    last: 5
+---
+mode: intent
+say: set hoops over the whole stretch, from column 2 to column 5
+line: 7
+within: 6
+params:
+  relation: sb:set-hoops
+  from: '2'
+  to: '5'
+values:
+  from:
+    value: '2'
+    type: integer
+    from:
+    - step: 3
+      pointer: /hoops/0/last
+    - step: 9
+      pointer: /_embedded/sb:cell/1/id
+    - step: 10
+      pointer: /first
+  to:
+    value: '5'
+    type: integer
+    from:
+    - step: 10
+      pointer: /last
+opens: true
+chose:
+  kind: form
+  relation: sb:set-hoops
+  method: POST
+guard:
+  rung: L0
+  form: sha256-set-hoops
+outcome: done
+now:
+  state:
+    run: columns 2 to 5
+    first: 2
+    last: 5
+---
+mode: script
+say: return to {address}
+line: 7
+within: 6
+params:
+  address: http://localhost:8395/plans/41/gardens/home/beds/venus/stretches/2-5
+outcome: done
+now:
+  state:
+    run: columns 2 to 5
+---
+mode: script
+say: return to {address}
+line: 7
+within: 6
+params:
+  address: http://localhost:8395/plans/41/gardens/home/beds/venus
+outcome: done
+now:
+  state:
+    name: Venus
+---
+mode: script
+say: return to {address}
+line: 7
+within: 6
+params:
+  address: http://localhost:8395/plans/41/gardens/home/beds?plantType=lettuce
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: intent
+say: open the bed Pluto
+line: 8
+within: 1
+params:
+  relation: item
+  title: Pluto
+values:
+  title:
+    value: Pluto
+    from:
+    - chosen
+opens: true
+chose:
+  kind: link
+  relation: item
+  title: Pluto
+  address: http://localhost:8395/plans/41/gardens/home/beds/pluto
+outcome: done
+now:
+  state:
+    name: Pluto
+    columns: 4
+---
+mode: script
+say: return to {address}
+line: 8
+within: 1
+params:
+  address: http://localhost:8395/plans/41/gardens/home/beds?plantType=lettuce
+outcome: done
+now:
+  state:
+    count: 3
+---
+mode: script
+say: return to {address}
+line: 8
+within: 1
+params:
+  address: http://localhost:8395/plans/41/gardens/home
+outcome: done
+now:
+  state:
+    name: Home

@@ -101,19 +101,21 @@ private const val ACT = "act("
  * Whether any act at [members], however deep, sends a value read from a member the loop is at ([scope], the steps
  * that visited them) through an entry of a list by its place, the second run of hoops: the run's choice of entry,
  * which at a member listing fewer, or more, would be another entry, or none. A value an input gave is read from the
- * input, whatever else it matched: 2 L of water is the volume asked for, not a bed's count of hoops.
+ * input, whatever else it matched: 2 L of water is the volume asked for, not a bed's count of hoops. Only the source
+ * the script reads it from counts, as rule 2.3 reads it ([own], the member [members] were made at, first): a stretch's
+ * first column from the stretch, though another bed's hoops list the same number at a place.
  */
-internal fun byPlace(members: List<Walked.Selection>, scope: Set<Int>): Boolean = members.any { visit ->
+internal fun byPlace(
+    members: List<Walked.Selection>,
+    scope: Set<Int>,
+    own: Int? = null,
+): Boolean = members.any { visit ->
     // A follow's title names the link, which a loop goes through by its relation: no value a script sends.
     visit.step.values.filterKeys { !(visit.step.follows && it == "title") }.values.any { info ->
         val from = info.map()["from"].list()
-        from.none { it.map().containsKey("input") } && from.any { source ->
-            // Only a member a script reads again counts: never an embedded resource's, which it doesn't (Sources.kt).
-            val pointer = source.map()["pointer"]?.toString().orEmpty()
-            (source.map()["step"] as? Number)?.toInt() in scope && PLACED.containsMatchIn(pointer) &&
-                UNREAD.none { pointer.startsWith(it) }
-        }
-    } || byPlace(visit.block.statements.filterIsInstance<Walked.Selection>(), scope)
+        val read = readIn(from, own, scope)?.takeIf { it.first in scope }
+        from.none { it.map().containsKey("input") } && read != null && PLACED.containsMatchIn(read.second)
+    } || byPlace(visit.block.statements.filterIsInstance<Walked.Selection>(), scope, visit.step.number)
 }
 
 /**
@@ -149,9 +151,6 @@ internal fun <T> alikeMembers(
 
 /** A pointer through an entry of a list by its place: `/hoops/1/run`. */
 private val PLACED = Regex("""/\d+(/|$)""")
-
-/** Members a script doesn't read with state: the address's own, and embedded resources'. */
-private val UNREAD = listOf("/hr:", "/_embedded/")
 
 /** A note a Kotlin script carries on a value the reasoner chose: `// review: …, asked "…"`. */
 private val REVIEWED = Regex("""\s*// review: .*$""")
