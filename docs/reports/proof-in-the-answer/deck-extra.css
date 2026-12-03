@@ -1,0 +1,157 @@
+/* Proof in the Answer: C4 pictures written by pictures.mjs and stepped by code/c4.js.
+   Solid lines are built and run; dashed amber lines are a proposal or a vision. */
+
+/* Colours, as tokens: light first, then dark for the system setting and for the toggle. */
+.pic, .slide .badges, .slide .pic-key {
+  --c4-heart: #a80036; --c4-own: #1f4fb8; --c4-think: #7a4fc4; --c4-git: #9a5b00; --c4-proof: #2f7d32; --c4-bad: #b3261e;
+  --c4-vision: #b56a00; --c4-now: #c8102e;
+  --c4-system: #e3ecf7; --c4-container: #edf3fa; --c4-component: #f5f8fc; --c4-person: #e6f0e7; --c4-ext: #efedf3;
+  --c4-res: #fbf0f2; --c4-band: #f3f6f1; --c4-band-alone: #eef4ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pic, :root:not([data-theme="light"]) .slide .badges, :root:not([data-theme="light"]) .slide .pic-key {
+    --c4-heart: #ff8a9b; --c4-own: #8db8ec; --c4-think: #c3a6f2; --c4-git: #e8ad57; --c4-proof: #7fcf83; --c4-bad: #f2a19a;
+    --c4-vision: #e8ad57; --c4-now: #ff7a85;
+    --c4-system: #1b2734; --c4-container: #18222d; --c4-component: #151e27; --c4-person: #19271d; --c4-ext: #211e29;
+    --c4-res: #2a1a20; --c4-band: #172019; --c4-band-alone: #18251a;
+  }
+}
+:root[data-theme="dark"] .pic, :root[data-theme="dark"] .slide .badges, :root[data-theme="dark"] .slide .pic-key {
+  --c4-heart: #ff8a9b; --c4-own: #8db8ec; --c4-think: #c3a6f2; --c4-git: #e8ad57; --c4-proof: #7fcf83; --c4-bad: #f2a19a;
+  --c4-vision: #e8ad57; --c4-now: #ff7a85;
+  --c4-system: #1b2734; --c4-container: #18222d; --c4-component: #151e27; --c4-person: #19271d; --c4-ext: #211e29;
+  --c4-res: #2a1a20; --c4-band: #172019; --c4-band-alone: #18251a;
+}
+
+/* Badges: what is built, what is a vision */
+.slide .badges { display: flex; flex-wrap: wrap; gap: .4rem .6rem; margin: 0; max-width: none; }
+.slide .badge { display: inline-block; padding: .22rem .75rem; border-radius: 999px; font: 600 .76rem/1.4 var(--body); letter-spacing: .02em; }
+.slide .badge.built { color: var(--c4-proof); border: 1.5px solid var(--c4-proof); background: var(--leaf-bg); }
+.slide .badge.vision { color: var(--c4-vision); border: 1.5px dashed var(--c4-vision); background: var(--hold-bg); }
+.slide .credit { font-size: .85rem; color: var(--muted); }
+.slide .answer-first { font: 650 1.4rem/1.35 var(--display); color: var(--leaf); }
+
+/* The key under a picture */
+.slide .sq-key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .88rem; color: var(--muted); margin: 0; max-width: none; }
+.slide .sq-key b { font-weight: 700; margin-right: .3rem; }
+.pic-key .k-built { color: var(--fg); } .pic-key .k-vision { color: var(--c4-vision); }
+.pic-key .k-think { color: var(--c4-think); } .pic-key .k-heart { color: var(--c4-heart); } .pic-key .k-git { color: var(--c4-git); }
+
+/* The picture */
+.pic { display: grid; gap: .55rem; }
+.pic .pic-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.pic-scroll { min-width: 0; }
+.pic .pic-svg { display: block; width: 100%; height: auto; max-height: 66vh; color: var(--fg); margin: 0 auto; }
+:root[data-present="on"] .pic .pic-svg { max-height: 480px; }
+:root[data-present="on"] .pic .pic-calls { display: none; }
+@media (max-width: 760px) {
+  .pic-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .3rem; }
+  .pic-scroll .pic-svg { min-width: 620px; max-height: none; }
+  .pic-wide .pic-scroll .pic-svg { min-width: 700px; }
+}
+
+.pic-svg text { fill: currentColor; font: 12px var(--body); }
+.pic-svg .t { font: 600 13px var(--body); }
+.pic-svg .ty { font: italic 10px var(--body); fill: var(--muted); }
+.pic-svg .s { font: 10.5px var(--body); fill: var(--muted); }
+.pic-svg .l { font: 600 10.5px var(--body); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.pic-svg .bl { font: 600 10.5px var(--body); letter-spacing: .06em; text-transform: uppercase; fill: var(--muted); }
+.pic-svg .mark { font: italic 10.5px var(--body); fill: var(--muted); }
+.pic-svg .lane-l { font: 600 11px var(--body); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+
+.pic-svg .shape { fill: var(--c4-container); stroke: var(--fg); stroke-width: 1.3; }
+.pic-svg .fold { fill: none; stroke: var(--fg); stroke-width: 1.1; }
+.pic-svg .node.person .shape { fill: var(--c4-person); stroke-width: 1.6; }
+.pic-svg .node.system .shape { fill: var(--c4-system); stroke-width: 1.7; }
+.pic-svg .node.component .shape { fill: var(--c4-component); }
+.pic-svg .node.ext .shape { fill: var(--c4-ext); stroke: var(--c4-think); stroke-dasharray: 5 4; }
+.pic-svg .node.doc .shape, .pic-svg .node.store .shape { fill: var(--paper); }
+.pic-svg .node.res .shape { fill: var(--c4-res); stroke: var(--c4-heart); }
+.pic-svg .node.vision .shape, .pic-svg .node.vision .fold { stroke: var(--c4-vision); stroke-dasharray: 6 4; }
+.pic-svg .bound { fill: none; stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 7 5; }
+.pic-svg .chip rect { fill: var(--surface); stroke: var(--rule); }
+.pic-svg .chip text { font: 500 11px var(--mono); }
+.pic-svg .chip.forms rect { stroke: var(--c4-heart); }
+.pic-svg .chip.forms text { fill: var(--c4-heart); }
+.pic-svg .chip .hash { font-size: 9.5px; }
+.pic-svg .lane-band rect { fill: var(--c4-band); stroke: var(--rule); }
+.pic-svg .lane-band.alone rect { fill: var(--c4-band-alone); stroke: var(--c4-proof); stroke-dasharray: 5 4; }
+.pic-svg .card .shape { fill: var(--surface); }
+.pic-svg .world circle { fill: var(--c4-container); stroke: var(--c4-own); stroke-width: 1.6; }
+.pic-svg .world .ring { fill: none; stroke: var(--c4-vision); stroke-width: 1.2; stroke-dasharray: 4 6; transform-box: fill-box; transform-origin: center; animation: c4-spin 14s linear infinite; }
+.pic-svg .dojo .bound { stroke: var(--c4-vision); }
+
+.pic-svg .edge path { fill: none; stroke-width: 1.7; }
+.pic-svg .edge.heart path { stroke: var(--c4-heart); } .pic-svg .edge.heart .l { fill: var(--c4-heart); }
+.pic-svg .edge.own path { stroke: var(--c4-own); } .pic-svg .edge.own .l { fill: var(--c4-own); }
+.pic-svg .edge.think path { stroke: var(--c4-think); stroke-dasharray: 6 4; } .pic-svg .edge.think .l { fill: var(--c4-think); }
+.pic-svg .edge.git path { stroke: var(--c4-git); } .pic-svg .edge.git .l { fill: var(--c4-git); }
+.pic-svg .edge.proof path { stroke: var(--c4-proof); } .pic-svg .edge.proof .l { fill: var(--c4-proof); }
+.pic-svg .edge.bad path { stroke: var(--c4-bad); } .pic-svg .edge.bad .l { fill: var(--c4-bad); }
+.pic-svg .edge.alt path { stroke: var(--muted); } .pic-svg .edge.alt .l { fill: var(--muted); }
+.pic-svg .edge.vision path { stroke-dasharray: 6 4; }
+.pic-svg .edge.wormhole path { stroke-dasharray: 3 5; animation: c4-flow 1.4s linear infinite; }
+.pic-svg .num circle { fill: var(--c4-heart); }
+.pic-svg .num text { fill: var(--surface); font: 700 10px var(--mono); }
+.pic-svg .edge.own .num circle { fill: var(--c4-own); } .pic-svg .edge.think .num circle { fill: var(--c4-think); }
+.pic-svg .edge.git .num circle { fill: var(--c4-git); } .pic-svg .edge.bad .num circle { fill: var(--c4-bad); }
+.pic-svg .edge.alt .num circle { fill: var(--muted); } .pic-svg .edge.proof .num circle { fill: var(--c4-proof); }
+
+.pic-svg .tag rect { fill: var(--surface); stroke-width: 1.6; }
+.pic-svg .tag text { font: 600 11px var(--body); }
+.pic-svg .tag.proof rect { stroke: var(--c4-proof); } .pic-svg .tag.proof text { fill: var(--c4-proof); }
+.pic-svg .tag.bad rect { stroke: var(--c4-bad); } .pic-svg .tag.bad text { fill: var(--c4-bad); }
+.pic-svg .tag.vision rect { stroke: var(--c4-vision); stroke-dasharray: 5 4; } .pic-svg .tag.vision text { fill: var(--c4-vision); }
+.pic-svg .replay-tag rect { fill: var(--surface); stroke: var(--c4-proof); stroke-width: 2.2; }
+.pic-svg .replay-tag .t { fill: var(--c4-proof); }
+
+/* The numbered calls beside a picture */
+.pic .pic-calls { margin: 0; padding: 0; list-style: none; display: grid; gap: .28rem .6rem; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); }
+.pic .pic-calls li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); column-gap: .4rem; font: .84rem/1.3 var(--body); padding: .3rem .5rem; border-radius: 8px; border: 1px solid transparent; max-width: none; }
+.pic .pic-calls li b { font: 700 .8rem var(--mono); color: var(--c4-heart); }
+.pic .pic-calls li.own b { color: var(--c4-own); } .pic .pic-calls li.think b { color: var(--c4-think); }
+.pic .pic-calls li.git b { color: var(--c4-git); } .pic .pic-calls li.bad b { color: var(--c4-bad); }
+.pic .pic-calls li.alt b { color: var(--muted); } .pic .pic-calls li.proof b { color: var(--c4-proof); }
+.pic .pic-calls li.vision span { border-left: 2px dashed var(--c4-vision); padding-left: .4rem; }
+.pic .pic-calls li strong { font-weight: 600; display: block; }
+
+/* The step bar code/c4.js adds */
+.pic .pic-bar { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.pic .pic-bar button { font: 600 12px var(--mono); padding: .3rem .7rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; min-height: 2rem; }
+.pic .pic-bar .pic-play { border-color: var(--leaf); min-width: 5.8rem; }
+.pic .pic-where { font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pic .pic-cap { flex: 1 1 260px; font: .95rem/1.4 var(--body); min-height: 2.7em; }
+
+/* Stepping and motion */
+.pic [data-at] { transition: opacity .4s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.pic-svg .node[data-at], .pic-svg .tag[data-at], .pic-svg .replay-tag[data-at], .pic-svg .chip[data-at], .pic-svg .world[data-at] { transform-box: fill-box; transform-origin: center; }
+.pic-on .pic-future { opacity: 0; pointer-events: none; }
+.pic-on .pic-svg .node.pic-future, .pic-on .pic-svg .tag.pic-future, .pic-on .pic-svg .replay-tag.pic-future, .pic-on .pic-svg .world.pic-future { transform: scale(.86); }
+.pic-on .pic-svg .chip.pic-future { transform: translateX(-10px); }
+.pic-on .keep.pic-future { opacity: .32; }
+.pic-on li.pic-now { border-color: var(--c4-now); background: var(--surface); }
+.pic-on .pic-svg .pic-now .shape { stroke: var(--c4-now); stroke-width: 2.6; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c4-now) 45%, transparent)); }
+.pic-on .pic-svg .edge.pic-now path { stroke-width: 2.7; stroke-dasharray: 8 5; animation: c4-flow .8s linear infinite; }
+.pic-on .pic-svg .tag.pic-now rect, .pic-on .pic-svg .replay-tag.pic-now rect { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c4-proof) 50%, transparent)); }
+.pic-svg .pulse { fill: var(--c4-now); filter: drop-shadow(0 0 4px var(--c4-now)); }
+@keyframes c4-flow { to { stroke-dashoffset: -13; } }
+@keyframes c4-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pic [data-at] { transition: none; }
+  .pic-on .pic-svg .edge.pic-now path, .pic-svg .edge.wormhole path, .pic-svg .world .ring { animation: none; }
+}
+
+/* Title: the C4 zoom levels */
+.slide .ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; counter-reset: lv; }
+.slide .ladder > div { counter-increment: lv; position: relative; border: 1.5px solid rgba(227, 179, 65, .55); border-radius: 12px; padding: .7rem .9rem; display: grid; gap: .15rem; }
+.slide .ladder > div::before { content: counter(lv); font: 700 .72rem var(--mono); color: #e3b341; }
+.slide .ladder b { font: 650 1.2rem/1.2 var(--display); }
+.slide .ladder span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 40rem) { .slide .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Close: the one idea, four ways */
+.slide .thread { display: grid; gap: .55rem; }
+.slide .thread > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .8rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: .5rem; }
+.slide .thread b { font: 650 1.25rem var(--display); color: #e3b341; }
+.slide .thread span { font: 500 1.1rem/1.4 var(--display); }
+@media (max-width: 40rem) { .slide .thread > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }

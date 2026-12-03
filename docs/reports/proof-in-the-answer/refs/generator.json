@@ -1,0 +1,20 @@
+{
+  "name": "generator",
+  "kind": "part",
+  "label": "ARTIE GENERATE",
+  "title": "A deterministic script from a run's capture",
+  "summary": "artie generate turns a finished run's capture into a script with no model in it. Every value is an input, a value read again from an earlier answer, or a constant. What the run was offered is pinned beside the script in a lock file, and guards refuse an act before it is sent when its form's integrity no longer matches. (In my words.)",
+  "cite": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie",
+  "_links": {
+    "describedby": {
+      "href": "https://github.com/JogoShugh/heart-rise-artie/blob/feat/http-query/spec/PLAN-SCRIPT-GENERATOR.md",
+      "title": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie"
+    },
+    "self": {
+      "href": "generator.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "c4",
+  "kind": "ground",
+  "label": "C4",
+  "title": "The C4 model",
+  "summary": "Simon Brown's way of drawing software at four zoom levels: system context, containers, components and code. A dynamic diagram numbers the calls of one scenario on the same boxes. Each box says its name, its type and a short description. (In my words.)",
+  "cite": "Simon Brown, c4model.com",
+  "_links": {
+    "describedby": {
+      "href": "https://c4model.com/",
+      "title": "Simon Brown, c4model.com"
+    },
+    "self": {
+      "href": "c4.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

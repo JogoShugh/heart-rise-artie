@@ -1,0 +1,87 @@
+{
+  "name": "title",
+  "title": "Proof in the Answer",
+  "part": "Proof in the Answer",
+  "kicker": "From Fielding's controls to kids' worlds, in C4",
+  "tone": "dark",
+  "number": 1,
+  "of": 15,
+  "html": "<h1>Proof in the Answer</h1>\n<p class=\"lead\">When anyone can generate the words, what still counts as proof?</p>\n<div class=\"ladder\" role=\"list\" aria-label=\"The C4 zoom levels this deck uses\">\n  <div role=\"listitem\"><b>Context</b><span>who and what</span></div>\n  <div role=\"listitem\"><b>Containers</b><span>what runs where</span></div>\n  <div role=\"listitem\"><b>Components</b><span>inside ARTIE</span></div>\n  <div role=\"listitem\"><b>Dynamic</b><span>the calls, numbered</span></div>\n</div>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)\">\n  <div class=\"box\"><h3>The thread</h3><p>Information and controls, together. Then the proof, together with them.</p></div>\n  <div class=\"box green\"><h3>Honest marks</h3><p>Solid is built and run. Dashed amber is a proposal or a vision. Every slide says which.</p></div>\n</div>\n<p class=\"refs\"><deck-ref name=\"c4\"></deck-ref> <deck-ref name=\"hypertext\"></deck-ref></p>\n",
+  "say": "When anyone can generate the words, what still counts as proof? I think it's the same thing that made the Web work in the first place. An answer that carries its own controls, and a history you can follow and check. So here's the whole idea in one pass, drawn in C4, from Roy Fielding's dissertation to a room full of kids building worlds. Some of it is built and running. Some of it is a vision. Every slide says which.",
+  "sources": [
+    {
+      "label": "C4 model",
+      "href": "https://c4model.com/"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "title.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "next": {
+      "href": "the-root.json",
+      "title": "The Root: Information and Controls"
+    },
+    "alternate": {
+      "href": "title.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "c4",
+        "kind": "ground",
+        "label": "C4",
+        "title": "The C4 model",
+        "summary": "Simon Brown's way of drawing software at four zoom levels: system context, containers, components and code. A dynamic diagram numbers the calls of one scenario on the same boxes. Each box says its name, its type and a short description. (In my words.)",
+        "cite": "Simon Brown, c4model.com",
+        "_links": {
+          "self": {
+            "href": "../refs/c4.json",
+            "title": "C4"
+          },
+          "describedby": {
+            "href": "https://c4model.com/",
+            "title": "Simon Brown, c4model.com"
+          }
+        }
+      },
+      {
+        "name": "hypertext",
+        "kind": "comment",
+        "label": "HYPERTEXT",
+        "title": "What hypertext means",
+        "summary": "His definition: information and controls, presented together. Machines can follow links too.",
+        "quote": "<p>“When I say hypertext, I mean the simultaneous presentation of information and controls such that the information becomes the affordance through which the user (or automaton) obtains choices and selects actions. Hypermedia is just an expansion on what text means to include temporal anchors within a media stream; most researchers have dropped the distinction.</p><p>Hypertext does not need to be HTML on a browser. Machines can follow links when they understand the data format and relationship types.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "20 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/hypertext.json",
+            "title": "HYPERTEXT"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-718",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      }
+    ]
+  }
+}

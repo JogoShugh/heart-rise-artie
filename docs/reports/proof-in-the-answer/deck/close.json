@@ -1,0 +1,100 @@
+{
+  "name": "close",
+  "title": "Put the Controls, and the Proof, in the Answer",
+  "part": "The future",
+  "kicker": "One idea, all the way through",
+  "tone": "dark",
+  "number": 15,
+  "of": 15,
+  "html": "<h1>Put the Controls, and the Proof, in the Answer</h1>\n<div class=\"thread\">\n  <div><b>Fielding</b><span>information and controls, together</span></div>\n  <div><b>HEART</b><span>the controls in every answer, with a hash to check</span></div>\n  <div><b>ARTIE</b><span>the way found once, kept, replayed with no model</span></div>\n  <div><b>The dojo</b><span>the proof in every history, shown alone</span></div>\n</div>\n<p class=\"answer-first\">The first step: one session, one blank world, one entry in the shown-alone lane.</p>\n<p class=\"refs\"><deck-ref name=\"hypertext\"></deck-ref> <deck-ref name=\"generator\"></deck-ref> <deck-ref name=\"space-miner-2014\"></deck-ref></p>\n",
+  "say": "So that's the whole thing, one idea all the way through. Fielding said information and controls, together. HEART puts the controls back in every answer, with a hash you can check. ARTIE finds the way once, keeps it, and replays it with no model. And the dojo puts the proof in every kid's history, shown alone, in front of someone who saw it. The first step is small: one session, one blank world, one entry in the shown-alone lane. I'd like to run it.",
+  "sources": [],
+  "_links": {
+    "self": {
+      "href": "close.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "web-of-worlds.json",
+      "title": "A Web of Worlds"
+    },
+    "alternate": {
+      "href": "close.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "hypertext",
+        "kind": "comment",
+        "label": "HYPERTEXT",
+        "title": "What hypertext means",
+        "summary": "His definition: information and controls, presented together. Machines can follow links too.",
+        "quote": "<p>“When I say hypertext, I mean the simultaneous presentation of information and controls such that the information becomes the affordance through which the user (or automaton) obtains choices and selects actions. Hypermedia is just an expansion on what text means to include temporal anchors within a media stream; most researchers have dropped the distinction.</p><p>Hypertext does not need to be HTML on a browser. Machines can follow links when they understand the data format and relationship types.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "20 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/hypertext.json",
+            "title": "HYPERTEXT"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-718",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      },
+      {
+        "name": "generator",
+        "kind": "part",
+        "label": "ARTIE GENERATE",
+        "title": "A deterministic script from a run's capture",
+        "summary": "artie generate turns a finished run's capture into a script with no model in it. Every value is an input, a value read again from an earlier answer, or a constant. What the run was offered is pinned beside the script in a lock file, and guards refuse an act before it is sent when its form's integrity no longer matches. (In my words.)",
+        "cite": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie",
+        "_links": {
+          "self": {
+            "href": "../refs/generator.json",
+            "title": "ARTIE GENERATE"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/blob/feat/http-query/spec/PLAN-SCRIPT-GENERATOR.md",
+            "title": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie"
+          }
+        }
+      },
+      {
+        "name": "space-miner-2014",
+        "kind": "part",
+        "label": "SPACE MINER 2014",
+        "title": "Space Miner, the 2014 CoderDojo game",
+        "summary": "The game from our CoderDojo in 2014. The spike rebuilds it as a HEART service: kids build grid worlds in the browser and write programs that drive a ship, and the same world plays in Minecraft through ARTIE. (In my words.)",
+        "cite": "JogoShugh/SpaceMiner on GitHub",
+        "_links": {
+          "self": {
+            "href": "../refs/space-miner-2014.json",
+            "title": "SPACE MINER 2014"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/SpaceMiner",
+            "title": "JogoShugh/SpaceMiner on GitHub"
+          }
+        }
+      }
+    ]
+  }
+}

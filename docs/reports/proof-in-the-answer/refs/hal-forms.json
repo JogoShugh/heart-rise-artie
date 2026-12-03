@@ -1,0 +1,20 @@
+{
+  "name": "hal-forms",
+  "kind": "part",
+  "label": "HAL-FORMS",
+  "title": "HAL-FORMS: templates beside the links",
+  "summary": "Mike Amundsen's extension of HAL. Beside _links, a resource carries _templates: each one a method, a target, a content type and its properties, so a client can fill in and send the act it offers. Asked for as application/prs.hal-forms+json.",
+  "cite": "Mike Amundsen, The HAL-FORMS Media Type",
+  "_links": {
+    "describedby": {
+      "href": "https://rwcbook.github.io/hal-forms/",
+      "title": "Mike Amundsen, The HAL-FORMS Media Type"
+    },
+    "self": {
+      "href": "hal-forms.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

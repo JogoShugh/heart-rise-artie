@@ -1,0 +1,115 @@
+{
+  "name": "find-the-way-once",
+  "title": "Find the Way Once",
+  "part": "Agents",
+  "kicker": "C4 components · inside ARTIE",
+  "tone": "light",
+  "number": 7,
+  "of": 15,
+  "html": "<h2>Find the Way Once</h2>\n<p class=\"badges\"><span class=\"badge built\">Built · artie generate, the lock file and its guards</span></p>\n<div class=\"pic \" data-steps=\"8\" data-intro=\"Press play: walk once, keep it, replay it.\" data-captions='[\"The first time, the walker follows the goal, asks the model which offer to take, and acts as it goes.\",\"Every step and every value is captured, in YAML.\",\"artie generate reads the capture and binds each value: an input, a value from an earlier answer, or a constant.\",\"It writes a script with no model in it, and a lock file beside it that pins what the run was offered.\",\"Later runs read the kept script: artie run, with new inputs. The model isn&#39;t called.\",\"Before each act, the guards check the offered form against its pin.\",\"Then it acts. No model, no tokens.\",\"If a form changed, its hash no longer matches: the guard refuses before anything is sent, and names the pin.\"]'>\n<div class=\"pic-two\">\n<div class=\"pic-scroll\"><svg class=\"pic-svg\" viewBox=\"0 0 760 512\" role=\"img\" aria-label=\"C4 components inside ARTIE: walk, capture, generate, keep, replay, guard\"><defs><marker id=\"c4-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"context-stroke\"/></marker></defs><g class=\"node ext\"><rect class=\"shape\" x=\"36\" y=\"14\" width=\"160\" height=\"64\" rx=\"8\"/><text class=\"t\" x=\"116\" y=\"36.5\" text-anchor=\"middle\">The model</text><text class=\"ty\" x=\"116\" y=\"50.5\" text-anchor=\"middle\">[External System]</text><text class=\"s\" x=\"116\" y=\"65.5\" text-anchor=\"middle\">Claude</text></g><g class=\"bound-g\"><rect class=\"bound\" x=\"16\" y=\"100\" width=\"568\" height=\"404\" rx=\"14\"/><text class=\"bl\" x=\"572\" y=\"118\" text-anchor=\"end\">ARTIE [Container: Kotlin]</text></g><g class=\"node component\"><rect class=\"shape\" x=\"36\" y=\"136\" width=\"160\" height=\"80\" rx=\"8\"/><text class=\"t\" x=\"116\" y=\"160\" text-anchor=\"middle\">Walker</text><text class=\"ty\" x=\"116\" y=\"174\" text-anchor=\"middle\">[Component]</text><text class=\"s\" x=\"116\" y=\"189\" text-anchor=\"middle\">follows the goal,</text><text class=\"s\" x=\"116\" y=\"202\" text-anchor=\"middle\">asks the model</text></g><g class=\"node component\" data-at=\"2\"><rect class=\"shape\" x=\"36\" y=\"266\" width=\"160\" height=\"80\" rx=\"8\"/><text class=\"t\" x=\"116\" y=\"290\" text-anchor=\"middle\">Capture</text><text class=\"ty\" x=\"116\" y=\"304\" text-anchor=\"middle\">[Component: YAML]</text><text class=\"s\" x=\"116\" y=\"319\" text-anchor=\"middle\">every step,</text><text class=\"s\" x=\"116\" y=\"332\" text-anchor=\"middle\">every value</text></g><g class=\"node component\" data-at=\"3\"><rect class=\"shape\" x=\"36\" y=\"396\" width=\"160\" height=\"84\" rx=\"8\"/><text class=\"t\" x=\"116\" y=\"422\" text-anchor=\"middle\">Generator</text><text class=\"ty\" x=\"116\" y=\"436\" text-anchor=\"middle\">[Component: artie generate]</text><text class=\"s\" x=\"116\" y=\"451\" text-anchor=\"middle\">binds each value: input,</text><text class=\"s\" x=\"116\" y=\"464\" text-anchor=\"middle\">answer or constant</text></g><g class=\"node doc\" data-at=\"4\"><path class=\"shape\" d=\"M226 396h154l16 16v68h-170z\"/><path class=\"fold\" d=\"M380 396v16h16\"/><text class=\"t\" x=\"311\" y=\"422\" text-anchor=\"middle\">Kept script</text><text class=\"ty\" x=\"311\" y=\"436\" text-anchor=\"middle\">[Component: .kts + lock file]</text><text class=\"s\" x=\"311\" y=\"451\" text-anchor=\"middle\">pins each form's</text><text class=\"s\" x=\"311\" y=\"464\" text-anchor=\"middle\">integrity hash</text></g><g class=\"node component\" data-at=\"5\"><rect class=\"shape\" x=\"226\" y=\"266\" width=\"160\" height=\"80\" rx=\"8\"/><text class=\"t\" x=\"306\" y=\"290\" text-anchor=\"middle\">artie run</text><text class=\"ty\" x=\"306\" y=\"304\" text-anchor=\"middle\">[Component]</text><text class=\"s\" x=\"306\" y=\"319\" text-anchor=\"middle\">replays the script</text><text class=\"s\" x=\"306\" y=\"332\" text-anchor=\"middle\">with new inputs</text></g><g class=\"node component\" data-at=\"6\"><rect class=\"shape\" x=\"420\" y=\"266\" width=\"150\" height=\"80\" rx=\"8\"/><text class=\"t\" x=\"495\" y=\"290\" text-anchor=\"middle\">Guards</text><text class=\"ty\" x=\"495\" y=\"304\" text-anchor=\"middle\">[Component]</text><text class=\"s\" x=\"495\" y=\"319\" text-anchor=\"middle\">lenient or strict:</text><text class=\"s\" x=\"495\" y=\"332\" text-anchor=\"middle\">refuse before sending</text></g><g class=\"node system\"><rect class=\"shape\" x=\"606\" y=\"266\" width=\"144\" height=\"80\" rx=\"8\"/><text class=\"t\" x=\"678\" y=\"296.5\" text-anchor=\"middle\">HEART server</text><text class=\"ty\" x=\"678\" y=\"310.5\" text-anchor=\"middle\">[Software System]</text><text class=\"s\" x=\"678\" y=\"325.5\" text-anchor=\"middle\">StarbornAG</text></g><g class=\"edge think\" data-at=\"1\"><path d=\"M116 134 V80\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"126\" y=\"112\" text-anchor=\"start\">which offer?</text><g class=\"num\"><circle cx=\"114\" cy=\"108\" r=\"8.5\"/><text x=\"114\" y=\"111.5\" text-anchor=\"middle\">1</text></g></g><g class=\"edge heart\" data-at=\"1\"><path d=\"M198 152 H678 V264\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"430\" y=\"146\" text-anchor=\"middle\">acts, during the walk</text></g><g class=\"edge own\" data-at=\"2\"><path d=\"M116 218 V264\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"126\" y=\"246\" text-anchor=\"start\">every step and value</text><g class=\"num\"><circle cx=\"114\" cy=\"242\" r=\"8.5\"/><text x=\"114\" y=\"245.5\" text-anchor=\"middle\">2</text></g></g><g class=\"edge own\" data-at=\"3\"><path d=\"M116 348 V394\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"126\" y=\"376\" text-anchor=\"start\">artie generate</text><g class=\"num\"><circle cx=\"114\" cy=\"372\" r=\"8.5\"/><text x=\"114\" y=\"375.5\" text-anchor=\"middle\">3</text></g></g><g class=\"edge own\" data-at=\"4\"><path d=\"M198 438 H224\" marker-end=\"url(#c4-arrow)\"/><g class=\"num\"><circle cx=\"211\" cy=\"388\" r=\"8.5\"/><text x=\"211\" y=\"391.5\" text-anchor=\"middle\">4</text></g></g><g class=\"edge own\" data-at=\"5\"><path d=\"M306 394 V348\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"316\" y=\"376\" text-anchor=\"start\">read by</text><g class=\"num\"><circle cx=\"304\" cy=\"372\" r=\"8.5\"/><text x=\"304\" y=\"375.5\" text-anchor=\"middle\">5</text></g></g><g class=\"edge own\" data-at=\"6\"><path d=\"M388 306 H418\" marker-end=\"url(#c4-arrow)\"/><g class=\"num\"><circle cx=\"403\" cy=\"288\" r=\"8.5\"/><text x=\"403\" y=\"291.5\" text-anchor=\"middle\">6</text></g></g><g class=\"edge heart\" data-at=\"7\"><path d=\"M572 296 H604\" marker-end=\"url(#c4-arrow)\"/><g class=\"num\"><circle cx=\"588\" cy=\"280\" r=\"8.5\"/><text x=\"588\" y=\"283.5\" text-anchor=\"middle\">7</text></g></g><g class=\"edge bad\" data-at=\"8\"><path d=\"M604 330 H572\" marker-end=\"url(#c4-arrow)\"/><g class=\"num\"><circle cx=\"588\" cy=\"348\" r=\"8.5\"/><text x=\"588\" y=\"351.5\" text-anchor=\"middle\">8</text></g></g><g class=\"tag proof\" data-at=\"7\"><rect x=\"236\" y=\"232\" width=\"150\" height=\"24\" rx=\"12\"/><text x=\"311\" y=\"248\" text-anchor=\"middle\">no model · zero tokens</text></g><text class=\"mark\" x=\"206\" y=\"46\" text-anchor=\"start\" data-at=\"5\">not called on reruns</text><g class=\"tag bad\" data-at=\"8\"><rect x=\"420\" y=\"370\" width=\"150\" height=\"24\" rx=\"12\"/><text x=\"495\" y=\"386\" text-anchor=\"middle\">refused: which pin</text></g></svg></div>\n<ol class=\"pic-calls\">\n  <li class=\"keep think\" data-at=\"1\"><b>1</b><span><strong>Walker → model</strong> which offer?</span></li>\n  <li class=\"keep own\" data-at=\"2\"><b>2</b><span><strong>Walker → capture</strong> every step</span></li>\n  <li class=\"keep own\" data-at=\"3\"><b>3</b><span><strong>Capture → generator</strong> artie generate</span></li>\n  <li class=\"keep own\" data-at=\"4\"><b>4</b><span><strong>Generator → kept script</strong> script and pins</span></li>\n  <li class=\"keep own\" data-at=\"5\"><b>5</b><span><strong>Kept script → artie run</strong> read</span></li>\n  <li class=\"keep own\" data-at=\"6\"><b>6</b><span><strong>artie run → guards</strong> check each pin</span></li>\n  <li class=\"keep heart\" data-at=\"7\"><b>7</b><span><strong>Guards → server</strong> act: no model</span></li>\n  <li class=\"keep bad\" data-at=\"8\"><b>8</b><span><strong>Server → guards</strong> changed: refuse</span></li>\n</ol>\n</div>\n</div>\n<p class=\"sq-key pic-key\"><span><b class=\"k-built\">━</b> solid: built and run</span><span><b class=\"k-think\">┅</b> purple: the model</span></p>\n<p class=\"refs\"><deck-ref name=\"generator\"></deck-ref> <deck-ref name=\"artie\"></deck-ref> <deck-ref name=\"zta\"></deck-ref></p>\n",
+  "say": "Here's the part I'm proudest of. The first time, ARTIE walks a goal with the model's help: which offer should I take? It acts as it goes, and it captures every step and every value. Then artie generate reads that capture and writes a script with no model in it. Every value is an input, something read from an earlier answer, or a constant. Beside the script goes a lock file, like Gradle's or npm's, pinning each form's integrity. From then on, artie run replays it. Before every act, the guards check the form against its pin. Same hash, it acts, with no model and no tokens. Different hash, it stops before sending anything, and tells you which pin. Kelsey Hightower's talk on zero-token architecture makes the same point: infer once, then run plain code.",
+  "sources": [
+    {
+      "label": "C4 model: component diagram",
+      "href": "https://c4model.com/diagrams/component"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "find-the-way-once.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "one-door.json",
+      "title": "One Door for Agents"
+    },
+    "next": {
+      "href": "frost-night.json",
+      "title": "Frost Night, No Model"
+    },
+    "alternate": {
+      "href": "find-the-way-once.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ],
+    "deck:code": {
+      "href": "../code/c4.js",
+      "type": "text/javascript",
+      "title": "Steps through the picture, one call at a time",
+      "integrity": "sha256-SYheGq29VrXh2wKLku4zLn5Z/p7KhKEztkQJEs9/UFE="
+    }
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "generator",
+        "kind": "part",
+        "label": "ARTIE GENERATE",
+        "title": "A deterministic script from a run's capture",
+        "summary": "artie generate turns a finished run's capture into a script with no model in it. Every value is an input, a value read again from an earlier answer, or a constant. What the run was offered is pinned beside the script in a lock file, and guards refuse an act before it is sent when its form's integrity no longer matches. (In my words.)",
+        "cite": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie",
+        "_links": {
+          "self": {
+            "href": "../refs/generator.json",
+            "title": "ARTIE GENERATE"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/blob/feat/http-query/spec/PLAN-SCRIPT-GENERATOR.md",
+            "title": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie"
+          }
+        }
+      },
+      {
+        "name": "artie",
+        "kind": "part",
+        "label": "ARTIE",
+        "title": "ARTIE: the generic client",
+        "summary": "Autonomous Restful Traversal and Interactive Engine. Coupled to HEART and HTTP, and to nothing about any one API, as a browser is to HTML. It enters by a bookmark, checks a kept script's pins against what is offered, sends each act with its If-Match validator, and caches forms and schemas (L2).",
+        "cite": "heart-rise-artie (repository)",
+        "_links": {
+          "self": {
+            "href": "../refs/artie.json",
+            "title": "ARTIE"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/tree/claude/auth-branch-4bnmhc/client",
+            "title": "heart-rise-artie (repository)"
+          }
+        }
+      },
+      {
+        "name": "zta",
+        "kind": "talk",
+        "label": "ZTA",
+        "title": "ZTA: Zero Token Architecture",
+        "summary": "Agents that run inference on every call burn tokens and work against zero trust. Infer once, then run the result as reliable, deterministic code. (In my words, from the talk's page and Daniel Cranney's write-up.)",
+        "quote": "<p>“You are all having way too much fun burning way too many tokens”</p><p class=\"note\">His opening line, as quoted in Daniel Cranney, <a href=\"https://www.wearedevelopers.com/magazine/783-infer-once-run-everywhere-zero-token-architecture\">“Infer Once, Run Everywhere: Zero-Token Architecture”</a>, WeAreDevelopers, 13 October 2026.</p>",
+        "cite": "Kelsey Hightower, WeAreDevelopers World Congress North America",
+        "date": "26 September 2026",
+        "_links": {
+          "self": {
+            "href": "../refs/zta.json",
+            "title": "ZTA"
+          },
+          "describedby": {
+            "href": "https://www.wearedevelopers.com/videos/100533-zta-zero-token-architecture",
+            "title": "Kelsey Hightower, WeAreDevelopers World Congress North America"
+          }
+        }
+      }
+    ]
+  }
+}

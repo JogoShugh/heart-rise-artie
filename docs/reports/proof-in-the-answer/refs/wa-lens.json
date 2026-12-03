@@ -1,0 +1,20 @@
+{
+  "name": "wa-lens",
+  "kind": "ground",
+  "label": "AWS WELL-ARCHITECTED",
+  "title": "Agentic AI Lens: tool integration",
+  "summary": "AWS's own guidance: presenting every tool on every reasoning step uses up the context window, and tool selection gets worse as the catalogue grows. It names trouble beyond 10 to 15 tools, and recommends a filtered set of 5 to 10 relevant tools per task. (In my words; the page has no date.)",
+  "cite": "AWS Well-Architected Framework, Agentic AI Lens, AGENTPERF06",
+  "_links": {
+    "describedby": {
+      "href": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06.html",
+      "title": "AWS Well-Architected Framework, Agentic AI Lens, AGENTPERF06"
+    },
+    "self": {
+      "href": "wa-lens.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "frost-night",
+  "title": "Frost Night, No Model",
+  "part": "Agents",
+  "kicker": "C4 dynamic · StarbornAG, a real garden",
+  "tone": "light",
+  "number": 8,
+  "of": 15,
+  "html": "<h2>Frost Night, No Model</h2>\n<p class=\"badges\"><span class=\"badge built\">Built · walk 12 replayed at 36 °F and 29 °F, walk 14's hoops over every stretch, both with no model</span></p>\n<div class=\"pic \" data-steps=\"6\" data-intro=\"Press play: a kept script covers the garden.\" data-captions='[\"Frost tonight. Walk 12&#39;s kept script runs with tonight&#39;s low as its input. No model.\",\"sb:expect-low sets tonight&#39;s low on the garden.\",\"The cover form takes its choices from /covers at that low, through hr:options: only covers that hold.\",\"Each run of hoops gets sb:cover, with a cover that holds.\",\"Walk 14 puts hoops over each stretch, first column to last. From and to are bounded by ranges from the stretch&#39;s own state.\",\"Kept and replayed: walk 12 at 36 °F and at 29 °F, walk 14 over every stretch. No model, no tokens, no location strings.\"]'>\n<div class=\"pic-two\">\n<div class=\"pic-scroll\"><svg class=\"pic-svg\" viewBox=\"0 0 760 470\" role=\"img\" aria-label=\"C4 dynamic: a kept script covering StarbornAG's beds\"><defs><marker id=\"c4-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"context-stroke\"/></marker></defs><g class=\"node person\"><circle class=\"shape\" cx=\"115\" cy=\"31\" r=\"13\"/><rect class=\"shape\" x=\"30\" y=\"44\" width=\"170\" height=\"66\" rx=\"16\"/><text class=\"t\" x=\"115\" y=\"67.5\" text-anchor=\"middle\">Josh</text><text class=\"ty\" x=\"115\" y=\"81.5\" text-anchor=\"middle\">[Person]</text><text class=\"s\" x=\"115\" y=\"96.5\" text-anchor=\"middle\">frost tonight</text></g><g class=\"node container\"><rect class=\"shape\" x=\"30\" y=\"200\" width=\"170\" height=\"86\" rx=\"8\"/><text class=\"t\" x=\"115\" y=\"227\" text-anchor=\"middle\">Walk 12, kept</text><text class=\"ty\" x=\"115\" y=\"241\" text-anchor=\"middle\">[Container: kept script]</text><text class=\"s\" x=\"115\" y=\"256\" text-anchor=\"middle\">replayed with</text><text class=\"s\" x=\"115\" y=\"269\" text-anchor=\"middle\">tonight's low</text></g><g class=\"bound-g\"><rect class=\"bound\" x=\"260\" y=\"20\" width=\"488\" height=\"434\" rx=\"14\"/><text class=\"bl\" x=\"272\" y=\"38\">StarbornAG [Software System: HEART server]</text></g><g class=\"node res\" data-at=\"2\"><rect class=\"shape\" x=\"282\" y=\"56\" width=\"200\" height=\"74\" rx=\"18\"/><text class=\"t\" x=\"382\" y=\"77\" text-anchor=\"middle\">The garden</text><text class=\"ty\" x=\"382\" y=\"91\" text-anchor=\"middle\">[Resource]</text><text class=\"s\" x=\"382\" y=\"106\" text-anchor=\"middle\">sb:expect-low sets</text><text class=\"s\" x=\"382\" y=\"119\" text-anchor=\"middle\">tonight.low</text></g><g class=\"node res\" data-at=\"3\"><rect class=\"shape\" x=\"528\" y=\"56\" width=\"200\" height=\"74\" rx=\"18\"/><text class=\"t\" x=\"628\" y=\"77\" text-anchor=\"middle\">/covers{?low}</text><text class=\"ty\" x=\"628\" y=\"91\" text-anchor=\"middle\">[Resource: the catalogue]</text><text class=\"s\" x=\"628\" y=\"106\" text-anchor=\"middle\">only the covers</text><text class=\"s\" x=\"628\" y=\"119\" text-anchor=\"middle\">that hold at the low</text></g><g class=\"node res\" data-at=\"3\"><rect class=\"shape\" x=\"282\" y=\"206\" width=\"200\" height=\"78\" rx=\"18\"/><text class=\"t\" x=\"382\" y=\"229\" text-anchor=\"middle\">Runs of hoops</text><text class=\"ty\" x=\"382\" y=\"243\" text-anchor=\"middle\">[Resource]</text><text class=\"s\" x=\"382\" y=\"258\" text-anchor=\"middle\">sb:cover, with a</text><text class=\"s\" x=\"382\" y=\"271\" text-anchor=\"middle\">cover that holds</text></g><g class=\"node res\" data-at=\"5\"><rect class=\"shape\" x=\"282\" y=\"352\" width=\"200\" height=\"82\" rx=\"18\"/><text class=\"t\" x=\"382\" y=\"377\" text-anchor=\"middle\">Stretches</text><text class=\"ty\" x=\"382\" y=\"391\" text-anchor=\"middle\">[Resource]</text><text class=\"s\" x=\"382\" y=\"406\" text-anchor=\"middle\">sb:set-hoops from, to:</text><text class=\"s\" x=\"382\" y=\"419\" text-anchor=\"middle\">ranges from state</text></g><g class=\"edge own\" data-at=\"1\"><path d=\"M115 112 V198\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"125\" y=\"150\" text-anchor=\"start\">runs it, with the low</text><g class=\"num\"><circle cx=\"113\" cy=\"146\" r=\"8.5\"/><text x=\"113\" y=\"149.5\" text-anchor=\"middle\">1</text></g></g><g class=\"edge heart\" data-at=\"2\"><path d=\"M202 216 C240 216 248 93 280 93\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"252\" y=\"190\" text-anchor=\"end\">sb:expect-low</text><g class=\"num\"><circle cx=\"167.2\" cy=\"186\" r=\"8.5\"/><text x=\"167.2\" y=\"189.5\" text-anchor=\"middle\">2</text></g></g><g class=\"edge own\" data-at=\"3\"><path d=\"M440 204 C470 160 560 166 600 132\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"528\" y=\"182\" text-anchor=\"start\">hr:options</text><g class=\"num\"><circle cx=\"516\" cy=\"178\" r=\"8.5\"/><text x=\"516\" y=\"181.5\" text-anchor=\"middle\">3</text></g></g><g class=\"edge heart\" data-at=\"4\"><path d=\"M202 246 H280\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"241\" y=\"240\" text-anchor=\"middle\">sb:cover</text><g class=\"num\"><circle cx=\"206.6\" cy=\"236\" r=\"8.5\"/><text x=\"206.6\" y=\"239.5\" text-anchor=\"middle\">4</text></g></g><g class=\"edge heart\" data-at=\"5\"><path d=\"M202 274 C240 274 246 392 280 392\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"252\" y=\"334\" text-anchor=\"end\">sb:set-hoops</text><g class=\"num\"><circle cx=\"172.8\" cy=\"330\" r=\"8.5\"/><text x=\"172.8\" y=\"333.5\" text-anchor=\"middle\">5</text></g></g><g class=\"replay-tag\" data-at=\"6\"><rect x=\"520\" y=\"352\" width=\"210\" height=\"82\" rx=\"12\"/><text class=\"t\" x=\"625\" y=\"382\" text-anchor=\"middle\">0 model calls · 0 tokens</text><text class=\"s\" x=\"625\" y=\"402\" text-anchor=\"middle\">walk 12 at 36 °F and 29 °F</text><text class=\"s\" x=\"625\" y=\"418\" text-anchor=\"middle\">walk 14, every stretch</text></g></svg></div>\n<ol class=\"pic-calls\">\n  <li class=\"keep own\" data-at=\"1\"><b>1</b><span><strong>Josh → kept script</strong> runs it, with the low</span></li>\n  <li class=\"keep heart\" data-at=\"2\"><b>2</b><span><strong>Script → garden</strong> sb:expect-low</span></li>\n  <li class=\"keep own\" data-at=\"3\"><b>3</b><span><strong>Cover form → /covers</strong> hr:options</span></li>\n  <li class=\"keep heart\" data-at=\"4\"><b>4</b><span><strong>Script → runs</strong> sb:cover</span></li>\n  <li class=\"keep heart\" data-at=\"5\"><b>5</b><span><strong>Script → stretches</strong> sb:set-hoops, from and to</span></li>\n  <li class=\"keep proof\" data-at=\"6\"><b>6</b><span><strong>The result</strong> no model, no tokens</span></li>\n</ol>\n</div>\n</div>\n<p class=\"sq-key pic-key\"><span><b class=\"k-heart\">━</b> HEART over HTTP</span><span><b class=\"k-built\">━</b> solid: built and run</span></p>\n<p class=\"refs\"><deck-ref name=\"generator\"></deck-ref> <deck-ref name=\"heart\"></deck-ref></p>\n",
+  "say": "Here's the proof I trust most, because it's my own garden. Frost tonight. I run walk 12's kept script with tonight's low. It tells the garden the low, and the cover form takes its choices from the catalogue at that low: only the covers that hold. Each run of hoops gets one. Walk 14 goes further and puts hoops over each stretch, first column to last, and the from and to come from the stretch itself, as ranges in the form. Both replay with no model, no tokens, and no location strings. The model found the way once, back when we walked it. Now the garden gets covered either way.",
+  "sources": [
+    {
+      "label": "C4 model: dynamic diagram",
+      "href": "https://c4model.com/diagrams/dynamic"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "frost-night.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "find-the-way-once.json",
+      "title": "Find the Way Once"
+    },
+    "next": {
+      "href": "slow-the-agent-down.json",
+      "title": "Slow the Agent Down on Purpose"
+    },
+    "alternate": {
+      "href": "frost-night.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ],
+    "deck:code": {
+      "href": "../code/c4.js",
+      "type": "text/javascript",
+      "title": "Steps through the picture, one call at a time",
+      "integrity": "sha256-SYheGq29VrXh2wKLku4zLn5Z/p7KhKEztkQJEs9/UFE="
+    }
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "generator",
+        "kind": "part",
+        "label": "ARTIE GENERATE",
+        "title": "A deterministic script from a run's capture",
+        "summary": "artie generate turns a finished run's capture into a script with no model in it. Every value is an input, a value read again from an earlier answer, or a constant. What the run was offered is pinned beside the script in a lock file, and guards refuse an act before it is sent when its form's integrity no longer matches. (In my words.)",
+        "cite": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie",
+        "_links": {
+          "self": {
+            "href": "../refs/generator.json",
+            "title": "ARTIE GENERATE"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/blob/feat/http-query/spec/PLAN-SCRIPT-GENERATOR.md",
+            "title": "spec/PLAN-SCRIPT-GENERATOR.md, heart-rise-artie"
+          }
+        }
+      },
+      {
+        "name": "heart",
+        "kind": "part",
+        "label": "HEART",
+        "title": "HEART: one media type, information and controls together",
+        "summary": "Hypermedia Enforced Agentic Reliable Transactions. HAL with HAL Schema Forms, plus a small profile. Every answer carries the resource's data and the forms for the acts its state allows now, each with a method, an address and a JSON Schema; an act that isn't offered can say why (hr:unavailable).",
+        "cite": "HAL Schema Forms, the HEART profile",
+        "_links": {
+          "self": {
+            "href": "../refs/heart.json",
+            "title": "HEART"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/blob/claude/auth-branch-4bnmhc/spec/HAL-SCHEMA-FORMS-HR.md",
+            "title": "HAL Schema Forms, the HEART profile"
+          }
+        }
+      }
+    ]
+  }
+}

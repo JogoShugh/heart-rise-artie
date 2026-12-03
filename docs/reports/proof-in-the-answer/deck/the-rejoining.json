@@ -1,0 +1,137 @@
+{
+  "name": "the-rejoining",
+  "title": "The Rejoining: HEART Puts the Controls Back",
+  "part": "The root",
+  "kicker": "C4 dynamic · HAL, links, forms, integrity",
+  "tone": "light",
+  "number": 4,
+  "of": 15,
+  "html": "<h2>The Rejoining: HEART Puts the Controls Back</h2>\n<p class=\"badges\"><span class=\"badge built\">Built · the HEART spec, heart-core, and three clients: ARTIE, heart-ts, heart-cs</span></p>\n<div class=\"pic \" data-steps=\"6\" data-intro=\"Press play: the controls come home.\" data-captions='[\"The client enters by a bookmark.\",\"The answer carries the data and the links, the way a web answer always did.\",\"And the forms: what you may do now, each with a method, an address, a JSON Schema and an integrity hash.\",\"The client checks the form against its pin and sends it, with If-Match. Nothing about this API is built in.\",\"The next answer brings the next forms. Information and controls, together again.\",\"The easy first step: Spring HATEOAS writes HAL-FORMS templates from afford(), and ARTIE reads HAL-FORMS too.\"]'>\n<div class=\"pic-two\">\n<div class=\"pic-scroll\"><svg class=\"pic-svg\" viewBox=\"0 0 760 440\" role=\"img\" aria-label=\"C4 dynamic: a HEART client and server\"><defs><marker id=\"c4-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"context-stroke\"/></marker></defs><g class=\"node doc\"><path class=\"shape\" d=\"M270 24h214l16 16v134h-230z\"/><path class=\"fold\" d=\"M484 24v16h16\"/><text class=\"t\" x=\"385\" y=\"46\" text-anchor=\"middle\">The answer</text><text class=\"ty\" x=\"385\" y=\"60\" text-anchor=\"middle\">[Representation: HAL]</text></g><g class=\"chip\" data-at=\"2\"><rect x=\"284\" y=\"70\" width=\"202\" height=\"22\" rx=\"6\"/><text x=\"294\" y=\"85\">state: the data</text></g><g class=\"chip\" data-at=\"2\"><rect x=\"284\" y=\"96\" width=\"202\" height=\"22\" rx=\"6\"/><text x=\"294\" y=\"111\">_links: where to go</text></g><g class=\"chip forms\" data-at=\"3\"><rect x=\"284\" y=\"122\" width=\"202\" height=\"22\" rx=\"6\"/><text x=\"294\" y=\"137\">_forms: what you may do now</text></g><g class=\"chip forms\" data-at=\"3\"><rect x=\"284\" y=\"148\" width=\"202\" height=\"20\" rx=\"6\"/><text class=\"hash\" x=\"294\" y=\"162\">integrity: sha256-…</text></g><g class=\"node container\"><rect class=\"shape\" x=\"40\" y=\"192\" width=\"190\" height=\"92\" rx=\"8\"/><text class=\"t\" x=\"135\" y=\"222\" text-anchor=\"middle\">A HEART client</text><text class=\"ty\" x=\"135\" y=\"236\" text-anchor=\"middle\">[Container: HEART client]</text><text class=\"s\" x=\"135\" y=\"251\" text-anchor=\"middle\">ARTIE, heart-ts, heart-cs:</text><text class=\"s\" x=\"135\" y=\"264\" text-anchor=\"middle\">knows HEART, not the API</text></g><g class=\"node system\"><rect class=\"shape\" x=\"540\" y=\"192\" width=\"190\" height=\"92\" rx=\"8\"/><text class=\"t\" x=\"635\" y=\"222\" text-anchor=\"middle\">A HEART server</text><text class=\"ty\" x=\"635\" y=\"236\" text-anchor=\"middle\">[Software System]</text><text class=\"s\" x=\"635\" y=\"251\" text-anchor=\"middle\">heart-core, or Spring</text><text class=\"s\" x=\"635\" y=\"264\" text-anchor=\"middle\">answering in HAL-FORMS</text></g><g class=\"node container\" data-at=\"6\"><rect class=\"shape\" x=\"540\" y=\"352\" width=\"190\" height=\"74\" rx=\"8\"/><text class=\"t\" x=\"635\" y=\"373\" text-anchor=\"middle\">Spring HATEOAS</text><text class=\"ty\" x=\"635\" y=\"387\" text-anchor=\"middle\">[Library]</text><text class=\"s\" x=\"635\" y=\"402\" text-anchor=\"middle\">afford() writes HAL-FORMS</text><text class=\"s\" x=\"635\" y=\"415\" text-anchor=\"middle\">_templates</text></g><g class=\"edge heart\" data-at=\"1\"><path d=\"M232 214 H538\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"385\" y=\"208\" text-anchor=\"middle\">GET, by the bookmark</text><g class=\"num\"><circle cx=\"317\" cy=\"204\" r=\"8.5\"/><text x=\"317\" y=\"207.5\" text-anchor=\"middle\">1</text></g></g><g class=\"edge heart\" data-at=\"2 3 5\"><path d=\"M538 240 H232\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"385\" y=\"234\" text-anchor=\"middle\">data, links and forms</text><g class=\"num\"><circle cx=\"314.2\" cy=\"230\" r=\"8.5\"/><text x=\"314.2\" y=\"233.5\" text-anchor=\"middle\">2</text></g></g><g class=\"edge heart\" data-at=\"4\"><path d=\"M232 266 H538\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"385\" y=\"260\" text-anchor=\"middle\">the form it was offered, If-Match</text><g class=\"num\"><circle cx=\"280.6\" cy=\"256\" r=\"8.5\"/><text x=\"280.6\" y=\"259.5\" text-anchor=\"middle\">4</text></g></g><g class=\"edge own\" data-at=\"6\"><path d=\"M635 350 V286\" marker-end=\"url(#c4-arrow)\"/><text class=\"l\" x=\"645\" y=\"322\" text-anchor=\"start\">afford(…)</text><g class=\"num\"><circle cx=\"633\" cy=\"318\" r=\"8.5\"/><text x=\"633\" y=\"321.5\" text-anchor=\"middle\">6</text></g></g><g class=\"tag proof\" data-at=\"4\"><rect x=\"70\" y=\"300\" width=\"130\" height=\"24\" rx=\"12\"/><text x=\"135\" y=\"316\" text-anchor=\"middle\">hash matches its pin</text></g></svg></div>\n<ol class=\"pic-calls\">\n  <li class=\"keep heart\" data-at=\"1\"><b>1</b><span><strong>Client → server</strong> GET, by the bookmark</span></li>\n  <li class=\"keep heart\" data-at=\"2\"><b>2</b><span><strong>Server → client</strong> data and links</span></li>\n  <li class=\"keep heart\" data-at=\"3\"><b>3</b><span><strong>Server → client</strong> forms, with integrity</span></li>\n  <li class=\"keep heart\" data-at=\"4\"><b>4</b><span><strong>Client → server</strong> the form it was offered</span></li>\n  <li class=\"keep heart\" data-at=\"5\"><b>5</b><span><strong>Server → client</strong> the next forms</span></li>\n  <li class=\"keep own\" data-at=\"6\"><b>6</b><span><strong>Spring → server</strong> HAL-FORMS, built in</span></li>\n</ol>\n</div>\n</div>\n<p class=\"sq-key pic-key\"><span><b class=\"k-heart\">━</b> HEART over HTTP</span><span><b class=\"k-built\">━</b> solid: built and run</span></p>\n<p class=\"refs\"><deck-ref name=\"heart\"></deck-ref> <deck-ref name=\"hal-forms\"></deck-ref> <deck-ref name=\"spring-hateoas\"></deck-ref> <deck-ref name=\"in-band\"></deck-ref></p>\n",
+  "say": "HEART puts them back together. The client enters by a bookmark, and the answer carries the data, the links, and the forms: what you may do right now, each with a method, an address, a schema and an integrity hash. The client checks the form against what it pinned, and sends it. Nothing about this particular API is built into the client, the same way nothing about your bank is built into your browser. And you don't have to start with HEART. Spring HATEOAS already writes HAL-FORMS templates. Turn it on, and ARTIE can read it.",
+  "sources": [
+    {
+      "label": "C4 model: dynamic diagram",
+      "href": "https://c4model.com/diagrams/dynamic"
+    },
+    {
+      "label": "Spring HATEOAS reference: HAL-FORMS",
+      "href": "https://docs.spring.io/spring-hateoas/docs/current/reference/html/#mediatypes.hal-forms"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "the-rejoining.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "the-divorce.json",
+      "title": "The Divorce: The Controls Moved Out"
+    },
+    "next": {
+      "href": "the-landscape.json",
+      "title": "The Landscape: Who and What"
+    },
+    "alternate": {
+      "href": "the-rejoining.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ],
+    "deck:code": {
+      "href": "../code/c4.js",
+      "type": "text/javascript",
+      "title": "Steps through the picture, one call at a time",
+      "integrity": "sha256-SYheGq29VrXh2wKLku4zLn5Z/p7KhKEztkQJEs9/UFE="
+    }
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "heart",
+        "kind": "part",
+        "label": "HEART",
+        "title": "HEART: one media type, information and controls together",
+        "summary": "Hypermedia Enforced Agentic Reliable Transactions. HAL with HAL Schema Forms, plus a small profile. Every answer carries the resource's data and the forms for the acts its state allows now, each with a method, an address and a JSON Schema; an act that isn't offered can say why (hr:unavailable).",
+        "cite": "HAL Schema Forms, the HEART profile",
+        "_links": {
+          "self": {
+            "href": "../refs/heart.json",
+            "title": "HEART"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/blob/claude/auth-branch-4bnmhc/spec/HAL-SCHEMA-FORMS-HR.md",
+            "title": "HAL Schema Forms, the HEART profile"
+          }
+        }
+      },
+      {
+        "name": "hal-forms",
+        "kind": "part",
+        "label": "HAL-FORMS",
+        "title": "HAL-FORMS: templates beside the links",
+        "summary": "Mike Amundsen's extension of HAL. Beside _links, a resource carries _templates: each one a method, a target, a content type and its properties, so a client can fill in and send the act it offers. Asked for as application/prs.hal-forms+json.",
+        "cite": "Mike Amundsen, The HAL-FORMS Media Type",
+        "_links": {
+          "self": {
+            "href": "../refs/hal-forms.json",
+            "title": "HAL-FORMS"
+          },
+          "describedby": {
+            "href": "https://rwcbook.github.io/hal-forms/",
+            "title": "Mike Amundsen, The HAL-FORMS Media Type"
+          }
+        }
+      },
+      {
+        "name": "spring-hateoas",
+        "kind": "part",
+        "label": "SPRING HATEOAS",
+        "title": "Spring HATEOAS: HAL-FORMS out of the box",
+        "summary": "A controller adds affordances to a link (afford(methodOn(…))); asked for HAL-FORMS, Spring writes each affordance as a template. A controller that adds an affordance only when the state allows it offers that act only then.",
+        "cite": "Spring HATEOAS reference: HAL-FORMS",
+        "_links": {
+          "self": {
+            "href": "../refs/spring-hateoas.json",
+            "title": "SPRING HATEOAS"
+          },
+          "describedby": {
+            "href": "https://docs.spring.io/spring-hateoas/docs/current/reference/html/#mediatypes.hal-forms",
+            "title": "Spring HATEOAS reference: HAL-FORMS"
+          }
+        }
+      },
+      {
+        "name": "in-band",
+        "kind": "comment",
+        "label": "IN-BAND",
+        "title": "Instructions in every representation",
+        "summary": "The media type is learned once; each representation carries the transitions available at that point.",
+        "quote": "<p>“The media type identifies a specification that defines how a representation is to be processed. That is out-of-band information (all communication is dependent on some prior knowledge). What you are missing is that each representation contains the specific instructions for interfacing with a given service, provided in-band. The media type is a generic processing model that every agent can learn if there aren’t too many of them (hence the need for standards). The representation is specific to the application being performed by the agent. Each representation therefore provides the transitions that are available at that point in the application.</p><p>When representations are provided in hypertext form with typed relations (using microformats of HTML, RDF in N3 or XML, or even SVG), then automated agents can traverse these applications almost as well as any human. There are plenty of examples in the linked data communities. More important to me is that the same design reflects good human-Web design, and thus we can design the protocols to support both machine and human-driven applications by following the same architectural style.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "23 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/in-band.json",
+            "title": "IN-BAND"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-754",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      }
+    ]
+  }
+}

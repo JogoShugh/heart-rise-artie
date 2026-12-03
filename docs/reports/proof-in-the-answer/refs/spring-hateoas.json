@@ -1,0 +1,20 @@
+{
+  "name": "spring-hateoas",
+  "kind": "part",
+  "label": "SPRING HATEOAS",
+  "title": "Spring HATEOAS: HAL-FORMS out of the box",
+  "summary": "A controller adds affordances to a link (afford(methodOn(…))); asked for HAL-FORMS, Spring writes each affordance as a template. A controller that adds an affordance only when the state allows it offers that act only then.",
+  "cite": "Spring HATEOAS reference: HAL-FORMS",
+  "_links": {
+    "describedby": {
+      "href": "https://docs.spring.io/spring-hateoas/docs/current/reference/html/#mediatypes.hal-forms",
+      "title": "Spring HATEOAS reference: HAL-FORMS"
+    },
+    "self": {
+      "href": "spring-hateoas.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

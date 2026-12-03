@@ -1,0 +1,20 @@
+{
+  "name": "agentcore-search",
+  "kind": "ground",
+  "label": "AGENTCORE SEARCH",
+  "title": "AgentCore Gateway: semantic tool search",
+  "summary": "An opt-in setting when a gateway is created. The agent calls a built-in search tool, x_amz_bedrock_agentcore_search, with words, and gets the tools that match, in place of listing every tool. (In my words.)",
+  "cite": "Amazon Bedrock AgentCore Developer Guide: search for tools with semantic search",
+  "_links": {
+    "describedby": {
+      "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using-mcp-semantic-search.html",
+      "title": "Amazon Bedrock AgentCore Developer Guide: search for tools with semantic search"
+    },
+    "self": {
+      "href": "agentcore-search.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}
