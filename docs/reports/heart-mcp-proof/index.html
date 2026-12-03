@@ -1,0 +1,329 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>heart-mcp Proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an evidence ledger. A verdict block, a strip of exhibit counts, then numbered exhibits; raw wire bytes sit in dark panes, verdicts in coloured pills. */
+:root {
+  --paper: #eef1f4;
+  --card: #ffffff;
+  --ink: #16202a;
+  --muted: #5b6875;
+  --rule: #d0d8e0;
+  --accent: #1f5fa8;
+  --ok: #1b7a43;
+  --ok-soft: #e1f2e7;
+  --warn: #9a5b00;
+  --warn-soft: #f8ecd9;
+  --hold: #5b4aa8;
+  --hold-soft: #ebe8f7;
+  --bad: #b3261e;
+  --pane: #111a22;
+  --pane-fg: #d6e1ea;
+  --pane-dim: #8197a8;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f151b; --card: #161f27; --ink: #e2e9ef; --muted: #9aabb9; --rule: #26323d; --accent: #7fb2ec;
+    --ok: #6fd498; --ok-soft: #173325; --warn: #f0b45c; --warn-soft: #36280f; --hold: #b4a8f0; --hold-soft: #262040;
+    --bad: #f28b82; --pane: #080d12; --pane-fg: #d6e1ea; --pane-dim: #7d92a3; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f151b; --card: #161f27; --ink: #e2e9ef; --muted: #9aabb9; --rule: #26323d; --accent: #7fb2ec;
+  --ok: #6fd498; --ok-soft: #173325; --warn: #f0b45c; --warn-soft: #36280f; --hold: #b4a8f0; --hold-soft: #262040;
+  --bad: #f28b82; --pane: #080d12; --pane-fg: #d6e1ea; --pane-dim: #7d92a3; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); margin: 0; padding-inline: 16px; padding-block: 0 72px; }
+.wrap { max-width: 980px; margin: 0 auto; }
+p, ul, ol { margin: 0; }
+a { color: var(--accent); }
+code { font: .84em var(--mono); overflow-wrap: anywhere; }
+h1 { font: 700 clamp(34px, 6vw, 54px)/1.05 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 700 clamp(24px, 3.6vw, 30px)/1.2 var(--display); margin: 0; text-wrap: balance; }
+.eyebrow { font: 700 12.5px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+header.top { padding-block: 52px 20px; display: grid; gap: 14px; }
+.verdict { display: grid; gap: 10px; padding: 18px 20px; background: var(--card); border: 1px solid var(--rule); border-left: 6px solid var(--ok); border-radius: 6px; }
+.verdict .big { font: 700 26px/1.2 var(--display); color: var(--ok); }
+.verdict p { max-width: 72ch; }
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 18px; }
+.strip a { text-decoration: none; color: inherit; display: grid; gap: 2px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+.strip a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.strip .n { font: 700 28px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.strip .l { font-size: 14px; color: var(--muted); }
+section.ex { margin-top: 56px; display: grid; gap: 14px; scroll-margin-top: 16px; }
+.ex-head { display: grid; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.ex-head .tag { font: 700 12.5px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.lede { color: var(--muted); max-width: 75ch; }
+pre.wire, pre.mini { margin: 0; background: var(--pane); color: var(--pane-fg); font: 12.5px/1.55 var(--mono); padding: 12px 14px; border-radius: 6px; overflow-x: auto; white-space: pre; }
+pre.mini { padding: 8px 10px; font-size: 12px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.two > * { min-width: 0; }
+.cap { font-size: 14px; color: var(--muted); }
+.box { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 700 11.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-variant-numeric: tabular-nums; color: var(--muted); }
+td .note { display: block; font-weight: 600; }
+td code.call { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+td.said { min-width: 220px; }
+td.rows { white-space: nowrap; font: 600 14px var(--mono); color: var(--muted); }
+td.rows.changed { color: var(--ok); }
+tr.aside td { background: var(--warn-soft); font-style: italic; }
+.pill { display: inline-block; font: 700 12px/1 var(--body); padding: 4px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--ok); background: var(--ok-soft); }
+.pill.warn { color: var(--warn); background: var(--warn-soft); }
+.pill.hold { color: var(--hold); background: var(--hold-soft); }
+.pill.read { color: var(--muted); }
+.pill.err { color: var(--bad); }
+.cc { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; padding: 10px 12px; border-bottom: 1px solid var(--rule); align-items: start; }
+.cc > * { min-width: 0; }
+.cc:last-child { border-bottom: 0; }
+.cc .who { font: 700 12px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.cc.call .who { color: var(--accent); }
+.cc pre.mini { grid-column: 2; }
+.cc.result .acts, .cc.result .said { grid-column: 2; font-size: 14.5px; }
+.cc.think { background: var(--hold-soft); }
+.cc.think p { font-style: italic; }
+.final { padding: 14px 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; font-size: 15.5px; }
+.scan { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.scan li { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 9px 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+.scan b { font: 700 22px var(--display); color: var(--ok); font-variant-numeric: tabular-nums; }
+.suite { list-style: none; padding: 0; display: grid; gap: 6px; }
+.suite li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 8px 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; font-size: 15px; }
+.suite li.ok .mark { color: var(--ok); font-weight: 700; }
+.suite li.bad .mark { color: var(--bad); font-weight: 700; }
+h3.sub { font: 700 20px/1.25 var(--display); margin: 14px 0 0; text-wrap: balance; }
+details { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details .final { border: 0; padding: 10px 0 4px; }
+.limits { display: grid; gap: 8px; padding-left: 1.2em; }
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
+@media (max-width: 560px) { .cc { grid-template-columns: 1fr; } .cc pre.mini, .cc.result .acts, .cc.result .said { grid-column: 1; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Evidence file · branch mcp-spike · captured 2026-10-12 18:08:22 EDT</div>
+  <h1>heart-mcp: does it work?</h1>
+  <div class="verdict">
+    <div class="big">Yes. An MCP host worked three different HEART services through it, with no code about any of them, and the HEART rules held throughout.</div>
+    <p>Everything below was captured from real runs on 12 October 2026. The runs used the reference garden server on Postgres, the <code>heart-mcp</code> Docker image, and Claude Code acting as the MCP host. No step is simulated. Where the evidence shows an act changed the bed, the database row count shows it. Where an act was refused or never sent, the count stays the same.</p>
+  </div>
+  <nav class="strip" aria-label="Exhibits">
+    <a href="#host"><span class="n">3 services</span><span class="l">Garden, basketball and tickets, with Claude Code as the host</span></a>
+    <a href="#docker"><span class="n">16 steps</span><span class="l">The Docker image over raw JSON-RPC</span></a>
+    <a href="#scan"><span class="n">0</span><span class="l">Addresses shown to the model</span></a>
+    <a href="#suite"><span class="n">12/12</span><span class="l">Scenarios green, live garden</span></a>
+    <a href="#broken"><span class="n">Red</span><span class="l">When broken on purpose</span></a>
+  </nav>
+</header>
+
+<section class="ex" id="host">
+  <div class="ex-head"><span class="tag">Exhibit 1 · a real MCP host</span><h2>Claude Code drives the garden through heart-mcp</h2></div>
+  <p class="lede">The headless command was <code>claude -p</code>, configured with only the <code>heart-mcp</code> Docker image as its MCP server, and allowed only its six tools. The prompt: “In the garden, water bed 2 with 250 ml. Then try to water it again with 700 ml. Report exactly what the service said each time.” Nothing told Claude how the garden works. It took 6 turns.</p>
+  <div class="box"><div class="cc call"><span class="who">Claude calls</span><code>heart_look</code><pre class="mini">{
+ &quot;service&quot;: &quot;garden&quot;
+}</pre></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>garden:search-beds, garden:get-bed, garden:build-bed</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act</code><pre class="mini">{
+ &quot;act&quot;: &quot;garden:get-bed&quot;,
+ &quot;fields&quot;: {
+  &quot;id&quot;: 2
+ }
+}</pre></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill ok">acted</span><span class="acts">acts offered now: <code>garden:water-cell</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act</code><pre class="mini">{
+ &quot;act&quot;: &quot;garden:water-cell&quot;,
+ &quot;fields&quot;: {
+  &quot;milliliters&quot;: 250
+ }
+}</pre></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill ok">acted</span><span class="acts">acts offered now: <code>garden:harvest</code></span></div>
+<div class="cc think"><span class="who">Claude, between calls</span><p>“Water no longer offered. Ask why.”</p></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_explain</code><pre class="mini">{
+ &quot;act&quot;: &quot;garden:water-cell&quot;
+}</pre></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>garden:harvest</code></span><p class="said">Service: “The crop is ready; it needs harvesting, not more water.”</p></div></div>
+  <p class="cap">What Claude reported at the end:</p>
+  <div class="final">First watering worked. Second watering never got sent, because the service stopped offering the water act once the first one finished.<br><br>1. Water bed 2 with 250 ml<br>- Bed 2 was &quot;bed-2&quot;, a 4×8 ft bed of tomatoes. Before watering it was `PLANTED`, with growth 80 and moisture 40.<br>- Service said: `&quot;garden:water-cell was done.&quot;` (outcome kind `acted`).<br>- After watering it was `READY_TO_HARVEST`, with growth 100 and moisture 65.<br><br>2. Water again with 700 ml<br>- After the first watering, the service offered only `garden:harvest`. `garden:water-cell` was gone, so I asked the service why instead of sending it.<br>- Service said: `&quot;The crop is ready; it needs harvesting, not more water.&quot;`<br>- Bed state did not change. I did not harvest.</div>
+  <p class="cap">Database rows for bed 2 went from 3 to 4: exactly one event, the 250 ml watering. The 700 ml act was never sent, because once the bed was ready it no longer offered watering. Claude saw that, and asked why rather than guessing.</p>
+</section>
+
+<section class="ex" id="more">
+  <div class="ex-head"><span class="tag">Exhibit 1b · two more services, no code changed</span><h2>Basketball and support tickets, through the same image</h2></div>
+  <p class="lede">The same <code>heart-mcp</code> image ran with two bookmarks, <code>basketball=http://host.docker.internal:8181/</code> and <code>tickets=http://host.docker.internal:8282/</code>. heart-mcp has no code about games or tickets, and neither does ARTIE. Claude learned each service's acts, fields and rules from the responses. Both servers ran on Postgres and were reset after the runs.</p>
+  <h3 class="sub">Basketball: find the live game, score, ask why an act is missing</h3><div class="box"><div class="cc call"><span class="who">Claude calls</span><code>heart_look {&quot;service&quot;: &quot;basketball&quot;}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>basketball:search-games, basketball:get-game</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;basketball:search-games&quot;, &quot;fields&quot;: {&quot;name&quot;: &quot; &quot;}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill ok">acted</span><p class="said">“basketball:search-games was done.”</p><span class="acts">acts offered now: <code>none</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_follow {&quot;rel&quot;: &quot;item&quot;, &quot;title&quot;: &quot;Eagles v Marauders&quot;}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>basketball:tip-off</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_back {}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>none</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_follow {&quot;rel&quot;: &quot;item&quot;, &quot;title&quot;: &quot;Hornets v Comets&quot;}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>basketball:call-timeout, basketball:correct-score, basketball:end-period, basketball:free-throw, basketball:record-foul, basketball:score-basket, basketball:turnover</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;basketball:score-basket&quot;, &quot;fields&quot;: {&quot;team&quot;: &quot;home&quot;, &quot;playerNumber&quot;: 5, &quot;points&quot;: 2}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill ok">acted</span><p class="said">“basketball:score-basket was done.”</p><span class="acts">acts offered now: <code>basketball:call-timeout, basketball:correct-score, basketball:end-period, basketball:free-throw, basketball:record-foul, basketball:score-basket, basketball:turnover</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_explain {&quot;act&quot;: &quot;basketball:tip-off&quot;}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><p class="said">“The game has already started.”</p><span class="acts">acts offered now: <code>basketball:call-timeout, basketball:correct-score, basketball:end-period, basketball:free-throw, basketball:record-foul, basketball:score-basket, basketball:turnover</code></span></div></div><details><summary>What Claude reported</summary><div class="final">Recorded one scoring play in the live game and got the service&#x27;s reason for one act it doesn&#x27;t offer.<br><br>Live game: Hornets v Comets (id 2), phase `LIVE`, period 2 of 4. The other game, Eagles v Marauders, is `SCHEDULED`. I found games by searching for a single space, so a game whose name has no space would not have shown up.<br><br>Scoring play: 2-point basket for the home team (Hornets) by #5 Kai. Service reply: `&quot;basketball:score-basket was done.&quot;`<br>- Saved as sequenceNo 8.<br>- Score now Hornets 4, Comets 5.<br>- Possession passed to `away`.<br><br>Act not offered: `basketball:tip-off`. Service&#x27;s exact answer:<br><br>&gt; &quot;The game has already started.&quot;</div></details><p class="cap">Game 2 went from 7 to 8 events. The new row: <code>8 | BasketScored | {"team": "home", "points": 2, "playerNumber": 5}</code>.</p>
+<h3 class="sub">Tickets, first try: an agent who doesn&#x27;t exist</h3><div class="box"><div class="cc call"><span class="who">Claude calls</span><code>heart_look {&quot;service&quot;: &quot;tickets&quot;}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>support:search-tickets, support:get-ticket, support:open-ticket</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;support:get-ticket&quot;, &quot;fields&quot;: {&quot;id&quot;: 1}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill ok">acted</span><p class="said">“support:get-ticket was done.”</p><span class="acts">acts offered now: <code>support:assign, support:change-priority, support:comment</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;support:assign&quot;, &quot;fields&quot;: {&quot;agent&quot;: &quot;dana&quot;}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill hold">rejected-before-sending</span><p class="said">“The fields do not satisfy support:assign&#x27;s schema. Nothing was sent.” · agent is not one of [priya, marco, lena, tom]</p><span class="acts">acts offered now: <code>support:assign, support:change-priority, support:comment</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;support:assign&quot;, &quot;fields&quot;: {&quot;agent&quot;: &quot;dana&quot;}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill hold">rejected-before-sending</span><p class="said">“The fields do not satisfy support:assign&#x27;s schema. Nothing was sent.” · agent is not one of [priya, marco, lena, tom]</p><span class="acts">acts offered now: <code>support:assign, support:change-priority, support:comment</code></span></div></div><details><summary>What Claude reported</summary><div class="final">Ticket 1 is still unassigned. The service never responded to either attempt, because neither request reached it. The heart client blocked both locally.<br><br>The `support:assign` act only accepts one of four agents: `priya`, `marco`, `lena`, `tom`. No agent is named Dana. The only &quot;Dana&quot; on ticket 1 is the customer, Dana Reyes.<br><br>Ticket 1: &quot;Cannot log in&quot;, customer Dana Reyes, priority `high`, status `NEW`, agent `null`.<br><br>Attempt 1 (`agent: &quot;dana&quot;`): the client blocked it before sending:<br>- outcome: `rejected-before-sending`<br>- message: &quot;The fields do not satisfy support:assign&#x27;s schema. Nothing was sent.&quot;<br>- violation: &quot;agent is not one of [priya, marco, lena, tom]&quot;<br><br>Attempt 2 (same fields): identical result. Same outcome, message and violation.<br><br>Because nothing was sent, the second try never tested how the service handles assigning the same agent twice. To test that, choose one of the four valid agents and I&#x27;ll run it twice.</div></details><p class="cap">Ticket 1 stayed at 1 event. The schema allows only four agents, so heart-mcp refused “dana” before sending, and Claude said so rather than guessing.</p>
+<h3 class="sub">Tickets, second try: assign to Priya, then again</h3><div class="box"><div class="cc call"><span class="who">Claude calls</span><code>heart_look {&quot;service&quot;: &quot;tickets&quot;}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill read">read</span><span class="acts">acts offered now: <code>support:search-tickets, support:get-ticket, support:open-ticket</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;support:get-ticket&quot;, &quot;fields&quot;: {&quot;id&quot;: 1}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill ok">acted</span><p class="said">“support:get-ticket was done.”</p><span class="acts">acts offered now: <code>support:assign, support:change-priority, support:comment</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;support:assign&quot;, &quot;fields&quot;: {&quot;agent&quot;: &quot;priya&quot;}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill ok">acted</span><p class="said">“support:assign was done.”</p><span class="acts">acts offered now: <code>support:ask-customer, support:assign, support:change-priority, support:comment, support:resolve</code></span></div>
+<div class="cc call"><span class="who">Claude calls</span><code>heart_act {&quot;act&quot;: &quot;support:assign&quot;, &quot;fields&quot;: {&quot;agent&quot;: &quot;priya&quot;}}</code></div>
+<div class="cc result"><span class="who">heart-mcp answers</span><span class="pill warn">rule-refused</span><p class="said">“support:assign was refused by a rule of the resource (422): /agent: The ticket is already assigned to priya”</p><span class="acts">acts offered now: <code>support:ask-customer, support:assign, support:change-priority, support:comment, support:resolve</code></span></div></div><details><summary>What Claude reported</summary><div class="final">Both assign attempts on ticket 1 are done. First one worked; second one was refused.<br><br>Ticket 1: &quot;Cannot log in&quot;, customer Dana Reyes, priority `high`. Before assign: status `NEW`, agent `null`.<br><br>First assign (`agent: &quot;priya&quot;`)<br>- Outcome: `acted`, message `&quot;support:assign was done.&quot;`<br>- Ticket now status `ASSIGNED`, agent `priya`.<br><br>Second assign (`agent: &quot;priya&quot;`)<br>- Outcome: `rule-refused`, message `&quot;support:assign was refused by a rule of the resource (422): /agent: The ticket is already assigned to priya&quot;`<br>- Violations: `[&quot;/agent: The ticket is already assigned to priya&quot;]`<br>- Ticket not changed: still `ASSIGNED` to `priya`.<br><br>The service still listed `support:assign` as an available act after the first assign. Repeat assign to same agent only fails when sent, with 422.</div></details><p class="cap">Ticket 1 went from 1 to 2 events. The new row: <code>2 | Assigned | {"agent": "priya"}</code>. The second assign was refused by the ticket's own rule, and no row was added.</p>
+</section>
+
+<section class="ex" id="docker">
+  <div class="ex-head"><span class="tag">Exhibit 2 · the image, step by step</span><h2>Every kind of answer, with database counts</h2></div>
+  <p class="lede">A Python script acted as the host. It ran <code>docker run -i heart-mcp</code> and spoke JSON-RPC over stdin and stdout. Before and after each step on a bed, it counted that bed's rows in Postgres's <code>heart_event</code> table. Green counts changed.</p>
+  <div class="box"><table>
+    <thead><tr><th>#</th><th>Step and tool call</th><th>Outcome</th><th>What the service or heart-mcp said</th><th>Acts offered after</th><th>DB rows</th></tr></thead>
+    <tbody><tr><td>1</td><td><span class="note">Start at the garden&#x27;s bookmark</span><code class="call">heart_look {&quot;service&quot;: &quot;garden&quot;}</code></td><td><span class="pill read">read</span></td><td class="said"></td><td><code>garden:search-beds, garden:get-bed, garden:build-bed</code></td><td class="rows"></td></tr>
+<tr><td>2</td><td><span class="note">Search beds by name (a GET form)</span><code class="call">heart_act {&quot;act&quot;: &quot;garden:search-beds&quot;, &quot;fields&quot;: {&quot;name&quot;: &quot;bed-2&quot;}}</code></td><td><span class="pill ok">acted</span></td><td class="said">garden:search-beds was done.</td><td><code>—</code></td><td class="rows"></td></tr>
+<tr><td>3</td><td><span class="note">Follow the result to bed 2</span><code class="call">heart_follow {&quot;rel&quot;: &quot;item&quot;, &quot;title&quot;: &quot;bed-2&quot;}</code></td><td><span class="pill read">read</span></td><td class="said"></td><td><code>garden:water-cell</code></td><td class="rows">3 → 3</td></tr>
+<tr><td>4</td><td><span class="note">Ask the service to describe watering</span><code class="call">heart_describe {&quot;act&quot;: &quot;garden:water-cell&quot;}</code></td><td><span class="pill read">read</span></td><td class="said">“Adds the given millilitres of water to each cell. Offered only while the bed is planted. Each watering raises …”</td><td><code>garden:water-cell</code></td><td class="rows">3 → 3</td></tr>
+<tr><td>5</td><td><span class="note">Water 700 ml: too much</span><code class="call">heart_act {&quot;act&quot;: &quot;garden:water-cell&quot;, &quot;fields&quot;: {&quot;milliliters&quot;: 700}}</code></td><td><span class="pill warn">rule-refused</span></td><td class="said">garden:water-cell was refused by a rule of the resource (422): /milliliters: The bed would be waterlogged: at most 600 ml now.</td><td><code>garden:water-cell</code></td><td class="rows">3 → 3</td></tr>
+<tr><td>6</td><td><span class="note">Water 2000 ml: breaks the schema</span><code class="call">heart_act {&quot;act&quot;: &quot;garden:water-cell&quot;, &quot;fields&quot;: {&quot;milliliters&quot;: 2000}}</code></td><td><span class="pill hold">rejected-before-sending</span></td><td class="said">The fields do not satisfy garden:water-cell&#x27;s schema. Nothing was sent.</td><td><code>garden:water-cell</code></td><td class="rows">3 → 3</td></tr>
+<tr><td>7</td><td><span class="note">Water 250 ml</span><code class="call">heart_act {&quot;act&quot;: &quot;garden:water-cell&quot;, &quot;fields&quot;: {&quot;milliliters&quot;: 250}}</code></td><td><span class="pill ok">acted</span></td><td class="said">garden:water-cell was done.</td><td><code>garden:harvest</code></td><td class="rows changed">3 → 4</td></tr>
+<tr><td>8</td><td><span class="note">Water again: no longer offered</span><code class="call">heart_act {&quot;act&quot;: &quot;garden:water-cell&quot;, &quot;fields&quot;: {&quot;milliliters&quot;: 100}}</code></td><td><span class="pill hold">rejected-before-sending</span></td><td class="said">garden:water-cell is not offered now. Offered: garden:harvest. Nothing was sent.</td><td><code>garden:harvest</code></td><td class="rows">4 → 4</td></tr>
+<tr><td>9</td><td><span class="note">Ask why watering is gone</span><code class="call">heart_explain {&quot;act&quot;: &quot;garden:water-cell&quot;}</code></td><td><span class="pill read">read</span></td><td class="said">The crop is ready; it needs harvesting, not more water.</td><td><code>garden:harvest</code></td><td class="rows">4 → 4</td></tr>
+<tr><td>10</td><td><span class="note">Back to the search results</span><code class="call">heart_back {}</code></td><td><span class="pill read">read</span></td><td class="said"></td><td><code>—</code></td><td class="rows"></td></tr>
+<tr><td>11</td><td><span class="note">Back to the bookmark</span><code class="call">heart_back {}</code></td><td><span class="pill read">read</span></td><td class="said"></td><td><code>garden:search-beds, garden:get-bed, garden:build-bed</code></td><td class="rows"></td></tr>
+<tr><td>12</td><td><span class="note">Search for bed 4</span><code class="call">heart_act {&quot;act&quot;: &quot;garden:search-beds&quot;, &quot;fields&quot;: {&quot;name&quot;: &quot;bed-4&quot;}}</code></td><td><span class="pill ok">acted</span></td><td class="said">garden:search-beds was done.</td><td><code>—</code></td><td class="rows"></td></tr>
+<tr><td>13</td><td><span class="note">Follow to bed 4</span><code class="call">heart_follow {&quot;rel&quot;: &quot;item&quot;, &quot;title&quot;: &quot;bed-4&quot;}</code></td><td><span class="pill read">read</span></td><td class="said"></td><td><code>garden:water-cell</code></td><td class="rows">1 → 1</td></tr>
+<tr class="aside"><td>14</td><td colspan="5">Meanwhile another client (curl) waters bed 4 with 50 ml: HTTP 200. Rows for bed 4 now: <b>2</b></td></tr>
+<tr><td>15</td><td><span class="note">Water bed 4 on what we saw</span><code class="call">heart_act {&quot;act&quot;: &quot;garden:water-cell&quot;, &quot;fields&quot;: {&quot;milliliters&quot;: 50}}</code></td><td><span class="pill warn">stale</span></td><td class="said">garden:water-cell was refused as stale (412); re-synced, act dropped. The resource below is the fresh one.</td><td><code>garden:water-cell</code></td><td class="rows">2 → 2</td></tr>
+<tr><td>16</td><td><span class="note">A service that is not configured</span><code class="call">heart_look {&quot;service&quot;: &quot;orchard&quot;}</code></td><td><span class="pill err">error</span></td><td class="said">No service named &#x27;orchard&#x27;. The services are: garden.</td><td><code>—</code></td><td class="rows"></td></tr></tbody>
+  </table></div>
+  <div class="two">
+    <div><p class="cap">Step 5, a rule refusal, as heart-mcp returned it:</p><pre class="wire">{
+ &quot;kind&quot;: &quot;rule-refused&quot;,
+ &quot;message&quot;: &quot;garden:water-cell was refused by a rule of the resource (422): /milliliters: The bed would be waterlogged: at most 600 ml now.&quot;,
+ &quot;violations&quot;: [
+  &quot;/milliliters: The bed would be waterlogged: at most 600 ml now.&quot;
+ ]
+}</pre></div>
+    <div><p class="cap">Step 15: another client wrote first, so the act was stale and dropped, never resent:</p><pre class="wire">{
+ &quot;kind&quot;: &quot;stale&quot;,
+ &quot;message&quot;: &quot;garden:water-cell was refused as stale (412); re-synced, act dropped. The resource below is the fresh one.&quot;
+}</pre></div>
+  </div>
+</section>
+
+<section class="ex" id="wire">
+  <div class="ex-head"><span class="tag">Exhibit 3 · the wire</span><h2>What actually crosses stdio</h2></div>
+  <p class="lede">The handshake, the fixed tool list, and one raw <code>tools/call</code> with its answer, copied from the transcript.</p>
+  <div class="two">
+    <div><p class="cap">initialize → heart-mcp's answer</p><pre class="wire">{
+ &quot;protocolVersion&quot;: &quot;2025-06-18&quot;,
+ &quot;capabilities&quot;: {
+  &quot;tools&quot;: {
+   &quot;listChanged&quot;: false
+  }
+ },
+ &quot;serverInfo&quot;: {
+  &quot;name&quot;: &quot;heart-mcp&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;
+ }
+}</pre></div>
+    <div><p class="cap">tools/list: six tools, and none takes an address</p>
+      <div class="box"><table><thead><tr><th>Tool</th><th>Inputs</th></tr></thead><tbody><tr><td><code>heart_look</code></td><td><code>service</code></td></tr><tr><td><code>heart_act</code></td><td><code>act, fields</code></td></tr><tr><td><code>heart_follow</code></td><td><code>rel, title</code></td></tr><tr><td><code>heart_describe</code></td><td><code>act</code></td></tr><tr><td><code>heart_explain</code></td><td><code>act</code></td></tr><tr><td><code>heart_back</code></td><td><code>none</code></td></tr></tbody></table></div></div>
+  </div>
+  <div class="two">
+    <div><p class="cap">Host → heart-mcp</p><pre class="wire">{
+ &quot;jsonrpc&quot;: &quot;2.0&quot;,
+ &quot;method&quot;: &quot;tools/call&quot;,
+ &quot;params&quot;: {
+  &quot;name&quot;: &quot;heart_act&quot;,
+  &quot;arguments&quot;: {
+   &quot;act&quot;: &quot;garden:water-cell&quot;,
+   &quot;fields&quot;: {
+    &quot;milliliters&quot;: 700
+   }
+  }
+ },
+ &quot;id&quot;: 7
+}</pre></div>
+    <div><p class="cap">heart-mcp → host (trimmed)</p><pre class="wire">{
+ &quot;id&quot;: 7,
+ &quot;result&quot;: {
+  &quot;content&quot;: [
+   {
+    &quot;text&quot;: &quot;{\&quot;resource\&quot;:{\&quot;state\&quot;:{\&quot;id\&quot;:2,\&quot;label\&quot;:\&quot;bed-2\&quot;,\&quot;widthFt\&quot;:4,\&quot;lengthFt\&quot;:8,\&quot;status\&quot;:\&quot;PLANTED\&quot;,\&quot;cropName\&quot;:\&quot;tomato\&quot;,\&quot;growthPoints\&quot;:80,\&quot;moistureLevel\&quot;:40}},\&quot;acts\&quot;:[{\&quot;name\&quot;:\&quot;garden:water-cell\&quot;,\&quot;title\&quot;:\&quot;Water the bed\&quot;,\&quot;description\&quot;:\&quot;Pours water into every cell of a planted bed. Enough water makes it ready to harvest.\&quot;,\&quot;schema\&quot;:{\&quot;$schema\&quot;:\&quot;https://json-schema.org/draft/2020-12/schema\&quot;,\&quot;properties\&quot;:{\&quot;milliliters\&quot;:{\&quot;description\&quot;:\&quot;Millilitres of water poured into each cell\&quot;,\&quot;examples\&quot;:[250],\&quot;maximum\&quot;:1000,\&quot;minimum\&quot;:1,\&quot;title\&quot;:\&quot;Water per cell\&quot;,\&quot;type\&quot;:\&quot;integer\&quot;}},\&quot;required\&quot;:[\&quot;milliliters\&quot;],\&quot;title\&quot;:\&quot;Water Cell\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}}],\&quot;links\&quot;:[],\&quot;outcome\&quot;:{\&quot;kind\&quot;:\&quot;rule-refused\&quot;,\&quot;message\&quot;:\&quot;garden:water-cell was refused by a rule of the resource (422): /milliliters: The bed would be waterlogged: at most 600 ml now.\&quot;,\&quot;violations\&quot;:[\&quot;/milliliters: The bed would be waterlogged: at most 600 ml now.\&quot;]}}&quot;,
+    &quot;type&quot;: &quot;text&quot;
+   }
+  ],
+  &quot;isError&quot;: false,
+  &quot;structuredContent&quot;: {
+   &quot;resource&quot;: {
+    &quot;state&quot;: {
+     &quot;id&quot;: 2,
+     &quot;label&quot;: &quot;bed-2&qu
+ …</pre></div>
+  </div>
+</section>
+
+<section class="ex" id="scan">
+  <div class="ex-head"><span class="tag">Exhibit 4 · what the model never sees</span><h2>Zero addresses in every answer</h2></div>
+  <p class="lede">Every response heart-mcp sent in Exhibit 2 was searched for the strings below. The model is shown states, act names, titles, schemas and link titles. ARTIE keeps every URL, method and validator to itself.</p>
+  <ul class="scan"><li><code>href</code><b>0</b></li><li><code>/beds/</code><b>0</b></li><li><code>localhost</code><b>0</b></li><li><code>If-Match</code><b>0</b></li><li><code>/schemas/</code><b>0</b></li><li><code>/affordance-sets/</code><b>0</b></li></ul>
+</section>
+
+<section class="ex" id="events">
+  <div class="ex-head"><span class="tag">Exhibit 5 · ARTIE's own log</span><h2>Only legal acts reached the server</h2></div>
+  <p class="lede">ARTIE wrote 27 OpenTelemetry-style lines from inside the container (rung.applied 9, integrity.ok 9, forms.followed 4, act.sent 3, act.refused 2). Exactly three acts were sent, each with the validator heart-mcp held and a trace span. The two choices that broke a rule before sending (2000 ml, and watering a bed that no longer offered it) appear nowhere here.</p>
+  <div class="box"><table><thead><tr><th>Act sent</th><th>If-Match</th><th>Server answered</th><th>Span</th></tr></thead><tbody><tr><td><code>garden:water-cell</code></td><td><code>&quot;seq-3.hsf.L2&quot;</code></td><td>422</td><td><code>ab55c27e1be54fe5</code></td></tr><tr><td><code>garden:water-cell</code></td><td><code>&quot;seq-3.hsf.L2&quot;</code></td><td>200</td><td><code>c67e9f0543fcddf6</code></td></tr><tr><td><code>garden:water-cell</code></td><td><code>&quot;seq-1.hsf.L2&quot;</code></td><td>412</td><td><code>bb55de151d566714</code></td></tr></tbody></table></div>
+</section>
+
+<section class="ex" id="suite">
+  <div class="ex-head"><span class="tag">Exhibit 6 · the scenarios</span><h2>12/12 green, run fresh at 2026-10-12 22:09:18 UTC</h2></div>
+  <p class="lede"><code>scripts/mcp-check.sh</code> starts its own garden server and resets the data before each scenario. It drives heart-mcp through the official MCP client SDK over the SDK's stdio transport, then stops the server.</p>
+  <ul class="suite"><li class="ok"><span class="mark">✓</span>The tools are six verbs, and none takes an address</li><li class="ok"><span class="mark">✓</span>A service that is not configured is refused, naming those that are</li><li class="ok"><span class="mark">✓</span>Looking at the garden shows its acts with titles and schemas, and no address</li><li class="ok"><span class="mark">✓</span>From the bookmark, the host finds bed 2, which offers only watering</li><li class="ok"><span class="mark">✓</span>Watering bed 2 is acted, and the result is the bed&#x27;s new state and acts</li><li class="ok"><span class="mark">✓</span>An act the bed does not offer is rejected, and nothing is sent</li><li class="ok"><span class="mark">✓</span>Fields that break the act&#x27;s schema are rejected, and nothing is sent</li><li class="ok"><span class="mark">✓</span>Too much water is refused by the bed&#x27;s rule, in the server&#x27;s words</li><li class="ok"><span class="mark">✓</span>When another client waters first, the act is stale, dropped, and the result is fresh</li><li class="ok"><span class="mark">✓</span>Asked why bed 1 cannot be harvested, the host gets the server&#x27;s reason</li><li class="ok"><span class="mark">✓</span>Describing an offered act gives the description from the service&#x27;s profile</li><li class="ok"><span class="mark">✓</span>Back returns to the resources before, each read again</li></ul>
+</section>
+
+<section class="ex" id="broken">
+  <div class="ex-head"><span class="tag">Exhibit 7 · can the tests fail?</span><h2>Broken on purpose, the suite went red</h2></div>
+  <p class="lede">To check the tests aren't decorative, I removed the line that strips a schema's own address before it's shown to the model. The live run failed at once, naming the leaked address. I restored the line and it went green again. That run happened earlier the same evening; the failure message is copied as reported.</p>
+  <pre class="wire">FAIL  Looking at the garden shows its acts with titles and schemas, and no address
+org.opentest4j.AssertionFailedError: addresses in the result:
+  [/acts/2/schema/$id, /acts/2/schema/$id=/schemas/d017ea1b10b893b8]</pre>
+</section>
+
+<section class="ex" id="limits">
+  <div class="ex-head"><span class="tag">What this does not prove</span><h2>Limits, stated plainly</h2></div>
+  <ul class="limits">
+    <li>Three services: the garden in full, and basketball and tickets by Claude Code runs only. The 12 automated scenarios cover the garden alone.</li>
+    <li>It uses stdio only. MCP's HTTP transport and auth aren't built.</li>
+    <li>It speaks MCP <code>2025-06-18</code>, the version the Kotlin SDK 0.8.1 implements, not the 2026-07-28 revision SPEC §8.1 describes.</li>
+    <li>The Claude Code exhibits are four runs, one prompt each. They show the path works; they say nothing about how often a model chooses well.</li>
+    <li>The repository's TDD gate doesn't watch <code>mcp/</code> yet. The work followed the order anyway: feature, a red compile, code, then green.</li>
+    <li>It's a spike branch: pushed, not merged. The Markdown version is mcp/PROOF.md on branch mcp-spike.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>To reproduce, from the repository root on branch <code>mcp-spike</code>, with nothing on port 8080: run <code>scripts/mcp-check.sh</code> and <code>scripts/mcp-check.sh --docker</code>. For the host run, register the image with <code>claude mcp add heart -- docker run -i --rm -e HEART_BOOKMARKS=garden=http://host.docker.internal:8080/ heart-mcp</code>.</p>
+  <p>The source is in <code>mcp/heart-mcp</code> (the library), <code>mcp/heart-mcp-server</code> (stdio), <code>mcp/Dockerfile</code> and <code>mcp/heart-mcp/src/test/resources/features/mcp-tools.feature</code>.</p>
+</footer>
+</div>
+
+</body></html>

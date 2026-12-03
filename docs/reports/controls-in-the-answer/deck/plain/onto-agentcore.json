@@ -1,0 +1,21 @@
+{
+  "name": "onto-agentcore",
+  "title": "Onto AgentCore: Four Hops, Nothing Generated",
+  "part": "On AgentCore, proposed",
+  "kicker": "Proposal · the fewest moving parts",
+  "tone": "light",
+  "number": 8,
+  "of": 10,
+  "html": "<h2>Onto AgentCore: Four Hops, Nothing Generated</h2>\n<p class=\"proposal\">Proposal · no AgentCore run on record yet</p>\n<div class=\"flow\" style=\"grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr)\">\n  <div class=\"box green\"><h3>The agent</h3><p>in AgentCore</p></div>\n  <span class=\"arrow\" aria-hidden=\"true\"></span>\n  <div class=\"box\"><h3>AgentCore Gateway</h3><p>identity, auth, observability</p></div>\n  <span class=\"arrow\" aria-hidden=\"true\"></span>\n  <div class=\"box\"><h3>heart-mcp</h3><p>one MCP target, six tools that never change</p></div>\n  <span class=\"arrow\" aria-hidden=\"true\"></span>\n  <div class=\"box green\"><h3>Our services</h3><p>Spring, answering in HAL-FORMS</p></div>\n</div>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)\">\n  <div class=\"panel\"><span class=\"label\">Why it stays still</span><p>The gateway reads an MCP target’s tools when the target is created or synchronized. Six tools that never change: a service changing needs no re-sync. Six tools: nothing for a semantic search to narrow.</p></div>\n  <div class=\"panel\"><span class=\"label\">Not on the critical path</span><p>A tool per operation. Generated wrappers. A job keeping an OpenAPI copy in step.</p></div>\n</div>\n<p class=\"refs\"><deck-ref name=\"agentcore-targets\"></deck-ref> <deck-ref name=\"layered-system\"></deck-ref> <deck-ref name=\"heart-mcp\"></deck-ref></p>\n",
+  "say": "Here's how I'd put it onto AgentCore. This is a proposal: there's no AgentCore run on record yet. The agent runs in AgentCore. AgentCore Gateway does what it's good at: identity, auth, and observability. Behind the gateway sits one MCP target, heart-mcp, with its six tools. Behind heart-mcp, our Spring services, each answering in HAL-FORMS. Notice what the gateway does with an MCP target: it reads the target's tools when the target is created or synchronized. Ours are six tools that never change, so a service changing never needs a re-sync. And with six tools, there's nothing for a semantic search to narrow. That's the whole critical path: four hops. What's not on it is the point: no tool per operation, no generated wrappers, no job keeping an OpenAPI copy in step. Fielding would call heart-mcp a layer: each part sees only the next one, and that bounds what any one change can reach.",
+  "sources": [
+    {
+      "label": "AgentCore Gateway: MCP server targets",
+      "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html"
+    },
+    {
+      "label": "Fielding (2000), layered system",
+      "href": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_6"
+    }
+  ]
+}

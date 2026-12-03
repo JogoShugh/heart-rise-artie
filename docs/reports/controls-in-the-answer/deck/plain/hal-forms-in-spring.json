@@ -1,0 +1,25 @@
+{
+  "name": "hal-forms-in-spring",
+  "title": "Low Barrier: HAL-FORMS, Already in Spring",
+  "part": "Putting them back together",
+  "kicker": "The on-ramp we already have",
+  "tone": "light",
+  "number": 6,
+  "of": 10,
+  "html": "<h2>Low Barrier: HAL-FORMS, Already in Spring</h2>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)\">\n  <pre style=\"font-size: 0.74rem\"># GET /employees/1\n# Accept: application/prs.hal-forms+json\n# stock Spring HATEOAS, its own example\nid: 1\nfirstName: Frodo\nlastName: Baggins\nrole: ring bearer\n_links:\n  self: {href: …/employees/1}\n  employees: {href: …/employees}\n<b>_templates:</b>\n  default:\n    method: put\n    properties:\n      - name: firstName\n      - name: id\n      - name: lastName\n      - name: role\n  deleteEmployee:\n    method: delete\n    properties: []</pre>\n  <pre style=\"font-size: 0.74rem\">// the controller, abridged:\n// each affordance becomes a template\nlinkTo(methodOn(EmployeeController.class)\n    .findOne(id)).withSelfRel()\n  .andAffordance(afford(\n    methodOn(EmployeeController.class)\n      .updateEmployee(null, id)))\n  .andAffordance(afford(\n    methodOn(EmployeeController.class)\n      .deleteEmployee(id)));</pre>\n</div>\n<div class=\"split\" style=\"grid-template-columns: repeat(3, minmax(0, 1fr))\">\n  <div class=\"step\"><h3>No new infrastructure</h3><p>Content negotiation on what our Spring services already run. An affordance added only when the state allows it is offered only then.</p></div>\n  <div class=\"step\"><h3>Already walked</h3><p>heart-ts and heart-cs walk that stock Spring example by every affordance it offers, in a shared conformance scenario.</p></div>\n  <div class=\"step\"><h3>Later, if we want it</h3><p>HAL Schema Forms: JSON Schema, If-Match guards and cached form sets, on the same resources.</p></div>\n</div>\n<p class=\"refs\"><deck-ref name=\"spring-hateoas\"></deck-ref> <deck-ref name=\"hal-forms\"></deck-ref> <deck-fragment name=\"stock-spring\">the scenario</deck-fragment> <deck-ref name=\"heart\"></deck-ref></p>\n",
+  "say": "So how hard is it to get there from where we are? Less than you'd think, because Spring already ships it. Spring HATEOAS speaks HAL-FORMS out of the box. A controller adds affordances to a link, and when a client asks for HAL-FORMS, Spring writes each one as a template: the method, and the fields. On the left is Spring HATEOAS's own affordances example, an employee, exactly as stock Spring serves it. Update and delete, offered right there in the answer. And a controller that adds an affordance only when the state allows it offers that act only then. No new infrastructure. It's content negotiation on what our services already run. Two of our clients, heart-ts and heart-cs, already walk that stock Spring example by every affordance it offers, in a shared conformance scenario. Later, if we want them, HAL Schema Forms adds JSON Schema, If-Match guards and cached form sets, on the same resources.",
+  "sources": [
+    {
+      "label": "Spring HATEOAS reference: HAL-FORMS",
+      "href": "https://docs.spring.io/spring-hateoas/docs/current/reference/html/#mediatypes.hal-forms"
+    },
+    {
+      "label": "spring-hateoas-examples: affordances",
+      "href": "https://github.com/spring-projects/spring-hateoas-examples/tree/main/affordances"
+    },
+    {
+      "label": "The HAL-FORMS media type",
+      "href": "https://rwcbook.github.io/hal-forms/"
+    }
+  ]
+}

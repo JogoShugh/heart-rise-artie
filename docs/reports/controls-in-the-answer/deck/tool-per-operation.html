@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Default Path: One Tool per Operation · Controls in the Answer</title>
+<base href="../">
+<link rel="stylesheet" href="../assets/deck.css">
+<link rel="stylesheet" href="deck-extra.css">
+</head><body>
+<div class="deck" style="grid-template-columns: minmax(0, 1fr)"><main class="stage">
+<article class="slide"><header><span class="part">AgentCore Gateway, out of the box</span></header>
+<h2>The Default Path: One Tool per Operation</h2>
+<div class="split" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)">
+  <div class="panel">
+    <span class="label">What it gives, and it’s real</span>
+    <p>AgentCore Gateway turns an OpenAPI specification, a Smithy model or a Lambda function into MCP tools, one per operation.</p>
+    <p>Point it at a spec and the agent has tools, with identity and auth in one place. Low friction on day one.</p>
+  </div>
+  <div class="box">
+    <h3>What it costs later</h3>
+    <ul style="margin: 0; font-size: 1.05rem">
+      <li>The catalogue grows with every operation.</li>
+      <li>Each tool is a copy of the contract, and the copy drifts when the service changes.</li>
+      <li>A tool list says nothing about what the current state allows.</li>
+    </ul>
+  </div>
+</div>
+<div class="split" style="grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr)">
+  <div class="stats">
+    <div class="stat"><b>10–15</b><span>tools: past this, AWS’s Well-Architected guidance for agents names trouble picking the right one</span></div>
+    <div class="stat"><b>5–10</b><span>tools per task: what the same guidance recommends</span></div>
+  </div>
+  <div class="rows"><p>AgentCore added semantic tool search to cope: the agent asks for tools by words, and gets the ones that match.</p><p class="punch">A search makes the bag smaller. It’s still a bag.</p></div>
+</div>
+<p class="refs"><a class="ref-plain" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html">AGENTCORE TARGETS</a> <a class="ref-plain" href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06.html">AWS WELL-ARCHITECTED</a> <a class="ref-plain" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using-mcp-semantic-search.html">AGENTCORE SEARCH</a> <a class="ref-plain" href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">MCP</a></p>
+</article>
+<nav class="foot"><a href="deck/divorce.html" rel="prev"><small>Back</small><b>The Divorce: Data in the Response, Controls Elsewhere</b></a>
+<span class="where"><a href="deck/contents.html">Contents</a> · <a href="index.html#tool-per-operation">with heart-ts</a></span>
+<a href="deck/rejoining.html" rel="next"><small>Next</small><b>The Rejoining: Controls Back in the Answer</b></a></nav>
+</main></div></body></html>

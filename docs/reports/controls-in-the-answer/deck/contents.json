@@ -1,0 +1,125 @@
+{
+  "title": "Controls in the Answer",
+  "tagline": "Agents on AgentCore with the fewest moving parts",
+  "_links": {
+    "self": {
+      "href": "contents.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "first": {
+      "href": "title.json",
+      "title": "Controls in the Answer: Agents on AgentCore With the Fewest Moving Parts"
+    },
+    "alternate": {
+      "href": "contents.html",
+      "type": "text/html",
+      "title": "The deck as plain pages"
+    }
+  },
+  "_embedded": {
+    "item": [
+      {
+        "name": "title",
+        "part": "The question",
+        "_links": {
+          "self": {
+            "href": "title.json",
+            "title": "Controls in the Answer: Agents on AgentCore With the Fewest Moving Parts"
+          }
+        }
+      },
+      {
+        "name": "information-and-controls",
+        "part": "How the Web did it",
+        "_links": {
+          "self": {
+            "href": "information-and-controls.json",
+            "title": "Information and Controls, Presented Together"
+          }
+        }
+      },
+      {
+        "name": "divorce",
+        "part": "What APIs and agents did",
+        "_links": {
+          "self": {
+            "href": "divorce.json",
+            "title": "The Divorce: Data in the Response, Controls Elsewhere"
+          }
+        }
+      },
+      {
+        "name": "tool-per-operation",
+        "part": "What APIs and agents did",
+        "_links": {
+          "self": {
+            "href": "tool-per-operation.json",
+            "title": "The Default Path: One Tool per Operation"
+          }
+        }
+      },
+      {
+        "name": "rejoining",
+        "part": "Putting them back together",
+        "_links": {
+          "self": {
+            "href": "rejoining.json",
+            "title": "The Rejoining: Controls Back in the Answer"
+          }
+        }
+      },
+      {
+        "name": "hal-forms-in-spring",
+        "part": "Putting them back together",
+        "_links": {
+          "self": {
+            "href": "hal-forms-in-spring.json",
+            "title": "Low Barrier: HAL-FORMS, Already in Spring"
+          }
+        }
+      },
+      {
+        "name": "heart-mcp",
+        "part": "Putting them back together",
+        "_links": {
+          "self": {
+            "href": "heart-mcp.json",
+            "title": "MCP as the Bridge: Six Tools That Never Change"
+          }
+        }
+      },
+      {
+        "name": "onto-agentcore",
+        "part": "On AgentCore, proposed",
+        "_links": {
+          "self": {
+            "href": "onto-agentcore.json",
+            "title": "Onto AgentCore: Four Hops, Nothing Generated"
+          }
+        }
+      },
+      {
+        "name": "what-evolves",
+        "part": "On AgentCore, proposed",
+        "_links": {
+          "self": {
+            "href": "what-evolves.json",
+            "title": "What Changes on Its Own"
+          }
+        }
+      },
+      {
+        "name": "the-ask",
+        "part": "On AgentCore, proposed",
+        "_links": {
+          "self": {
+            "href": "the-ask.json",
+            "title": "The Ask: A Small Pilot, Measured Both Ways"
+          }
+        }
+      }
+    ]
+  }
+}

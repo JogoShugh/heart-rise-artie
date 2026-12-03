@@ -1,0 +1,25 @@
+{
+  "name": "heart-mcp",
+  "title": "MCP as the Bridge: Six Tools That Never Change",
+  "part": "Putting them back together",
+  "kicker": "One uniform door, the state in every answer",
+  "tone": "light",
+  "number": 7,
+  "of": 10,
+  "html": "<h2>MCP as the Bridge: Six Tools That Never Change</h2>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)\">\n  <div class=\"panel\">\n    <span class=\"label\">heart-mcp · six tools that never change</span>\n    <table style=\"font-size: 0.86rem\">\n      <tr><td><code>heart_look</code></td><td>go to a bookmark, or read this resource again</td></tr>\n      <tr><td><code>heart_act</code></td><td>take one <b>offered</b> act, by name, with fields</td></tr>\n      <tr><td><code>heart_follow</code></td><td>follow a link, by rel and title</td></tr>\n      <tr><td><code>heart_describe</code></td><td>the service’s fuller description of an act</td></tr>\n      <tr><td><code>heart_explain</code></td><td>why an act isn’t offered now; nothing is sent</td></tr>\n      <tr><td><code>heart_back</code></td><td>back one resource, read again</td></tr>\n    </table>\n    <span class=\"faint\">Every answer holds the state, the acts offered now, and the links. ARTIE, inside, builds every request; the model never sees an address.</span>\n  </div>\n  <div class=\"rows\">\n    <div class=\"stats\">\n      <div class=\"stat\"><b>7</b><span>turns, 22.6 s, Claude Code headless, real GitHub</span></div>\n      <div class=\"stat\"><b>1</b><span>act sent to GitHub; the second merge never left the machine</span></div>\n    </div>\n    <div class=\"step gap\"><h3>heart_act · scm:merge, again</h3><p>“scm:merge is not offered now. Offered: scm:comment, scm:edit, scm:label. Nothing was sent.”</p></div>\n    <div class=\"step\"><h3>Before it fronts our Spring services</h3><p>ARTIE, inside it, reads HAL-FORMS templates; heart-mcp asks only for HAL Schema Forms today, so it needs a <b>dialect switch</b>. It speaks stdio; AgentCore Gateway needs HTTPS, so it needs an <b>HTTP transport</b>.</p></div>\n  </div>\n</div>\n<p class=\"refs\"><deck-ref name=\"heart-mcp\"></deck-ref> <deck-ref name=\"artie\"></deck-ref> <deck-fragment name=\"transcript\">transcript</deck-fragment> <deck-fragment name=\"dialect\">HeartMcp.kt</deck-fragment> <deck-ref name=\"uniform-interface\"></deck-ref></p>\n",
+  "say": "So where does MCP fit? As the bridge. What would an MCP server look like if it worked like a browser? That's heart-mcp. It gives the model six tools that never change, like a browser's buttons: look, act, follow, describe, explain and back. What changes is the answer: the resource's state, and the acts offered right now. The model chooses, and heart-mcp checks the choice against what was offered before anything is sent. Here's a real run. Claude Code, through heart-mcp, merged a real pull request on GitHub. Then we asked it to merge again. The second merge never left the machine: merge wasn't offered any more, and asked why, the service said a closed pull request can't be merged. Seven turns, twenty-two seconds, and the model never saw an address. Now, honestly, two things to do before it can front our Spring services on AgentCore. ARTIE, inside heart-mcp, already reads HAL-FORMS templates, but heart-mcp only asks for HAL Schema Forms today, so it needs a dialect switch. And it speaks MCP over standard input and output; AgentCore Gateway needs HTTPS, so it needs an HTTP transport. Both are small.",
+  "sources": [
+    {
+      "label": "Pull request #2344, merged",
+      "href": "https://github.com/JogoShugh/heart-github-test/pull/2344"
+    },
+    {
+      "label": "The run, step by step (report)",
+      "href": "https://jogoshugh.github.io/heart-rise-artie/reports/how-far-2/heart-mcp-run/"
+    },
+    {
+      "label": "heart-mcp (repository)",
+      "href": "https://github.com/JogoShugh/heart-rise-artie/tree/claude/auth-branch-4bnmhc/mcp"
+    }
+  ]
+}

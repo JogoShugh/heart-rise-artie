@@ -1,0 +1,21 @@
+{
+  "name": "dialect",
+  "label": "The one dialect heart-mcp asks for today (HeartMcp.kt)",
+  "lang": "kotlin",
+  "path": "mcp/heart-mcp/src/main/kotlin/heart/mcp/HeartMcp.kt",
+  "lines": "184–201",
+  "of": 235,
+  "text": "fun client(agent: String, events: EventSink, credentials: CredentialSource): HeartRiseClient {\n    val name = \"${UserAgentTransport.DEFAULT} ($agent)\"\n    val trace = Trace()\n    // The credential is added just above the wire, below the cache: nothing the host's model sees holds it.\n    val wire = CachingTransport(IntegrityCheck(AuthTransport(credentials, HttpTransport())))\n    val transport = UserAgentTransport(name, TraceContextTransport(trace, wire))\n    return ArtieClient(\n        transport,\n        Rung.L2,\n        Dialect.HAL_SCHEMA_FORMS,\n        events = EventLog(events, trace, name),\n        bindings = mapOf(\n            \"coap\" to CoapBinding(trace = trace),\n            // coaps keys come from the same sources, and stay inside the DTLS connector.\n            \"coaps\" to CoapBinding(trace = trace, credentials = credentials),\n        ),\n    )\n}",
+  "_links": {
+    "self": {
+      "href": "heart-mcp--dialect.json"
+    },
+    "via": {
+      "href": "https://github.com/JogoShugh/heart-rise-artie/blob/main/mcp/heart-mcp/src/main/kotlin/heart/mcp/HeartMcp.kt#L184-L201",
+      "title": "mcp/heart-mcp/src/main/kotlin/heart/mcp/HeartMcp.kt, lines 184–201"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

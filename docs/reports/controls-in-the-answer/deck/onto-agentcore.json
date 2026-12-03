@@ -1,0 +1,113 @@
+{
+  "name": "onto-agentcore",
+  "title": "Onto AgentCore: Four Hops, Nothing Generated",
+  "part": "On AgentCore, proposed",
+  "kicker": "Proposal · the fewest moving parts",
+  "tone": "light",
+  "number": 8,
+  "of": 10,
+  "html": "<h2>Onto AgentCore: Four Hops, Nothing Generated</h2>\n<p class=\"proposal\">Proposal · no AgentCore run on record yet</p>\n<div class=\"flow\" style=\"grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr)\">\n  <div class=\"box green\"><h3>The agent</h3><p>in AgentCore</p></div>\n  <span class=\"arrow\" aria-hidden=\"true\"></span>\n  <div class=\"box\"><h3>AgentCore Gateway</h3><p>identity, auth, observability</p></div>\n  <span class=\"arrow\" aria-hidden=\"true\"></span>\n  <div class=\"box\"><h3>heart-mcp</h3><p>one MCP target, six tools that never change</p></div>\n  <span class=\"arrow\" aria-hidden=\"true\"></span>\n  <div class=\"box green\"><h3>Our services</h3><p>Spring, answering in HAL-FORMS</p></div>\n</div>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)\">\n  <div class=\"panel\"><span class=\"label\">Why it stays still</span><p>The gateway reads an MCP target’s tools when the target is created or synchronized. Six tools that never change: a service changing needs no re-sync. Six tools: nothing for a semantic search to narrow.</p></div>\n  <div class=\"panel\"><span class=\"label\">Not on the critical path</span><p>A tool per operation. Generated wrappers. A job keeping an OpenAPI copy in step.</p></div>\n</div>\n<p class=\"refs\"><deck-ref name=\"agentcore-targets\"></deck-ref> <deck-ref name=\"layered-system\"></deck-ref> <deck-ref name=\"heart-mcp\"></deck-ref></p>\n",
+  "say": "Here's how I'd put it onto AgentCore. This is a proposal: there's no AgentCore run on record yet. The agent runs in AgentCore. AgentCore Gateway does what it's good at: identity, auth, and observability. Behind the gateway sits one MCP target, heart-mcp, with its six tools. Behind heart-mcp, our Spring services, each answering in HAL-FORMS. Notice what the gateway does with an MCP target: it reads the target's tools when the target is created or synchronized. Ours are six tools that never change, so a service changing never needs a re-sync. And with six tools, there's nothing for a semantic search to narrow. That's the whole critical path: four hops. What's not on it is the point: no tool per operation, no generated wrappers, no job keeping an OpenAPI copy in step. Fielding would call heart-mcp a layer: each part sees only the next one, and that bounds what any one change can reach.",
+  "sources": [
+    {
+      "label": "AgentCore Gateway: MCP server targets",
+      "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html"
+    },
+    {
+      "label": "Fielding (2000), layered system",
+      "href": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_6"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "onto-agentcore.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "heart-mcp.json",
+      "title": "MCP as the Bridge: Six Tools That Never Change"
+    },
+    "next": {
+      "href": "what-evolves.json",
+      "title": "What Changes on Its Own"
+    },
+    "alternate": {
+      "href": "onto-agentcore.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "agentcore-targets",
+        "kind": "ground",
+        "label": "AGENTCORE TARGETS",
+        "title": "AgentCore Gateway: what it turns into tools",
+        "summary": "A gateway's targets become MCP tools for the agent: OpenAPI specifications, Smithy models and Lambda functions, each operation a tool; and existing MCP servers, reached over HTTPS, whose tools the gateway reads when the target is created or synchronized. (In my words.)",
+        "cite": "Amazon Bedrock AgentCore Developer Guide: MCP server targets",
+        "_links": {
+          "self": {
+            "href": "../refs/agentcore-targets.json",
+            "title": "AGENTCORE TARGETS"
+          },
+          "describedby": {
+            "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html",
+            "title": "Amazon Bedrock AgentCore Developer Guide: MCP server targets"
+          }
+        }
+      },
+      {
+        "name": "layered-system",
+        "kind": "constraint",
+        "label": "LAYERED",
+        "title": "Layered system (§5.1.6)",
+        "summary": "Each component sees only the next layer; intermediaries can cache and enforce policy. A gateway in front of GitHub is this.",
+        "quote": "<p>“In order to further improve behavior for Internet-scale requirements, we add layered system constraints (Figure 5-7). As described in Section 3.4.2, the layered system style allows an architecture to be composed of hierarchical layers by constraining component behavior such that each component cannot \"see\" beyond the immediate layer with which they are interacting. By restricting knowledge of the system to a single layer, we place a bound on the overall system complexity and promote substrate independence. Layers can be used to encapsulate legacy services and to protect new services from legacy clients, simplifying components by moving infrequently used functionality to a shared intermediary. Intermediaries can also be used to improve system scalability by enabling load balancing of services across multiple networks and processors.”</p>",
+        "cite": "Roy T. Fielding, Architectural Styles and the Design of Network-based Software Architectures, §5.1.6",
+        "date": "2000",
+        "_links": {
+          "self": {
+            "href": "../refs/layered-system.json",
+            "title": "LAYERED"
+          },
+          "describedby": {
+            "href": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_6",
+            "title": "Roy T. Fielding, Architectural Styles and the Design of Network-based Software Architectures, §5.1.6"
+          }
+        }
+      },
+      {
+        "name": "heart-mcp",
+        "kind": "part",
+        "label": "heart-mcp",
+        "title": "heart-mcp: HEART behind six fixed MCP tools",
+        "summary": "An MCP server with ARTIE inside. The model gets six tools that never change (look, act, follow, describe, explain, back); the state and the acts it allows come in every answer, and ARTIE builds every request. The model never sees an address.",
+        "cite": "heart-mcp (repository)",
+        "_links": {
+          "self": {
+            "href": "../refs/heart-mcp.json",
+            "title": "heart-mcp"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/tree/claude/auth-branch-4bnmhc/mcp",
+            "title": "heart-mcp (repository)"
+          }
+        }
+      }
+    ]
+  }
+}

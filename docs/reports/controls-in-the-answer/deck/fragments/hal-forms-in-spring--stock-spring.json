@@ -1,0 +1,21 @@
+{
+  "name": "stock-spring",
+  "label": "The shared scenario that walks stock Spring (employees.feature)",
+  "lang": "gherkin",
+  "path": "implementations/conformance/features/employees.feature",
+  "lines": "101–125",
+  "of": 130,
+  "text": "Scenario: As stock Spring, it is walked by every affordance it offers\n  Given the employees service answers as stock Spring HATEOAS\n  And a client asking in HAL-FORMS at rung L0 for the employees service\n  When it enters the employees of the employees service\n  And it offers exactly these acts\n    | default |\n  And it submits \"default\" with {\"firstName\": \"Samwise\", \"lastName\": \"Gamgee\", \"role\": \"gardener\"}\n  And it embeds these employees\n    | firstName | role        |\n    | Frodo     | ring bearer |\n    | Bilbo     | burglar     |\n    | Samwise   | gardener    |\n  And it follows \"employees\" with no title\n  And it offers exactly these acts\n    | default        |\n    | deleteEmployee |\n  And it submits \"default\" with {\"firstName\": \"Frodo\", \"lastName\": \"Baggins\", \"role\": \"ring bearer, retired\"}\n  And the state's \"role\" is \"ring bearer, retired\"\n  And it submits \"deleteEmployee\" with {}\n  Then the client holds \"/employees/1\", gone\n  And the employees service holds these employees\n    | firstName |\n    | Bilbo     |\n    | Samwise   |\n",
+  "_links": {
+    "self": {
+      "href": "hal-forms-in-spring--stock-spring.json"
+    },
+    "via": {
+      "href": "https://github.com/JogoShugh/heart-rise-artie/blob/main/implementations/conformance/features/employees.feature#L101-L125",
+      "title": "implementations/conformance/features/employees.feature, lines 101–125"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Barrier: HAL-FORMS, Already in Spring · Controls in the Answer</title>
+<base href="../">
+<link rel="stylesheet" href="../assets/deck.css">
+<link rel="stylesheet" href="deck-extra.css">
+</head><body>
+<div class="deck" style="grid-template-columns: minmax(0, 1fr)"><main class="stage">
+<article class="slide"><header><span class="part">The on-ramp we already have</span></header>
+<h2>Low Barrier: HAL-FORMS, Already in Spring</h2>
+<div class="split" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)">
+  <pre style="font-size: 0.74rem"># GET /employees/1
+# Accept: application/prs.hal-forms+json
+# stock Spring HATEOAS, its own example
+id: 1
+firstName: Frodo
+lastName: Baggins
+role: ring bearer
+_links:
+  self: {href: …/employees/1}
+  employees: {href: …/employees}
+<b>_templates:</b>
+  default:
+    method: put
+    properties:
+      - name: firstName
+      - name: id
+      - name: lastName
+      - name: role
+  deleteEmployee:
+    method: delete
+    properties: []</pre>
+  <pre style="font-size: 0.74rem">// the controller, abridged:
+// each affordance becomes a template
+linkTo(methodOn(EmployeeController.class)
+    .findOne(id)).withSelfRel()
+  .andAffordance(afford(
+    methodOn(EmployeeController.class)
+      .updateEmployee(null, id)))
+  .andAffordance(afford(
+    methodOn(EmployeeController.class)
+      .deleteEmployee(id)));</pre>
+</div>
+<div class="split" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+  <div class="step"><h3>No new infrastructure</h3><p>Content negotiation on what our Spring services already run. An affordance added only when the state allows it is offered only then.</p></div>
+  <div class="step"><h3>Already walked</h3><p>heart-ts and heart-cs walk that stock Spring example by every affordance it offers, in a shared conformance scenario.</p></div>
+  <div class="step"><h3>Later, if we want it</h3><p>HAL Schema Forms: JSON Schema, If-Match guards and cached form sets, on the same resources.</p></div>
+</div>
+<p class="refs"><a class="ref-plain" href="https://docs.spring.io/spring-hateoas/docs/current/reference/html/#mediatypes.hal-forms">SPRING HATEOAS</a> <a class="ref-plain" href="https://rwcbook.github.io/hal-forms/">HAL-FORMS</a> <details class="fragment-plain"><summary>The shared scenario that walks stock Spring (employees.feature)</summary><pre><code>Scenario: As stock Spring, it is walked by every affordance it offers
+  Given the employees service answers as stock Spring HATEOAS
+  And a client asking in HAL-FORMS at rung L0 for the employees service
+  When it enters the employees of the employees service
+  And it offers exactly these acts
+    | default |
+  And it submits &quot;default&quot; with {&quot;firstName&quot;: &quot;Samwise&quot;, &quot;lastName&quot;: &quot;Gamgee&quot;, &quot;role&quot;: &quot;gardener&quot;}
+  And it embeds these employees
+    | firstName | role        |
+    | Frodo     | ring bearer |
+    | Bilbo     | burglar     |
+    | Samwise   | gardener    |
+  And it follows &quot;employees&quot; with no title
+  And it offers exactly these acts
+    | default        |
+    | deleteEmployee |
+  And it submits &quot;default&quot; with {&quot;firstName&quot;: &quot;Frodo&quot;, &quot;lastName&quot;: &quot;Baggins&quot;, &quot;role&quot;: &quot;ring bearer, retired&quot;}
+  And the state's &quot;role&quot; is &quot;ring bearer, retired&quot;
+  And it submits &quot;deleteEmployee&quot; with {}
+  Then the client holds &quot;/employees/1&quot;, gone
+  And the employees service holds these employees
+    | firstName |
+    | Bilbo     |
+    | Samwise   |
+</code></pre></details> <a class="ref-plain" href="https://github.com/JogoShugh/heart-rise-artie/blob/claude/auth-branch-4bnmhc/spec/HAL-SCHEMA-FORMS-HR.md">HEART</a></p>
+</article>
+<nav class="foot"><a href="deck/rejoining.html" rel="prev"><small>Back</small><b>The Rejoining: Controls Back in the Answer</b></a>
+<span class="where"><a href="deck/contents.html">Contents</a> · <a href="index.html#hal-forms-in-spring">with heart-ts</a></span>
+<a href="deck/heart-mcp.html" rel="next"><small>Next</small><b>MCP as the Bridge: Six Tools That Never Change</b></a></nav>
+</main></div></body></html>

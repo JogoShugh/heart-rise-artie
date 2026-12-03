@@ -1,0 +1,127 @@
+{
+  "name": "the-ask",
+  "title": "The Ask: A Small Pilot, Measured Both Ways",
+  "part": "On AgentCore, proposed",
+  "kicker": "Proposal · what I'd like us to decide",
+  "tone": "dark",
+  "number": 10,
+  "of": 10,
+  "html": "<h2>The Ask: A Small Pilot, Measured Both Ways</h2>\n<p class=\"proposal\">Proposal · no AgentCore run on record yet</p>\n<div class=\"split\" style=\"grid-template-columns: repeat(3, minmax(0, 1fr))\">\n  <div class=\"step\"><h3>One service</h3><p>One of our Spring services turns on HAL-FORMS.</p></div>\n  <div class=\"step\"><h3>One door</h3><p>heart-mcp gets its dialect switch and an HTTP transport, behind AgentCore Gateway as one target.</p></div>\n  <div class=\"step\"><h3>Both ways</h3><p>The same task, run the default way too, with an OpenAPI target.</p></div>\n</div>\n<div class=\"stats\" style=\"grid-template-columns: repeat(4, minmax(0, 1fr))\">\n  <div class=\"stat\"><b>Tools</b><span>the agent sees</span></div>\n  <div class=\"stat\"><b>Tokens</b><span>spent on the task</span></div>\n  <div class=\"stat\"><b>Wrong picks</b><span>a tool or act chosen wrongly</span></div>\n  <div class=\"stat\"><b>Ripple</b><span>what had to change when the service changed</span></div>\n</div>\n<p class=\"answer-first\">The decision: approve the pilot.</p>\n<p class=\"refs\"><deck-ref name=\"agentcore-targets\"></deck-ref> <deck-ref name=\"spring-hateoas\"></deck-ref> <deck-ref name=\"heart-mcp\"></deck-ref> <deck-ref name=\"zta\"></deck-ref></p>\n",
+  "say": "So here's what I'm asking for. A small pilot. One of our Spring services turns on HAL-FORMS. heart-mcp gets its dialect switch and an HTTP transport, and goes behind AgentCore Gateway as one target. Then we run the same task the default way too, with an OpenAPI target, and we measure both: how many tools the agent sees, how many tokens it spends, how often it picks the wrong tool, and what had to change when we changed the service. I'm not asking anyone to take my word for it. I'm asking for a fair measurement, on AgentCore, on one of our own services. If the default path wins, we'll know, and we'll know why. Everything I showed you today is in the repositories and the reports, including the real merge on GitHub.",
+  "sources": [
+    {
+      "label": "AgentCore Gateway: MCP server targets",
+      "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html"
+    },
+    {
+      "label": "Spring HATEOAS reference: HAL-FORMS",
+      "href": "https://docs.spring.io/spring-hateoas/docs/current/reference/html/#mediatypes.hal-forms"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "the-ask.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "what-evolves.json",
+      "title": "What Changes on Its Own"
+    },
+    "alternate": {
+      "href": "the-ask.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "agentcore-targets",
+        "kind": "ground",
+        "label": "AGENTCORE TARGETS",
+        "title": "AgentCore Gateway: what it turns into tools",
+        "summary": "A gateway's targets become MCP tools for the agent: OpenAPI specifications, Smithy models and Lambda functions, each operation a tool; and existing MCP servers, reached over HTTPS, whose tools the gateway reads when the target is created or synchronized. (In my words.)",
+        "cite": "Amazon Bedrock AgentCore Developer Guide: MCP server targets",
+        "_links": {
+          "self": {
+            "href": "../refs/agentcore-targets.json",
+            "title": "AGENTCORE TARGETS"
+          },
+          "describedby": {
+            "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html",
+            "title": "Amazon Bedrock AgentCore Developer Guide: MCP server targets"
+          }
+        }
+      },
+      {
+        "name": "spring-hateoas",
+        "kind": "part",
+        "label": "SPRING HATEOAS",
+        "title": "Spring HATEOAS: HAL-FORMS out of the box",
+        "summary": "A controller adds affordances to a link (afford(methodOn(…))); asked for HAL-FORMS, Spring writes each affordance as a template. A controller that adds an affordance only when the state allows it offers that act only then.",
+        "cite": "Spring HATEOAS reference: HAL-FORMS",
+        "_links": {
+          "self": {
+            "href": "../refs/spring-hateoas.json",
+            "title": "SPRING HATEOAS"
+          },
+          "describedby": {
+            "href": "https://docs.spring.io/spring-hateoas/docs/current/reference/html/#mediatypes.hal-forms",
+            "title": "Spring HATEOAS reference: HAL-FORMS"
+          }
+        }
+      },
+      {
+        "name": "heart-mcp",
+        "kind": "part",
+        "label": "heart-mcp",
+        "title": "heart-mcp: HEART behind six fixed MCP tools",
+        "summary": "An MCP server with ARTIE inside. The model gets six tools that never change (look, act, follow, describe, explain, back); the state and the acts it allows come in every answer, and ARTIE builds every request. The model never sees an address.",
+        "cite": "heart-mcp (repository)",
+        "_links": {
+          "self": {
+            "href": "../refs/heart-mcp.json",
+            "title": "heart-mcp"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/tree/claude/auth-branch-4bnmhc/mcp",
+            "title": "heart-mcp (repository)"
+          }
+        }
+      },
+      {
+        "name": "zta",
+        "kind": "talk",
+        "label": "ZTA",
+        "title": "ZTA: Zero Token Architecture",
+        "summary": "Agents that run inference on every call burn tokens and work against zero trust. Infer once, then run the result as reliable, deterministic code. (In my words, from the talk's page and Daniel Cranney's write-up.)",
+        "quote": "<p>“You are all having way too much fun burning way too many tokens”</p><p class=\"note\">His opening line, as quoted in Daniel Cranney, <a href=\"https://www.wearedevelopers.com/magazine/783-infer-once-run-everywhere-zero-token-architecture\">“Infer Once, Run Everywhere: Zero-Token Architecture”</a>, WeAreDevelopers, 13 October 2026.</p>",
+        "cite": "Kelsey Hightower, WeAreDevelopers World Congress North America",
+        "date": "26 September 2026",
+        "_links": {
+          "self": {
+            "href": "../refs/zta.json",
+            "title": "ZTA"
+          },
+          "describedby": {
+            "href": "https://www.wearedevelopers.com/videos/100533-zta-zero-token-architecture",
+            "title": "Kelsey Hightower, WeAreDevelopers World Congress North America"
+          }
+        }
+      }
+    ]
+  }
+}

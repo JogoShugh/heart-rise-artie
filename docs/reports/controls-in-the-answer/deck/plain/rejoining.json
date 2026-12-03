@@ -1,0 +1,25 @@
+{
+  "name": "rejoining",
+  "title": "The Rejoining: Controls Back in the Answer",
+  "part": "Putting them back together",
+  "kicker": "The state, and what it allows now, in one answer",
+  "tone": "light",
+  "number": 5,
+  "of": 10,
+  "html": "<h2>The Rejoining: Controls Back in the Answer</h2>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)\">\n  <div class=\"rows\">\n    <div class=\"step\"><h3>Before · pull request #2344, open, mergeable</h3><p>Offered now: <code>scm:merge</code> <code>scm:close</code> <code>scm:comment</code> <code>scm:edit</code> <code>scm:label</code> <code>scm:request-review</code> <code>scm:update-branch</code></p></div>\n    <div class=\"step\"><h3>After the merge · closed, merged</h3><p>Offered now: <code>scm:comment</code> <code>scm:edit</code> <code>scm:label</code></p></div>\n    <div class=\"step gap\"><h3>Why not merge?</h3><p>“A closed pull request can’t be merged; reopen it first.”</p></div>\n    <p class=\"punch\">The server changed. The client didn’t need to.</p>\n  </div>\n  <div class=\"rows\">\n    <figure><img src=\"media/okta-crop.png\" style=\"max-height: 19rem; width: auto; max-width: 100%; object-fit: contain\" alt=\"Okta Authentication API response for an expired password, with _links for changePassword and cancel\"><figcaption>Okta Authentication API: an expired password offers changePassword and cancel. Nothing else.</figcaption></figure>\n    <p>Amazon API Gateway documents HAL with typed relations in its API reference today.</p>\n  </div>\n</div>\n<p class=\"refs\"><deck-ref name=\"in-band\"></deck-ref> <deck-ref name=\"think-of-the-web\"></deck-ref> <deck-ref name=\"heart\"></deck-ref></p>\n",
+  "say": "Here's the alternative: put the controls back in the answer. Each response carries the state, the links, and the acts the state allows right now. An act that's missing can say why. Here's a real pull request on GitHub, read through our gateway. Open and mergeable, it offered seven acts, merge among them. After the merge it offered three: comment, edit and label. Merge was gone, and asked why, the service said a closed pull request can't be merged; reopen it first. The client needed no new code to know any of that. It read what was offered, the way a browser does. And this isn't new or niche. Okta's Authentication API does it today: an expired password offers change password, and cancel, and nothing else. Amazon API Gateway documents HAL with typed relations in its own API reference.",
+  "sources": [
+    {
+      "label": "Pull request #2344, merged",
+      "href": "https://github.com/JogoShugh/heart-github-test/pull/2344"
+    },
+    {
+      "label": "Okta Authentication API",
+      "href": "https://developer.okta.com/docs/api/resources/authn"
+    },
+    {
+      "label": "AWS: GetClientCertificates",
+      "href": "https://docs.aws.amazon.com/apigateway/latest/api/API_GetClientCertificates.html"
+    }
+  ]
+}

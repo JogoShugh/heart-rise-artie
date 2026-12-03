@@ -1,0 +1,119 @@
+{
+  "name": "rejoining",
+  "title": "The Rejoining: Controls Back in the Answer",
+  "part": "Putting them back together",
+  "kicker": "The state, and what it allows now, in one answer",
+  "tone": "light",
+  "number": 5,
+  "of": 10,
+  "html": "<h2>The Rejoining: Controls Back in the Answer</h2>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)\">\n  <div class=\"rows\">\n    <div class=\"step\"><h3>Before · pull request #2344, open, mergeable</h3><p>Offered now: <code>scm:merge</code> <code>scm:close</code> <code>scm:comment</code> <code>scm:edit</code> <code>scm:label</code> <code>scm:request-review</code> <code>scm:update-branch</code></p></div>\n    <div class=\"step\"><h3>After the merge · closed, merged</h3><p>Offered now: <code>scm:comment</code> <code>scm:edit</code> <code>scm:label</code></p></div>\n    <div class=\"step gap\"><h3>Why not merge?</h3><p>“A closed pull request can’t be merged; reopen it first.”</p></div>\n    <p class=\"punch\">The server changed. The client didn’t need to.</p>\n  </div>\n  <div class=\"rows\">\n    <figure><img src=\"media/okta-crop.png\" style=\"max-height: 19rem; width: auto; max-width: 100%; object-fit: contain\" alt=\"Okta Authentication API response for an expired password, with _links for changePassword and cancel\"><figcaption>Okta Authentication API: an expired password offers changePassword and cancel. Nothing else.</figcaption></figure>\n    <p>Amazon API Gateway documents HAL with typed relations in its API reference today.</p>\n  </div>\n</div>\n<p class=\"refs\"><deck-ref name=\"in-band\"></deck-ref> <deck-ref name=\"think-of-the-web\"></deck-ref> <deck-ref name=\"heart\"></deck-ref></p>\n",
+  "say": "Here's the alternative: put the controls back in the answer. Each response carries the state, the links, and the acts the state allows right now. An act that's missing can say why. Here's a real pull request on GitHub, read through our gateway. Open and mergeable, it offered seven acts, merge among them. After the merge it offered three: comment, edit and label. Merge was gone, and asked why, the service said a closed pull request can't be merged; reopen it first. The client needed no new code to know any of that. It read what was offered, the way a browser does. And this isn't new or niche. Okta's Authentication API does it today: an expired password offers change password, and cancel, and nothing else. Amazon API Gateway documents HAL with typed relations in its own API reference.",
+  "sources": [
+    {
+      "label": "Pull request #2344, merged",
+      "href": "https://github.com/JogoShugh/heart-github-test/pull/2344"
+    },
+    {
+      "label": "Okta Authentication API",
+      "href": "https://developer.okta.com/docs/api/resources/authn"
+    },
+    {
+      "label": "AWS: GetClientCertificates",
+      "href": "https://docs.aws.amazon.com/apigateway/latest/api/API_GetClientCertificates.html"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "rejoining.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "tool-per-operation.json",
+      "title": "The Default Path: One Tool per Operation"
+    },
+    "next": {
+      "href": "hal-forms-in-spring.json",
+      "title": "Low Barrier: HAL-FORMS, Already in Spring"
+    },
+    "alternate": {
+      "href": "rejoining.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "in-band",
+        "kind": "comment",
+        "label": "IN-BAND",
+        "title": "Instructions in every representation",
+        "summary": "The media type is learned once; each representation carries the transitions available at that point.",
+        "quote": "<p>“The media type identifies a specification that defines how a representation is to be processed. That is out-of-band information (all communication is dependent on some prior knowledge). What you are missing is that each representation contains the specific instructions for interfacing with a given service, provided in-band. The media type is a generic processing model that every agent can learn if there aren’t too many of them (hence the need for standards). The representation is specific to the application being performed by the agent. Each representation therefore provides the transitions that are available at that point in the application.</p><p>When representations are provided in hypertext form with typed relations (using microformats of HTML, RDF in N3 or XML, or even SVG), then automated agents can traverse these applications almost as well as any human. There are plenty of examples in the linked data communities. More important to me is that the same design reflects good human-Web design, and thus we can design the protocols to support both machine and human-driven applications by following the same architectural style.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "23 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/in-band.json",
+            "title": "IN-BAND"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-754",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      },
+      {
+        "name": "think-of-the-web",
+        "kind": "comment",
+        "label": "BROWSER-TEST",
+        "title": "Browsers don't know resource types",
+        "summary": "A browser knows the links and forms, not whether it's a bank or a wiki. Typed relations guide automated agents.",
+        "quote": "<p>“A truly RESTful API looks like hypertext. Every addressable unit of information carries an address, either explicitly (e.g., link and id attributes) or implicitly (e.g., derived from the media type definition and representation structure). Query results are represented by a list of links with summary information, not by arrays of object representations (query is not a substitute for identification of resources). Resource representations are self-descriptive: the client does not need to know if a resource is OpenSocialist because it is just acting on the representations received.</p><p>Think of it in terms of the Web. How many Web browsers are aware of the distinction between an online-banking resource and a Wiki resource? None of them. They don’t need to be aware of the resource types. What they need to be aware of is the potential state transitions — the links and forms — and what semantics/actions are implied by traversing those links. A browser represents them as distinct UI controls so that a user can see potential transitions and anticipate the effect of chosen actions. A spider can follow them to the extent that the relationships are known to be safe. Typed relations, specific media types, and action-specific elements provide the guidance needed for automated agents.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "20 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/think-of-the-web.json",
+            "title": "BROWSER-TEST"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-720",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      },
+      {
+        "name": "heart",
+        "kind": "part",
+        "label": "HEART",
+        "title": "HEART: one media type, information and controls together",
+        "summary": "Hypermedia Enforced Agentic Reliable Transactions. HAL with HAL Schema Forms, plus a small profile. Every answer carries the resource's data and the forms for the acts its state allows now, each with a method, an address and a JSON Schema; an act that isn't offered can say why (hr:unavailable).",
+        "cite": "HAL Schema Forms, the HEART profile",
+        "_links": {
+          "self": {
+            "href": "../refs/heart.json",
+            "title": "HEART"
+          },
+          "describedby": {
+            "href": "https://github.com/JogoShugh/heart-rise-artie/blob/claude/auth-branch-4bnmhc/spec/HAL-SCHEMA-FORMS-HR.md",
+            "title": "HAL Schema Forms, the HEART profile"
+          }
+        }
+      }
+    ]
+  }
+}

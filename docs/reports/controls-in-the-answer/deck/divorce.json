@@ -1,0 +1,95 @@
+{
+  "name": "divorce",
+  "title": "The Divorce: Data in the Response, Controls Elsewhere",
+  "part": "What APIs and agents did",
+  "kicker": "The machine web",
+  "tone": "light",
+  "number": 3,
+  "of": 10,
+  "html": "<h2>The Divorce: Data in the Response, Controls Elsewhere</h2>\n<div class=\"split\" style=\"grid-template-columns: 1fr 1.1fr 1fr; align-items: stretch\">\n  <div class=\"panel\" style=\"padding: 1.4rem 1.5rem; gap: 0.8rem\"><h3 style=\"font: 650 1.6rem/1.15 var(--display); color: var(--leaf); margin: 0; text-transform: none; letter-spacing: 0\">The response</h3><p style=\"font-size: 1.1rem\">Data only. Status, ids, timestamps. Nothing says what you may do next.</p></div>\n  <div class=\"box\" style=\"padding: 1.4rem 1.5rem; gap: 0.8rem; align-content: start\"><h3>The controls, out of band</h3>\n    <ul style=\"margin: 0; font-size: 1.1rem\"><li>Docs and SDKs</li><li>OpenAPI descriptions</li><li>MCP tool lists</li></ul>\n  </div>\n  <div class=\"stats\" style=\"grid-template-columns: 1fr; align-content: start\"><div class=\"stat bad\"><b>13.5 MB</b><span style=\"display: block; margin-top: 0.6rem; font-size: 1rem; line-height: 1.5\">GitHub’s OpenAPI description, as one file: the same for every pull request, in every state.</span></div></div>\n</div>\n<p class=\"punch\">Agents inherit the divorce. The model reads the catalogue, then guesses what the state allows.</p>\n<p class=\"refs\"><deck-ref name=\"in-band\"></deck-ref> <deck-ref name=\"mcp\"></deck-ref></p>\n",
+  "say": "Now look at what APIs did with that. They kept the information and moved the controls somewhere else: docs, SDKs, OpenAPI descriptions, and now MCP tool lists. Take a GitHub pull request. As JSON, it tells you what it is: its number, its state, its branches. It says nothing about what you may do with it. The controls live in GitHub's OpenAPI description, thirteen and a half megabytes as one file, and it's the same for every pull request in every state. Agents inherit that split. The model reads a catalogue up front, and then it has to guess what the current state allows. Fielding called this out in 2008: when that happens, out-of-band information is driving the interaction instead of hypertext.",
+  "sources": [
+    {
+      "label": "Fielding (2008)",
+      "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven"
+    },
+    {
+      "label": "GitHub OpenAPI description",
+      "href": "https://github.com/github/rest-api-description"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "divorce.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "information-and-controls.json",
+      "title": "Information and Controls, Presented Together"
+    },
+    "next": {
+      "href": "tool-per-operation.json",
+      "title": "The Default Path: One Tool per Operation"
+    },
+    "alternate": {
+      "href": "divorce.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "in-band",
+        "kind": "comment",
+        "label": "IN-BAND",
+        "title": "Instructions in every representation",
+        "summary": "The media type is learned once; each representation carries the transitions available at that point.",
+        "quote": "<p>“The media type identifies a specification that defines how a representation is to be processed. That is out-of-band information (all communication is dependent on some prior knowledge). What you are missing is that each representation contains the specific instructions for interfacing with a given service, provided in-band. The media type is a generic processing model that every agent can learn if there aren’t too many of them (hence the need for standards). The representation is specific to the application being performed by the agent. Each representation therefore provides the transitions that are available at that point in the application.</p><p>When representations are provided in hypertext form with typed relations (using microformats of HTML, RDF in N3 or XML, or even SVG), then automated agents can traverse these applications almost as well as any human. There are plenty of examples in the linked data communities. More important to me is that the same design reflects good human-Web design, and thus we can design the protocols to support both machine and human-driven applications by following the same architectural style.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "23 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/in-band.json",
+            "title": "IN-BAND"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-754",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      },
+      {
+        "name": "mcp",
+        "kind": "part",
+        "label": "MCP",
+        "title": "MCP: how agents call tools today",
+        "summary": "The Model Context Protocol. A server lists named tools, each with a description and a JSON Schema for its arguments; the agent calls one by name. Every call is a JSON-RPC 2.0 message (tools/call). The list belongs to the session, not to the state of any one thing.",
+        "cite": "Model Context Protocol: tools",
+        "_links": {
+          "self": {
+            "href": "../refs/mcp.json",
+            "title": "MCP"
+          },
+          "describedby": {
+            "href": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+            "title": "Model Context Protocol: tools"
+          }
+        }
+      }
+    ]
+  }
+}

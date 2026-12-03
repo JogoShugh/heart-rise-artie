@@ -1,0 +1,21 @@
+{
+  "name": "what-evolves",
+  "title": "What Changes on Its Own",
+  "part": "On AgentCore, proposed",
+  "kicker": "Proposal · evolvability, change by change",
+  "tone": "light",
+  "number": 9,
+  "of": 10,
+  "html": "<h2>What Changes on Its Own</h2>\n<p class=\"proposal\">Proposal · no AgentCore run on record yet</p>\n<table class=\"changes\">\n  <tr><th>A service…</th><th>Controls in the answer</th><th>A tool per operation</th></tr>\n  <tr><td>adds a field an act takes</td><td class=\"calm\">The act’s template carries it, in the service’s own answers. Nothing above changes.</td><td class=\"ripple\">The tool definition changes, and the gateway target re-syncs.</td></tr>\n  <tr><td>adds an act</td><td class=\"calm\">Offered in its answers where the state allows it.</td><td class=\"ripple\">A new tool, a re-sync, a description to tune, one more tool in the bag.</td></tr>\n  <tr><td>changes when an act is allowed</td><td class=\"calm\">Offered, or not, in the next answer; with HAL Schema Forms, with a reason.</td><td class=\"ripple\">The tool list can’t say. The model finds out from an error, after the call.</td></tr>\n</table>\n<p class=\"lead\">And when a path repeats: a model finds it once, and a kept script replays it with no model, checking what’s offered as it goes.</p>\n<p class=\"refs\"><deck-ref name=\"uniform-interface\"></deck-ref> <deck-ref name=\"in-band\"></deck-ref> <deck-ref name=\"zta\"></deck-ref></p>\n",
+  "say": "Let's test it with the changes we actually make. A service adds a field one of its acts takes. A service adds an act. A service changes a rule about when an act is allowed. With the controls in the answer, each of those ships in that service's own responses, and nothing above it changes: no tool to regenerate, no gateway to re-sync, no prompt to edit, no client to release. With a tool per operation, the first two bubble up: a tool definition changes, the gateway target has to re-sync, and every description and eval that leans on it needs a look. The third is the sneaky one. A tool list can't say it at all; the model finds out from an error, after the call. One more thing, briefly. When a path repeats, a model only has to find it once. A kept script replays it after that with no model at all, and checks what's offered as it goes. Kelsey Hightower calls that Zero Token Architecture: infer once, run everywhere.",
+  "sources": [
+    {
+      "label": "Fielding (2000), uniform interface",
+      "href": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_5"
+    },
+    {
+      "label": "Hightower, ZTA: Zero Token Architecture",
+      "href": "https://www.wearedevelopers.com/videos/100533-zta-zero-token-architecture"
+    }
+  ]
+}

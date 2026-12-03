@@ -1,0 +1,8 @@
+/* Controls in the Answer: the proposal mark on the slides no AgentCore run stands behind yet. */
+.slide .proposal { display: inline-block; justify-self: start; margin: 0; padding: 0.25rem 0.8rem; border: 1.5px dashed var(--hold); border-radius: 999px; color: var(--hold); font: 600 0.78rem var(--body); letter-spacing: 0.06em; text-transform: uppercase; }
+.slide .answer-first { font: 650 1.5rem/1.35 var(--display); color: var(--leaf); }
+.slide .changes { width: 100%; border-collapse: collapse; font-size: 1.15rem; }
+.slide .changes th, .slide .changes td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--rule); }
+.slide .changes th { font: 600 0.72rem var(--body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--hold); }
+.slide .changes td.calm { color: var(--leaf); }
+.slide .changes td.ripple { color: var(--bad); }

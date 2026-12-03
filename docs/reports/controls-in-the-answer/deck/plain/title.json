@@ -1,0 +1,12 @@
+{
+  "name": "title",
+  "title": "Controls in the Answer: Agents on AgentCore With the Fewest Moving Parts",
+  "part": "The question",
+  "kicker": "Ten minutes, for the team",
+  "tone": "dark",
+  "number": 1,
+  "of": 10,
+  "html": "<h1>Controls in the Answer: Agents on AgentCore With the Fewest Moving Parts</h1>\n<p class=\"lead\">Have you ever changed one field in an API, and then chased the change up through every tool, wrapper and prompt above it?</p>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)\">\n  <div class=\"box\"><h3>The question</h3><p>How do our services plug into AgentCore, so each one can change without a ripple through everything above it?</p></div>\n  <div class=\"box green\"><h3>The answer, up front</h3><p>One MCP door that never changes. Behind it, services that say what you may do with them, in every answer.</p></div>\n</div>\n<p class=\"refs\"><small>The idea</small> <deck-ref name=\"hypertext\"></deck-ref> <deck-ref name=\"uniform-interface\"></deck-ref> <small>The parts</small> <deck-ref name=\"mcp\"></deck-ref> <deck-ref name=\"hal-forms\"></deck-ref> <deck-ref name=\"heart-mcp\"></deck-ref></p>\n",
+  "say": "Have you ever changed one field in an API, and then chased that change up through a tool definition, a gateway target, a prompt and an eval? Probably. We're about to put agents on AgentCore, so here's the question for the next ten minutes: how do our services plug in, so that each one can change without a ripple through everything above it? I'll give you my answer up front, and then earn it. One MCP door that never changes. Behind it, services that say what you may do with them, in every answer. None of this is my invention. It's how the Web already works, and Spring already ships most of it.",
+  "sources": []
+}

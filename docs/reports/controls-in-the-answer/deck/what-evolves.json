@@ -1,0 +1,117 @@
+{
+  "name": "what-evolves",
+  "title": "What Changes on Its Own",
+  "part": "On AgentCore, proposed",
+  "kicker": "Proposal · evolvability, change by change",
+  "tone": "light",
+  "number": 9,
+  "of": 10,
+  "html": "<h2>What Changes on Its Own</h2>\n<p class=\"proposal\">Proposal · no AgentCore run on record yet</p>\n<table class=\"changes\">\n  <tr><th>A service…</th><th>Controls in the answer</th><th>A tool per operation</th></tr>\n  <tr><td>adds a field an act takes</td><td class=\"calm\">The act’s template carries it, in the service’s own answers. Nothing above changes.</td><td class=\"ripple\">The tool definition changes, and the gateway target re-syncs.</td></tr>\n  <tr><td>adds an act</td><td class=\"calm\">Offered in its answers where the state allows it.</td><td class=\"ripple\">A new tool, a re-sync, a description to tune, one more tool in the bag.</td></tr>\n  <tr><td>changes when an act is allowed</td><td class=\"calm\">Offered, or not, in the next answer; with HAL Schema Forms, with a reason.</td><td class=\"ripple\">The tool list can’t say. The model finds out from an error, after the call.</td></tr>\n</table>\n<p class=\"lead\">And when a path repeats: a model finds it once, and a kept script replays it with no model, checking what’s offered as it goes.</p>\n<p class=\"refs\"><deck-ref name=\"uniform-interface\"></deck-ref> <deck-ref name=\"in-band\"></deck-ref> <deck-ref name=\"zta\"></deck-ref></p>\n",
+  "say": "Let's test it with the changes we actually make. A service adds a field one of its acts takes. A service adds an act. A service changes a rule about when an act is allowed. With the controls in the answer, each of those ships in that service's own responses, and nothing above it changes: no tool to regenerate, no gateway to re-sync, no prompt to edit, no client to release. With a tool per operation, the first two bubble up: a tool definition changes, the gateway target has to re-sync, and every description and eval that leans on it needs a look. The third is the sneaky one. A tool list can't say it at all; the model finds out from an error, after the call. One more thing, briefly. When a path repeats, a model only has to find it once. A kept script replays it after that with no model at all, and checks what's offered as it goes. Kelsey Hightower calls that Zero Token Architecture: infer once, run everywhere.",
+  "sources": [
+    {
+      "label": "Fielding (2000), uniform interface",
+      "href": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_5"
+    },
+    {
+      "label": "Hightower, ZTA: Zero Token Architecture",
+      "href": "https://www.wearedevelopers.com/videos/100533-zta-zero-token-architecture"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "what-evolves.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "onto-agentcore.json",
+      "title": "Onto AgentCore: Four Hops, Nothing Generated"
+    },
+    "next": {
+      "href": "the-ask.json",
+      "title": "The Ask: A Small Pilot, Measured Both Ways"
+    },
+    "alternate": {
+      "href": "what-evolves.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "uniform-interface",
+        "kind": "constraint",
+        "label": "UNIFORM-INTERFACE",
+        "title": "Uniform interface (§5.1.5)",
+        "summary": "One generic interface for every component; its fourth part is hypermedia as the engine of application state.",
+        "quote": "<p>“The central feature that distinguishes the REST architectural style from other network-based styles is its emphasis on a uniform interface between components (Figure 5-6). By applying the software engineering principle of generality to the component interface, the overall system architecture is simplified and the visibility of interactions is improved. Implementations are decoupled from the services they provide, which encourages independent evolvability. The trade-off, though, is that a uniform interface degrades efficiency, since information is transferred in a standardized form rather than one which is specific to an application's needs. The REST interface is designed to be efficient for large-grain hypermedia data transfer, optimizing for the common case of the Web, but resulting in an interface that is not optimal for other forms of architectural interaction.</p><p>In order to obtain a uniform interface, multiple architectural constraints are needed to guide the behavior of components. REST is defined by four interface constraints: identification of resources; manipulation of resources through representations; self-descriptive messages; and, hypermedia as the engine of application state. These constraints will be discussed in Section 5.2.”</p>",
+        "cite": "Roy T. Fielding, Architectural Styles and the Design of Network-based Software Architectures, §5.1.5",
+        "date": "2000",
+        "_links": {
+          "self": {
+            "href": "../refs/uniform-interface.json",
+            "title": "UNIFORM-INTERFACE"
+          },
+          "describedby": {
+            "href": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_5",
+            "title": "Roy T. Fielding, Architectural Styles and the Design of Network-based Software Architectures, §5.1.5"
+          }
+        }
+      },
+      {
+        "name": "in-band",
+        "kind": "comment",
+        "label": "IN-BAND",
+        "title": "Instructions in every representation",
+        "summary": "The media type is learned once; each representation carries the transitions available at that point.",
+        "quote": "<p>“The media type identifies a specification that defines how a representation is to be processed. That is out-of-band information (all communication is dependent on some prior knowledge). What you are missing is that each representation contains the specific instructions for interfacing with a given service, provided in-band. The media type is a generic processing model that every agent can learn if there aren’t too many of them (hence the need for standards). The representation is specific to the application being performed by the agent. Each representation therefore provides the transitions that are available at that point in the application.</p><p>When representations are provided in hypertext form with typed relations (using microformats of HTML, RDF in N3 or XML, or even SVG), then automated agents can traverse these applications almost as well as any human. There are plenty of examples in the linked data communities. More important to me is that the same design reflects good human-Web design, and thus we can design the protocols to support both machine and human-driven applications by following the same architectural style.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "23 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/in-band.json",
+            "title": "IN-BAND"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-754",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      },
+      {
+        "name": "zta",
+        "kind": "talk",
+        "label": "ZTA",
+        "title": "ZTA: Zero Token Architecture",
+        "summary": "Agents that run inference on every call burn tokens and work against zero trust. Infer once, then run the result as reliable, deterministic code. (In my words, from the talk's page and Daniel Cranney's write-up.)",
+        "quote": "<p>“You are all having way too much fun burning way too many tokens”</p><p class=\"note\">His opening line, as quoted in Daniel Cranney, <a href=\"https://www.wearedevelopers.com/magazine/783-infer-once-run-everywhere-zero-token-architecture\">“Infer Once, Run Everywhere: Zero-Token Architecture”</a>, WeAreDevelopers, 13 October 2026.</p>",
+        "cite": "Kelsey Hightower, WeAreDevelopers World Congress North America",
+        "date": "26 September 2026",
+        "_links": {
+          "self": {
+            "href": "../refs/zta.json",
+            "title": "ZTA"
+          },
+          "describedby": {
+            "href": "https://www.wearedevelopers.com/videos/100533-zta-zero-token-architecture",
+            "title": "Kelsey Hightower, WeAreDevelopers World Congress North America"
+          }
+        }
+      }
+    ]
+  }
+}

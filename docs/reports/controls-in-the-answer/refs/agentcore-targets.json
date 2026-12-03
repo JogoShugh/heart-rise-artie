@@ -1,0 +1,20 @@
+{
+  "name": "agentcore-targets",
+  "kind": "ground",
+  "label": "AGENTCORE TARGETS",
+  "title": "AgentCore Gateway: what it turns into tools",
+  "summary": "A gateway's targets become MCP tools for the agent: OpenAPI specifications, Smithy models and Lambda functions, each operation a tool; and existing MCP servers, reached over HTTPS, whose tools the gateway reads when the target is created or synchronized. (In my words.)",
+  "cite": "Amazon Bedrock AgentCore Developer Guide: MCP server targets",
+  "_links": {
+    "describedby": {
+      "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html",
+      "title": "Amazon Bedrock AgentCore Developer Guide: MCP server targets"
+    },
+    "self": {
+      "href": "agentcore-targets.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

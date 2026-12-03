@@ -1,0 +1,113 @@
+{
+  "name": "information-and-controls",
+  "title": "Information and Controls, Presented Together",
+  "part": "How the Web did it",
+  "kicker": "Fielding, in the comments on his 2008 post",
+  "tone": "dark",
+  "number": 2,
+  "of": 10,
+  "html": "<h2>Information and Controls, Presented Together</h2>\n<blockquote class=\"big\">“When I say hypertext, I mean the simultaneous presentation of information and controls such that the information becomes the affordance through which the user (or automaton) obtains choices and selects actions.”</blockquote>\n<p class=\"cite\"><a href=\"https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-718\" target=\"_blank\" rel=\"noopener\"><b>Roy T. Fielding</b></a>, comment, 20 October 2008</p>\n<div class=\"flow\" style=\"grid-template-columns: 1fr auto 1fr auto 1fr; max-width: 46rem; gap: 0.8rem 1rem\">\n  <div class=\"box green\" style=\"border-radius: 999px; padding: 0.55rem 1rem; text-align: center\"><b>information</b></div>\n  <span style=\"align-self: center; font: 700 2rem/1 var(--body); color: #e3b341\">+</span>\n  <div class=\"box green\" style=\"border-radius: 999px; padding: 0.55rem 1rem; text-align: center\"><b>controls</b></div>\n  <span style=\"align-self: center; font: 700 2rem/1 var(--body); color: #e3b341\">=</span>\n  <div class=\"box green\" style=\"border-radius: 999px; padding: 0.55rem 1rem; text-align: center\"><b>affordance</b></div>\n</div>\n<p>One browser, coupled to HTML and HTTP and to nothing about your bank, works on every site. The bank changes its forms tonight; nobody updates their browser.</p>\n<p class=\"refs\"><deck-ref name=\"hypertext\"></deck-ref> <deck-ref name=\"think-of-the-web\"></deck-ref> <deck-ref name=\"uniform-interface\"></deck-ref></p>\n",
+  "say": "Start with the Web you use every day. A resource arrives with its forms. What you read is how you find out what you can do next. Roy Fielding, who wrote the Web's architecture down, put it this way in 2008: when I say hypertext, I mean the simultaneous presentation of information and controls, such that the information becomes the affordance through which the user, or automaton, obtains choices and selects actions. Notice the word automaton. He meant machines too. And notice what a browser is coupled to: HTML and HTTP, and nothing about your bank. That's why one browser works on every site, and why your bank can change its forms tonight and nobody updates their browser.",
+  "sources": [
+    {
+      "label": "Fielding, 2008 post and its comments",
+      "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "information-and-controls.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "title.json",
+      "title": "Controls in the Answer: Agents on AgentCore With the Fewest Moving Parts"
+    },
+    "next": {
+      "href": "divorce.json",
+      "title": "The Divorce: Data in the Response, Controls Elsewhere"
+    },
+    "alternate": {
+      "href": "information-and-controls.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "hypertext",
+        "kind": "comment",
+        "label": "HYPERTEXT",
+        "title": "What hypertext means",
+        "summary": "His definition: information and controls, presented together. Machines can follow links too.",
+        "quote": "<p>“When I say hypertext, I mean the simultaneous presentation of information and controls such that the information becomes the affordance through which the user (or automaton) obtains choices and selects actions. Hypermedia is just an expansion on what text means to include temporal anchors within a media stream; most researchers have dropped the distinction.</p><p>Hypertext does not need to be HTML on a browser. Machines can follow links when they understand the data format and relationship types.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "20 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/hypertext.json",
+            "title": "HYPERTEXT"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-718",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      },
+      {
+        "name": "think-of-the-web",
+        "kind": "comment",
+        "label": "BROWSER-TEST",
+        "title": "Browsers don't know resource types",
+        "summary": "A browser knows the links and forms, not whether it's a bank or a wiki. Typed relations guide automated agents.",
+        "quote": "<p>“A truly RESTful API looks like hypertext. Every addressable unit of information carries an address, either explicitly (e.g., link and id attributes) or implicitly (e.g., derived from the media type definition and representation structure). Query results are represented by a list of links with summary information, not by arrays of object representations (query is not a substitute for identification of resources). Resource representations are self-descriptive: the client does not need to know if a resource is OpenSocialist because it is just acting on the representations received.</p><p>Think of it in terms of the Web. How many Web browsers are aware of the distinction between an online-banking resource and a Wiki resource? None of them. They don’t need to be aware of the resource types. What they need to be aware of is the potential state transitions — the links and forms — and what semantics/actions are implied by traversing those links. A browser represents them as distinct UI controls so that a user can see potential transitions and anticipate the effect of chosen actions. A spider can follow them to the extent that the relationships are known to be safe. Typed relations, specific media types, and action-specific elements provide the guidance needed for automated agents.”</p>",
+        "cite": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”",
+        "date": "20 October 2008",
+        "_links": {
+          "self": {
+            "href": "../refs/think-of-the-web.json",
+            "title": "BROWSER-TEST"
+          },
+          "describedby": {
+            "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-720",
+            "title": "Roy T. Fielding, comment on “REST APIs must be hypertext-driven”"
+          }
+        }
+      },
+      {
+        "name": "uniform-interface",
+        "kind": "constraint",
+        "label": "UNIFORM-INTERFACE",
+        "title": "Uniform interface (§5.1.5)",
+        "summary": "One generic interface for every component; its fourth part is hypermedia as the engine of application state.",
+        "quote": "<p>“The central feature that distinguishes the REST architectural style from other network-based styles is its emphasis on a uniform interface between components (Figure 5-6). By applying the software engineering principle of generality to the component interface, the overall system architecture is simplified and the visibility of interactions is improved. Implementations are decoupled from the services they provide, which encourages independent evolvability. The trade-off, though, is that a uniform interface degrades efficiency, since information is transferred in a standardized form rather than one which is specific to an application's needs. The REST interface is designed to be efficient for large-grain hypermedia data transfer, optimizing for the common case of the Web, but resulting in an interface that is not optimal for other forms of architectural interaction.</p><p>In order to obtain a uniform interface, multiple architectural constraints are needed to guide the behavior of components. REST is defined by four interface constraints: identification of resources; manipulation of resources through representations; self-descriptive messages; and, hypermedia as the engine of application state. These constraints will be discussed in Section 5.2.”</p>",
+        "cite": "Roy T. Fielding, Architectural Styles and the Design of Network-based Software Architectures, §5.1.5",
+        "date": "2000",
+        "_links": {
+          "self": {
+            "href": "../refs/uniform-interface.json",
+            "title": "UNIFORM-INTERFACE"
+          },
+          "describedby": {
+            "href": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_5",
+            "title": "Roy T. Fielding, Architectural Styles and the Design of Network-based Software Architectures, §5.1.5"
+          }
+        }
+      }
+    ]
+  }
+}

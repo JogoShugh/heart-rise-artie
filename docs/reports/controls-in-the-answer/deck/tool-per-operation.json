@@ -1,0 +1,133 @@
+{
+  "name": "tool-per-operation",
+  "title": "The Default Path: One Tool per Operation",
+  "part": "What APIs and agents did",
+  "kicker": "AgentCore Gateway, out of the box",
+  "tone": "light",
+  "number": 4,
+  "of": 10,
+  "html": "<h2>The Default Path: One Tool per Operation</h2>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)\">\n  <div class=\"panel\">\n    <span class=\"label\">What it gives, and it’s real</span>\n    <p>AgentCore Gateway turns an OpenAPI specification, a Smithy model or a Lambda function into MCP tools, one per operation.</p>\n    <p>Point it at a spec and the agent has tools, with identity and auth in one place. Low friction on day one.</p>\n  </div>\n  <div class=\"box\">\n    <h3>What it costs later</h3>\n    <ul style=\"margin: 0; font-size: 1.05rem\">\n      <li>The catalogue grows with every operation.</li>\n      <li>Each tool is a copy of the contract, and the copy drifts when the service changes.</li>\n      <li>A tool list says nothing about what the current state allows.</li>\n    </ul>\n  </div>\n</div>\n<div class=\"split\" style=\"grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr)\">\n  <div class=\"stats\">\n    <div class=\"stat\"><b>10–15</b><span>tools: past this, AWS’s Well-Architected guidance for agents names trouble picking the right one</span></div>\n    <div class=\"stat\"><b>5–10</b><span>tools per task: what the same guidance recommends</span></div>\n  </div>\n  <div class=\"rows\"><p>AgentCore added semantic tool search to cope: the agent asks for tools by words, and gets the ones that match.</p><p class=\"punch\">A search makes the bag smaller. It’s still a bag.</p></div>\n</div>\n<p class=\"refs\"><deck-ref name=\"agentcore-targets\"></deck-ref> <deck-ref name=\"wa-lens\"></deck-ref> <deck-ref name=\"agentcore-search\"></deck-ref> <deck-ref name=\"mcp\"></deck-ref></p>\n",
+  "say": "So what does the default path onto AgentCore look like? AgentCore Gateway takes an OpenAPI specification, a Smithy model or a Lambda function, and turns each operation into an MCP tool. And to be fair, that's genuinely low friction on day one: point it at a spec and your agent has tools, with identity and auth in one place. The cost shows up later. The catalogue grows with every operation. Each tool is a copy of the service's contract, and the copy drifts when the service changes. And a tool list says nothing about what the current state allows. AWS sees this too. Its own Well-Architected guidance for agents says selection gets worse as the catalogue grows, names trouble past ten to fifteen tools, and recommends five to ten per task. AgentCore added semantic tool search to cope. That helps. A search makes the bag smaller. It's still a bag.",
+  "sources": [
+    {
+      "label": "AWS Well-Architected, Agentic AI Lens: AGENTPERF06",
+      "href": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06.html"
+    },
+    {
+      "label": "AgentCore Gateway: semantic tool search",
+      "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using-mcp-semantic-search.html"
+    },
+    {
+      "label": "AgentCore Gateway: introduction",
+      "href": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-agentcore-gateway-transforming-enterprise-ai-agent-tool-development/"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "tool-per-operation.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "divorce.json",
+      "title": "The Divorce: Data in the Response, Controls Elsewhere"
+    },
+    "next": {
+      "href": "rejoining.json",
+      "title": "The Rejoining: Controls Back in the Answer"
+    },
+    "alternate": {
+      "href": "tool-per-operation.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    },
+    "curies": [
+      {
+        "name": "deck",
+        "href": "../rels.html#{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "deck:ref": [
+      {
+        "name": "agentcore-targets",
+        "kind": "ground",
+        "label": "AGENTCORE TARGETS",
+        "title": "AgentCore Gateway: what it turns into tools",
+        "summary": "A gateway's targets become MCP tools for the agent: OpenAPI specifications, Smithy models and Lambda functions, each operation a tool; and existing MCP servers, reached over HTTPS, whose tools the gateway reads when the target is created or synchronized. (In my words.)",
+        "cite": "Amazon Bedrock AgentCore Developer Guide: MCP server targets",
+        "_links": {
+          "self": {
+            "href": "../refs/agentcore-targets.json",
+            "title": "AGENTCORE TARGETS"
+          },
+          "describedby": {
+            "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html",
+            "title": "Amazon Bedrock AgentCore Developer Guide: MCP server targets"
+          }
+        }
+      },
+      {
+        "name": "wa-lens",
+        "kind": "ground",
+        "label": "AWS WELL-ARCHITECTED",
+        "title": "Agentic AI Lens: tool integration",
+        "summary": "AWS's own guidance: presenting every tool on every reasoning step uses up the context window, and tool selection gets worse as the catalogue grows. It names trouble beyond 10 to 15 tools, and recommends a filtered set of 5 to 10 relevant tools per task. (In my words; the page has no date.)",
+        "cite": "AWS Well-Architected Framework, Agentic AI Lens, AGENTPERF06",
+        "_links": {
+          "self": {
+            "href": "../refs/wa-lens.json",
+            "title": "AWS WELL-ARCHITECTED"
+          },
+          "describedby": {
+            "href": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06.html",
+            "title": "AWS Well-Architected Framework, Agentic AI Lens, AGENTPERF06"
+          }
+        }
+      },
+      {
+        "name": "agentcore-search",
+        "kind": "ground",
+        "label": "AGENTCORE SEARCH",
+        "title": "AgentCore Gateway: semantic tool search",
+        "summary": "An opt-in setting when a gateway is created. The agent calls a built-in search tool, x_amz_bedrock_agentcore_search, with words, and gets the tools that match, in place of listing every tool. (In my words.)",
+        "cite": "Amazon Bedrock AgentCore Developer Guide: search for tools with semantic search",
+        "_links": {
+          "self": {
+            "href": "../refs/agentcore-search.json",
+            "title": "AGENTCORE SEARCH"
+          },
+          "describedby": {
+            "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using-mcp-semantic-search.html",
+            "title": "Amazon Bedrock AgentCore Developer Guide: search for tools with semantic search"
+          }
+        }
+      },
+      {
+        "name": "mcp",
+        "kind": "part",
+        "label": "MCP",
+        "title": "MCP: how agents call tools today",
+        "summary": "The Model Context Protocol. A server lists named tools, each with a description and a JSON Schema for its arguments; the agent calls one by name. Every call is a JSON-RPC 2.0 message (tools/call). The list belongs to the session, not to the state of any one thing.",
+        "cite": "Model Context Protocol: tools",
+        "_links": {
+          "self": {
+            "href": "../refs/mcp.json",
+            "title": "MCP"
+          },
+          "describedby": {
+            "href": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+            "title": "Model Context Protocol: tools"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "information-and-controls",
+  "title": "Information and Controls, Presented Together",
+  "part": "How the Web did it",
+  "kicker": "Fielding, in the comments on his 2008 post",
+  "tone": "dark",
+  "number": 2,
+  "of": 10,
+  "html": "<h2>Information and Controls, Presented Together</h2>\n<blockquote class=\"big\">“When I say hypertext, I mean the simultaneous presentation of information and controls such that the information becomes the affordance through which the user (or automaton) obtains choices and selects actions.”</blockquote>\n<p class=\"cite\"><a href=\"https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-718\" target=\"_blank\" rel=\"noopener\"><b>Roy T. Fielding</b></a>, comment, 20 October 2008</p>\n<div class=\"flow\" style=\"grid-template-columns: 1fr auto 1fr auto 1fr; max-width: 46rem; gap: 0.8rem 1rem\">\n  <div class=\"box green\" style=\"border-radius: 999px; padding: 0.55rem 1rem; text-align: center\"><b>information</b></div>\n  <span style=\"align-self: center; font: 700 2rem/1 var(--body); color: #e3b341\">+</span>\n  <div class=\"box green\" style=\"border-radius: 999px; padding: 0.55rem 1rem; text-align: center\"><b>controls</b></div>\n  <span style=\"align-self: center; font: 700 2rem/1 var(--body); color: #e3b341\">=</span>\n  <div class=\"box green\" style=\"border-radius: 999px; padding: 0.55rem 1rem; text-align: center\"><b>affordance</b></div>\n</div>\n<p>One browser, coupled to HTML and HTTP and to nothing about your bank, works on every site. The bank changes its forms tonight; nobody updates their browser.</p>\n<p class=\"refs\"><deck-ref name=\"hypertext\"></deck-ref> <deck-ref name=\"think-of-the-web\"></deck-ref> <deck-ref name=\"uniform-interface\"></deck-ref></p>\n",
+  "say": "Start with the Web you use every day. A resource arrives with its forms. What you read is how you find out what you can do next. Roy Fielding, who wrote the Web's architecture down, put it this way in 2008: when I say hypertext, I mean the simultaneous presentation of information and controls, such that the information becomes the affordance through which the user, or automaton, obtains choices and selects actions. Notice the word automaton. He meant machines too. And notice what a browser is coupled to: HTML and HTTP, and nothing about your bank. That's why one browser works on every site, and why your bank can change its forms tonight and nobody updates their browser.",
+  "sources": [
+    {
+      "label": "Fielding, 2008 post and its comments",
+      "href": "https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven"
+    }
+  ]
+}

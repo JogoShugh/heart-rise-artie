@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onto AgentCore: Four Hops, Nothing Generated · Controls in the Answer</title>
+<base href="../">
+<link rel="stylesheet" href="../assets/deck.css">
+<link rel="stylesheet" href="deck-extra.css">
+</head><body>
+<div class="deck" style="grid-template-columns: minmax(0, 1fr)"><main class="stage">
+<article class="slide"><header><span class="part">Proposal · the fewest moving parts</span></header>
+<h2>Onto AgentCore: Four Hops, Nothing Generated</h2>
+<p class="proposal">Proposal · no AgentCore run on record yet</p>
+<div class="flow" style="grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr)">
+  <div class="box green"><h3>The agent</h3><p>in AgentCore</p></div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="box"><h3>AgentCore Gateway</h3><p>identity, auth, observability</p></div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="box"><h3>heart-mcp</h3><p>one MCP target, six tools that never change</p></div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="box green"><h3>Our services</h3><p>Spring, answering in HAL-FORMS</p></div>
+</div>
+<div class="split" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)">
+  <div class="panel"><span class="label">Why it stays still</span><p>The gateway reads an MCP target’s tools when the target is created or synchronized. Six tools that never change: a service changing needs no re-sync. Six tools: nothing for a semantic search to narrow.</p></div>
+  <div class="panel"><span class="label">Not on the critical path</span><p>A tool per operation. Generated wrappers. A job keeping an OpenAPI copy in step.</p></div>
+</div>
+<p class="refs"><a class="ref-plain" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html">AGENTCORE TARGETS</a> <a class="ref-plain" href="https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_6">LAYERED</a> <a class="ref-plain" href="https://github.com/JogoShugh/heart-rise-artie/tree/claude/auth-branch-4bnmhc/mcp">heart-mcp</a></p>
+</article>
+<nav class="foot"><a href="deck/heart-mcp.html" rel="prev"><small>Back</small><b>MCP as the Bridge: Six Tools That Never Change</b></a>
+<span class="where"><a href="deck/contents.html">Contents</a> · <a href="index.html#onto-agentcore">with heart-ts</a></span>
+<a href="deck/what-evolves.html" rel="next"><small>Next</small><b>What Changes on Its Own</b></a></nav>
+</main></div></body></html>
