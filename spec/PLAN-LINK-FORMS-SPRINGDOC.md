@@ -1,8 +1,8 @@
-# Plan: link-forms with opt-outs, springdoc schemas and an MCP door
+# Plan: link-forms with opt-outs, springdoc schemas, HAL-FORMS and an MCP door
 
 Status: proposed, 2026-12-04. The MCP door, the opt-outs and the ladder were added the same day, at Josh's request.
-Plan only; nothing built. Every "Decision" below is proposed until Josh agrees. It builds on heart/link-forms
-(commits f11e5efe to 4a90a040) and its exhibit, exhibits/link-forms.
+Josh made the six decisions the same day, and added HAL-FORMS to this plan (see "Decisions"). Plan only; nothing
+built. It builds on heart/link-forms (commits f11e5efe to 4a90a040) and its exhibit, exhibits/link-forms.
 
 Java 21 and later only. Nothing here targets or tests Java 17.
 
@@ -12,8 +12,11 @@ A Spring team adds link-forms and switches on only what fits what it already has
 
 1. **Opt-outs.** Any act can be kept out of forms, out of MCP, or both, by annotation or by setting.
 2. **springdoc schemas.** A team that publishes OpenAPI with springdoc gets forms whose bodies match its Swagger UI.
-3. **An MCP door.** A team on Spring AI's MCP server gets two fixed tools, look and act, named as heart-mcp names
-   them, that carry the same links and forms. Agents learn what they can do now from each answer, not from a list of every operation.
+3. **HAL-FORMS too.** A client that asks for HAL-FORMS gets the same acts as `_templates`, so Spring HATEOAS
+   clients, and agents that read HAL-FORMS, get them too.
+4. **An MCP door.** A team on Spring AI's MCP server gets two fixed tools, look and act, named as heart-mcp names
+   them, that carry the same links and forms. Agents learn what they can do now from each answer, not from a
+   list of every operation.
 
 Then a ladder of further opt-ins, one standard at a time. The library never names HEART.
 
@@ -29,10 +32,14 @@ Then a ladder of further opt-ins, one standard at a time. The library never name
   its type. `HandlerOperations` already finds both.
 - **Upstream HAL Schema Forms.** A form's `schema` is JSON Schema 2019-09. Our notes record no limit on it, so a
   schema may hold its own `$defs` and point into them with `$ref`.
-- **ARTIE.** It validates bodies with optimumcode json-schema-validator 0.5.4. It follows a `$ref` in a form's
-  schema as a link to fetch only in HEART's shared layers (L2, `SharedLayers.kt`), so a pointer inside an L0
-  form stays part of the schema. Not yet tested: a form with `$defs` through ARTIE's validator and everywhere
-  ARTIE reads a form's fields.
+- **ARTIE and HAL Schema Forms.** It validates bodies with optimumcode json-schema-validator 0.5.4. It follows a
+  `$ref` in a form's schema as a link to fetch only in HEART's shared layers (L2, `SharedLayers.kt`), so a pointer
+  inside an L0 form stays part of the schema. Not yet tested: a form with `$defs` through ARTIE's validator and
+  everywhere ARTIE reads a form's fields.
+- **ARTIE and HAL-FORMS.** ARTIE reads HAL-FORMS today. Templates become the same forms HAL Schema Forms
+  produces, with a JSON Schema built from their properties (`HalFormsTemplates.kt`). heart-core keys templates by
+  relation (74a4e3d1), so one script runs in either dialect. A HAL-FORMS client asks
+  `application/prs.hal-forms+json, application/hal+json;q=0.5`.
 - **springdoc lines.** 2.x for Spring Boot 3, 3.x for Spring Boot 4. Maven Central today: 2.10.1 and 3.2.1.
   The exact pairing comes from springdoc's own compatibility table.
 - **springdoc's own MCP module** (springdoc.org/mcp.html, updated 2026-11-20, version 3.2.1). Off unless
@@ -59,13 +66,14 @@ Then a ladder of further opt-ins, one standard at a time. The library never name
 
 ## Opt-outs
 
-These come first. The other two parts add ways to reach an act, so the way to keep one out comes before them.
+These come first. The other parts add ways to reach an act, so the way to keep one out comes before them.
 
 ### Two scopes
 
-- **No form.** The act gets no form anywhere. MCP cannot perform it, and springdoc's matching MCP tool is excluded.
-- **No MCP.** The act keeps its form for HTTP clients. MCP cannot perform it, and springdoc's matching MCP tool is
-  excluded.
+- **No form.** The act gets no form and no template anywhere. MCP cannot perform it, and springdoc's matching MCP
+  tool is excluded.
+- **No MCP.** The act keeps its form and template for HTTP clients. MCP cannot perform it, and springdoc's
+  matching MCP tool is excluded.
 
 ### Annotations
 
@@ -93,7 +101,7 @@ An operation is a method and a path pattern, written the way the controller maps
 4. An exclusion is not access control. A client can still follow the link over HTTP. Protect an act with
    Spring Security.
 5. When springdoc's MCP module is on, link-forms registers an `McpToolCustomizer` that excludes the matching
-   springdoc tools. One opt-out then covers forms, the MCP door and springdoc's tools.
+   springdoc tools. One opt-out then covers forms, templates, the MCP door and springdoc's tools.
 
 The names above are proposals. Rename them freely.
 
@@ -101,17 +109,17 @@ The names above are proposals. Rename them freely.
 
 ### What a form gets
 
-springdoc's document, for a reassign act whose body holds two contacts of one type:
+springdoc's document, for an escalate act whose body holds two contacts of one type:
 
 ```json
-"/runs/{id}/reassign": { "post": { "requestBody": { "content": { "application/json": {
-  "schema": { "$ref": "#/components/schemas/Reassign" } } } } } },
+"/runs/{id}/escalate": { "post": { "requestBody": { "content": { "application/json": {
+  "schema": { "$ref": "#/components/schemas/Escalate" } } } } } },
 "components": { "schemas": {
-  "Reassign": { "type": "object", "required": ["owner"], "properties": {
-    "owner": { "type": "string", "minLength": 1, "description": "Who takes the run over", "example": "Lee Park" },
+  "Escalate": { "type": "object", "required": ["reason"], "properties": {
+    "reason": { "type": "string", "minLength": 1, "description": "Why the run needs help", "example": "unit-tests keeps failing" },
     "note": { "type": "string", "maxLength": 200, "nullable": true },
-    "contact": { "$ref": "#/components/schemas/Contact" },
-    "backup": { "$ref": "#/components/schemas/Contact" } } },
+    "to": { "$ref": "#/components/schemas/Contact" },
+    "cc": { "$ref": "#/components/schemas/Contact" } } },
   "Contact": { "type": "object", "properties": { "name": { "type": "string" }, "team": { "type": "string" } } }
 } }
 ```
@@ -121,14 +129,14 @@ The form's schema:
 ```json
 "schema": {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "title": "Reassign a run",
-  "description": "Hand the run to someone else. Only an unfinished run can be reassigned.",
-  "type": "object", "required": ["owner"],
+  "title": "Escalate a run",
+  "description": "Ask another team for help. Only an unfinished run can be escalated.",
+  "type": "object", "required": ["reason"],
   "properties": {
-    "owner": { "type": "string", "minLength": 1, "description": "Who takes the run over", "examples": ["Lee Park"] },
+    "reason": { "type": "string", "minLength": 1, "description": "Why the run needs help", "examples": ["unit-tests keeps failing"] },
     "note": { "type": ["string", "null"], "maxLength": 200 },
-    "contact": { "$ref": "#/$defs/Contact" },
-    "backup": { "$ref": "#/$defs/Contact" }
+    "to": { "$ref": "#/$defs/Contact" },
+    "cc": { "$ref": "#/$defs/Contact" }
   },
   "$defs": {
     "Contact": { "type": "object", "properties": { "name": { "type": "string" }, "team": { "type": "string" } } }
@@ -159,12 +167,50 @@ The form's schema:
 7. **Descriptions for models.** The operation's `summary` becomes the schema's `title`. Its `description`, or
    `@McpToolDescription` when present, becomes the schema's `description`. Both are plain JSON Schema words,
    so this needs nothing from upstream.
-8. **Read once.** The document is read the first time a client asks for forms, then kept until the service
+8. **Not listed by springdoc.** An act springdoc doesn't list (hidden with `@Hidden`, or outside every group)
+   gets the generated schema, as today. `@NoForm` keeps it out entirely.
+9. **Read once.** The document is read the first time a client asks for forms, then kept until the service
    restarts.
 
 ### Setting
 
-`linkforms.schemas`: `springdoc` or `generated`. The default is Decision 1.
+`linkforms.schemas`: `springdoc` or `generated`. On by itself when springdoc is present; `generated` turns it off.
+
+## HAL-FORMS too
+
+A client that asks for HAL-FORMS gets the same acts as `_templates`.
+
+### Rules
+
+1. **Asked for by media type.** HAL-FORMS has its own media type, so a client asks with
+   `Accept: application/prs.hal-forms+json`, not with a profile. The answer's `Content-Type` is
+   `application/prs.hal-forms+json`.
+2. **The handler still writes HAL.** A Spring HATEOAS service without HAL-FORMS switched on would refuse that
+   `Accept` with a 406. link-forms adds `application/hal+json` to what the handler sees, then rewrites the answer.
+3. **A service's own templates win.** An answer that already has `_templates` (Spring HATEOAS with HAL-FORMS on,
+   and affordances in code) is left as the service wrote it.
+4. **The same acts.** One template for each form link-forms would write: the same rules, the same opt-outs, the
+   same schema source (springdoc or generated). Keyed by rel, as heart-core keys its templates, with `target` set
+   to the link's address.
+5. **Properties from the schema.** HAL-FORMS properties are flat. Each top-level field becomes one property:
+   - `required` from the schema's `required`;
+   - `minLength`, `maxLength`, `min`, `max`, and `regex` from `pattern`;
+   - `type`: `text` for a string, `number` for a number, and `email`, `date`, `datetime-local` or `url` from
+     `format`;
+   - `options` with `inline` values from `enum`;
+   - `prompt` from the field's `title`, else its `description`.
+
+   The template's `title` is the schema's `title`.
+6. **Nested bodies.** A body with a nested object, or an array of objects, cannot be said in flat properties. That
+   act gets no template, rather than a partial one that would send an incomplete body. Its HAL Schema Forms form
+   still carries it, for a client that asks for that.
+7. **Spec points checked first.** Whether a template must be keyed `default`, and whether `_templates` may appear
+   in embedded resources, are checked against the HAL-FORMS spec in the first step. If templates belong only at
+   the top, a step's acts appear when a client reads that step itself.
+
+### Setting
+
+`linkforms.hal-forms.enabled`. On by default: nothing changes unless a client asks for HAL-FORMS.
 
 ## The MCP door
 
@@ -192,6 +238,8 @@ rather than renaming them.
   come from the form, never from the model. Marked as changing data (`destructiveHint`), so an MCP client asks
   its user as it is set to.
 
+The door's acts come from link-forms' forms, whichever dialect an HTTP client would ask for.
+
 ### What both return
 
 heart-mcp's shape, with addresses added because the door's tools take them:
@@ -210,11 +258,11 @@ heart-mcp's shape, with addresses added because the door's tools take them:
 }
 ```
 
-- `state` is the resource's own members: no `_links`, `_forms` or `_embedded`.
+- `state` is the resource's own members: no `_links`, `_forms`, `_templates` or `_embedded`.
 - `acts` lists only what is offered now and open to MCP. An act opted out of MCP is not listed.
 - Each embedded resource has its rel, title, address and state.
 - `outcome` comes after act, never after look.
-- heart-mcp shows each schema once per session. The door holds no session, so it repeats schemas. Rung 9 of the
+- heart-mcp shows each schema once per session. The door holds no session, so it repeats schemas. Rung 10 of the
   ladder (shared, cached form sets) answers that later.
 
 ### Refusals
@@ -231,7 +279,7 @@ heart-mcp's. The status mapping is proposed.
 | `not-authenticated`, `forbidden` | the service refused the caller (401, 403) | the service's own reason |
 | `failed` | anything else | the status and the service's reason |
 
-heart-mcp's other kinds, `stale` and `rule-refused`, need ETags (rung 6) and reasons (rung 5) first.
+heart-mcp's other kinds, `stale` and `rule-refused`, need ETags (rung 7) and reasons (rung 6) first.
 
 A refusal tells the model what it can do instead, so it corrects itself in one more call, the same way against
 the door and against heart-mcp.
@@ -252,7 +300,7 @@ the door and against heart-mcp.
 
 ### Settings
 
-- `linkforms.mcp.enabled`: the default is Decision 4.
+- `linkforms.mcp.enabled`: off until set to `true`.
 - `linkforms.mcp.entry`: where look starts with no address. Default `/`.
 - `linkforms.mcp.prefix`: a name in front of the tool names. Default none.
 
@@ -280,20 +328,20 @@ Spring Boot 3 and on Spring Boot 4, on MVC and on WebFlux.
 3. **Facts, in test code only.** The springdoc version for each Spring Boot line, and how link-forms reads the
    document springdoc serves, in process, on MVC and WebFlux, on both springdoc lines.
 4. **The test service.** The test workflow gets springdoc's `@Schema` descriptions and examples, operation
-   summaries, a shared type (two contacts), a type that contains itself (a comment with replies) and a nullable
-   field.
+   summaries, an escalate act whose body holds two contacts of one type, a type that contains itself (a comment
+   with replies) and a nullable field.
 5. Scenarios, red, in link-forms (Spring Boot 3, springdoc 2):
 
    | Scenario | Shows |
    |---|---|
-   | reassign's form carries springdoc's description and example for `owner` | annotations carry over |
-   | reassign's schema has the operation's summary as title and its description | descriptions for models |
-   | two contacts point to one `Contact` in the form's own `$defs` | shared definitions |
+   | escalate's form carries springdoc's description and example for `reason` | annotations carry over |
+   | escalate's schema has the operation's summary as title and its description | descriptions for models |
+   | escalate's two contacts point to one `Contact` in the form's own `$defs` | shared definitions |
    | no `$ref` in any form starts outside `#/$defs/` | each form stands alone |
    | a comment's replies point to the comment; a validator accepts a good nested body and refuses a bad one | self-containing types |
    | the nullable note accepts null, with springdoc in 3.0 mode and in 3.1 mode | one schema version |
    | `linkforms.schemas=generated` gives today's schema | the switch |
-   | an act springdoc doesn't list gets what Decision 2 says | the gap |
+   | an act springdoc doesn't list gets the generated schema | the gap |
 
    The validator in the tests is the one ARTIE uses. The existing features keep covering a service without
    springdoc.
@@ -303,11 +351,30 @@ Spring Boot 3 and on Spring Boot 4, on MVC and on WebFlux.
 8. **ARTIE.** A form with `$defs` through ARTIE's validator and everywhere ARTIE reads a form's fields. If ARTIE
    misses a field behind a pointer, that is a red scenario in the artie module, then the fix.
 
+### HAL-FORMS too
+
+9. **Facts.** The HAL-FORMS spec on `default` and on templates in embedded resources.
+10. Scenarios, red, in link-forms:
+
+    | Scenario | Shows |
+    |---|---|
+    | a client asking for HAL-FORMS gets `_templates`, as `application/prs.hal-forms+json` | asked by media type |
+    | a service without HAL-FORMS switched on answers that client, not with a 406 | the handler still writes HAL |
+    | a failed step offers restart, a running one cancel, a finished run nothing | the same acts by state |
+    | reassign's template: `owner` required with `minLength` 1, `note` with `maxLength` 200 | properties from the schema |
+    | escalate gets no template; its HAL Schema Forms form is still there for a client asking for that | nested bodies |
+    | a service with its own templates is left as written | the service's own win |
+    | `@NoForm` keeps an act out of templates too | opt-outs |
+
+11. **Build it,** then the same scenarios in link-forms-boot4.
+12. **ARTIE.** ARTIE, asking in HAL-FORMS, walks the test service. A gap there is a red scenario in the artie
+    module, then the fix.
+
 ### The MCP door
 
-9. **Facts, in test code only.** The Spring AI version for each Spring Boot line; how a tool's request carries
-   the caller's identity into the service; an MCP client for the tests.
-10. Scenarios, red, through an MCP client:
+13. **Facts, in test code only.** The Spring AI version for each Spring Boot line; how a tool's request carries
+    the caller's identity into the service; an MCP client for the tests.
+14. Scenarios, red, through an MCP client:
 
     | Scenario | Shows |
     |---|---|
@@ -322,18 +389,21 @@ Spring Boot 3 and on Spring Boot 4, on MVC and on WebFlux.
     | a caller without rights gets `forbidden`, with the service's own reason | as the caller |
     | an act under `@NoMcp` keeps its form over HTTP, is not listed by look, and is refused by act | opt-out |
     | `linkforms.mcp.prefix=workflow` names the tools `workflow_look` and `workflow_act` | prefix |
+    | without `linkforms.mcp.enabled=true`, the service adds no tools | off by default |
     | with springdoc's MCP module on, forms name their tools and excluded acts have none | beside flat tools |
 
-11. **Build it,** in its own module, `link-forms-mcp` (Decision 5). Then the same scenarios on Spring Boot 4.
+15. **Build it,** in its own module, `link-forms-mcp`. Then the same scenarios on Spring Boot 4.
 
 ### The exhibit and READMEs
 
-12. **The exhibit.** The two stock Java services, on 3.5.16 and on the 4.0.0 copy, get springdoc, an opt-out
+16. **The exhibit.** The two stock Java services, on 3.5.16 and on the 4.0.0 copy, get springdoc, an opt-out
     and Spring AI's MCP server:
-    - curl: the body schema from springdoc's `/v3/api-docs` beside the form's schema for the same act;
-    - ARTIE: the four scripts again, plus one sending nested contacts and one refused by a nested limit;
+    - curl: the body schema from springdoc's `/v3/api-docs` beside the form's schema for the same act, and the
+      same act as a HAL-FORMS template;
+    - ARTIE: the four scripts again in HAL Schema Forms and in HAL-FORMS, plus one sending nested contacts and one
+      refused by a nested limit;
     - MCP: an MCP client's walk through look and act, then an agent's, given only the service's MCP address.
-13. **READMEs.** The library's and the exhibit's.
+17. **READMEs.** The library's and the exhibit's.
 
 ## The ladder
 
@@ -344,33 +414,38 @@ names.
 1. Nothing changes unless a client asks. Done.
 2. Forms beside the links a service already returns. Done.
 3. Schemas from springdoc. This plan.
-4. The MCP door. This plan.
-5. Why an act is not offered: problem details (RFC 9457).
-6. Stale-write protection: ETag and `If-Match` (RFC 9110).
-7. Integrity, so clients can pin forms and catch drift: Subresource Integrity, `Repr-Digest` (RFC 9530).
-8. What each relation means: ALPS profile documents.
-9. Shared form sets, cached (RFC 9111).
+4. HAL-FORMS templates too. This plan.
+5. The MCP door. This plan.
+6. Why an act is not offered: problem details (RFC 9457).
+7. Stale-write protection: ETag and `If-Match` (RFC 9110).
+8. Integrity, so clients can pin forms and catch drift: Subresource Integrity, `Repr-Digest` (RFC 9530).
+9. What each relation means: ALPS profile documents.
+10. Shared form sets, cached (RFC 9111).
 
 How each rung is asked for is decided at that rung.
 
-## Decisions for Josh
+## Decisions
 
-1. **springdoc schemas on by themselves, or asked for?** Proposed: on by themselves when springdoc is present,
-   off with `linkforms.schemas=generated`. That keeps "add the jar, nothing else".
-2. **An act springdoc doesn't list** (hidden with `@Hidden`, or left out of every group). Proposed: the generated
-   schema, as today. The link is offered either way, and a form beside it helps more than none. Against: a team
-   that hid an act from its docs may not want its body described. Either way, `@NoForm` keeps it out.
-3. **One jar or two for springdoc?** Proposed: the same jar, if one way to read springdoc works on springdoc 2
-   and 3. Otherwise a small add-on jar, `link-forms-springdoc`.
-4. **The MCP door on by itself, or asked for?** Josh said on by default is fine. Proposed instead: off until
-   `linkforms.mcp.enabled=true`. act lets an agent change data, and springdoc made its own MCP module off by
-   default for the same reason.
-5. **Where the MCP door lives.** Proposed: its own jar, `link-forms-mcp`, so link-forms doesn't pull in Spring AI.
-6. **HAL-FORMS too?** Spring HATEOAS teams, and Adib's demos, use HAL-FORMS `_templates`. ARTIE already reads
-   them. Proposed: not in this plan; decide after the MCP door.
+Made by Josh, 2026-12-04:
+
+1. **springdoc schemas** are on by themselves when springdoc is present; `linkforms.schemas=generated` turns them
+   off.
+2. **An act springdoc doesn't list** gets the generated schema.
+3. **springdoc support** goes in the core jar, if one way of reading springdoc works on springdoc 2 and 3.
+   Otherwise it goes in a small add-on jar, `link-forms-springdoc`.
+4. **The MCP door** is off until `linkforms.mcp.enabled=true`.
+5. **The MCP door** lives in its own jar, `link-forms-mcp`, so link-forms doesn't pull in Spring AI.
+6. **HAL-FORMS** is in this plan.
+
+Still proposed:
+
+- A nested body gets no HAL-FORMS template (HAL-FORMS rule 6).
+- HAL-FORMS is on by default, since a client must ask for it.
+- The status mapping for MCP refusals.
+- The names of the annotations and settings.
 
 ## Not in this plan
 
 - A schema by URL into springdoc's live document.
 - Bodies other than JSON (form data, multipart).
-- Rungs 5 to 9 of the ladder.
+- Rungs 6 to 10 of the ladder.
