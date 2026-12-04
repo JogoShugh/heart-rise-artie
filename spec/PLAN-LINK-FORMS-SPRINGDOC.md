@@ -436,11 +436,14 @@ Made by Josh, 2026-12-04:
 4. **The MCP door** is off until `linkforms.mcp.enabled=true`.
 5. **The MCP door** lives in its own jar, `link-forms-mcp`, so link-forms doesn't pull in Spring AI.
 6. **HAL-FORMS** is in this plan.
+7. **A nested body** gets no HAL-FORMS template (HAL-FORMS rule 6).
+8. **HAL-FORMS** is on by default, since a client must ask for it.
+9. **ARTIE and `If-Match`.** With a service that names only upstream HAL Schema Forms, ARTIE sends no `If-Match`
+   unless it holds an ETag. With a HEART service it keeps sending what the HEART spec asks. A small change of its
+   own in the artie module, red first, before the exhibit.
 
-Still proposed:
+Still proposed, kept as written unless Josh says otherwise:
 
-- A nested body gets no HAL-FORMS template (HAL-FORMS rule 6).
-- HAL-FORMS is on by default, since a client must ask for it.
 - The status mapping for MCP refusals.
 - The names of the annotations and settings.
 
