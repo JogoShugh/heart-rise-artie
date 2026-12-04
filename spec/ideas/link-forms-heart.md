@@ -1,6 +1,6 @@
 # Plan: link-forms-heart, a HEART ramp for stock Spring services
 
-Status: outline for review, 2026-12-04. Nothing built. Java 21 and later.
+Status: idea, parked 2026-12-04 to revisit. Nothing built. Java 21 and later.
 
 ## The ask
 
