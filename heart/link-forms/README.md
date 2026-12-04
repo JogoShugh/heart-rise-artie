@@ -11,7 +11,8 @@ one: its method, its target, and the JSON Schema of what to send. The forms foll
 
 Add the jar. Nothing else changes: no annotation, no controller change, no setting needed.
 
-- Spring Boot 3 (built against 3.3.4), Spring MVC or Spring WebFlux.
+- Spring Boot 3 or 4, Spring MVC or Spring WebFlux. Built against 3.3.4; the features run on 3.3.4 here,
+  and on 4.0.0 in `link-forms-boot4`, which puts this same jar in a Spring Boot 4 service.
 - Spring HATEOAS is not required. Any HAL a handler writes works.
 
 A client asks by naming the profile, either way:
@@ -62,7 +63,6 @@ Neither is needed.
 
 ## Not yet
 
-- Spring Boot 4 (Jackson 3) is untested.
 - MVC async handlers (`DeferredResult`, `Callable`) and WebFlux functional endpoints (`RouterFunction`) get no forms.
 - A rel with an array of links gets no forms.
 - A link built from a public base URL that differs from the host the request arrived at is treated as another service's.

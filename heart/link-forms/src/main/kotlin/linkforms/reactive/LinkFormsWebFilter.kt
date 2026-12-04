@@ -25,9 +25,10 @@ class LinkFormsWebFilter(private val forms: LinkForms, private val asking: Askin
     override fun filter(exchange: ServerWebExchange, chain: WebFilterChain): Mono<Void> {
         val request = exchange.request
         exchange.response.headers.add(HttpHeaders.VARY, VARY)
+        // By name, not as a Map: Spring 7's HttpHeaders is no longer one, so Map's get(Object) is gone there.
         val asks = asking.forms(
-            request.headers[HttpHeaders.ACCEPT].orEmpty(),
-            request.headers[ACCEPT_PROFILE].orEmpty(),
+            request.headers.getValuesAsList(HttpHeaders.ACCEPT),
+            request.headers.getValuesAsList(ACCEPT_PROFILE),
         )
         if (!asks) return chain.filter(exchange)
         val origin = UriComponentsBuilder.fromUri(request.uri).replacePath("/").replaceQuery(null).build().toUri()

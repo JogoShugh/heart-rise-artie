@@ -6,8 +6,8 @@ import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
 import linkforms.workflow.WorkflowStore
 import org.springframework.boot.autoconfigure.SpringBootApplication
-import org.springframework.boot.web.embedded.netty.NettyReactiveWebServerFactory
 import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Import
 import org.springframework.hateoas.EntityModel
 import org.springframework.hateoas.RepresentationModel
 import org.springframework.hateoas.config.EnableHypermediaSupport
@@ -30,13 +30,10 @@ import reactor.core.publisher.Mono
  */
 @SpringBootApplication
 @EnableHypermediaSupport(type = [HypermediaType.HAL])
+@Import(NettyServer::class)
 class WebFluxWorkflow {
     @Bean
     fun workflowStore() = WorkflowStore()
-
-    // The features' classpath has Tomcat too, for the MVC service; this one runs where WebFlux usually does.
-    @Bean
-    fun netty() = NettyReactiveWebServerFactory()
 }
 
 @RestController
