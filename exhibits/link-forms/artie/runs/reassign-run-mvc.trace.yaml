@@ -1,0 +1,335 @@
+---
+run:
+  inputs: {}
+---
+at: '2026-12-04T06:37:20.415264Z'
+ms: 67
+mode: script
+say: enter {entry}
+line: 2
+params:
+  entry: http://localhost:8481/runs/1
+opens: true
+exchanges:
+  - at: '2026-12-04T06:37:20.416964Z'
+    ms: 55
+    request:
+      method: GET
+      url: http://localhost:8481/runs/1
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Cache-Control: no-cache
+        traceparent: 00-4ae8b725e6d69b1c9857ac33d51cf741-f28ade59deb54982-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        content-length: '1741'
+        content-type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+        date: Fri, 04 Dec 2026 06:37:20 GMT
+        link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+        vary: Accept, Accept-Profile
+      body:
+        id: '1'
+        owner: Dana Reyes
+        finished: false
+        _embedded:
+          steps:
+            - name: checkout
+              status: SUCCEEDED
+              _links:
+                self:
+                  href: http://localhost:8481/runs/1/steps/checkout
+            - name: unit-tests
+              status: FAILED
+              _links:
+                self:
+                  href: http://localhost:8481/runs/1/steps/unit-tests
+                restart:
+                  href: http://localhost:8481/runs/1/steps/unit-tests/restart
+              _forms:
+                restart:
+                  _links:
+                    target:
+                      href: http://localhost:8481/runs/1/steps/unit-tests/restart
+                  method: POST
+                  contentType: application/json
+                  schema:
+                    type: object
+                    additionalProperties: false
+            - name: lint
+              status: RUNNING
+              _links:
+                self:
+                  href: http://localhost:8481/runs/1/steps/lint
+                cancel:
+                  href: http://localhost:8481/runs/1/steps/lint/cancel
+              _forms:
+                cancel:
+                  _links:
+                    target:
+                      href: http://localhost:8481/runs/1/steps/lint/cancel
+                  method: POST
+                  contentType: application/json
+                  schema:
+                    type: object
+                    additionalProperties: false
+        _links:
+          self:
+            href: http://localhost:8481/runs/1
+          log:
+            href: http://localhost:8481/runs/1/log
+          reassign:
+            href: http://localhost:8481/runs/1/assignment
+          discard:
+            href: http://localhost:8481/runs/1
+          profile:
+            href: https://github.com/jbadeau/hal-schema-forms
+        _forms:
+          reassign:
+            _links:
+              target:
+                href: http://localhost:8481/runs/1/assignment
+            method: POST
+            contentType: application/json
+            schema:
+              '$schema': https://json-schema.org/draft/2019-09/schema
+              type: object
+              properties:
+                note:
+                  type: string
+                  maxLength: 200
+                owner:
+                  type: string
+                  minLength: 1
+              required:
+                - owner
+          discard:
+            _links:
+              target:
+                href: http://localhost:8481/runs/1
+            method: DELETE
+            schema:
+              type: object
+              additionalProperties: false
+outcome: done
+address: http://localhost:8481/runs/1
+now:
+  state:
+    id: '1'
+    owner: Dana Reyes
+    finished: false
+  forms:
+    - reassign
+    - discard
+  links:
+    self:
+      - null
+    log:
+      - null
+    reassign:
+      - null
+    discard:
+      - null
+    profile:
+      - null
+  embedded:
+    steps:
+      - title: null
+        state:
+          name: checkout
+          status: SUCCEEDED
+      - title: null
+        state:
+          name: unit-tests
+          status: FAILED
+      - title: null
+        state:
+          name: lint
+          status: RUNNING
+---
+at: '2026-12-04T06:37:20.487340Z'
+ms: 72
+mode: script
+say: act {relation}, owner {owner}, note {note}
+intent: Hand the run to Lee Park
+line: 3
+within: 2
+params:
+  relation: reassign
+  owner: Lee Park
+  note: Back from leave
+values:
+  owner:
+    value: Lee Park
+    type: string
+    from:
+      - constant
+  note:
+    value: Back from leave
+    type: string
+    from:
+      - constant
+chose:
+  kind: form
+  relation: reassign
+  method: POST
+  target: http://localhost:8481/runs/1/assignment
+  address: http://localhost:8481/runs/1/assignment
+  picked: relation
+guard:
+  rung: L0
+  act: sha256-VaqtYOE1RjjnL5lvmz7Gxwo0i0t02+9XVsbnqGQt2LE=
+exchanges:
+  - at: '2026-12-04T06:37:20.521993Z'
+    ms: 36
+    request:
+      method: POST
+      url: http://localhost:8481/runs/1/assignment
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Content-Type: application/json
+        If-Match: ''
+        traceparent: 00-4ae8b725e6d69b1c9857ac33d51cf741-defa41138ea52a48-01
+        User-Agent: ARTIE/0.5
+      body:
+        owner: Lee Park
+        note: Back from leave
+    response:
+      status: 200
+      headers:
+        content-length: '1739'
+        content-type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+        date: Fri, 04 Dec 2026 06:37:20 GMT
+        link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+        vary: Accept, Accept-Profile
+      body:
+        id: '1'
+        owner: Lee Park
+        finished: false
+        _embedded:
+          steps:
+            - name: checkout
+              status: SUCCEEDED
+              _links:
+                self:
+                  href: http://localhost:8481/runs/1/steps/checkout
+            - name: unit-tests
+              status: FAILED
+              _links:
+                self:
+                  href: http://localhost:8481/runs/1/steps/unit-tests
+                restart:
+                  href: http://localhost:8481/runs/1/steps/unit-tests/restart
+              _forms:
+                restart:
+                  _links:
+                    target:
+                      href: http://localhost:8481/runs/1/steps/unit-tests/restart
+                  method: POST
+                  contentType: application/json
+                  schema:
+                    type: object
+                    additionalProperties: false
+            - name: lint
+              status: RUNNING
+              _links:
+                self:
+                  href: http://localhost:8481/runs/1/steps/lint
+                cancel:
+                  href: http://localhost:8481/runs/1/steps/lint/cancel
+              _forms:
+                cancel:
+                  _links:
+                    target:
+                      href: http://localhost:8481/runs/1/steps/lint/cancel
+                  method: POST
+                  contentType: application/json
+                  schema:
+                    type: object
+                    additionalProperties: false
+        _links:
+          self:
+            href: http://localhost:8481/runs/1
+          log:
+            href: http://localhost:8481/runs/1/log
+          reassign:
+            href: http://localhost:8481/runs/1/assignment
+          discard:
+            href: http://localhost:8481/runs/1
+          profile:
+            href: https://github.com/jbadeau/hal-schema-forms
+        _forms:
+          reassign:
+            _links:
+              target:
+                href: http://localhost:8481/runs/1/assignment
+            method: POST
+            contentType: application/json
+            schema:
+              '$schema': https://json-schema.org/draft/2019-09/schema
+              type: object
+              properties:
+                note:
+                  type: string
+                  maxLength: 200
+                owner:
+                  type: string
+                  minLength: 1
+              required:
+                - owner
+          discard:
+            _links:
+              target:
+                href: http://localhost:8481/runs/1
+            method: DELETE
+            schema:
+              type: object
+              additionalProperties: false
+offered:
+  forms:
+    - discard
+    - reassign
+  links:
+    - discard
+    - log
+    - profile
+    - reassign
+    - self
+outcome: done
+address: http://localhost:8481/runs/1
+now:
+  state:
+    id: '1'
+    owner: Lee Park
+    finished: false
+  forms:
+    - reassign
+    - discard
+  links:
+    self:
+      - null
+    log:
+      - null
+    reassign:
+      - null
+    discard:
+      - null
+    profile:
+      - null
+  embedded:
+    steps:
+      - title: null
+        state:
+          name: checkout
+          status: SUCCEEDED
+      - title: null
+        state:
+          name: unit-tests
+          status: FAILED
+      - title: null
+        state:
+          name: lint
+          status: RUNNING

@@ -1,0 +1,92 @@
+---
+run:
+  inputs: {}
+---
+at: '2026-12-04T06:37:34.689299Z'
+ms: 43
+mode: script
+say: enter {entry}
+line: 2
+params:
+  entry: http://localhost:8482/runs/2
+opens: true
+exchanges:
+  - at: '2026-12-04T06:37:34.690595Z'
+    ms: 34
+    request:
+      method: GET
+      url: http://localhost:8482/runs/2
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Cache-Control: no-cache
+        traceparent: 00-09fa2cad4779e9f53ad91d152ade14cc-d5ad2d4dacd4518a-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        content-length: '357'
+        content-type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+        link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+        vary: Accept, Accept-Profile
+      body:
+        id: '2'
+        owner: Sam Ortiz
+        finished: true
+        _embedded:
+          steps:
+            - name: checkout
+              status: SUCCEEDED
+              _links:
+                self:
+                  href: http://localhost:8482/runs/2/steps/checkout
+        _links:
+          self:
+            href: http://localhost:8482/runs/2
+          log:
+            href: http://localhost:8482/runs/2/log
+          profile:
+            href: https://github.com/jbadeau/hal-schema-forms
+outcome: done
+address: http://localhost:8482/runs/2
+now:
+  state:
+    id: '2'
+    owner: Sam Ortiz
+    finished: true
+  forms: []
+  links:
+    self:
+      - null
+    log:
+      - null
+    profile:
+      - null
+  embedded:
+    steps:
+      - title: null
+        state:
+          name: checkout
+          status: SUCCEEDED
+---
+at: '2026-12-04T06:37:34.738035Z'
+ms: 0
+mode: script
+say: act {relation}, owner {owner}
+intent: Hand the finished run to Lee Park
+line: 3
+within: 2
+params:
+  relation: reassign
+  owner: Lee Park
+values:
+  owner:
+    value: Lee Park
+    from:
+      - constant
+outcome: refused
+address: http://localhost:8482/runs/2
+refused:
+  kind: not offered
+  by: the client
+  detail: no reason given

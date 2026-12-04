@@ -1,0 +1,52 @@
+$ artie run restart-step.kts --entry http://localhost:8481/runs/1/steps/unit-tests
+1 enter http://localhost:8481/runs/1/steps/unit-tests: done
+2 act restart: done
+3 act cancel: done
+4 return to http://localhost:8481/runs/1/steps/unit-tests: done
+finished, 4 steps; acted: restart 1, cancel 1
+exit 0
+
+$ artie run reassign-run.kts --entry http://localhost:8481/runs/1
+1 enter http://localhost:8481/runs/1: done
+2 act reassign, owner Lee Park, note Back from leave: done
+finished, 2 steps; acted: reassign 1
+exit 0
+
+$ artie run reassign-blank.kts --entry http://localhost:8481/runs/1
+1 enter http://localhost:8481/runs/1: done
+2 act reassign, owner : refused
+stopped at step 1, "reassign": invalid input, refused by the client: "owner is shorter than 1"
+exit 3
+
+$ artie run reassign-finished.kts --entry http://localhost:8481/runs/2
+1 enter http://localhost:8481/runs/2: done
+2 act reassign, owner Lee Park: refused
+stopped at step 1, "reassign": not offered, refused by the client: "no reason given"
+exit 3
+
+$ artie run restart-step.kts --entry http://localhost:8482/runs/1/steps/unit-tests
+1 enter http://localhost:8482/runs/1/steps/unit-tests: done
+2 act restart: done
+3 act cancel: done
+4 return to http://localhost:8482/runs/1/steps/unit-tests: done
+finished, 4 steps; acted: restart 1, cancel 1
+exit 0
+
+$ artie run reassign-run.kts --entry http://localhost:8482/runs/1
+1 enter http://localhost:8482/runs/1: done
+2 act reassign, owner Lee Park, note Back from leave: done
+finished, 2 steps; acted: reassign 1
+exit 0
+
+$ artie run reassign-blank.kts --entry http://localhost:8482/runs/1
+1 enter http://localhost:8482/runs/1: done
+2 act reassign, owner : refused
+stopped at step 1, "reassign": invalid input, refused by the client: "owner is shorter than 1"
+exit 3
+
+$ artie run reassign-finished.kts --entry http://localhost:8482/runs/2
+1 enter http://localhost:8482/runs/2: done
+2 act reassign, owner Lee Park: refused
+stopped at step 1, "reassign": not offered, refused by the client: "no reason given"
+exit 3
+

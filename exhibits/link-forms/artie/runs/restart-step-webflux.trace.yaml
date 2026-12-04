@@ -1,0 +1,296 @@
+---
+run:
+  inputs: {}
+---
+at: '2026-12-04T06:37:27.522011Z'
+ms: 57
+mode: script
+say: enter {entry}
+line: 2
+params:
+  entry: http://localhost:8482/runs/1/steps/unit-tests
+opens: true
+exchanges:
+  - at: '2026-12-04T06:37:27.523703Z'
+    ms: 47
+    request:
+      method: GET
+      url: http://localhost:8482/runs/1/steps/unit-tests
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Cache-Control: no-cache
+        traceparent: 00-572e44e02f7e2b39de9b7bfe1e12be1b-ea977aac6f853dfb-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        content-length: '467'
+        content-type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+        link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+        vary: Accept, Accept-Profile
+      body:
+        name: unit-tests
+        status: FAILED
+        _links:
+          self:
+            href: http://localhost:8482/runs/1/steps/unit-tests
+          restart:
+            href: http://localhost:8482/runs/1/steps/unit-tests/restart
+          profile:
+            href: https://github.com/jbadeau/hal-schema-forms
+        _forms:
+          restart:
+            _links:
+              target:
+                href: http://localhost:8482/runs/1/steps/unit-tests/restart
+            method: POST
+            contentType: application/json
+            schema:
+              type: object
+              additionalProperties: false
+outcome: done
+address: http://localhost:8482/runs/1/steps/unit-tests
+now:
+  state:
+    name: unit-tests
+    status: FAILED
+  forms:
+    - restart
+  links:
+    self:
+      - null
+    restart:
+      - null
+    profile:
+      - null
+---
+at: '2026-12-04T06:37:27.584952Z'
+ms: 36
+mode: script
+say: act {relation}
+intent: Restart the failed step
+line: 3
+within: 2
+params:
+  relation: restart
+opens: true
+chose:
+  kind: form
+  relation: restart
+  method: POST
+  target: http://localhost:8482/runs/1/steps/unit-tests/restart
+  address: http://localhost:8482/runs/1/steps/unit-tests/restart
+  picked: relation
+guard:
+  rung: L0
+  act: sha256-1kdkZBzZhrc/vXUFHE9JY9Uc30oVYKkAAki8zQoFruw=
+exchanges:
+  - at: '2026-12-04T06:37:27.616769Z'
+    ms: 3
+    request:
+      method: POST
+      url: http://localhost:8482/runs/1/steps/unit-tests/restart
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Content-Type: application/json
+        If-Match: ''
+        traceparent: 00-572e44e02f7e2b39de9b7bfe1e12be1b-705dbb6f68009271-01
+        User-Agent: ARTIE/0.5
+      body: {}
+    response:
+      status: 200
+      headers:
+        content-length: '464'
+        content-type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+        link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+        vary: Accept, Accept-Profile
+      body:
+        name: unit-tests
+        status: RUNNING
+        _links:
+          self:
+            href: http://localhost:8482/runs/1/steps/unit-tests
+          cancel:
+            href: http://localhost:8482/runs/1/steps/unit-tests/cancel
+          profile:
+            href: https://github.com/jbadeau/hal-schema-forms
+        _forms:
+          cancel:
+            _links:
+              target:
+                href: http://localhost:8482/runs/1/steps/unit-tests/cancel
+            method: POST
+            contentType: application/json
+            schema:
+              type: object
+              additionalProperties: false
+offered:
+  forms:
+    - restart
+  links:
+    - profile
+    - restart
+    - self
+outcome: done
+address: http://localhost:8482/runs/1/steps/unit-tests
+now:
+  state:
+    name: unit-tests
+    status: RUNNING
+  forms:
+    - cancel
+  links:
+    self:
+      - null
+    cancel:
+      - null
+    profile:
+      - null
+---
+at: '2026-12-04T06:37:27.622423Z'
+ms: 3
+mode: script
+say: act {relation}
+intent: Cancel it again
+line: 4
+within: 3
+params:
+  relation: cancel
+chose:
+  kind: form
+  relation: cancel
+  method: POST
+  target: http://localhost:8482/runs/1/steps/unit-tests/cancel
+  address: http://localhost:8482/runs/1/steps/unit-tests/cancel
+  picked: relation
+guard:
+  rung: L0
+  act: sha256-1kdkZBzZhrc/vXUFHE9JY9Uc30oVYKkAAki8zQoFruw=
+exchanges:
+  - at: '2026-12-04T06:37:27.622824Z'
+    ms: 3
+    request:
+      method: POST
+      url: http://localhost:8482/runs/1/steps/unit-tests/cancel
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Content-Type: application/json
+        If-Match: ''
+        traceparent: 00-572e44e02f7e2b39de9b7bfe1e12be1b-d4c4c4133e3c0f6d-01
+        User-Agent: ARTIE/0.5
+      body: {}
+    response:
+      status: 200
+      headers:
+        content-length: '467'
+        content-type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+        link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+        vary: Accept, Accept-Profile
+      body:
+        name: unit-tests
+        status: FAILED
+        _links:
+          self:
+            href: http://localhost:8482/runs/1/steps/unit-tests
+          restart:
+            href: http://localhost:8482/runs/1/steps/unit-tests/restart
+          profile:
+            href: https://github.com/jbadeau/hal-schema-forms
+        _forms:
+          restart:
+            _links:
+              target:
+                href: http://localhost:8482/runs/1/steps/unit-tests/restart
+            method: POST
+            contentType: application/json
+            schema:
+              type: object
+              additionalProperties: false
+offered:
+  forms:
+    - cancel
+  links:
+    - cancel
+    - profile
+    - self
+outcome: done
+address: http://localhost:8482/runs/1/steps/unit-tests
+now:
+  state:
+    name: unit-tests
+    status: FAILED
+  forms:
+    - restart
+  links:
+    self:
+      - null
+    restart:
+      - null
+    profile:
+      - null
+---
+at: '2026-12-04T06:37:27.626713Z'
+ms: 2
+mode: script
+say: return to {address}
+line: 3
+within: 2
+params:
+  address: http://localhost:8482/runs/1/steps/unit-tests
+exchanges:
+  - at: '2026-12-04T06:37:27.626871Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8482/runs/1/steps/unit-tests
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Cache-Control: no-cache
+        traceparent: 00-572e44e02f7e2b39de9b7bfe1e12be1b-a37bcf4ad078500d-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        content-length: '467'
+        content-type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+        link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+        vary: Accept, Accept-Profile
+      body:
+        name: unit-tests
+        status: FAILED
+        _links:
+          self:
+            href: http://localhost:8482/runs/1/steps/unit-tests
+          restart:
+            href: http://localhost:8482/runs/1/steps/unit-tests/restart
+          profile:
+            href: https://github.com/jbadeau/hal-schema-forms
+        _forms:
+          restart:
+            _links:
+              target:
+                href: http://localhost:8482/runs/1/steps/unit-tests/restart
+            method: POST
+            contentType: application/json
+            schema:
+              type: object
+              additionalProperties: false
+outcome: done
+address: http://localhost:8482/runs/1/steps/unit-tests
+now:
+  state:
+    name: unit-tests
+    status: FAILED
+  forms:
+    - restart
+  links:
+    self:
+      - null
+    restart:
+      - null
+    profile:
+      - null
