@@ -1,0 +1,66 @@
+package linkforms.workflow.mvc
+
+import jakarta.validation.Valid
+import linkforms.workflow.Reassign
+import linkforms.workflow.Status
+import linkforms.workflow.WorkflowModels
+import linkforms.workflow.WorkflowStore
+import org.springframework.boot.autoconfigure.SpringBootApplication
+import org.springframework.context.annotation.Bean
+import org.springframework.hateoas.EntityModel
+import org.springframework.hateoas.RepresentationModel
+import org.springframework.http.MediaType
+import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.DeleteMapping
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder
+
+/** The workflow service on Spring MVC, as a stock Spring Boot application with Spring HATEOAS. */
+@SpringBootApplication
+class MvcWorkflow {
+    @Bean
+    fun workflowStore() = WorkflowStore()
+}
+
+@RestController
+class MvcRuns(private val store: WorkflowStore) {
+    private fun base() = ServletUriComponentsBuilder.fromCurrentContextPath().toUriString()
+
+    @GetMapping("/runs/{id}")
+    fun run(@PathVariable id: String): RepresentationModel<*> = WorkflowModels.run(store.run(id), base())
+
+    @GetMapping("/runs/{id}/log", produces = [MediaType.TEXT_PLAIN_VALUE])
+    fun log(@PathVariable id: String): String = store.run(id).log
+
+    @GetMapping("/runs/{id}/steps/{name}")
+    fun step(@PathVariable id: String, @PathVariable name: String): EntityModel<*> =
+        WorkflowModels.step(store.run(id), store.step(id, name), base())
+
+    @PostMapping("/runs/{id}/steps/{name}/restart")
+    fun restart(@PathVariable id: String, @PathVariable name: String): EntityModel<*> {
+        store.step(id, name).status = Status.RUNNING
+        return step(id, name)
+    }
+
+    @PostMapping("/runs/{id}/steps/{name}/cancel")
+    fun cancel(@PathVariable id: String, @PathVariable name: String): EntityModel<*> {
+        store.step(id, name).status = Status.FAILED
+        return step(id, name)
+    }
+
+    @PostMapping("/runs/{id}/assignment")
+    fun reassign(@PathVariable id: String, @Valid @RequestBody body: Reassign): RepresentationModel<*> {
+        store.run(id).owner = body.owner.orEmpty()
+        return run(id)
+    }
+
+    @DeleteMapping("/runs/{id}")
+    fun discard(@PathVariable id: String): ResponseEntity<Void> {
+        store.discard(id)
+        return ResponseEntity.noContent().build()
+    }
+}

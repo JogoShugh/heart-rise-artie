@@ -11,7 +11,7 @@ repositories { mavenCentral() }
 dependencies {
     listOf(
         "heart-core", "heart-http4k", "heart-gateway", "heart-spring", "heart-tck",
-        "heart-eventsourcing", "heart-sims", "heart-coap",
+        "heart-eventsourcing", "heart-sims", "heart-coap", "link-forms",
     ).forEach { kover(project(":$it")) }
 }
 

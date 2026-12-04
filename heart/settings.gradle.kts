@@ -14,3 +14,5 @@ include("heart-http4k")
 include("heart-gateway")
 include("heart-sims")
 include("heart-spring-boot-starter")
+// Not HEART: forms beside the links of any HAL service on Spring, after upstream HAL Schema Forms.
+include("link-forms")

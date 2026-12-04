@@ -1,0 +1,35 @@
+package linkforms.bdd
+
+import linkforms.workflow.WorkflowStore
+import linkforms.workflow.mvc.MvcWorkflow
+import linkforms.workflow.webflux.WebFluxWorkflow
+import org.springframework.boot.WebApplicationType
+import org.springframework.boot.builder.SpringApplicationBuilder
+import org.springframework.context.ConfigurableApplicationContext
+
+/**
+ * The workflow service, started once per stack and settings and kept for the rest of the run.
+ * Each scenario gets it with its runs as they were at the start.
+ */
+object Services {
+    private val started = mutableMapOf<String, Service>()
+
+    fun of(stack: String, settings: Map<String, String>): Service =
+        started.getOrPut("$stack $settings") { start(stack, settings) }.also(Service::reset)
+
+    private fun start(stack: String, settings: Map<String, String>): Service {
+        val (application, type) = when (stack) {
+            "MVC" -> MvcWorkflow::class.java to WebApplicationType.SERVLET
+            "WebFlux" -> WebFluxWorkflow::class.java to WebApplicationType.REACTIVE
+            else -> error("no workflow service on $stack")
+        }
+        val properties: Map<String, Any> = settings + mapOf("server.port" to "0", "spring.main.banner-mode" to "off")
+        return Service(SpringApplicationBuilder(application).web(type).properties(properties).run())
+    }
+}
+
+class Service(private val context: ConfigurableApplicationContext) {
+    val base = "http://localhost:${context.environment.getProperty("local.server.port")}"
+
+    fun reset() = context.getBean(WorkflowStore::class.java).reset()
+}
