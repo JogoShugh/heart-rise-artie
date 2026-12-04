@@ -110,7 +110,7 @@ class HttpBinding(private val transport: Transport) : Binding {
             put("Accept", rendering.dialect.mediaType + fallback)
             // Plain JSON asks for the state alone: no profile, no layering.
             if (!rendering.dialect.heart) return@buildMap
-            put("Accept-Profile", "<${rendering.dialect.profile}>")
+            put("Accept-Profile", rendering.dialect.acceptProfile)
             rendering.rung.prefer?.let { put("Prefer", it) }
         }
 

@@ -80,9 +80,11 @@ class ReadSteps(private val world: World) {
     @Then("the last read accepted {string}, at the profile, with no cache")
     fun acceptedReference(accept: String) {
         val read = actor.log.last { it.method == "GET" && "/affordance-sets/" !in it.url }
+        // The profile is the one asked for first; any after it, such as upstream's, rank below it.
+        val first = read.header("Accept-Profile")?.substringBefore(',')
         assertEquals(
             listOf(accept, "<${heart.HAL_SCHEMA_FORMS_PROFILE}>", "no-cache"),
-            listOf(read.header("Accept"), read.header("Accept-Profile"), read.header("Cache-Control")),
+            listOf(read.header("Accept"), first, read.header("Cache-Control")),
         )
     }
 

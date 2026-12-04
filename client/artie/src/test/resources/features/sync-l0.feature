@@ -34,10 +34,13 @@ Feature: Sync at L0: enter a service and read one collapsed response
       """
 
   Scenario: The client asks for the dialect and profile, at rung L0
+    It names upstream HAL Schema Forms too, below HEART's profile, so a service that follows
+    upstream alone serves it forms as well.
+
     When the client enters "http://garden.test/beds/2"
     Then the client sent GET "http://garden.test/beds/2" with headers:
-      | Accept         | application/hal+json                                        |
-      | Accept-Profile | <https://w3id.org/heart-rise/hal-schema-forms> |
+      | Accept         | application/hal+json                                                                         |
+      | Accept-Profile | <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5 |
     And that request had no "Prefer" header
 
   Scenario: State is held apart from the manifest
@@ -92,6 +95,40 @@ Feature: Sync at L0: enter a service and read one collapsed response
       | another profile      | Link: <https://w3id.org/heart-rise/hal-forms>; rel="profile" |
       | no profile link      | Link: </beds/9>; rel="self"                                             |
       | withdrawn media-type | X-Note: profile only in Content-Type parameter                          |
+
+  Scenario Outline: A service that names upstream HAL Schema Forms is read with its forms, by <how>
+    A service that follows upstream HAL Schema Forms (https://github.com/jbadeau/hal-schema-forms)
+    and names no HEART profile serves every form inline, as at L0. It may key a form by a plain
+    name, and send no ETag.
+
+    Given the service answers GET "http://workflow.test/runs/1/steps/unit-tests" with:
+      """
+      200 OK
+      Content-Type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+      <profile header>
+
+      name: unit-tests
+      status: FAILED
+      _links:
+        self: {href: /runs/1/steps/unit-tests}
+        restart: {href: /runs/1/steps/unit-tests/restart}
+        <profile link>
+      _forms:
+        restart:
+          _links:
+            target: {href: /runs/1/steps/unit-tests/restart}
+          method: POST
+          contentType: application/json
+          schema: {type: object, additionalProperties: false}
+      """
+    When the client enters "http://workflow.test/runs/1/steps/unit-tests"
+    Then the manifest offers exactly "restart"
+    And the "restart" affordance is POST to "http://workflow.test/runs/1/steps/unit-tests/restart"
+
+    Examples:
+      | how             | profile header                                                     | profile link                                                   |
+      | its Link header | Link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile" | log: {href: /runs/1/log}                                       |
+      | its own links   | X-Note: no Link header                                             | profile: {href: "https://github.com/jbadeau/hal-schema-forms"} |
 
   Scenario: A file a static host serves as plain JSON, naming the profile in its own links, is read with its links
     A static file host, such as GitHub Pages, sends no Link header and serves

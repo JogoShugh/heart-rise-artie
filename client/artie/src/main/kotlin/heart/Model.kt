@@ -12,6 +12,12 @@ const val REQUIRED = "required"
 const val HAL_SCHEMA_FORMS_PROFILE = "https://w3id.org/heart-rise/hal-schema-forms"
 const val HAL_JSON = "application/hal+json"
 
+/**
+ * Upstream HAL Schema Forms, which the HEART profile adds to. A service that follows it alone
+ * serves every form inline, as at L0.
+ */
+const val UPSTREAM_HAL_SCHEMA_FORMS_PROFILE = "https://github.com/jbadeau/hal-schema-forms"
+
 /** SPEC §6.1 (0.5): the rel of the Layer 1 link to the affordance set. A server
  *  may write it as a HAL CURIE ("hr:forms"); see Curies.expand. */
 const val FORMS_REL = "https://w3id.org/heart-rise/rels/forms"

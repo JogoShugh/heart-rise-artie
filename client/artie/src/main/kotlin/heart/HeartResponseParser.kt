@@ -35,7 +35,7 @@ object HeartResponseParser {
         // HAL-FORMS has a media type of its own, which says the dialect; HAL Schema Forms needs its profile.
         val halForms = dialect == Dialect.HAL_FORMS && received.mediaType == dialect.mediaType
         // An answer that names no profile, such as plain JSON, is data only: no controls are taken from it.
-        if (!halForms && (!dialect.heart || dialect.profile !in profiles)) {
+        if (!halForms && (!dialect.heart || profiles.none { it in dialect.profiles })) {
             return HeartRepresentation(named ?: url, stateOf(root), Manifest(base = url), received.validator)
         }
         // An act's response comes from the action URL; its self link says which resource it is.

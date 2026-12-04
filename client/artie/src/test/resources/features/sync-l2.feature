@@ -188,10 +188,10 @@ Feature: Sync at L2: walk three layers through an HTTP cache
       milliliters: 100
       """
     Then the client sent POST "http://garden.test/beds/2/actions/water-cell" with headers:
-      | If-Match       | "seq-1.hsf.L2"                                              |
-      | Accept         | application/hal+json                                        |
-      | Accept-Profile | <https://w3id.org/heart-rise/hal-schema-forms> |
-      | Prefer         | forms=link, schema=link                                     |
+      | If-Match       | "seq-1.hsf.L2"                                                                               |
+      | Accept         | application/hal+json                                                                         |
+      | Accept-Profile | <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5 |
+      | Prefer         | forms=link, schema=link                                                                      |
     And the client holds the ETag "seq-2.hsf.L2"
     And the manifest offers exactly "waterCell"
     And the "milliliters" field in the "waterCell" schema has the "minimum" keyword
