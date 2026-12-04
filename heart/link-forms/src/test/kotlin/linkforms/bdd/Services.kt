@@ -23,13 +23,21 @@ object Services {
             "WebFlux" -> WebFluxWorkflow::class.java to WebApplicationType.REACTIVE
             else -> error("no workflow service on $stack")
         }
-        val properties: Map<String, Any> = settings + mapOf("server.port" to "0", "spring.main.banner-mode" to "off")
+        // One address for server and client. Bound to every address, a service could share its port with another
+        // build's test server bound to 127.0.0.1 alone, and a client asking for "localhost" reached that one.
+        val properties: Map<String, Any> = settings + mapOf(
+            "server.port" to "0",
+            "server.address" to LOOPBACK,
+            "spring.main.banner-mode" to "off",
+        )
         return Service(SpringApplicationBuilder(application).web(type).properties(properties).run())
     }
+
+    const val LOOPBACK = "127.0.0.1"
 }
 
 class Service(private val context: ConfigurableApplicationContext) {
-    val base = "http://localhost:${context.environment.getProperty("local.server.port")}"
+    val base = "http://${Services.LOOPBACK}:${context.environment.getProperty("local.server.port")}"
 
     fun reset() = context.getBean(WorkflowStore::class.java).reset()
 }
