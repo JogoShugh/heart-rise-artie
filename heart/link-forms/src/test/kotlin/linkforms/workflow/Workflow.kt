@@ -10,8 +10,9 @@ import org.springframework.hateoas.mediatype.hal.HalModelBuilder
 
 /**
  * A workflow engine as a stock Spring service writes one: runs of steps, and links that depend on
- * state. A failed step can be restarted, a running one cancelled, an unfinished run handed to
- * someone else or discarded. Nothing here names a form.
+ * state. A failed step can be restarted, skipped by someone who knows what that does, a running
+ * one cancelled, an unfinished run handed to someone else, discarded, or locked and prioritized
+ * by an admin. Nothing here names a form.
  */
 enum class Status { SUCCEEDED, FAILED, RUNNING }
 
@@ -19,6 +20,8 @@ class Step(val name: String, var status: Status)
 
 class Run(val id: String, var owner: String, val steps: List<Step>, val log: String) {
     val finished: Boolean get() = steps.all { it.status == Status.SUCCEEDED }
+    var locked: Boolean = false
+    var prioritized: Boolean = false
 }
 
 /** What a client sends to hand a run to someone else. */
@@ -69,6 +72,8 @@ object WorkflowModels {
             if (!run.finished) {
                 add(Link.of("$self/assignment", "reassign"))
                 add(Link.of(self, "discard"))
+                add(Link.of("$base/admin/runs/${run.id}/lock", "lock"))
+                add(Link.of("$base/admin/runs/${run.id}/priority", "prioritize"))
             }
         }
         return HalModelBuilder.halModelOf(RunState(run.id, run.owner, run.finished))
@@ -82,7 +87,10 @@ object WorkflowModels {
         val links = buildList {
             add(Link.of(self))
             when (step.status) {
-                Status.FAILED -> add(Link.of("$self/restart", "restart"))
+                Status.FAILED -> {
+                    add(Link.of("$self/restart", "restart"))
+                    add(Link.of("$self/skip", "skip"))
+                }
                 Status.RUNNING -> add(Link.of("$self/cancel", "cancel"))
                 Status.SUCCEEDED -> Unit
             }

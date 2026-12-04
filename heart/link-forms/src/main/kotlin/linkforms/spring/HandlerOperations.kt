@@ -1,9 +1,11 @@
 package linkforms.spring
 
+import linkforms.NoForm
 import linkforms.Operation
 import linkforms.Operations
 import org.springframework.core.ReactiveAdapterRegistry
 import org.springframework.core.ResolvableType
+import org.springframework.core.annotation.AnnotatedElementUtils
 import org.springframework.http.HttpEntity
 import org.springframework.http.MediaType
 import org.springframework.http.server.PathContainer
@@ -33,11 +35,35 @@ class Mapping(
 }
 
 /**
+ * An operation a setting keeps out of forms: a method and a path pattern, written the way a controller
+ * maps it, such as `POST /runs/{id}/assignment`. Spring's pattern wildcards work too.
+ */
+class ExcludedOperation(text: String) {
+    private val method: String
+    private val pattern: PathPattern
+
+    init {
+        val parts = text.trim().split(Regex("\\s+"), limit = 2)
+        require(parts.size == 2) { "\"$text\" is no operation: write a method and a path, as POST /admin/**" }
+        method = parts[0].uppercase()
+        pattern = PathPatternParser.defaultInstance.parse(parts[1])
+    }
+
+    fun matches(method: String, path: PathContainer): Boolean = method == this.method && pattern.matches(path)
+}
+
+/**
  * The acts a Spring service answers at a path, read from its request mappings. For each method the most
  * specific pattern that matches wins, as it does when Spring dispatches. Mappings are read once, at the
  * first request, when every handler is registered.
+ *
+ * An act is kept out of forms when its handler method or controller is marked [NoForm], or a setting
+ * names it in [excluded].
  */
-class HandlerOperations(mappings: () -> List<Mapping>) : Operations {
+class HandlerOperations(
+    mappings: () -> List<Mapping>,
+    private val excluded: List<ExcludedOperation> = emptyList(),
+) : Operations {
     private val all by lazy(mappings)
 
     override fun at(path: String): List<Operation> {
@@ -46,12 +72,21 @@ class HandlerOperations(mappings: () -> List<Mapping>) : Operations {
             .flatMap { (pattern, mapping) -> mapping.methods.map { Triple(it, pattern, mapping) } }
             .groupBy { it.first }
             .map { (method, matches) ->
-                operation(method, matches.minWith(compareBy(PathPattern.SPECIFICITY_COMPARATOR) { it.second }).third)
+                val mapping = matches.minWith(compareBy(PathPattern.SPECIFICITY_COMPARATOR) { it.second }).third
+                operation(method, mapping, excluded.any { it.matches(method, container) })
             }
     }
 
-    private fun operation(method: String, mapping: Mapping) =
-        Operation(method, bodyOf(mapping.handler), mapping.consumes.firstOrNull()?.toString())
+    private fun operation(method: String, mapping: Mapping, excludedBySetting: Boolean) = Operation(
+        method,
+        bodyOf(mapping.handler),
+        mapping.consumes.firstOrNull()?.toString(),
+        noForm = excludedBySetting || marked(mapping.handler),
+    )
+
+    private fun marked(handler: HandlerMethod): Boolean =
+        handler.hasMethodAnnotation(NoForm::class.java) ||
+            AnnotatedElementUtils.hasAnnotation(handler.beanType, NoForm::class.java)
 
     /** The type of the handler's `@RequestBody`, out of any `Mono`, `Flux` or `HttpEntity` around it. */
     private fun bodyOf(handler: HandlerMethod): Type? = handler.methodParameters

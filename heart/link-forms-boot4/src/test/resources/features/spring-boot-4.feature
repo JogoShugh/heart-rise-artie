@@ -31,6 +31,24 @@ Feature: The same jar on Spring Boot 4
       | MVC     |
       | WebFlux |
 
+  Scenario Outline: Acts kept out by annotation or by setting get no form, on Spring Boot 4
+    Given the workflow service on <stack>, configured with:
+      | linkforms.exclude.operations | POST /runs/{id}/assignment |
+    When a client reads "/runs/1" asking for forms
+    Then these links of the run have no form:
+      | link       |
+      | reassign   |
+      | lock       |
+      | prioritize |
+    And these links of step "unit-tests" have no form:
+      | link |
+      | skip |
+
+    Examples:
+      | stack   |
+      | MVC     |
+      | WebFlux |
+
   Scenario Outline: A form says what its act takes, on Spring Boot 4
     Given the workflow service on <stack>
     When a client reads "/runs/1" asking for forms

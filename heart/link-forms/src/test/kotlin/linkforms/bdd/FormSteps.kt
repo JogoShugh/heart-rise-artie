@@ -119,10 +119,17 @@ class FormSteps {
     fun runNoContentType(name: String) = assertTrue(form(body(), name).path("contentType").isMissingNode)
 
     @Then("these links of the run have no form:")
-    fun linksWithoutForms(table: DataTable) = table.asMaps().map { it.getValue("link") }.forEach { rel ->
-        assertFalse(body().at("/_links/$rel").isMissingNode, "no $rel link in ${answer.body()}")
-        assertTrue(body().path("_forms").path(rel).isMissingNode, "a $rel form in ${answer.body()}")
-    }
+    fun runLinksWithoutForms(table: DataTable) = linksWithoutForms(body(), table)
+
+    @Then("these links of step {string} have no form:")
+    fun stepLinksWithoutForms(name: String, table: DataTable) = linksWithoutForms(step(name), table)
+
+    /** Each link is there, as the service gave it, and has no form beside it. */
+    private fun linksWithoutForms(resource: JsonNode, table: DataTable) =
+        table.asMaps().map { it.getValue("link") }.forEach { rel ->
+            assertFalse(resource.at("/_links/$rel").isMissingNode, "no $rel link in $resource")
+            assertTrue(resource.path("_forms").path(rel).isMissingNode, "a $rel form in $resource")
+        }
 
     @Then("the answer is plain text:")
     fun plainText(text: String) {

@@ -6,6 +6,7 @@ import linkforms.JsonSchemas
 import linkforms.LinkForms
 import linkforms.reactive.LinkFormsWebFilter
 import linkforms.servlet.LinkFormsServletFilter
+import linkforms.spring.ExcludedOperation
 import linkforms.spring.HandlerOperations
 import linkforms.spring.Mapping
 import org.springframework.beans.factory.ObjectProvider
@@ -18,7 +19,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 
-/** What a service may set, under `linkforms`. Neither is needed. */
+/** What a service may set, under `linkforms`. None of it is needed. */
 @ConfigurationProperties("linkforms")
 class LinkFormsProperties {
     /** The profile forms follow: a client names it to ask for them, and an answer names it when it has them. */
@@ -26,6 +27,17 @@ class LinkFormsProperties {
 
     /** By rel, the method a link means when its target answers more than one act, such as `discard: DELETE`. */
     var methods: Map<String, String> = emptyMap()
+
+    /** Acts kept out of forms, beside those marked `@NoForm`. Their links stay: those are the service's to give. */
+    var exclude: Exclude = Exclude()
+
+    class Exclude {
+        /** Rels whose links get no form, such as `discard`. */
+        var rels: List<String> = emptyList()
+
+        /** Operations that get no form, each a method and a path pattern, such as `POST /runs/{id}/assignment`. */
+        var operations: List<String> = emptyList()
+    }
 }
 
 /**
@@ -70,7 +82,12 @@ class LinkFormsAutoConfiguration {
     }
 
     private companion object {
-        fun forms(properties: LinkFormsProperties, schemas: JsonSchemas, mappings: () -> List<Mapping>) =
-            LinkForms(HandlerOperations(mappings), schemas, properties.methods, properties.profile)
+        fun forms(properties: LinkFormsProperties, schemas: JsonSchemas, mappings: () -> List<Mapping>) = LinkForms(
+            HandlerOperations(mappings, properties.exclude.operations.map(::ExcludedOperation)),
+            schemas,
+            properties.methods,
+            properties.profile,
+            properties.exclude.rels.map(String::trim).toSet(),
+        )
     }
 }

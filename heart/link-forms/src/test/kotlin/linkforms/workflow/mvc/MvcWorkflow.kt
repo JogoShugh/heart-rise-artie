@@ -1,6 +1,7 @@
 package linkforms.workflow.mvc
 
 import jakarta.validation.Valid
+import linkforms.NoForm
 import linkforms.workflow.Reassign
 import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
@@ -52,6 +53,13 @@ class MvcRuns(private val store: WorkflowStore) {
         return step(id, name)
     }
 
+    @NoForm
+    @PostMapping("/runs/{id}/steps/{name}/skip")
+    fun skip(@PathVariable id: String, @PathVariable name: String): EntityModel<*> {
+        store.step(id, name).status = Status.SUCCEEDED
+        return step(id, name)
+    }
+
     @PostMapping("/runs/{id}/assignment")
     fun reassign(@PathVariable id: String, @Valid @RequestBody body: Reassign): RepresentationModel<*> {
         store.run(id).owner = body.owner.orEmpty()
@@ -62,5 +70,24 @@ class MvcRuns(private val store: WorkflowStore) {
     fun discard(@PathVariable id: String): ResponseEntity<Void> {
         store.discard(id)
         return ResponseEntity.noContent().build()
+    }
+}
+
+/** What admins do to a run. */
+@NoForm
+@RestController
+class MvcRunAdmin(private val store: WorkflowStore) {
+    private fun base() = ServletUriComponentsBuilder.fromCurrentContextPath().toUriString()
+
+    @PostMapping("/admin/runs/{id}/lock")
+    fun lock(@PathVariable id: String): RepresentationModel<*> {
+        store.run(id).locked = true
+        return WorkflowModels.run(store.run(id), base())
+    }
+
+    @PostMapping("/admin/runs/{id}/priority")
+    fun prioritize(@PathVariable id: String): RepresentationModel<*> {
+        store.run(id).prioritized = true
+        return WorkflowModels.run(store.run(id), base())
     }
 }

@@ -119,6 +119,80 @@ Feature: Forms beside the links a resource offers now
       | MVC     |
       | WebFlux |
 
+  Scenario Outline: An act whose handler is marked @NoForm keeps its link but gets no form
+    The step's "skip" handler is marked @NoForm: the team keeps skipping a step for people who
+    know what it does. The service still decides when a step offers "skip". link-forms only
+    leaves out how to follow it.
+
+    Given the workflow service on <stack>
+    When a client reads "/runs/1" asking for forms
+    Then these links of step "unit-tests" have no form:
+      | link |
+      | skip |
+    And the steps offer these forms:
+      | step       | form    | method | target                           |
+      | unit-tests | restart | POST   | /runs/1/steps/unit-tests/restart |
+
+    Examples:
+      | stack   |
+      | MVC     |
+      | WebFlux |
+
+  Scenario Outline: A controller marked @NoForm gets no form for any of its acts
+    The run's "lock" and "prioritize" links lead to an admin controller marked @NoForm.
+
+    Given the workflow service on <stack>
+    When a client reads "/runs/1" asking for forms
+    Then these links of the run have no form:
+      | link       |
+      | lock       |
+      | prioritize |
+    And the run offers a "reassign" form to POST "/runs/1/assignment"
+
+    Examples:
+      | stack   |
+      | MVC     |
+      | WebFlux |
+
+  Scenario Outline: A setting keeps an act out of forms, by rel or by operation
+    An operation is a method and a path pattern, written the way the controller maps it. A list
+    is separated by commas. The link stays: it is the service's to give.
+
+    Given the workflow service on <stack>, configured with:
+      | <setting> | <value> |
+    When a client reads "/runs/1" asking for forms
+    Then these links of the run have no form:
+      | link     |
+      | reassign |
+    And the steps offer these forms:
+      | step       | form    | method | target                           |
+      | unit-tests | restart | POST   | /runs/1/steps/unit-tests/restart |
+      | lint       | cancel  | POST   | /runs/1/steps/lint/cancel        |
+
+    Examples:
+      | stack   | setting                      | value                                      |
+      | MVC     | linkforms.exclude.rels       | reassign                                   |
+      | MVC     | linkforms.exclude.operations | POST /runs/{id}/assignment                 |
+      | MVC     | linkforms.exclude.operations | DELETE /runs/{id}, POST /runs/*/assignment |
+      | WebFlux | linkforms.exclude.rels       | reassign                                   |
+      | WebFlux | linkforms.exclude.operations | POST /runs/{id}/assignment                 |
+      | WebFlux | linkforms.exclude.operations | DELETE /runs/{id}, POST /runs/*/assignment |
+
+  Scenario Outline: Naming the method a rel means doesn't bring back a form that @NoForm keeps out
+    Settings only keep acts out. No setting brings back an act an annotation keeps out.
+
+    Given the workflow service on <stack>, configured with:
+      | linkforms.methods.skip | POST |
+    When a client reads "/runs/1" asking for forms
+    Then these links of step "unit-tests" have no form:
+      | link |
+      | skip |
+
+    Examples:
+      | stack   |
+      | MVC     |
+      | WebFlux |
+
   Scenario Outline: A finished run offers no forms
     Given the workflow service on <stack>
     When a client reads "/runs/2" asking for forms

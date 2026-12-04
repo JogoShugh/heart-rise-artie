@@ -52,13 +52,23 @@ For a client that asks, each resource object in a HAL answer (the top one and ev
 - **The answer names its profile** three ways: the `profile` parameter of `Content-Type`, a
   `Link: <...>; rel="profile"` header, and `_links.profile`.
 
+## Keeping an act out
+
+Mark a handler method, or a whole controller, with `@NoForm`. Its links stay, since they're the
+service's to give, but no form goes beside them. Settings can keep acts out too (below). Exclusions
+add up, and no setting brings back an act an annotation keeps out.
+
+This is not access control. A client can still send the request. Protect an act with Spring Security.
+
 ## Settings
 
-Neither is needed.
+None is needed.
 
 | Property | What it does |
 |---|---|
 | `linkforms.methods.<rel>` | For a link whose target answers more than one act, the method its rel means, such as `linkforms.methods.discard=DELETE`. |
+| `linkforms.exclude.rels` | Rels whose links get no form, such as `linkforms.exclude.rels=discard`. |
+| `linkforms.exclude.operations` | Operations that get no form, each a method and a path pattern as the controller maps it, separated by commas, such as `POST /admin/**, DELETE /runs/{id}`. |
 | `linkforms.profile` | The profile forms follow, by which a client asks and an answer names. Defaults to upstream HAL Schema Forms. |
 
 ## Not yet

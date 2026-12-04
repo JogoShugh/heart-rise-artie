@@ -10,8 +10,16 @@ import java.lang.reflect.Type
 /** The profile upstream HAL Schema Forms names itself by: https://github.com/jbadeau/hal-schema-forms. */
 const val HAL_SCHEMA_FORMS = "https://github.com/jbadeau/hal-schema-forms"
 
-/** An act a service answers at a path: its method, the type of the body it reads, and that body's media type. */
-class Operation(val method: String, val body: Type? = null, val contentType: String? = null)
+/**
+ * An act a service answers at a path: its method, the type of the body it reads, that body's media type, and
+ * whether the service keeps it out of forms.
+ */
+class Operation(
+    val method: String,
+    val body: Type? = null,
+    val contentType: String? = null,
+    val noForm: Boolean = false,
+)
 
 /** The acts a service answers at a path of its own, each method once. */
 fun interface Operations {
@@ -25,12 +33,16 @@ fun interface Operations {
  *
  * A link leads to an act when its target, on this service, answers one unsafe method and no GET. A
  * target that answers more is the service's to settle: [methods] names the method a rel means.
+ *
+ * A link whose rel is in [excludedRels], or whose act the service keeps out ([Operation.noForm]), gets
+ * no form. The link itself stays.
  */
 class LinkForms(
     private val operations: Operations,
     private val schemas: (Type) -> ObjectNode,
     private val methods: Map<String, String> = emptyMap(),
     val profile: String = HAL_SCHEMA_FORMS,
+    private val excludedRels: Set<String> = emptySet(),
 ) {
     /** The `Link` header value that names the profile. */
     val profileLink: String get() = "<$profile>; rel=\"profile\""
@@ -66,9 +78,10 @@ class LinkForms(
     }
 
     private fun form(rel: String, link: JsonNode, here: Here): ObjectNode? {
+        if (rel in excludedRels) return null
         val href = link.path("href").textValue()
         val path = href?.takeUnless { link.path("templated").asBoolean() }?.let(here::pathOf)
-        return path?.let { chosen(rel, operations.at(it)) }?.let { formOf(it, href) }
+        return path?.let { chosen(rel, operations.at(it)) }?.takeUnless { it.noForm }?.let { formOf(it, href) }
     }
 
     /** The act a link means: the method a setting names for its rel, else its target's one unsafe act, with no GET. */

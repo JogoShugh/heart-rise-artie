@@ -1,6 +1,7 @@
 package linkforms.workflow.webflux
 
 import jakarta.validation.Valid
+import linkforms.NoForm
 import linkforms.workflow.Reassign
 import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
@@ -73,6 +74,17 @@ class WebFluxRuns(private val store: WorkflowStore) {
         return step(id, name, request)
     }
 
+    @NoForm
+    @PostMapping("/runs/{id}/steps/{name}/skip")
+    fun skip(
+        @PathVariable id: String,
+        @PathVariable name: String,
+        request: ServerHttpRequest,
+    ): Mono<EntityModel<*>> {
+        store.step(id, name).status = Status.SUCCEEDED
+        return step(id, name, request)
+    }
+
     @PostMapping("/runs/{id}/assignment")
     fun reassign(
         @PathVariable id: String,
@@ -88,4 +100,27 @@ class WebFluxRuns(private val store: WorkflowStore) {
         store.discard(id)
         ResponseEntity.noContent().build()
     }
+}
+
+/** What admins do to a run. */
+@NoForm
+@RestController
+class WebFluxRunAdmin(private val store: WorkflowStore) {
+    private fun base(request: ServerHttpRequest) =
+        UriComponentsBuilder.fromUri(request.uri).replacePath(request.path.contextPath().value())
+            .replaceQuery(null).toUriString()
+
+    @PostMapping("/admin/runs/{id}/lock")
+    fun lock(@PathVariable id: String, request: ServerHttpRequest): Mono<RepresentationModel<*>> =
+        Mono.fromCallable {
+            store.run(id).locked = true
+            WorkflowModels.run(store.run(id), base(request))
+        }
+
+    @PostMapping("/admin/runs/{id}/priority")
+    fun prioritize(@PathVariable id: String, request: ServerHttpRequest): Mono<RepresentationModel<*>> =
+        Mono.fromCallable {
+            store.run(id).prioritized = true
+            WorkflowModels.run(store.run(id), base(request))
+        }
 }
