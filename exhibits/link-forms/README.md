@@ -49,6 +49,12 @@ Java 21 for the services. `artie` needs Java 22 or later.
 The full output is in `artie/runs/artie-runs.txt`. Each trace keeps every request and answer
 (`--exchanges`).
 
+**Spring Boot 4.0.0.** The same services with the version changed to 4.0.0 (build with Gradle 8.14 or
+later, such as `client/gradlew`). MVC worked as it was. WebFlux failed every request until the filter
+stopped reading headers as a Map, which Spring 7 removed (commit aebdc84d; `heart/link-forms-boot4`
+now runs the features on 4.0.0). After that, curl and both ARTIE walks (`restart-step.kts`,
+`reassign-run.kts`) gave the same results on 4.0.0 as on 3.5.16, MVC and WebFlux.
+
 ## Seen, not yet settled
 
 - **ARTIE sends `If-Match: ''` when it holds no ETag.** The HEART spec asks for that. These services
