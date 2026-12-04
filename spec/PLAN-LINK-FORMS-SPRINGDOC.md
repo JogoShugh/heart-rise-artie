@@ -323,6 +323,10 @@ Spring Boot 3 and on Spring Boot 4, on MVC and on WebFlux.
 
 2. Build them. Then the same scenarios in link-forms-boot4.
 
+   Done 2026-12-04 (de7be378): `@NoForm`, `linkforms.exclude.rels`, `linkforms.exclude.operations`.
+   `@NoMcp` and `linkforms.mcp.exclude.*` come with the MCP door (steps 13 to 15), since nothing reads them
+   before then.
+
 ### springdoc schemas
 
 3. **Facts, in test code only.** The springdoc version for each Spring Boot line, and how link-forms reads the
