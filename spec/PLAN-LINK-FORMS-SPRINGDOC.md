@@ -423,6 +423,20 @@ Spring Boot 3 and on Spring Boot 4, on MVC and on WebFlux.
 
 15. **Build it,** in its own module, `link-forms-mcp`. Then the same scenarios on Spring Boot 4.
 
+**Done 2026-12-05, on Spring MVC and Boot 3.5 (670ec970).** Facts found in step 13:
+
+- Spring AI 1.1.8 runs on Boot 3.5 with MCP SDK 0.18.3. Spring AI 2.0.3 runs on Boot 4.1.3, with its own MCP
+  transport artifact (`org.springframework.ai:mcp-spring-webmvc`). Not yet tried.
+- Spring AI 1.1 fills its tool list from tool callbacks. A lone `SyncToolSpecification` bean is ignored, so the
+  door adds its tools with `McpSyncServer.addTool`.
+- On MVC with `spring.ai.mcp.server.protocol=STREAMABLE`, a tool runs on the servlet thread of the MCP request.
+  `RequestContextHolder` gives that request, with the caller's `Authorization`. The MCP transport context is
+  empty. The door forwards `Authorization` and `Cookie` on its loopback calls.
+- Tool annotations (`readOnlyHint` on look, `destructiveHint` on act) reach the client.
+
+Not yet covered: a caller without rights (`forbidden`), springdoc's MCP module beside the door, WebFlux, and
+Spring Boot 4 with Spring AI 2.
+
 ### The exhibit and READMEs
 
 16. **The exhibit.** The two stock Java services, on 3.5.16 and on the 4.0.0 copy, get springdoc, an opt-out
