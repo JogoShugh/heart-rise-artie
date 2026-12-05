@@ -2,62 +2,164 @@
 
 Forms beside the links a HAL service already returns, for a client that asks for them.
 
-A Spring service that speaks HAL already decides which links a resource carries in its current
-state: a failed step has `restart`, a running one has `cancel`. link-forms adds how to follow each
-one: its method, its target, and the JSON Schema of what to send. The forms follow upstream
-[HAL Schema Forms](https://github.com/jbadeau/hal-schema-forms). Nothing here names HEART.
+Have you ever looked at a HAL answer and wondered how a client is supposed to follow `restart`?
+The link says where. It doesn't say how: which method, what content type, what goes in the body.
+Most teams answer that in an OpenAPI document somewhere else, and the client reads both and hopes
+they agree.
 
-## Use
+link-forms puts the answer right beside the link. Add one jar to a Spring service, and a client
+that asks gets a `_forms` entry for each link that leads to an act: its method, its target, and the
+JSON Schema of what to send. The forms follow upstream
+[HAL Schema Forms](https://github.com/jbadeau/hal-schema-forms), by jbadeau. A client that doesn't
+ask gets exactly what it got before.
 
-Add the jar. Nothing else changes: no annotation, no controller change, no setting needed.
+Nothing here names HEART. It's a plain Spring library.
 
-- Spring Boot 3 or 4, Spring MVC or Spring WebFlux. Built against 3.3.4; the features run on 3.3.4 here,
-  and on 4.0.0 in `link-forms-boot4`, which puts this same jar in a Spring Boot 4 service.
-- Spring HATEOAS is not required. Any HAL a handler writes works.
+## Before and After
 
-A client asks by naming the profile, either way:
+Here is a step of a CI run that failed. This is the service's own answer, with link-forms on the
+classpath and nobody asking:
+
+```
+$ curl -s http://localhost:8481/runs/1/steps/unit-tests
+```
+
+```json
+{
+  "name": "unit-tests",
+  "status": "FAILED",
+  "_links": {
+    "self":    { "href": "http://localhost:8481/runs/1/steps/unit-tests" },
+    "restart": { "href": "http://localhost:8481/runs/1/steps/unit-tests/restart" }
+  }
+}
+```
+
+Now the client asks, by naming the profile:
+
+```
+$ curl -s -H 'Accept-Profile: <https://github.com/jbadeau/hal-schema-forms>' \
+    http://localhost:8481/runs/1/steps/unit-tests
+```
+
+```json
+{
+  "name": "unit-tests",
+  "status": "FAILED",
+  "_links": {
+    "self":    { "href": "http://localhost:8481/runs/1/steps/unit-tests" },
+    "restart": { "href": "http://localhost:8481/runs/1/steps/unit-tests/restart" },
+    "profile": { "href": "https://github.com/jbadeau/hal-schema-forms" }
+  },
+  "_forms": {
+    "restart": {
+      "_links": { "target": { "href": "http://localhost:8481/runs/1/steps/unit-tests/restart" } },
+      "method": "POST",
+      "contentType": "application/json",
+      "schema": { "type": "object", "additionalProperties": false }
+    }
+  }
+}
+```
+
+Notice what didn't change. The service still decided that a failed step has `restart`. A running
+step has `cancel` instead, and a finished one has neither, so their forms come and go with their
+links. link-forms never adds an act. It only says how to perform the ones already offered.
+
+The run itself has a `reassign` link whose handler reads a Lombok DTO with `@NotBlank owner` and
+`@Size(max = 200) note`. Its form carries that, with no annotation written for the purpose:
+
+```json
+"reassign": {
+  "_links": { "target": { "href": "http://localhost:8481/runs/1/assignment" } },
+  "method": "POST",
+  "contentType": "application/json",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "type": "object",
+    "properties": {
+      "note":  { "type": "string", "maxLength": 200 },
+      "owner": { "type": "string", "minLength": 1 }
+    },
+    "required": ["owner"]
+  }
+}
+```
+
+These are real answers, captured from the sample services in
+[`exhibits/link-forms`](../../exhibits/link-forms).
+
+## Getting Started
+
+Add the dependency. That's the whole install: no annotation, no controller change, no setting.
+
+```kotlin
+implementation("linkforms:link-forms:0.1.0")
+```
+
+```xml
+<dependency>
+  <groupId>linkforms</groupId>
+  <artifactId>link-forms</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+It isn't on Maven Central yet. Publish it to your local repository first:
+
+```sh
+cd heart
+./gradlew :link-forms:publishToMavenLocal
+```
+
+What it runs on:
+
+- Spring Boot 3 or 4, Spring MVC or Spring WebFlux, Java 21 or later. It is built against 3.3.4.
+  [`link-forms-boot4`](../link-forms-boot4) puts this same jar in a Spring Boot 4 service and runs
+  the same scenarios there.
+- Spring HATEOAS is welcome but not required. Any HAL a handler writes works.
+
+## Asking for Forms
+
+A client asks by naming the profile, either of two ways:
 
 ```
 curl -H 'Accept-Profile: <https://github.com/jbadeau/hal-schema-forms>' http://localhost:8080/runs/1
 curl -H 'Accept: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"' http://localhost:8080/runs/1
 ```
 
-A client that doesn't ask gets the answer the service always gave, plus `Vary: Accept, Accept-Profile`.
+Every answer gets `Vary: Accept, Accept-Profile`, so caches keep the two answers apart. An answer
+with forms names its profile three ways: the `profile` parameter of `Content-Type`, a
+`Link: <...>; rel="profile"` header, and `_links.profile`.
 
-## What an answer gets
+## How It Works
 
-For a client that asks, each resource object in a HAL answer (`application/hal+json`; other media
-types only when opted in, below) (the top one and every one in
-`_embedded`) gets `_forms`, one form per link that leads to an act, keyed by the link's rel:
+link-forms is a Servlet filter on MVC and a `WebFilter` on WebFlux, set up by Boot
+auto-configuration for whichever stack is running. When a client asks, it holds the answer, reads
+the HAL, and writes `_forms` into each resource object: the top one and every one in `_embedded`.
 
-```json
-"_forms": {
-  "restart": {
-    "_links": { "target": { "href": "http://localhost:8080/runs/1/steps/unit-tests/restart" } },
-    "method": "POST",
-    "contentType": "application/json",
-    "schema": { "type": "object", "additionalProperties": false }
-  }
-}
-```
+For each link, it looks up the link's target in the service's own request mappings, the same ones
+the `DispatcherServlet` or `DispatcherHandler` uses. Then:
 
-- **Which links get a form.** A link on this service whose target answers one unsafe method
-  (POST, PUT, PATCH, DELETE) and no GET. A link to read (`self`, `log`), a templated link, and a
-  link to another host get none.
-- **The service decides what is offered.** Forms are only ever written beside links the service
-  already put there, so a step that has no `restart` link has no `restart` form.
-- **The schema** is generated from the handler's `@RequestBody` type (out of any `Mono`, `Flux` or
-  `HttpEntity`), JSON Schema 2019-09: Jackson's property names, Jakarta Validation's limits
-  (`@NotBlank` makes a property required, `@Size(max = 200)` a `maxLength`). Lombok and records
-  work, as they are plain fields to the generator. An act with no body gets an empty object schema.
-- **The answer names its profile** three ways: the `profile` parameter of `Content-Type`, a
-  `Link: <...>; rel="profile"` header, and `_links.profile`.
+- **A link gets a form** when its target, on this service, answers one unsafe method (POST, PUT,
+  PATCH, DELETE) and no GET.
+- **A link to read** (`self`, `log`), a templated link, and a link to another host get none.
+- **A target that answers more than one act** is the service's to settle, by naming the method a
+  rel means: `linkforms.methods.discard=DELETE`.
+- **The schema** comes from the handler's `@RequestBody` type, out of any `Mono`, `Flux` or
+  `HttpEntity`. It is JSON Schema 2019-09, generated by
+  [victools jsonschema-generator](https://github.com/victools/jsonschema-generator) with Jackson's
+  property names and Jakarta Validation's limits. Lombok classes and records work, since to the
+  generator they are plain fields. An act with no body gets an empty object schema.
 
-## Media types
+A form is a description, not a permission. The service still checks what it is sent. Send a blank
+owner to `reassign` anyway and you get the service's own 400, same as always.
+
+## Media Types
 
 Only an answer sent as `application/hal+json` gets forms by default, on every path. Plain
-`application/json` doesn't say it is HAL, and a `_links` key there may mean something else. A service
-that sends HAL as another media type opts in, by setting or by annotation:
+`application/json` doesn't say it is HAL, and a `_links` key there may mean something else
+entirely. A service that sends HAL as another media type opts in, by setting or by annotation:
 
 ```yaml
 linkforms:
@@ -72,24 +174,29 @@ linkforms:
 ```
 
 - **A key** is Spring's name for a media type, as `MediaType` declares it, in kebab case:
-  `application-json`, or `json` for short; `problem-json`; `hal-json`. Any other type is written whole,
-  in brackets. A name that means no media type stops the service at startup.
-- **paths** are path patterns as a controller maps them. Every answer is `/**`, and even that is written
-  out; nothing is assumed except for `hal-json`.
+  `application-json`, or `json` for short; `problem-json`; `hal-json`. Any other type is written
+  whole, in brackets. A name that means no media type stops the service at startup, so a typo like
+  `jsno` can't quietly turn nothing on.
+- **paths** are path patterns as a controller maps them. Every answer is `/**`, and even that is
+  written out; nothing is assumed except for `hal-json`.
 - **exclude-paths** wins over paths and over the annotation.
-- **`@FormsFor(MediaType.APPLICATION_JSON_VALUE)`** on a handler method, or on a controller for all its
-  handlers, opts its answers of that type in.
+- **`@FormsFor(MediaType.APPLICATION_JSON_VALUE)`** on a handler method, or on a controller for all
+  its handlers, opts its answers of that type in.
 
 Stock WebFlux answers a client that names no media type with plain JSON. Such a client should send
 `Accept: application/hal+json`.
 
-## Keeping an act out
+This is how a service already doing HAL as `application/json` moves forward one controller at a
+time: opt in one path or one `@FormsFor` handler, let a client use those forms, then widen.
+
+## Keeping an Act Out
 
 Mark a handler method, or a whole controller, with `@NoForm`. Its links stay, since they're the
 service's to give, but no form goes beside them. Settings can keep acts out too (below). Exclusions
 add up, and no setting brings back an act an annotation keeps out.
 
-This is not access control. A client can still send the request. Protect an act with Spring Security.
+This is not access control. A client can still send the request. Protect an act with Spring
+Security.
 
 ## Settings
 
@@ -104,20 +211,35 @@ None is needed.
 | `linkforms.media-types.<type>.exclude-paths` | Path patterns whose answers of that type never get forms, marked `@FormsFor` or not. |
 | `linkforms.profile` | The profile forms follow, by which a client asks and an answer names. Defaults to upstream HAL Schema Forms. |
 
-## Not yet
+## Not Yet
 
-- MVC async handlers (`DeferredResult`, `Callable`) and WebFlux functional endpoints (`RouterFunction`) get no forms.
+- MVC async handlers (`DeferredResult`, `Callable`) and WebFlux functional endpoints
+  (`RouterFunction`) get no forms.
 - A rel with an array of links gets no forms.
-- A link built from a public base URL that differs from the host the request arrived at is treated as another service's.
-- Schemas are inline in every form; there is no shared schema by URL, no integrity hash, and no form title.
+- A link built from a public base URL that differs from the host the request arrived at is treated
+  as another service's.
+- Schemas are inline in every form; there is no shared schema by URL, no integrity hash, and no
+  form title.
 - The ETag a service sets is left as it is, so `If-Match` still matches the service's own value.
+- An act that isn't offered says nothing about why.
 
-## Build and test
+Next up is reading schemas, descriptions and examples from springdoc when a service already has it.
 
-```
+## Build and Test
+
+```sh
 cd heart
 JAVA_HOME=$HOME/.sdkman/candidates/java/21.0.12-graal ./gradlew :link-forms:check
 ```
 
 The features (`src/test/resources/features/link-forms.feature`) run against a workflow service
-written as stock Spring, once on MVC and once on WebFlux, through a plain HTTP client.
+written as stock Spring, once on MVC and once on WebFlux, through a plain HTTP client. Read them
+as the specification: each scenario is one thing a client can count on.
+
+## Credits
+
+- [HAL Schema Forms](https://github.com/jbadeau/hal-schema-forms) by jbadeau, the format every
+  form here follows.
+- [HAL](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal) by Mike Kelly.
+- [victools jsonschema-generator](https://github.com/victools/jsonschema-generator), which turns a
+  request body type into its schema.
