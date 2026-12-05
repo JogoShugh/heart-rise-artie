@@ -153,6 +153,73 @@ the `DispatcherServlet` or `DispatcherHandler` uses. Then:
 A form is a description, not a permission. The service still checks what it is sent. Send a blank
 owner to `reassign` anyway and you get the service's own 400, same as always.
 
+## Schemas from springdoc
+
+If your service already publishes OpenAPI with springdoc, it has already said what each act takes,
+with your descriptions and examples. So when springdoc is on the classpath, a form's schema is
+springdoc's schema for that act's body, and a client is told what your Swagger UI tells a person.
+Nothing to set: link-forms reads springdoc's document in process, the first time a client asks.
+
+```json
+"escalate": {
+  "_links": { "target": { "href": "http://localhost:8481/runs/1/escalation" } },
+  "method": "POST",
+  "contentType": "application/json",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "title": "Escalate a run",
+    "description": "Ask another team for help. Only an unfinished run can be escalated.",
+    "type": "object",
+    "required": ["reason"],
+    "properties": {
+      "reason": { "type": "string", "description": "Why the run needs help", "examples": ["unit-tests keeps failing"] },
+      "note": { "type": ["string", "null"], "maxLength": 200 },
+      "to": { "$ref": "#/$defs/Contact" },
+      "cc": { "$ref": "#/$defs/Contact" }
+    },
+    "$defs": { "Contact": { "type": "object", "properties": { "name": { "type": "string" }, "team": { "type": "string" } } } }
+  }
+}
+```
+
+- **The operation's `summary`** becomes the schema's `title`, its `description` the schema's.
+- **Each schema stands alone.** Every type the body reaches is copied into the schema's own `$defs`,
+  and every pointer points there. A type that contains itself, like a comment whose replies are
+  comments, works the same way.
+- **One schema version.** springdoc 2 writes OpenAPI 3.0 and springdoc 3 writes 3.1. Either way the
+  form's schema is JSON Schema 2019-09, as HAL Schema Forms asks: `nullable` becomes a `"null"` type,
+  `example` becomes `examples`, and OpenAPI-only words are dropped.
+- **An act springdoc doesn't list**, one marked `@Hidden` say, keeps the generated schema.
+- **`linkforms.schemas=generated`** turns springdoc off, and every form gets the generated schema.
+
+## HAL-FORMS Too
+
+Some clients read [HAL-FORMS](https://rwcbook.github.io/hal-forms/) instead: Spring HATEOAS clients,
+and some agents. A client asks for it by media type, and gets the same acts as `_templates`:
+
+```
+curl -H 'Accept: application/prs.hal-forms+json' http://localhost:8080/runs/1
+```
+
+- **Your handler still writes HAL.** link-forms asks the handler for `application/hal+json` and
+  rewrites the answer, so a service that never turned HAL-FORMS on answers that client anyway.
+- **The same acts:** the same rules, the same opt-outs, the same schemas. Each template is keyed by
+  its rel, with flat properties from the schema: `required`, `minLength`, `maxLength`, `min`, `max`,
+  `regex`, `options` from `enum`, a `prompt` from the field's title or description, and a `type`.
+- **Templates go at the top of the answer,** where the HAL-FORMS spec puts them. A step's acts show
+  up when a client reads the step. An answer with no act carries an empty `_templates`, since the
+  spec requires it.
+- **A body that nests gets no template.** Flat properties can't say a contact inside the body, and a
+  template that left it out would send an incomplete body. The HAL Schema Forms form still has it.
+- **An answer that already has `_templates`** is left exactly as your service wrote it.
+- **`linkforms.hal-forms.enabled=false`** turns it off.
+
+## The MCP Door
+
+There is one more door, in its own jar so link-forms doesn't pull in Spring AI:
+[`link-forms-mcp`](../link-forms-mcp). It gives an agent two MCP tools, `look` and `act`, that carry
+the same links and forms. It's off until you turn it on.
+
 ## Media Types
 
 Only an answer sent as `application/hal+json` gets forms by default, on every path. Plain
@@ -207,6 +274,8 @@ None is needed.
 | `linkforms.exclude.operations` | Operations that get no form, each a method and a path pattern as the controller maps it, separated by commas, such as `POST /admin/**, DELETE /runs/{id}`. |
 | `linkforms.media-types.<type>.paths` | Path patterns whose answers of that media type get forms, such as `linkforms.media-types.json.paths=/runs/**`. Only `hal-json` has any by default: `/**`. |
 | `linkforms.media-types.<type>.exclude-paths` | Path patterns whose answers of that type never get forms, marked `@FormsFor` or not. |
+| `linkforms.schemas` | Where forms' schemas come from: `springdoc` (the default, when springdoc is there) or `generated`. |
+| `linkforms.hal-forms.enabled` | Whether a client asking for `application/prs.hal-forms+json` gets templates. On by default. |
 | `linkforms.profile` | The profile forms follow, by which a client asks and an answer names. Defaults to upstream HAL Schema Forms. |
 
 ## Not Yet
@@ -220,8 +289,8 @@ None is needed.
   form title.
 - The ETag a service sets is left as it is, so `If-Match` still matches the service's own value.
 - An act that isn't offered says nothing about why.
-
-Next up is reading schemas, descriptions and examples from springdoc when a service already has it.
+- With springdoc groups, only the default document is read.
+- A lone HAL-FORMS template is keyed by its rel, where the spec says it SHOULD be keyed `default`.
 
 ## Build and Test
 
@@ -230,7 +299,8 @@ cd heart
 JAVA_HOME=$HOME/.sdkman/candidates/java/21.0.12-graal ./gradlew :link-forms:check
 ```
 
-The features (`src/test/resources/features/link-forms.feature`) run against a workflow service
+The features (`link-forms.feature`, `springdoc.feature` and `hal-forms.feature`, in
+`src/test/resources/features`) run against a workflow service
 written as stock Spring, once on MVC and once on WebFlux, through a plain HTTP client. Read them
 as the specification: each scenario is one thing a client can count on.
 
@@ -241,3 +311,5 @@ as the specification: each scenario is one thing a client can count on.
 - [HAL](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal) by Mike Kelly.
 - [victools jsonschema-generator](https://github.com/victools/jsonschema-generator), which turns a
   request body type into its schema.
+- [springdoc-openapi](https://springdoc.org), whose document gives the schemas when a service has it.
+- [HAL-FORMS](https://rwcbook.github.io/hal-forms/) by Mike Amundsen.
