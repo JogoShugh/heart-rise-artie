@@ -2,8 +2,10 @@ package linkforms.servlet
 
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
+import jakarta.servlet.http.HttpServletRequestWrapper
 import jakarta.servlet.http.HttpServletResponse
 import linkforms.Asking
+import linkforms.HAL_FORMS
 import linkforms.Here
 import linkforms.LinkForms
 import linkforms.spring.Mapping
@@ -12,6 +14,8 @@ import org.springframework.web.filter.OncePerRequestFilter
 import org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping
 import org.springframework.web.util.ContentCachingResponseWrapper
 import java.net.URI
+import java.util.Collections
+import java.util.Enumeration
 
 /**
  * link-forms on Spring MVC. Every answer says it varies by what a client asks for. An answer to a
@@ -20,35 +24,54 @@ import java.net.URI
 class LinkFormsServletFilter(private val forms: LinkForms, private val asking: Asking) : OncePerRequestFilter() {
     override fun doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, chain: FilterChain) {
         response.addHeader(HttpHeaders.VARY, VARY)
-        val asks = asking.forms(
-            request.getHeaders(HttpHeaders.ACCEPT).toList(),
-            request.getHeaders(ACCEPT_PROFILE).toList(),
-        )
-        if (!asks) {
+        val accept = request.getHeaders(HttpHeaders.ACCEPT).toList()
+        val asks = asking.forms(accept, request.getHeaders(ACCEPT_PROFILE).toList())
+        val templates = !asks && asking.halForms(accept)
+        if (!asks && !templates) {
             chain.doFilter(request, response)
             return
         }
         val held = ContentCachingResponseWrapper(response)
-        chain.doFilter(request, held)
-        rewrite(request, held)
+        // A client asking for HAL-FORMS gets the handler's HAL, rewritten: the handler need not speak HAL-FORMS.
+        chain.doFilter(if (templates) AcceptingHal(request) else request, held)
+        rewrite(request, held, templates)
         held.copyBodyToResponse()
     }
 
-    private fun rewrite(request: HttpServletRequest, held: ContentCachingResponseWrapper) {
+    private fun rewrite(request: HttpServletRequest, held: ContentCachingResponseWrapper, templates: Boolean) {
         val path = request.requestURI.removePrefix(request.contextPath)
         val contentType = held.contentType?.takeIf { forms.takes(it, request.method, path) } ?: return
         val origin = URI(request.scheme, null, request.serverName, request.serverPort, "/", null, null)
         val here = Here(origin, request.contextPath)
-        val rewritten = forms.rewrite(held.contentAsByteArray, here) ?: return
+        val bytes = held.contentAsByteArray
+        val rewritten = (if (templates) forms.templates(bytes, here) else forms.rewrite(bytes, here)) ?: return
         held.resetBuffer()
-        held.contentType = forms.contentType(contentType)
-        held.addHeader(HttpHeaders.LINK, forms.profileLink)
+        if (templates) {
+            held.contentType = HAL_FORMS
+        } else {
+            held.contentType = forms.contentType(contentType)
+            held.addHeader(HttpHeaders.LINK, forms.profileLink)
+        }
         held.outputStream.write(rewritten)
+    }
+
+    /** The request as the handler sees it when a client asks for HAL-FORMS: asking for HAL. */
+    private class AcceptingHal(request: HttpServletRequest) : HttpServletRequestWrapper(request) {
+        override fun getHeader(name: String): String? =
+            if (name.equals(HttpHeaders.ACCEPT, ignoreCase = true)) HAL else super.getHeader(name)
+
+        override fun getHeaders(name: String): Enumeration<String> =
+            if (name.equals(HttpHeaders.ACCEPT, ignoreCase = true)) {
+                Collections.enumeration(listOf(HAL))
+            } else {
+                super.getHeaders(name)
+            }
     }
 
     companion object {
         const val VARY = "Accept, Accept-Profile"
         const val ACCEPT_PROFILE = "Accept-Profile"
+        const val HAL = "application/hal+json"
 
         /** The request mappings of a Spring MVC handler mapping. */
         fun mappings(mapping: RequestMappingInfoHandlerMapping): List<Mapping> =

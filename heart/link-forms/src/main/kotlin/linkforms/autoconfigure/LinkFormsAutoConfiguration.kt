@@ -41,6 +41,14 @@ class LinkFormsProperties {
      */
     var schemas: String = SPRINGDOC
 
+    /** HAL-FORMS templates, for a client that asks for them by media type. */
+    var halForms: HalForms = HalForms()
+
+    class HalForms {
+        /** Whether a client asking for `application/prs.hal-forms+json` gets templates. On: a client must ask. */
+        var enabled: Boolean = true
+    }
+
     /** By rel, the method a link means when its target answers more than one act, such as `discard: DELETE`. */
     var methods: Map<String, String> = emptyMap()
 
@@ -101,7 +109,7 @@ class LinkFormsAutoConfiguration {
             forms(properties, sources(schemas, described)) {
                 mappings.orderedStream().toList().flatMap(LinkFormsServletFilter::mappings)
             },
-            Asking(properties.profile),
+            Asking(properties.profile, properties.halForms.enabled),
         )
     }
 
@@ -119,7 +127,7 @@ class LinkFormsAutoConfiguration {
             forms(properties, sources(schemas, described)) {
                 mappings.orderedStream().toList().flatMap(LinkFormsWebFilter::mappings)
             },
-            Asking(properties.profile),
+            Asking(properties.profile, properties.halForms.enabled),
         )
     }
 

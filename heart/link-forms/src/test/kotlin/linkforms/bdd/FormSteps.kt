@@ -47,6 +47,9 @@ class FormSteps {
     @When("a client reads {string} as {string}, asking for forms")
     fun readAs(path: String, accept: String) = read(path, mapOf("Accept" to accept, "Accept-Profile" to "<$PROFILE>"))
 
+    @When("a client reads {string} asking for HAL-FORMS")
+    fun readHalForms(path: String) = read(path, mapOf("Accept" to HAL_FORMS))
+
     @When("a client reads {string} with these headers:")
     fun readWith(path: String, headers: DataTable) = read(path, headers.asMap())
 
@@ -176,6 +179,41 @@ class FormSteps {
         refsIn(form.path("schema")).forEach { assertTrue(it.startsWith("#/\$defs/"), "$it in $form") }
     }
 
+    @Then("the answer is {int} as {string}")
+    fun answerIs(status: Int, type: String) {
+        assertEquals(status, answer.statusCode(), answer.body())
+        assertTrue(answer.headers().firstValue("Content-Type").orElse("").startsWith(type), "${answer.headers().map()}")
+    }
+
+    @Then("the answer has no templates at all")
+    fun noTemplatesAtAll() = assertTrue(body().path("_templates").isMissingNode, answer.body())
+
+    @Then("the answer offers these templates:")
+    fun templatesOffered(table: DataTable) = table.asMaps().forEach { row ->
+        val template = template(row.getValue("template"))
+        assertEquals(row["method"], template.path("method").asText(), "$template")
+        assertEquals("${service.base}${row["target"]}", template.path("target").asText(), "$template")
+    }
+
+    @Then("the answer offers no templates")
+    fun noTemplates() = assertTrue(templates().isEmpty, answer.body())
+
+    @Then("the answer offers no {string} template")
+    fun noTemplate(name: String) = assertTrue(templates().path(name).isMissingNode, answer.body())
+
+    @Then("the answer's templates are exactly {string}")
+    fun templatesExactly(names: String) =
+        assertEquals(names.split(", "), templates().fieldNames().asSequence().toList(), answer.body())
+
+    @Then("the run has a {string} link")
+    fun runHasLink(rel: String) = assertFalse(body().at("/_links/$rel").isMissingNode, answer.body())
+
+    @Then("the {string} template has these properties:")
+    fun templateProperties(name: String, table: DataTable) = table.asMaps().forEach { row ->
+        val property = template(name).path("properties").firstOrNull { it.path("name").asText() == row["name"] }
+        assertEquals(row["value"], property?.path(row.getValue("attribute"))?.asText(), "${template(name)}")
+    }
+
     @Then("these links of the run have no form:")
     fun runLinksWithoutForms(table: DataTable) = linksWithoutForms(body(), table)
 
@@ -214,6 +252,12 @@ class FormSteps {
         assertEquals(row["value"], form.path("schema").at(row.getValue("pointer")).asText(), "$form")
     }
 
+    private fun templates(): JsonNode =
+        body().path("_templates").also { assertTrue(it.isObject, "no _templates in ${answer.body()}") }
+
+    private fun template(name: String): JsonNode =
+        templates().path(name).also { assertFalse(it.isMissingNode, "no $name template in ${answer.body()}") }
+
     private fun refsIn(node: JsonNode): List<String> =
         listOfNotNull(node.get("\$ref")?.asText()) + node.elements().asSequence().flatMap { refsIn(it) }.toList()
 
@@ -222,6 +266,7 @@ class FormSteps {
 
     private companion object {
         const val HAL = "application/hal+json"
+        const val HAL_FORMS = "application/prs.hal-forms+json"
         const val PROFILE = "https://github.com/jbadeau/hal-schema-forms"
         const val OK = 200
         val client: HttpClient = HttpClient.newHttpClient()

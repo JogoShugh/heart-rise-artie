@@ -36,6 +36,7 @@ class Reassign(
 const val ESCALATE_SUMMARY = "Escalate a run"
 const val ESCALATE_DESCRIPTION = "Ask another team for help. Only an unfinished run can be escalated."
 const val COMMENT_SUMMARY = "Comment on a run"
+const val HAL_JSON = "application/hal+json"
 
 /** Someone on another team, asked for help. */
 class Contact(
@@ -87,6 +88,27 @@ class WorkflowStore {
 
     fun discard(id: String) {
         runs.remove(id)
+    }
+}
+
+/** A run's card, written by hand with its own template, as a service that does HAL-FORMS itself writes. */
+object RunCard {
+    fun of(run: Run, base: String): Map<String, Any> {
+        val self = "$base/runs/${run.id}"
+        return mapOf(
+            "owner" to run.owner,
+            "_links" to mapOf(
+                "self" to mapOf("href" to "$self/card"),
+                "reassign" to mapOf("href" to "$self/assignment"),
+            ),
+            "_templates" to mapOf(
+                "default" to mapOf(
+                    "method" to "POST",
+                    "target" to "$self/assignment",
+                    "properties" to emptyList<Any>(),
+                ),
+            ),
+        )
     }
 }
 

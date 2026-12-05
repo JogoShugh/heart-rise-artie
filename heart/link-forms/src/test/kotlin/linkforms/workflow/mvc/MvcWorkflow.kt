@@ -10,7 +10,9 @@ import linkforms.workflow.Comment
 import linkforms.workflow.ESCALATE_DESCRIPTION
 import linkforms.workflow.ESCALATE_SUMMARY
 import linkforms.workflow.Escalate
+import linkforms.workflow.HAL_JSON
 import linkforms.workflow.Reassign
+import linkforms.workflow.RunCard
 import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
 import linkforms.workflow.WorkflowStore
@@ -41,6 +43,9 @@ class MvcRuns(private val store: WorkflowStore) {
 
     @GetMapping("/runs/{id}")
     fun run(@PathVariable id: String): RepresentationModel<*> = WorkflowModels.run(store.run(id), base())
+
+    @GetMapping("/runs/{id}/card", produces = [HAL_JSON])
+    fun card(@PathVariable id: String): Map<String, Any> = RunCard.of(store.run(id), base())
 
     @GetMapping("/runs/{id}/log", produces = [MediaType.TEXT_PLAIN_VALUE])
     fun log(@PathVariable id: String): String = store.run(id).log

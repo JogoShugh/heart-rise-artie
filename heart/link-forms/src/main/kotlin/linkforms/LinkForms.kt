@@ -67,13 +67,31 @@ class LinkForms(
 
     /** The document with its forms and its profile link, or null when [bytes] are no HAL document. */
     fun rewrite(bytes: ByteArray, here: Here): ByteArray? {
-        val document = (runCatching { MAPPER.readTree(bytes) }.getOrNull() as? ObjectNode)
-            ?.takeIf { it["_links"] is ObjectNode } ?: return null
+        val document = hal(bytes) ?: return null
         addForms(document, here)
         val links = document["_links"] as ObjectNode
         if (!links.has("profile")) links.putObject("profile").put("href", profile)
         return MAPPER.writeValueAsBytes(document)
     }
+
+    /**
+     * The document as HAL-FORMS: a template for each link at its top that leads to an act, keyed by rel. Null
+     * when [bytes] are no HAL document, or one that already has templates, which is left as the service wrote it.
+     * HAL-FORMS places templates at the top only, and requires them, so a resource with no act has none in an
+     * empty `_templates`.
+     */
+    fun templates(bytes: ByteArray, here: Here): ByteArray? {
+        val document = hal(bytes)?.takeUnless { it.has(TEMPLATES) } ?: return null
+        val templates = MAPPER.createObjectNode()
+        document["_links"].properties().forEach { (rel, link) ->
+            form(rel, link, here)?.let(HalFormsTemplates::of)?.let { templates.set<JsonNode>(rel, it) }
+        }
+        document.set<JsonNode>(TEMPLATES, templates)
+        return MAPPER.writeValueAsBytes(document)
+    }
+
+    private fun hal(bytes: ByteArray): ObjectNode? =
+        (runCatching { MAPPER.readTree(bytes) }.getOrNull() as? ObjectNode)?.takeIf { it["_links"] is ObjectNode }
 
     private fun addForms(resource: ObjectNode, here: Here) {
         val forms = MAPPER.createObjectNode()
@@ -122,6 +140,7 @@ class LinkForms(
         val WITH_BODY = setOf("POST", "PUT", "PATCH")
         const val JSON = "application/json"
         const val HAL_JSON = "application/hal+json"
+        const val TEMPLATES = "_templates"
 
         /** Numbers come back as they were sent: no decimal is rounded through a double. */
         val MAPPER: ObjectMapper = ObjectMapper()

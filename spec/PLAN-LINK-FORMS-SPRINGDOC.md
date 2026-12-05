@@ -370,6 +370,19 @@ Spring Boot 3 and on Spring Boot 4, on MVC and on WebFlux.
 ### HAL-FORMS too
 
 9. **Facts.** The HAL-FORMS spec on `default` and on templates in embedded resources.
+
+   Found 2026-12-05, from the spec's source (github.com/mamund/hal-forms, `index.asciidoc`, a working draft):
+   - **`default`.** "If there is only one element in the collection the entry's key SHOULD be set to
+     "default"." With no `default`, "clients SHOULD assume the first element to be the default template", and
+     "Clients MAY ignore additional entries". No MUST. link-forms keys templates by rel, as heart-core does and
+     ARTIE reads them; a lone template keyed by its rel goes against that SHOULD. Open for Josh.
+   - **Where.** "A well-formed HAL-FORMS document has two top-level objects: `_links` and `_templates`", and
+     `_templates` "is a REQUIRED element". Nothing about `_embedded`. So templates go at the top only, and an
+     answer with no act still carries an empty `_templates`. A step's acts appear when a client reads the step.
+   - **Media type.** `application/prs.hal-forms+json`. No profile.
+   - **`target`.** Optional; without it, the `self` link. link-forms always writes it.
+   - **Types.** "hidden, text, textarea, search, tel, url, email, password, date, month, week, time,
+     datetime-local, number, range, color, radio, checkbox", given as "some possible settings".
 10. Scenarios, red, in link-forms:
 
     | Scenario | Shows |

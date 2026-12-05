@@ -1,6 +1,7 @@
 package linkforms.reactive
 
 import linkforms.Asking
+import linkforms.HAL_FORMS
 import linkforms.Here
 import linkforms.LinkForms
 import linkforms.spring.Mapping
@@ -26,20 +27,23 @@ class LinkFormsWebFilter(private val forms: LinkForms, private val asking: Askin
         val request = exchange.request
         exchange.response.headers.add(HttpHeaders.VARY, VARY)
         // By name, not as a Map: Spring 7's HttpHeaders is no longer one, so Map's get(Object) is gone there.
-        val asks = asking.forms(
-            request.headers.getValuesAsList(HttpHeaders.ACCEPT),
-            request.headers.getValuesAsList(ACCEPT_PROFILE),
-        )
-        if (!asks) return chain.filter(exchange)
+        val accept = request.headers.getValuesAsList(HttpHeaders.ACCEPT)
+        val asks = asking.forms(accept, request.headers.getValuesAsList(ACCEPT_PROFILE))
+        val templates = !asks && asking.halForms(accept)
+        if (!asks && !templates) return chain.filter(exchange)
         val origin = UriComponentsBuilder.fromUri(request.uri).replacePath("/").replaceQuery(null).build().toUri()
         val here = Here(origin, request.path.contextPath().value())
-        val asked = Asked(request.method.name(), request.path.pathWithinApplication().value())
-        return chain.filter(exchange.mutate().response(WithForms(exchange.response, forms, here, asked)).build())
+        val asked = Asked(request.method.name(), request.path.pathWithinApplication().value(), templates)
+        val mutated = exchange.mutate().response(WithForms(exchange.response, forms, here, asked))
+        // A client asking for HAL-FORMS gets the handler's HAL, rewritten: the handler need not speak HAL-FORMS.
+        if (templates) mutated.request { it.headers { headers -> headers.set(HttpHeaders.ACCEPT, HAL) } }
+        return chain.filter(mutated.build())
     }
 
     companion object {
         const val VARY = "Accept, Accept-Profile"
         const val ACCEPT_PROFILE = "Accept-Profile"
+        const val HAL = "application/hal+json"
 
         /** The request mappings of a Spring WebFlux handler mapping. */
         fun mappings(mapping: RequestMappingInfoHandlerMapping): List<Mapping> =
@@ -54,8 +58,8 @@ class LinkFormsWebFilter(private val forms: LinkForms, private val asking: Askin
     }
 }
 
-/** The request an answer is to: its method, and its path within the service. */
-private class Asked(val method: String, val path: String)
+/** The request an answer is to: its method, its path within the service, and whether it asks for HAL-FORMS. */
+private class Asked(val method: String, val path: String, val templates: Boolean)
 
 private class WithForms(
     response: ServerHttpResponse,
@@ -69,14 +73,20 @@ private class WithForms(
         return DataBufferUtils.join(body).flatMap { joined ->
             val bytes = ByteArray(joined.readableByteCount()).also { joined.read(it) }
             DataBufferUtils.release(joined)
-            val rewritten = forms.rewrite(bytes, here)
-            if (rewritten != null) {
-                headers.set(HttpHeaders.CONTENT_TYPE, forms.contentType(contentType))
-                headers.add(HttpHeaders.LINK, forms.profileLink)
-                headers.contentLength = rewritten.size.toLong()
-            }
+            val rewritten = if (asked.templates) forms.templates(bytes, here) else forms.rewrite(bytes, here)
+            if (rewritten != null) named(contentType, rewritten.size)
             write(rewritten ?: bytes)
         }
+    }
+
+    private fun named(contentType: String, size: Int) {
+        if (asked.templates) {
+            headers.set(HttpHeaders.CONTENT_TYPE, HAL_FORMS)
+        } else {
+            headers.set(HttpHeaders.CONTENT_TYPE, forms.contentType(contentType))
+            headers.add(HttpHeaders.LINK, forms.profileLink)
+        }
+        headers.contentLength = size.toLong()
     }
 
     private fun write(bytes: ByteArray): Mono<Void> = super.writeWith(Mono.just(bufferFactory().wrap(bytes)))

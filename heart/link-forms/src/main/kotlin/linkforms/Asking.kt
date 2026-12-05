@@ -5,7 +5,14 @@ package linkforms
  * parameter of an `Accept` media type (RFC 6906). A request that names it nowhere gets the service's
  * own answer, untouched.
  */
-class Asking(private val profile: String) {
+class Asking(private val profile: String, private val halFormsEnabled: Boolean = true) {
+    /**
+     * Whether a request asks for HAL-FORMS, by its media type in `Accept`, and link-forms answers it. HAL-FORMS
+     * names no profile: its media type says it.
+     */
+    fun halForms(accept: List<String>): Boolean =
+        halFormsEnabled && entries(accept).any { (value, parameters) -> value == HAL_FORMS && accepted(parameters) }
+
     fun forms(accept: List<String>, acceptProfile: List<String>): Boolean =
         entries(acceptProfile).any { (value, parameters) -> value.trim('<', '>') == profile && accepted(parameters) } ||
             entries(accept).any { (_, parameters) ->
