@@ -13,8 +13,6 @@ JSON Schema of what to send. The forms follow upstream
 [HAL Schema Forms](https://github.com/jbadeau/hal-schema-forms), by jbadeau. A client that doesn't
 ask gets exactly what it got before.
 
-Nothing here names HEART. It's a plain Spring library.
-
 ## Before and After
 
 Here is a step of a CI run that failed. This is the service's own answer, with link-forms on the
