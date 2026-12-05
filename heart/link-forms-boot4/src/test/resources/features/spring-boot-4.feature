@@ -120,6 +120,22 @@ Feature: The same jar on Spring Boot 4
       | WebFlux | springdoc | reassign | owner  |
       | WebFlux | generated | escalate | reason |
 
+  Scenario Outline: A client asking for HAL-FORMS gets the acts as templates, on Spring Boot 4
+    Given the workflow service on <stack>
+    When a client reads "<resource>" asking for HAL-FORMS
+    Then the answer is 200 as "application/prs.hal-forms+json"
+    And the answer offers these templates:
+      | template | method | target   |
+      | <act>    | POST   | <target> |
+    And the answer offers no "<nested>" template
+
+    Examples:
+      | stack   | resource                 | act      | target                           | nested   |
+      | MVC     | /runs/1/steps/unit-tests | restart  | /runs/1/steps/unit-tests/restart | skip     |
+      | MVC     | /runs/1                  | reassign | /runs/1/assignment               | escalate |
+      | WebFlux | /runs/1/steps/unit-tests | restart  | /runs/1/steps/unit-tests/restart | skip     |
+      | WebFlux | /runs/1                  | reassign | /runs/1/assignment               | comment  |
+
   Scenario Outline: A media type link-forms doesn't know stops the service, on Spring Boot 4
     When the workflow service starts on <stack>, configured with:
       | linkforms.media-types.jsno.paths | /** |
