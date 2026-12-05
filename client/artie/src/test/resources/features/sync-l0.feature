@@ -130,6 +130,49 @@ Feature: Sync at L0: enter a service and read one collapsed response
       | its Link header | Link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile" | log: {href: /runs/1/log}                                       |
       | its own links   | X-Note: no Link header                                             | profile: {href: "https://github.com/jbadeau/hal-schema-forms"} |
 
+  Scenario: An act on a resource that names only upstream HAL Schema Forms, with no ETag, carries no If-Match
+    HEART asks a client to send If-Match even when it holds no ETag, so an act is never a blind write. A
+    service that follows upstream HAL Schema Forms alone never asked for that, and may refuse an If-Match
+    that matches nothing. With no ETag held, the client sends none.
+
+    Given the service answers GET "http://workflow.test/runs/1/steps/unit-tests" with:
+      """
+      200 OK
+      Content-Type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+      Link: <https://github.com/jbadeau/hal-schema-forms>; rel="profile"
+
+      name: unit-tests
+      status: FAILED
+      _links:
+        self: {href: /runs/1/steps/unit-tests}
+        restart: {href: /runs/1/steps/unit-tests/restart}
+      _forms:
+        restart:
+          _links:
+            target: {href: /runs/1/steps/unit-tests/restart}
+          method: POST
+          contentType: application/json
+          schema: {type: object, additionalProperties: false}
+      """
+    And the service answers POST "http://workflow.test/runs/1/steps/unit-tests/restart" with:
+      """
+      200 OK
+      Content-Type: application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms"
+
+      name: unit-tests
+      status: RUNNING
+      _links:
+        self: {href: /runs/1/steps/unit-tests}
+      """
+    When the client enters "http://workflow.test/runs/1/steps/unit-tests"
+    And the client acts on "restart" with:
+      """yaml
+      {}
+      """
+    Then the client sent POST "http://workflow.test/runs/1/steps/unit-tests/restart" with headers:
+      | Content-Type | application/json |
+    And that request had no "If-Match" header
+
   Scenario: A file a static host serves as plain JSON, naming the profile in its own links, is read with its links
     A static file host, such as GitHub Pages, sends no Link header and serves
     a .json file as application/json. A resource it serves that names the

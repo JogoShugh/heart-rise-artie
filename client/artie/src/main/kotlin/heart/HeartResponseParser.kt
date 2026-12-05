@@ -46,7 +46,7 @@ object HeartResponseParser {
             manifest = if (dialect == Dialect.HAL_FORMS) {
                 Manifest(HalFormsTemplates.forms(root, url), base = url)
             } else {
-                manifest(root, url)
+                manifest(root, url).copy(profiles = profiles)
             },
             etag = received.validator,
             forms = linkObject(root, FORMS_REL)?.let { link(it, url) },

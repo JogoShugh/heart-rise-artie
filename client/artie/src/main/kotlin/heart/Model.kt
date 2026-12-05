@@ -37,7 +37,16 @@ data class Manifest(
     val unavailable: HeartLink? = null,
     val curies: Map<String?, String?> = emptyMap(),
     val base: String = "",
+    /** The profiles the answer that carried it named. */
+    val profiles: List<String> = emptyList(),
 ) {
+    /**
+     * Whether its answer named upstream HAL Schema Forms and not HEART's profile: a service that never asked for
+     * an If-Match with no ETag behind it.
+     */
+    val upstreamOnly: Boolean
+        get() = UPSTREAM_HAL_SCHEMA_FORMS_PROFILE in profiles && HAL_SCHEMA_FORMS_PROFILE !in profiles
+
     /** [name] as a relation: a CURIE expanded and resolved, anything else as written. */
     fun relationOf(name: String): String = Curies.relation(name, curies, base)
 }

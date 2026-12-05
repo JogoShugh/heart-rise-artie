@@ -207,11 +207,15 @@ class ArtieClient(
      */
     var asOf: String? = null
 
-    /** The validator an act on [held] carries: the one held, or none when the run sends blind writes. */
+    /**
+     * The validator an act on [held] carries: the one held, or none when the run sends blind writes. A HEART
+     * representation sent with no validator is acted on with an empty one: still conditional, never blind. One
+     * that names only upstream HAL Schema Forms, which never asked for that, gets none.
+     */
     private val validatorFor: (HeartRepresentation) -> String? = { held ->
         val version = asOf.also { asOf = null }
-        // A representation sent with no validator is acted on with an empty one: still conditional, never blind.
-        if (care.validators) version ?: held.etag.orEmpty() else null
+        val empty = "".takeUnless { held.manifest.upstreamOnly }
+        if (care.validators) version ?: held.etag ?: empty else null
     }
 
     /** Stale and not offered re-sync first, so the client never keeps a manifest the server has refused. */
