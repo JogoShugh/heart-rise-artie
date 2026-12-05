@@ -331,6 +331,18 @@ Spring Boot 3 and on Spring Boot 4, on MVC and on WebFlux.
 
 3. **Facts, in test code only.** The springdoc version for each Spring Boot line, and how link-forms reads the
    document springdoc serves, in process, on MVC and WebFlux, on both springdoc lines.
+
+   Found 2026-12-04 (`SpringdocFactsTest`, passing on both modules):
+   - **Versions.** springdoc 2.6.0 is built on Spring Boot 3.3 (2.7.0 on 3.4, 2.8.x and 2.10.x on 3.5);
+     3.0.0 on 4.0.0. The tests use 2.6.0 in link-forms and 3.0.0 in link-forms-boot4.
+   - **Default version.** springdoc 2 writes OpenAPI 3.0.1 unless set; springdoc 3 writes 3.1.0 unless set.
+     `springdoc.api-docs.version` switches either way, so both translations are tested on both lines.
+   - **Reading it.** One bean, `openApiResource` (`OpenApiWebMvcResource` or `OpenApiWebfluxResource`), on both
+     stacks and both lines. Its `getOpenApi(Locale)` and `writeJsonValue(OpenAPI)` are protected; code in package
+     `org.springdoc.api` may call them. That gives the document with no HTTP call and no security in the way.
+     The risk: a later springdoc may rename them. The facts test stays, so a rename fails the build.
+   - **Groups.** With group configs, `openApiResource` is still there beside `multipleOpenApiResource`. Whether
+     the default document still lists every act is checked by a scenario.
 4. **The test service.** The test workflow gets springdoc's `@Schema` descriptions and examples, operation
    summaries, an escalate act whose body holds two contacts of one type, a type that contains itself (a comment
    with replies) and a nullable field.

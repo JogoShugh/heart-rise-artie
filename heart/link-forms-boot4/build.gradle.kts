@@ -14,6 +14,10 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-webflux")
     testImplementation("org.springframework.boot:spring-boot-starter-validation")
     testImplementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+    // springdoc 3.0.0 is the line built on Spring Boot 4.0.0.
+    testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.0.0")
+    testImplementation("org.springdoc:springdoc-openapi-starter-webflux-api:3.0.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
     testImplementation(platform("io.cucumber:cucumber-bom:7.18.0"))
     testImplementation("io.cucumber:cucumber-java")
     testImplementation("io.cucumber:cucumber-junit-platform-engine")

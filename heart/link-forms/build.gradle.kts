@@ -32,6 +32,10 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-webflux")
     testImplementation("org.springframework.boot:spring-boot-starter-validation")
     testImplementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+    // springdoc 2.6.0 is the line built on Spring Boot 3.3.
+    testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:2.6.0")
+    testImplementation("org.springdoc:springdoc-openapi-starter-webflux-api:2.6.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
     testImplementation(platform("io.cucumber:cucumber-bom:7.18.0"))
     testImplementation("io.cucumber:cucumber-java")
     testImplementation("io.cucumber:cucumber-junit-platform-engine")
