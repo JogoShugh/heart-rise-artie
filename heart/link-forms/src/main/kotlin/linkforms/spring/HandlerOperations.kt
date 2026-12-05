@@ -69,8 +69,8 @@ class HandlerOperations(
 
     override fun at(path: String): List<Operation> {
         val container = PathContainer.parsePath(path)
-        return handlers(container).map { (method, mapping) ->
-            operation(method, mapping, excluded.any { it.matches(method, container) })
+        return handlers(container).map { (method, matched) ->
+            operation(method, matched, excluded.any { it.matches(method, container) })
         }
     }
 
@@ -79,28 +79,37 @@ class HandlerOperations(
      * each as type and subtype in lower case.
      */
     fun formsFor(method: String, path: String): Set<String> {
-        val handler = handlers(PathContainer.parsePath(path))[method.uppercase()]?.handler ?: return emptySet()
+        val handler = handlers(PathContainer.parsePath(path))[method.uppercase()]?.second?.handler
+            ?: return emptySet()
         return listOfNotNull(
             handler.getMethodAnnotation(FormsFor::class.java),
             AnnotatedElementUtils.findMergedAnnotation(handler.beanType, FormsFor::class.java),
         ).flatMap { it.value.toList() }.map(MediaTypeNames::essence).toSet()
     }
 
-    /** By method, the mapping that answers it at [path]: the most specific pattern wins, as when Spring dispatches. */
-    private fun handlers(path: PathContainer): Map<String, Mapping> =
+    /**
+     * By method, the pattern and mapping that answer it at [path]: the most specific pattern wins, as when
+     * Spring dispatches.
+     */
+    private fun handlers(path: PathContainer): Map<String, Pair<PathPattern, Mapping>> =
         all.flatMap { mapping -> mapping.patterns.filter { it.matches(path) }.map { it to mapping } }
             .flatMap { (pattern, mapping) -> mapping.methods.map { Triple(it, pattern, mapping) } }
             .groupBy { it.first }
             .mapValues { (_, matches) ->
-                matches.minWith(compareBy(PathPattern.SPECIFICITY_COMPARATOR) { it.second }).third
+                matches.minWith(compareBy(PathPattern.SPECIFICITY_COMPARATOR) { it.second })
+                    .let { it.second to it.third }
             }
 
-    private fun operation(method: String, mapping: Mapping, excludedBySetting: Boolean) = Operation(
-        method,
-        bodyOf(mapping.handler),
-        mapping.consumes.firstOrNull()?.toString(),
-        noForm = excludedBySetting || marked(mapping.handler, NoForm::class.java),
-    )
+    private fun operation(method: String, matched: Pair<PathPattern, Mapping>, excludedBySetting: Boolean): Operation {
+        val (pattern, mapping) = matched
+        return Operation(
+            method,
+            bodyOf(mapping.handler),
+            mapping.consumes.firstOrNull()?.toString(),
+            noForm = excludedBySetting || marked(mapping.handler, NoForm::class.java),
+            pattern = pattern.patternString,
+        )
+    }
 
     private fun marked(handler: HandlerMethod, annotation: Class<out Annotation>): Boolean =
         handler.hasMethodAnnotation(annotation) || AnnotatedElementUtils.hasAnnotation(handler.beanType, annotation)

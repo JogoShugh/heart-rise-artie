@@ -11,14 +11,15 @@ import java.lang.reflect.Type
 const val HAL_SCHEMA_FORMS = "https://github.com/jbadeau/hal-schema-forms"
 
 /**
- * An act a service answers at a path: its method, the type of the body it reads, that body's media type, and
- * whether the service keeps it out of forms.
+ * An act a service answers at a path: its method, the type of the body it reads, that body's media type,
+ * whether the service keeps it out of forms, and the path pattern its handler is mapped to.
  */
 class Operation(
     val method: String,
     val body: Type? = null,
     val contentType: String? = null,
     val noForm: Boolean = false,
+    val pattern: String? = null,
 )
 
 /** The acts a service answers at a path of its own, each method once. */
@@ -36,10 +37,13 @@ fun interface Operations {
  *
  * A link whose rel is in [excludedRels], or whose act the service keeps out ([Operation.noForm]), gets
  * no form. The link itself stays.
+ *
+ * A form's schema is the one [schemas] gives for its act and the type of the body it reads: an OpenAPI
+ * document's, such as springdoc's, or one generated from the type.
  */
 class LinkForms(
     private val operations: Operations,
-    private val schemas: (Type) -> ObjectNode,
+    private val schemas: (Operation, Type) -> ObjectNode,
     private val methods: Map<String, String> = emptyMap(),
     val profile: String = HAL_SCHEMA_FORMS,
     private val excludedRels: Set<String> = emptySet(),
@@ -104,7 +108,7 @@ class LinkForms(
         putObject("_links").putObject("target").put("href", href)
         put("method", operation.method)
         if (operation.method in WITH_BODY) put("contentType", operation.contentType ?: JSON)
-        set<JsonNode>("schema", operation.body?.let(schemas) ?: noBody())
+        set<JsonNode>("schema", operation.body?.let { schemas(operation, it) } ?: noBody())
     }
 
     /** The schema of an act that reads no body: an object with nothing in it. */

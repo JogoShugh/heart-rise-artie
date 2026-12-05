@@ -1,5 +1,6 @@
 package linkforms.workflow
 
+import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
 import org.springframework.hateoas.EntityModel
@@ -22,12 +23,40 @@ class Run(val id: String, var owner: String, val steps: List<Step>, val log: Str
     val finished: Boolean get() = steps.all { it.status == Status.SUCCEEDED }
     var locked: Boolean = false
     var prioritized: Boolean = false
+    val escalations = mutableListOf<Escalate>()
+    val comments = mutableListOf<Comment>()
 }
 
 /** What a client sends to hand a run to someone else. */
 class Reassign(
     @field:NotBlank val owner: String? = null,
     @field:Size(max = 200) val note: String? = null,
+)
+
+const val ESCALATE_SUMMARY = "Escalate a run"
+const val ESCALATE_DESCRIPTION = "Ask another team for help. Only an unfinished run can be escalated."
+const val COMMENT_SUMMARY = "Comment on a run"
+
+/** Someone on another team, asked for help. */
+class Contact(
+    @field:Schema(description = "Who to ask", example = "Priya Nair") val name: String? = null,
+    @field:Schema(description = "Their team", example = "build-infra") val team: String? = null,
+)
+
+/** What a client sends to ask another team for help with a run. */
+class Escalate(
+    @field:NotBlank
+    @field:Schema(description = "Why the run needs help", example = "unit-tests keeps failing")
+    val reason: String? = null,
+    @field:Size(max = 200) @field:Schema(nullable = true, types = ["string", "null"]) val note: String? = null,
+    val to: Contact? = null,
+    val cc: Contact? = null,
+)
+
+/** A comment on a run, with replies that are comments too. */
+class Comment(
+    @field:NotBlank val text: String? = null,
+    val replies: List<Comment> = emptyList(),
 )
 
 class RunState(val id: String, val owner: String, val finished: Boolean)
@@ -72,6 +101,8 @@ object WorkflowModels {
             if (!run.finished) {
                 add(Link.of("$self/assignment", "reassign"))
                 add(Link.of(self, "discard"))
+                add(Link.of("$self/escalation", "escalate"))
+                add(Link.of("$self/comments", "comment"))
                 add(Link.of("$base/admin/runs/${run.id}/lock", "lock"))
                 add(Link.of("$base/admin/runs/${run.id}/priority", "prioritize"))
             }

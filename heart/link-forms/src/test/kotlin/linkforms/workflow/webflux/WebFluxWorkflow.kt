@@ -1,8 +1,15 @@
 package linkforms.workflow.webflux
 
+import io.swagger.v3.oas.annotations.Hidden
+import io.swagger.v3.oas.annotations.Operation
 import jakarta.validation.Valid
 import linkforms.FormsFor
 import linkforms.NoForm
+import linkforms.workflow.COMMENT_SUMMARY
+import linkforms.workflow.Comment
+import linkforms.workflow.ESCALATE_DESCRIPTION
+import linkforms.workflow.ESCALATE_SUMMARY
+import linkforms.workflow.Escalate
 import linkforms.workflow.Reassign
 import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
@@ -87,6 +94,7 @@ class WebFluxRuns(private val store: WorkflowStore) {
         return step(id, name, request)
     }
 
+    @Hidden
     @PostMapping("/runs/{id}/assignment")
     fun reassign(
         @PathVariable id: String,
@@ -94,6 +102,28 @@ class WebFluxRuns(private val store: WorkflowStore) {
         request: ServerHttpRequest,
     ): Mono<RepresentationModel<*>> = body.map {
         store.run(id).owner = it.owner.orEmpty()
+        WorkflowModels.run(store.run(id), base(request))
+    }
+
+    @Operation(summary = ESCALATE_SUMMARY, description = ESCALATE_DESCRIPTION)
+    @PostMapping("/runs/{id}/escalation")
+    fun escalate(
+        @PathVariable id: String,
+        @Valid @RequestBody body: Mono<Escalate>,
+        request: ServerHttpRequest,
+    ): Mono<RepresentationModel<*>> = body.map {
+        store.run(id).escalations += it
+        WorkflowModels.run(store.run(id), base(request))
+    }
+
+    @Operation(summary = COMMENT_SUMMARY)
+    @PostMapping("/runs/{id}/comments")
+    fun comment(
+        @PathVariable id: String,
+        @Valid @RequestBody body: Mono<Comment>,
+        request: ServerHttpRequest,
+    ): Mono<RepresentationModel<*>> = body.map {
+        store.run(id).comments += it
         WorkflowModels.run(store.run(id), base(request))
     }
 

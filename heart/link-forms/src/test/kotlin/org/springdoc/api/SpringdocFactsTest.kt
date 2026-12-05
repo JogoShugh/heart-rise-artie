@@ -34,7 +34,7 @@ class SpringdocFactsTest {
     @Test
     fun `MVC document, OpenAPI by default`() {
         val json = document("MVC")
-        assertTrue(json.contains("/runs/{id}/assignment"), json)
+        assertTrue(json.contains("/runs/{id}/escalation"), json)
     }
 
     @Test
@@ -46,13 +46,25 @@ class SpringdocFactsTest {
     @Test
     fun `WebFlux document, OpenAPI by default`() {
         val json = document("WebFlux")
-        assertTrue(json.contains("/runs/{id}/assignment"), json)
+        assertTrue(json.contains("/runs/{id}/escalation"), json)
     }
 
     @Test
     fun `WebFlux document, OpenAPI 3_0`() {
         val json = document("WebFlux", mapOf("springdoc.api-docs.version" to "openapi_3_0"))
         assertTrue(json.contains("\"openapi\":\"3.0.1\""), json)
+    }
+
+    @Test
+    fun `escalate and comment, as springdoc writes them in each mode`() {
+        for (version in listOf("openapi_3_0", "openapi_3_1")) {
+            val json = document("MVC", mapOf("springdoc.api-docs.version" to version))
+            val tree = com.fasterxml.jackson.databind.ObjectMapper().readTree(json)
+            println("FACT $version escalation: ${tree.at("/paths/~1runs~1{id}~1escalation/post")}")
+            println("FACT $version comments: ${tree.at("/paths/~1runs~1{id}~1comments/post/requestBody")}")
+            println("FACT $version schemas: ${tree.at("/components/schemas")}")
+            assertTrue(json.contains("Escalate"), json)
+        }
     }
 
     @Test

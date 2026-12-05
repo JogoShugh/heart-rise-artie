@@ -1,9 +1,12 @@
 package linkforms.autoconfigure
 
+import com.fasterxml.jackson.databind.node.ObjectNode
 import linkforms.Asking
 import linkforms.HAL_SCHEMA_FORMS
 import linkforms.JsonSchemas
 import linkforms.LinkForms
+import linkforms.OpenApiSchemas
+import linkforms.Operation
 import linkforms.reactive.LinkFormsWebFilter
 import linkforms.servlet.LinkFormsServletFilter
 import linkforms.spring.ExcludedOperation
@@ -12,21 +15,31 @@ import linkforms.spring.Mapping
 import linkforms.spring.MediaTypeNames
 import linkforms.spring.MediaTypePaths
 import linkforms.spring.MediaTypeRules
+import org.springdoc.api.AbstractOpenApiResource
+import org.springdoc.api.LinkFormsSpringdoc
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import java.lang.reflect.Type
 
 /** What a service may set, under `linkforms`. None of it is needed. */
 @ConfigurationProperties("linkforms")
 class LinkFormsProperties {
     /** The profile forms follow: a client names it to ask for them, and an answer names it when it has them. */
     var profile: String = HAL_SCHEMA_FORMS
+
+    /**
+     * Where forms' schemas come from: `springdoc`, the service's own OpenAPI document when springdoc is there,
+     * or `generated`, from the type each act reads. An act springdoc doesn't list gets the generated one.
+     */
+    var schemas: String = SPRINGDOC
 
     /** By rel, the method a link means when its target answers more than one act, such as `discard: DELETE`. */
     var methods: Map<String, String> = emptyMap()
@@ -56,6 +69,11 @@ class LinkFormsProperties {
         /** Path patterns whose answers never get forms, whatever opts them in. */
         var excludePaths: List<String> = emptyList()
     }
+
+    companion object {
+        const val SPRINGDOC = "springdoc"
+        const val GENERATED = "generated"
+    }
 }
 
 /**
@@ -77,9 +95,12 @@ class LinkFormsAutoConfiguration {
         fun linkFormsServletFilter(
             properties: LinkFormsProperties,
             schemas: JsonSchemas,
+            described: ObjectProvider<OpenApiSchemas>,
             mappings: ObjectProvider<org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping>,
         ) = LinkFormsServletFilter(
-            forms(properties, schemas) { mappings.orderedStream().toList().flatMap(LinkFormsServletFilter::mappings) },
+            forms(properties, sources(schemas, described)) {
+                mappings.orderedStream().toList().flatMap(LinkFormsServletFilter::mappings)
+            },
             Asking(properties.profile),
         )
     }
@@ -92,15 +113,46 @@ class LinkFormsAutoConfiguration {
         fun linkFormsWebFilter(
             properties: LinkFormsProperties,
             schemas: JsonSchemas,
+            described: ObjectProvider<OpenApiSchemas>,
             mappings: ObjectProvider<org.springframework.web.reactive.result.method.RequestMappingInfoHandlerMapping>,
         ) = LinkFormsWebFilter(
-            forms(properties, schemas) { mappings.orderedStream().toList().flatMap(LinkFormsWebFilter::mappings) },
+            forms(properties, sources(schemas, described)) {
+                mappings.orderedStream().toList().flatMap(LinkFormsWebFilter::mappings)
+            },
             Asking(properties.profile),
         )
     }
 
+    /** springdoc's document as forms' schemas, when springdoc is there and the service hasn't turned it off. */
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(name = ["org.springdoc.api.AbstractOpenApiResource"])
+    @ConditionalOnProperty(
+        prefix = "linkforms",
+        name = ["schemas"],
+        havingValue = LinkFormsProperties.SPRINGDOC,
+        matchIfMissing = true,
+    )
+    class Springdoc {
+        @Bean
+        fun linkFormsOpenApiSchemas(resources: ObjectProvider<AbstractOpenApiResource>) =
+            OpenApiSchemas { LinkFormsSpringdoc(resources.orderedStream().findFirst().orElseThrow())() }
+    }
+
     private companion object {
-        fun forms(properties: LinkFormsProperties, schemas: JsonSchemas, mappings: () -> List<Mapping>): LinkForms {
+        /** A form's schema: the OpenAPI document's for its act, when there is one, else generated from its type. */
+        fun sources(schemas: JsonSchemas, described: ObjectProvider<OpenApiSchemas>): (Operation, Type) -> ObjectNode {
+            val document = described.ifAvailable
+            return { operation, type -> document?.invoke(operation) ?: schemas(type) }
+        }
+
+        fun forms(
+            properties: LinkFormsProperties,
+            schemas: (Operation, Type) -> ObjectNode,
+            mappings: () -> List<Mapping>,
+        ): LinkForms {
+            require(properties.schemas in setOf(LinkFormsProperties.SPRINGDOC, LinkFormsProperties.GENERATED)) {
+                "linkforms.schemas: \"${properties.schemas}\" is neither springdoc nor generated."
+            }
             val operations = HandlerOperations(mappings, properties.exclude.operations.map(::ExcludedOperation))
             val mediaTypes = MediaTypeRules(mediaTypePaths(properties.mediaTypes), operations::formsFor)
             return LinkForms(

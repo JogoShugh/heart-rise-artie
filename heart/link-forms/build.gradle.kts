@@ -26,6 +26,8 @@ dependencies {
     compileOnly("jakarta.servlet:jakarta.servlet-api")
     compileOnly("org.springframework:spring-webflux")
     compileOnly("io.projectreactor:reactor-core")
+    // springdoc, when a service has it: forms' schemas come from its document. Read the same way on 2.x and 3.x.
+    compileOnly("org.springdoc:springdoc-openapi-starter-common:2.6.0")
 
     // The workflow service the features read: stock Spring HATEOAS, on MVC and on WebFlux.
     testImplementation("org.springframework.boot:spring-boot-starter-hateoas")
@@ -35,6 +37,8 @@ dependencies {
     // springdoc 2.6.0 is the line built on Spring Boot 3.3.
     testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:2.6.0")
     testImplementation("org.springdoc:springdoc-openapi-starter-webflux-api:2.6.0")
+    // The validator ARTIE checks bodies with, so a form's schema is tested as a client reads it.
+    testImplementation("io.github.optimumcode:json-schema-validator:0.5.4")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
     testImplementation(platform("io.cucumber:cucumber-bom:7.18.0"))
     testImplementation("io.cucumber:cucumber-java")

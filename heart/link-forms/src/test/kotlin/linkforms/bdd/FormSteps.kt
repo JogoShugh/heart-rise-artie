@@ -6,6 +6,9 @@ import io.cucumber.datatable.DataTable
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
+import io.github.optimumcode.json.schema.JsonSchema
+import io.github.optimumcode.json.schema.ValidationError
+import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -148,6 +151,31 @@ class FormSteps {
     @Then("the {string} form of the run names no content type")
     fun runNoContentType(name: String) = assertTrue(form(body(), name).path("contentType").isMissingNode)
 
+    @Then("the {string} form of the run is titled {string}")
+    fun runFormTitled(name: String, title: String) =
+        assertEquals(title, form(body(), name).path("schema").path("title").asText(), "${form(body(), name)}")
+
+    @Then("the {string} form of the run has no title")
+    fun runFormUntitled(name: String) =
+        assertTrue(form(body(), name).path("schema").path("title").isMissingNode, "${form(body(), name)}")
+
+    @Then("the {string} form of the run {word} the body {string}")
+    fun runFormChecks(name: String, verdict: String, fields: String) {
+        val schema = form(body(), name).path("schema").toString()
+        val errors = mutableListOf<ValidationError>()
+        val valid = JsonSchema.fromDefinition(schema).validate(Json.parseToJsonElement(fields), errors::add)
+        when (verdict) {
+            "accepts" -> assertTrue(valid, "$fields against $schema: $errors")
+            "refuses" -> assertFalse(valid, "$fields against $schema")
+            else -> error("a form accepts or refuses a body, not $verdict")
+        }
+    }
+
+    @Then("no form in the answer points outside its own schema")
+    fun formsStandAlone() = formsIn(body()).flatMap { it.elements().asSequence().toList() }.forEach { form ->
+        refsIn(form.path("schema")).forEach { assertTrue(it.startsWith("#/\$defs/"), "$it in $form") }
+    }
+
     @Then("these links of the run have no form:")
     fun runLinksWithoutForms(table: DataTable) = linksWithoutForms(body(), table)
 
@@ -185,6 +213,9 @@ class FormSteps {
     private fun schemaSays(form: JsonNode, table: DataTable) = table.asMaps().forEach { row ->
         assertEquals(row["value"], form.path("schema").at(row.getValue("pointer")).asText(), "$form")
     }
+
+    private fun refsIn(node: JsonNode): List<String> =
+        listOfNotNull(node.get("\$ref")?.asText()) + node.elements().asSequence().flatMap { refsIn(it) }.toList()
 
     private fun formsIn(node: JsonNode): List<JsonNode> =
         listOfNotNull(node.get("_forms")) + node.elements().asSequence().flatMap { formsIn(it) }.toList()

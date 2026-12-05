@@ -1,8 +1,15 @@
 package linkforms.workflow.mvc
 
+import io.swagger.v3.oas.annotations.Hidden
+import io.swagger.v3.oas.annotations.Operation
 import jakarta.validation.Valid
 import linkforms.FormsFor
 import linkforms.NoForm
+import linkforms.workflow.COMMENT_SUMMARY
+import linkforms.workflow.Comment
+import linkforms.workflow.ESCALATE_DESCRIPTION
+import linkforms.workflow.ESCALATE_SUMMARY
+import linkforms.workflow.Escalate
 import linkforms.workflow.Reassign
 import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
@@ -62,9 +69,24 @@ class MvcRuns(private val store: WorkflowStore) {
         return step(id, name)
     }
 
+    @Hidden
     @PostMapping("/runs/{id}/assignment")
     fun reassign(@PathVariable id: String, @Valid @RequestBody body: Reassign): RepresentationModel<*> {
         store.run(id).owner = body.owner.orEmpty()
+        return run(id)
+    }
+
+    @Operation(summary = ESCALATE_SUMMARY, description = ESCALATE_DESCRIPTION)
+    @PostMapping("/runs/{id}/escalation")
+    fun escalate(@PathVariable id: String, @Valid @RequestBody body: Escalate): RepresentationModel<*> {
+        store.run(id).escalations += body
+        return run(id)
+    }
+
+    @Operation(summary = COMMENT_SUMMARY)
+    @PostMapping("/runs/{id}/comments")
+    fun comment(@PathVariable id: String, @Valid @RequestBody body: Comment): RepresentationModel<*> {
+        store.run(id).comments += body
         return run(id)
     }
 
