@@ -1,0 +1,89 @@
+# springdoc's document, for people: the reassign operation and its body's schema
+$ curl -s http://localhost:8481/v3/api-docs
+{
+  "operation": {
+    "summary": "Reassign a run",
+    "description": "Give the run to someone else. Only an unfinished run."
+  },
+  "body": {
+    "type": "object",
+    "properties": {
+      "owner": {
+        "type": "string",
+        "minLength": 1
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 0
+      }
+    },
+    "required": [
+      "owner"
+    ]
+  }
+}
+
+# The reassign form a client asking for forms gets: the same schema, standing alone, titled
+$ curl -s -H 'Accept-Profile: <https://github.com/jbadeau/hal-schema-forms>' http://localhost:8481/runs/1
+{
+  "_links": {
+    "target": {
+      "href": "http://localhost:8481/runs/1/assignment"
+    }
+  },
+  "method": "POST",
+  "contentType": "application/json",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "title": "Reassign a run",
+    "description": "Give the run to someone else. Only an unfinished run.",
+    "type": "object",
+    "properties": {
+      "owner": {
+        "type": "string",
+        "minLength": 1
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 0
+      }
+    },
+    "required": [
+      "owner"
+    ]
+  }
+}
+
+# The same run for a client asking for HAL-FORMS: templates, keyed by rel
+$ curl -si -H 'Accept: application/prs.hal-forms+json' http://localhost:8481/runs/1
+HTTP/1.1 200 
+Content-Type: application/prs.hal-forms+json
+{
+  "reassign": {
+    "title": "Reassign a run",
+    "method": "POST",
+    "target": "http://localhost:8481/runs/1/assignment",
+    "contentType": "application/json",
+    "properties": [
+      {
+        "name": "owner",
+        "type": "text",
+        "required": true,
+        "minLength": 1
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "minLength": 0,
+        "maxLength": 200
+      }
+    ]
+  },
+  "discard": {
+    "method": "DELETE",
+    "target": "http://localhost:8481/runs/1",
+    "properties": []
+  }
+}

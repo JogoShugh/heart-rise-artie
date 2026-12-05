@@ -1,0 +1,339 @@
+# Starting a session
+{"name":"workflow","version":"1.0.0"}
+
+# The tools: two, however many operations the service has
+{"name":"look","annotations":{"title":"Look at a resource","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false,"returnDirect":false}}
+{"name":"act","annotations":{"title":"Act on a resource","readOnlyHint":false,"destructiveHint":true,"idempotentHint":false,"openWorldHint":false,"returnDirect":false}}
+
+# look with no resource starts at the entry point, the run
+$ tools/call look {}
+{
+  "resource": {
+    "address": "http://localhost:8481/runs/1",
+    "state": {
+      "id": "1",
+      "owner": "Dana Reyes",
+      "finished": false
+    }
+  },
+  "acts": [
+    {
+      "name": "reassign",
+      "title": "Reassign a run",
+      "description": "Give the run to someone else. Only an unfinished run.",
+      "method": "POST",
+      "target": "http://localhost:8481/runs/1/assignment",
+      "contentType": "application/json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "title": "Reassign a run",
+        "description": "Give the run to someone else. Only an unfinished run.",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "rel": "log",
+      "address": "http://localhost:8481/runs/1/log"
+    },
+    {
+      "rel": "reassign",
+      "address": "http://localhost:8481/runs/1/assignment"
+    },
+    {
+      "rel": "discard",
+      "address": "http://localhost:8481/runs/1"
+    }
+  ],
+  "embedded": [
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/checkout",
+      "state": {
+        "name": "checkout",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/unit-tests",
+      "state": {
+        "name": "unit-tests",
+        "status": "FAILED"
+      }
+    },
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/lint",
+      "state": {
+        "name": "lint",
+        "status": "RUNNING"
+      }
+    }
+  ]
+}
+
+# look at the failed step: it offers restart
+$ tools/call look {"resource":"/runs/1/steps/unit-tests"}
+{
+  "resource": {
+    "address": "http://localhost:8481/runs/1/steps/unit-tests",
+    "state": {
+      "name": "unit-tests",
+      "status": "FAILED"
+    }
+  },
+  "acts": [
+    {
+      "name": "restart",
+      "method": "POST",
+      "target": "http://localhost:8481/runs/1/steps/unit-tests/restart",
+      "contentType": "application/json",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    }
+  ],
+  "links": [
+    {
+      "rel": "restart",
+      "address": "http://localhost:8481/runs/1/steps/unit-tests/restart"
+    }
+  ],
+  "embedded": []
+}
+
+# act: restart it, as the form says. The step now offers cancel
+$ tools/call act {"resource":"/runs/1/steps/unit-tests","act":"restart","fields":{}}
+{
+  "resource": {
+    "address": "http://localhost:8481/runs/1/steps/unit-tests",
+    "state": {
+      "name": "unit-tests",
+      "status": "RUNNING"
+    }
+  },
+  "acts": [
+    {
+      "name": "cancel",
+      "method": "POST",
+      "target": "http://localhost:8481/runs/1/steps/unit-tests/cancel",
+      "contentType": "application/json",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    }
+  ],
+  "links": [
+    {
+      "rel": "cancel",
+      "address": "http://localhost:8481/runs/1/steps/unit-tests/cancel"
+    }
+  ],
+  "embedded": [],
+  "outcome": {
+    "kind": "acted",
+    "message": "restart was done."
+  }
+}
+
+# act: a blank owner is refused before anything is sent
+$ tools/call act {"resource":"/runs/1","act":"reassign","fields":{"owner":""}}
+{
+  "resource": {
+    "address": "http://localhost:8481/runs/1",
+    "state": {
+      "id": "1",
+      "owner": "Dana Reyes",
+      "finished": false
+    }
+  },
+  "acts": [
+    {
+      "name": "reassign",
+      "title": "Reassign a run",
+      "description": "Give the run to someone else. Only an unfinished run.",
+      "method": "POST",
+      "target": "http://localhost:8481/runs/1/assignment",
+      "contentType": "application/json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "title": "Reassign a run",
+        "description": "Give the run to someone else. Only an unfinished run.",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "rel": "log",
+      "address": "http://localhost:8481/runs/1/log"
+    },
+    {
+      "rel": "reassign",
+      "address": "http://localhost:8481/runs/1/assignment"
+    },
+    {
+      "rel": "discard",
+      "address": "http://localhost:8481/runs/1"
+    }
+  ],
+  "embedded": [
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/checkout",
+      "state": {
+        "name": "checkout",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/unit-tests",
+      "state": {
+        "name": "unit-tests",
+        "status": "RUNNING"
+      }
+    },
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/lint",
+      "state": {
+        "name": "lint",
+        "status": "RUNNING"
+      }
+    }
+  ],
+  "outcome": {
+    "kind": "rejected-before-sending",
+    "message": "reassign's fields don't fit its schema. Nothing was sent.",
+    "violations": [
+      "/owner string length (0) must be greater or equal to 1"
+    ]
+  }
+}
+
+# act: discard is kept out of MCP with @NoMcp, so it is not offered here
+$ tools/call act {"resource":"/runs/1","act":"discard"}
+{
+  "resource": {
+    "address": "http://localhost:8481/runs/1",
+    "state": {
+      "id": "1",
+      "owner": "Dana Reyes",
+      "finished": false
+    }
+  },
+  "acts": [
+    {
+      "name": "reassign",
+      "title": "Reassign a run",
+      "description": "Give the run to someone else. Only an unfinished run.",
+      "method": "POST",
+      "target": "http://localhost:8481/runs/1/assignment",
+      "contentType": "application/json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "title": "Reassign a run",
+        "description": "Give the run to someone else. Only an unfinished run.",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "rel": "log",
+      "address": "http://localhost:8481/runs/1/log"
+    },
+    {
+      "rel": "reassign",
+      "address": "http://localhost:8481/runs/1/assignment"
+    },
+    {
+      "rel": "discard",
+      "address": "http://localhost:8481/runs/1"
+    }
+  ],
+  "embedded": [
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/checkout",
+      "state": {
+        "name": "checkout",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/unit-tests",
+      "state": {
+        "name": "unit-tests",
+        "status": "RUNNING"
+      }
+    },
+    {
+      "rel": "steps",
+      "address": "http://localhost:8481/runs/1/steps/lint",
+      "state": {
+        "name": "lint",
+        "status": "RUNNING"
+      }
+    }
+  ],
+  "outcome": {
+    "kind": "rejected-before-sending",
+    "message": "discard is not offered now. Nothing was sent."
+  }
+}
+
+# look at another service is refused
+$ tools/call look {"resource":"https://docs.example.com/workflows"}
+{
+  "refused": "https://docs.example.com/workflows is not on this service."
+}
+
