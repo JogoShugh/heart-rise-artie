@@ -78,6 +78,48 @@ Feature: The same jar on Spring Boot 4
       | WebFlux | linkforms.media-types[application/json] | /orders/** | /runs/1                  | reassign | doesn't offer |
       | WebFlux | linkforms.media-types.application-json  | /orders/** | /runs/1/steps/unit-tests | restart  | offers        |
 
+  Scenario Outline: A form carries what springdoc 3 says of its act, on Spring Boot 4
+    springdoc 3 writes OpenAPI 3.1 unless set otherwise. Either way the form's schema is JSON Schema 2019-09,
+    and stands alone.
+
+    Given the workflow service on <stack>, configured with:
+      | springdoc.api-docs.version | <openapi> |
+    When a client reads "/runs/1" asking for forms
+    Then the "escalate" form of the run has a schema that says:
+      | pointer                                   | value                                                               |
+      | /$schema                                  | https://json-schema.org/draft/2019-09/schema                        |
+      | /title                                    | Escalate a run                                                      |
+      | /description                              | Ask another team for help. Only an unfinished run can be escalated. |
+      | /properties/reason/examples/0             | unit-tests keeps failing                                            |
+      | /properties/cc/$ref                       | #/$defs/Contact                                                     |
+      | /$defs/Contact/properties/team/examples/0 | build-infra                                                         |
+    And no form in the answer points outside its own schema
+    And the "escalate" form of the run accepts the body '{"reason":"stuck","note":null}'
+    And the "comment" form of the run refuses the body '{"text":"flaky","replies":[{"replies":[]}]}'
+
+    Examples:
+      | stack   | openapi     |
+      | MVC     | openapi_3_0 |
+      | MVC     | openapi_3_1 |
+      | WebFlux | openapi_3_0 |
+      | WebFlux | openapi_3_1 |
+
+  Scenario Outline: Where springdoc 3 says nothing, or is turned off, the schema is generated, on Spring Boot 4
+    Given the workflow service on <stack>, configured with:
+      | linkforms.schemas | <schemas> |
+    When a client reads "/runs/1" asking for forms
+    Then the "<form>" form of the run has a schema that says:
+      | pointer                       | value |
+      | /properties/<field>/minLength | 1     |
+    And the "<form>" form of the run has no title
+
+    Examples:
+      | stack   | schemas   | form     | field  |
+      | MVC     | springdoc | reassign | owner  |
+      | MVC     | generated | escalate | reason |
+      | WebFlux | springdoc | reassign | owner  |
+      | WebFlux | generated | escalate | reason |
+
   Scenario Outline: A media type link-forms doesn't know stops the service, on Spring Boot 4
     When the workflow service starts on <stack>, configured with:
       | linkforms.media-types.jsno.paths | /** |

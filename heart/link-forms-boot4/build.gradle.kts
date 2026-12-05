@@ -17,6 +17,7 @@ dependencies {
     // springdoc 3.0.0 is the line built on Spring Boot 4.0.0.
     testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.0.0")
     testImplementation("org.springdoc:springdoc-openapi-starter-webflux-api:3.0.0")
+    testImplementation("io.github.optimumcode:json-schema-validator:0.5.4")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
     testImplementation(platform("io.cucumber:cucumber-bom:7.18.0"))
     testImplementation("io.cucumber:cucumber-java")
