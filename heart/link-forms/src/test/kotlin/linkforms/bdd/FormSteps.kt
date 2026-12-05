@@ -40,6 +40,9 @@ class FormSteps {
     @When("a client reads {string} as plain text, asking for forms")
     fun readText(path: String) = read(path, mapOf("Accept" to "text/plain", "Accept-Profile" to "<$PROFILE>"))
 
+    @When("a client reads {string} as {string}, asking for forms")
+    fun readAs(path: String, accept: String) = read(path, mapOf("Accept" to accept, "Accept-Profile" to "<$PROFILE>"))
+
     @When("a client reads {string} with these headers:")
     fun readWith(path: String, headers: DataTable) = read(path, headers.asMap())
 
@@ -105,6 +108,11 @@ class FormSteps {
         return form
     }
 
+    @Then("the answer offers a {string} form to {word} {string}")
+    fun answerForm(name: String, method: String, target: String) {
+        runForm(name, method, target)
+    }
+
     @Then("the {string} form of the run has a schema that says:")
     fun runSchema(name: String, table: DataTable) = schemaSays(form(body(), name), table)
 
@@ -139,7 +147,8 @@ class FormSteps {
 
     private fun read(path: String, headers: Map<String, String>) {
         val request = HttpRequest.newBuilder(URI("${service.base}$path")).GET()
-        headers.forEach(request::header)
+        // A header a table leaves blank is not sent.
+        headers.filterValues { !it.isNullOrBlank() }.forEach(request::header)
         answer = client.send(request.build(), BodyHandlers.ofString())
     }
 

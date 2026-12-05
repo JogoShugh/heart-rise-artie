@@ -35,7 +35,8 @@ class LinkFormsServletFilter(private val forms: LinkForms, private val asking: A
     }
 
     private fun rewrite(request: HttpServletRequest, held: ContentCachingResponseWrapper) {
-        val contentType = held.contentType?.takeIf(forms::json) ?: return
+        val path = request.requestURI.removePrefix(request.contextPath)
+        val contentType = held.contentType?.takeIf { forms.takes(it, request.method, path) } ?: return
         val origin = URI(request.scheme, null, request.serverName, request.serverPort, "/", null, null)
         val here = Here(origin, request.contextPath)
         val rewritten = forms.rewrite(held.contentAsByteArray, here) ?: return

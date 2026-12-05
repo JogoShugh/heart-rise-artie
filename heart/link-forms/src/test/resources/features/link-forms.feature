@@ -24,9 +24,14 @@ Feature: Forms beside the links a resource offers now
       | WebFlux |
 
   Scenario Outline: Each step offers forms for the acts its state allows
+    A client asks by Accept-Profile, or by the profile parameter of Accept. It asks for HAL as well:
+    stock WebFlux answers a client that names no media type with plain JSON, which gets no forms
+    unless the service opts in.
+
     Given the workflow service on <stack>
     When a client reads "/runs/1" with these headers:
-      | <header> | <value> |
+      | Accept         | <accept>  |
+      | Accept-Profile | <profile> |
     Then the steps offer these forms:
       | step       | form    | method | target                           |
       | unit-tests | restart | POST   | /runs/1/steps/unit-tests/restart |
@@ -34,11 +39,11 @@ Feature: Forms beside the links a resource offers now
     And step "checkout" offers no forms
 
     Examples:
-      | stack   | header         | value                                                                      |
-      | MVC     | Accept-Profile | <https://github.com/jbadeau/hal-schema-forms>                              |
-      | MVC     | Accept         | application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms" |
-      | WebFlux | Accept-Profile | <https://github.com/jbadeau/hal-schema-forms>                              |
-      | WebFlux | Accept         | application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms" |
+      | stack   | accept                                                                     | profile                                       |
+      | MVC     | application/hal+json                                                       | <https://github.com/jbadeau/hal-schema-forms> |
+      | MVC     | application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms" |                                               |
+      | WebFlux | application/hal+json                                                       | <https://github.com/jbadeau/hal-schema-forms> |
+      | WebFlux | application/hal+json;profile="https://github.com/jbadeau/hal-schema-forms" |                                               |
 
   Scenario Outline: The answer says which profile its forms follow
     Given the workflow service on <stack>
@@ -226,6 +231,78 @@ Feature: Forms beside the links a resource offers now
       checkout: ok
       unit-tests: 3 failed
       """
+
+    Examples:
+      | stack   |
+      | MVC     |
+      | WebFlux |
+
+  Scenario Outline: An answer sent as plain JSON gets no forms unless the service opts in
+    Plain application/json doesn't say it is HAL, and a "_links" key there may mean something
+    else. So only application/hal+json gets forms, unless the service opts in.
+
+    Given the workflow service on <stack>
+    When a client reads "/runs/1" as "application/json", asking for forms
+    Then the answer has no forms anywhere
+    And the answer names no profile
+    And the answer has these headers:
+      | header       | value            |
+      | Content-Type | application/json |
+
+    Examples:
+      | stack   |
+      | MVC     |
+      | WebFlux |
+
+  Scenario Outline: A service that sends HAL as plain JSON opts in by path pattern
+    Path patterns are written the way a controller maps them, separated by commas. Every answer is
+    "/**", and even that must be written. An excluded pattern wins over an included one.
+
+    Given the workflow service on <stack>, configured with:
+      | linkforms.plain-json.paths         | <paths>   |
+      | linkforms.plain-json.exclude-paths | <exclude> |
+    When a client reads "/runs/1" as "application/json", asking for forms
+    Then the steps offer these forms:
+      | step       | form    | method | target                           |
+      | unit-tests | restart | POST   | /runs/1/steps/unit-tests/restart |
+      | lint       | cancel  | POST   | /runs/1/steps/lint/cancel        |
+    And the answer has these headers:
+      | header       | value                                                                  |
+      | Content-Type | application/json;profile="https://github.com/jbadeau/hal-schema-forms" |
+
+    Examples:
+      | stack   | paths                | exclude     |
+      | MVC     | /**                  | /admin/**   |
+      | MVC     | /runs/{id}           | /admin/**   |
+      | MVC     | /orders/**, /runs/** | /runs/*/log |
+      | WebFlux | /**                  | /admin/**   |
+      | WebFlux | /runs/{id}           | /admin/**   |
+      | WebFlux | /orders/**, /runs/** | /runs/*/log |
+
+  Scenario Outline: A plain JSON answer outside the opted-in paths gets no forms
+    Given the workflow service on <stack>, configured with:
+      | linkforms.plain-json.paths         | <paths>   |
+      | linkforms.plain-json.exclude-paths | <exclude> |
+    When a client reads "/runs/1" as "application/json", asking for forms
+    Then the answer has no forms anywhere
+    And the answer names no profile
+
+    Examples:
+      | stack   | paths      | exclude    |
+      | MVC     | /orders/** | /admin/**  |
+      | MVC     | /**        | /runs/{id} |
+      | MVC     | /runs/**   | /runs/1    |
+      | WebFlux | /orders/** | /admin/**  |
+      | WebFlux | /**        | /runs/{id} |
+      | WebFlux | /runs/**   | /runs/1    |
+
+  Scenario Outline: A handler marked @PlainJsonForms opts its plain JSON answers in
+    The step handler is marked @PlainJsonForms; the run handler is not. A controller can be
+    marked too, for all its handlers.
+
+    Given the workflow service on <stack>
+    When a client reads "/runs/1/steps/unit-tests" as "application/json", asking for forms
+    Then the answer offers a "restart" form to POST "/runs/1/steps/unit-tests/restart"
 
     Examples:
       | stack   |

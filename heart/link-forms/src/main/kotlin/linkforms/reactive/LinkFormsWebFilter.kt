@@ -33,7 +33,8 @@ class LinkFormsWebFilter(private val forms: LinkForms, private val asking: Askin
         if (!asks) return chain.filter(exchange)
         val origin = UriComponentsBuilder.fromUri(request.uri).replacePath("/").replaceQuery(null).build().toUri()
         val here = Here(origin, request.path.contextPath().value())
-        return chain.filter(exchange.mutate().response(WithForms(exchange.response, forms, here)).build())
+        val asked = Asked(request.method.name(), request.path.pathWithinApplication().value())
+        return chain.filter(exchange.mutate().response(WithForms(exchange.response, forms, here, asked)).build())
     }
 
     companion object {
@@ -53,13 +54,18 @@ class LinkFormsWebFilter(private val forms: LinkForms, private val asking: Askin
     }
 }
 
+/** The request an answer is to: its method, and its path within the service. */
+private class Asked(val method: String, val path: String)
+
 private class WithForms(
     response: ServerHttpResponse,
     private val forms: LinkForms,
     private val here: Here,
+    private val asked: Asked,
 ) : ServerHttpResponseDecorator(response) {
     override fun writeWith(body: Publisher<out DataBuffer>): Mono<Void> {
-        val contentType = headers.contentType?.toString()?.takeIf(forms::json) ?: return super.writeWith(body)
+        val contentType = headers.contentType?.toString()?.takeIf { forms.takes(it, asked.method, asked.path) }
+            ?: return super.writeWith(body)
         return DataBufferUtils.join(body).flatMap { joined ->
             val bytes = ByteArray(joined.readableByteCount()).also { joined.read(it) }
             DataBufferUtils.release(joined)

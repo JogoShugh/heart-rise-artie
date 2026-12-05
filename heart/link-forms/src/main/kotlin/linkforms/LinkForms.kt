@@ -43,12 +43,21 @@ class LinkForms(
     private val methods: Map<String, String> = emptyMap(),
     val profile: String = HAL_SCHEMA_FORMS,
     private val excludedRels: Set<String> = emptySet(),
+    private val plainJson: (method: String, path: String) -> Boolean = { _, _ -> false },
 ) {
     /** The `Link` header value that names the profile. */
     val profileLink: String get() = "<$profile>; rel=\"profile\""
 
-    /** Whether an answer of [contentType] is JSON, and so may be HAL. */
-    fun json(contentType: String): Boolean = contentType.substringBefore(';').trim().endsWith("json")
+    /**
+     * Whether an answer of [contentType], to a [method] request for [path] within the service, may get forms:
+     * an answer that says it is HAL, or a plain JSON one the service opted in by [plainJson].
+     */
+    fun takes(contentType: String, method: String, path: String): Boolean =
+        when (contentType.substringBefore(';').trim().lowercase()) {
+            HAL_JSON -> true
+            JSON -> plainJson(method, path)
+            else -> false
+        }
 
     /** [contentType] with the profile as its profile parameter, in place of any it had. */
     fun contentType(contentType: String): String =
@@ -111,6 +120,7 @@ class LinkForms(
         val UNSAFE = setOf("POST", "PUT", "PATCH", "DELETE")
         val WITH_BODY = setOf("POST", "PUT", "PATCH")
         const val JSON = "application/json"
+        const val HAL_JSON = "application/hal+json"
 
         /** Numbers come back as they were sent: no decimal is rounded through a double. */
         val MAPPER: ObjectMapper = ObjectMapper()

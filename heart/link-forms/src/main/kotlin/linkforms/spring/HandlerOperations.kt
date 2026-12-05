@@ -3,6 +3,7 @@ package linkforms.spring
 import linkforms.NoForm
 import linkforms.Operation
 import linkforms.Operations
+import linkforms.PlainJsonForms
 import org.springframework.core.ReactiveAdapterRegistry
 import org.springframework.core.ResolvableType
 import org.springframework.core.annotation.AnnotatedElementUtils
@@ -53,6 +54,29 @@ class ExcludedOperation(text: String) {
 }
 
 /**
+ * Which plain `application/json` answers a service opted in to forms. A path matching [paths], or whose handler
+ * [marked] says so, is in; a path matching [excludePaths] is out, whatever else says it is in. Patterns are
+ * written the way a controller maps them; a slash and two stars match every answer.
+ */
+class PlainJson(
+    paths: List<String>,
+    excludePaths: List<String>,
+    private val marked: (method: String, path: String) -> Boolean = { _, _ -> false },
+) {
+    private val included = paths.patterns()
+    private val excluded = excludePaths.patterns()
+
+    fun opted(method: String, path: String): Boolean {
+        val container = PathContainer.parsePath(path)
+        return excluded.none { it.matches(container) } &&
+            (included.any { it.matches(container) } || marked(method, path))
+    }
+
+    private fun List<String>.patterns(): List<PathPattern> =
+        map(String::trim).filter(String::isNotEmpty).map(PathPatternParser.defaultInstance::parse)
+}
+
+/**
  * The acts a Spring service answers at a path, read from its request mappings. For each method the most
  * specific pattern that matches wins, as it does when Spring dispatches. Mappings are read once, at the
  * first request, when every handler is registered.
@@ -68,25 +92,35 @@ class HandlerOperations(
 
     override fun at(path: String): List<Operation> {
         val container = PathContainer.parsePath(path)
-        return all.flatMap { mapping -> mapping.patterns.filter { it.matches(container) }.map { it to mapping } }
+        return handlers(container).map { (method, mapping) ->
+            operation(method, mapping, excluded.any { it.matches(method, container) })
+        }
+    }
+
+    /** Whether the handler that answers [method] at [path] is marked [PlainJsonForms], or its controller is. */
+    fun plainJsonForms(method: String, path: String): Boolean {
+        val mapping = handlers(PathContainer.parsePath(path))[method.uppercase()] ?: return false
+        return marked(mapping.handler, PlainJsonForms::class.java)
+    }
+
+    /** By method, the mapping that answers it at [path]: the most specific pattern wins, as when Spring dispatches. */
+    private fun handlers(path: PathContainer): Map<String, Mapping> =
+        all.flatMap { mapping -> mapping.patterns.filter { it.matches(path) }.map { it to mapping } }
             .flatMap { (pattern, mapping) -> mapping.methods.map { Triple(it, pattern, mapping) } }
             .groupBy { it.first }
-            .map { (method, matches) ->
-                val mapping = matches.minWith(compareBy(PathPattern.SPECIFICITY_COMPARATOR) { it.second }).third
-                operation(method, mapping, excluded.any { it.matches(method, container) })
+            .mapValues { (_, matches) ->
+                matches.minWith(compareBy(PathPattern.SPECIFICITY_COMPARATOR) { it.second }).third
             }
-    }
 
     private fun operation(method: String, mapping: Mapping, excludedBySetting: Boolean) = Operation(
         method,
         bodyOf(mapping.handler),
         mapping.consumes.firstOrNull()?.toString(),
-        noForm = excludedBySetting || marked(mapping.handler),
+        noForm = excludedBySetting || marked(mapping.handler, NoForm::class.java),
     )
 
-    private fun marked(handler: HandlerMethod): Boolean =
-        handler.hasMethodAnnotation(NoForm::class.java) ||
-            AnnotatedElementUtils.hasAnnotation(handler.beanType, NoForm::class.java)
+    private fun marked(handler: HandlerMethod, annotation: Class<out Annotation>): Boolean =
+        handler.hasMethodAnnotation(annotation) || AnnotatedElementUtils.hasAnnotation(handler.beanType, annotation)
 
     /** The type of the handler's `@RequestBody`, out of any `Mono`, `Flux` or `HttpEntity` around it. */
     private fun bodyOf(handler: HandlerMethod): Type? = handler.methodParameters
