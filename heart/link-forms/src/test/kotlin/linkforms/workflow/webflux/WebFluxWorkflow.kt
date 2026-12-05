@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Operation
 import jakarta.validation.Valid
 import linkforms.FormsFor
 import linkforms.NoForm
+import linkforms.NoMcp
 import linkforms.workflow.COMMENT_SUMMARY
 import linkforms.workflow.Comment
 import linkforms.workflow.ESCALATE_DESCRIPTION
@@ -122,6 +123,7 @@ class WebFluxRuns(private val store: WorkflowStore) {
         WorkflowModels.run(store.run(id), base(request))
     }
 
+    @NoMcp
     @Operation(summary = COMMENT_SUMMARY)
     @PostMapping("/runs/{id}/comments")
     fun comment(

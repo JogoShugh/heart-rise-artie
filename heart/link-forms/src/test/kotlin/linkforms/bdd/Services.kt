@@ -14,8 +14,12 @@ import org.springframework.context.ConfigurableApplicationContext
 object Services {
     private val started = mutableMapOf<String, Service>()
 
+    /** The service the scenario running now started, for steps in other classes. */
+    lateinit var current: Service
+        private set
+
     fun of(stack: String, settings: Map<String, String>): Service =
-        started.getOrPut("$stack $settings") { start(stack, settings) }.also(Service::reset)
+        started.getOrPut("$stack $settings") { start(stack, settings) }.also(Service::reset).also { current = it }
 
     private fun start(stack: String, settings: Map<String, String>): Service {
         val (application, type) = when (stack) {
@@ -29,6 +33,8 @@ object Services {
             "server.port" to "0",
             "server.address" to LOOPBACK,
             "spring.main.banner-mode" to "off",
+            // Spring AI's MCP server, where it is on the classpath, over streamable HTTP.
+            "spring.ai.mcp.server.protocol" to "STREAMABLE",
         )
         return Service(SpringApplicationBuilder(application).web(type).properties(properties).run())
     }

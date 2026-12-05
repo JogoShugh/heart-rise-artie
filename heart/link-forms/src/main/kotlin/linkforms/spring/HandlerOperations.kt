@@ -87,6 +87,11 @@ class HandlerOperations(
         ).flatMap { it.value.toList() }.map(MediaTypeNames::essence).toSet()
     }
 
+    /** Whether the handler that answers [method] at [path], or its controller, is marked with [annotation]. */
+    fun marked(method: String, path: String, annotation: Class<out Annotation>): Boolean =
+        handlers(PathContainer.parsePath(path))[method.uppercase()]?.second?.handler
+            ?.let { marked(it, annotation) } ?: false
+
     /**
      * By method, the pattern and mapping that answer it at [path]: the most specific pattern wins, as when
      * Spring dispatches.

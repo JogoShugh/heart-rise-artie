@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Operation
 import jakarta.validation.Valid
 import linkforms.FormsFor
 import linkforms.NoForm
+import linkforms.NoMcp
 import linkforms.workflow.COMMENT_SUMMARY
 import linkforms.workflow.Comment
 import linkforms.workflow.ESCALATE_DESCRIPTION
@@ -88,6 +89,7 @@ class MvcRuns(private val store: WorkflowStore) {
         return run(id)
     }
 
+    @NoMcp
     @Operation(summary = COMMENT_SUMMARY)
     @PostMapping("/runs/{id}/comments")
     fun comment(@PathVariable id: String, @Valid @RequestBody body: Comment): RepresentationModel<*> {
