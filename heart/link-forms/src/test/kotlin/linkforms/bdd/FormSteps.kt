@@ -20,6 +20,7 @@ import java.net.http.HttpResponse.BodyHandlers
 class FormSteps {
     private lateinit var service: Service
     private lateinit var answer: HttpResponse<String>
+    private var startFailure: Throwable? = null
 
     @Given("the workflow service on {word}")
     fun service(stack: String) {
@@ -107,6 +108,27 @@ class FormSteps {
         assertEquals(service.base + target, form.at("/_links/target/href").asText(), "$form")
         return form
     }
+
+    @When("the workflow service starts on {word}, configured with:")
+    fun starts(stack: String, settings: DataTable) {
+        startFailure = runCatching { Services.of(stack, settings.asMap()) }.exceptionOrNull()
+    }
+
+    @Then("it fails to start, naming {string}")
+    fun failsNaming(name: String) {
+        val failure = checkNotNull(startFailure) { "the service started" }
+        val messages = generateSequence(failure) { it.cause }.mapNotNull { it.message }.toList()
+        assertTrue(messages.any { name in it }, "$messages")
+    }
+
+    @Then("the answer offers a {string} form")
+    fun answerOffers(name: String) {
+        form(body(), name)
+    }
+
+    @Then("the answer doesn't offer a {string} form")
+    fun answerDoesNotOffer(name: String) =
+        assertTrue(body().path("_forms").path(name).isMissingNode, answer.body())
 
     @Then("the answer offers a {string} form to {word} {string}")
     fun answerForm(name: String, method: String, target: String) {

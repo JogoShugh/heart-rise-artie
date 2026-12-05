@@ -9,7 +9,9 @@ import linkforms.servlet.LinkFormsServletFilter
 import linkforms.spring.ExcludedOperation
 import linkforms.spring.HandlerOperations
 import linkforms.spring.Mapping
-import linkforms.spring.PlainJson
+import linkforms.spring.MediaTypeNames
+import linkforms.spring.MediaTypePaths
+import linkforms.spring.MediaTypeRules
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
@@ -41,16 +43,17 @@ class LinkFormsProperties {
     }
 
     /**
-     * Plain `application/json` answers opted in to forms, beside handlers marked `@PlainJsonForms`. None is
-     * by default: only `application/hal+json` says it is HAL.
+     * By media type, the answers that get forms, beside handlers marked `@FormsFor`. A key is Spring's name for
+     * a type in kebab case (`json` or `application-json`, `problem-json`, `hal-json`), or a type written whole
+     * in brackets (`[application/vnd.acme+json]`). By default only `hal-json` gets forms, on every path.
      */
-    var plainJson: PlainJsonPaths = PlainJsonPaths()
+    var mediaTypes: Map<String, TypePaths> = emptyMap()
 
-    class PlainJsonPaths {
-        /** Path patterns whose plain JSON answers get forms, such as `/runs/{id}`; every one must be written out. */
-        var paths: List<String> = emptyList()
+    class TypePaths {
+        /** Path patterns whose answers get forms, such as `/runs/{id}`. Every path must be written out. */
+        var paths: List<String>? = null
 
-        /** Path patterns whose plain JSON answers get none, whatever opts them in. */
+        /** Path patterns whose answers never get forms, whatever opts them in. */
         var excludePaths: List<String> = emptyList()
     }
 }
@@ -99,19 +102,23 @@ class LinkFormsAutoConfiguration {
     private companion object {
         fun forms(properties: LinkFormsProperties, schemas: JsonSchemas, mappings: () -> List<Mapping>): LinkForms {
             val operations = HandlerOperations(mappings, properties.exclude.operations.map(::ExcludedOperation))
-            val plainJson = PlainJson(
-                properties.plainJson.paths,
-                properties.plainJson.excludePaths,
-                operations::plainJsonForms,
-            )
+            val mediaTypes = MediaTypeRules(mediaTypePaths(properties.mediaTypes), operations::formsFor)
             return LinkForms(
                 operations,
                 schemas,
                 properties.methods,
                 properties.profile,
                 properties.exclude.rels.map(String::trim).toSet(),
-                plainJson::opted,
+                mediaTypes::takes,
             )
         }
+
+        /** The settings by media type; HAL keeps every path unless its paths are set. Fails on an unknown name. */
+        fun mediaTypePaths(settings: Map<String, LinkFormsProperties.TypePaths>): Map<String, MediaTypePaths> =
+            settings.entries.groupBy({ MediaTypeNames.resolve(it.key) }, { it.value }).mapValues { (type, all) ->
+                val default = if (type == MediaTypeNames.HAL) listOf(MediaTypeRules.EVERY_PATH) else emptyList()
+                val paths = all.mapNotNull { it.paths }.ifEmpty { listOf(default) }.flatten()
+                MediaTypePaths(paths, all.flatMap { it.excludePaths })
+            }
     }
 }

@@ -43,21 +43,18 @@ class LinkForms(
     private val methods: Map<String, String> = emptyMap(),
     val profile: String = HAL_SCHEMA_FORMS,
     private val excludedRels: Set<String> = emptySet(),
-    private val plainJson: (method: String, path: String) -> Boolean = { _, _ -> false },
+    private val mediaTypes: (mediaType: String, method: String, path: String) -> Boolean =
+        { mediaType, _, _ -> mediaType == HAL_JSON },
 ) {
     /** The `Link` header value that names the profile. */
     val profileLink: String get() = "<$profile>; rel=\"profile\""
 
     /**
-     * Whether an answer of [contentType], to a [method] request for [path] within the service, may get forms:
-     * an answer that says it is HAL, or a plain JSON one the service opted in by [plainJson].
+     * Whether an answer of [contentType], to a [method] request for [path] within the service, may get forms,
+     * as [mediaTypes] says for its type and subtype: by default, only an answer that says it is HAL.
      */
     fun takes(contentType: String, method: String, path: String): Boolean =
-        when (contentType.substringBefore(';').trim().lowercase()) {
-            HAL_JSON -> true
-            JSON -> plainJson(method, path)
-            else -> false
-        }
+        mediaTypes(contentType.substringBefore(';').trim().lowercase(), method, path)
 
     /** [contentType] with the profile as its profile parameter, in place of any it had. */
     fun contentType(contentType: String): String =

@@ -1,9 +1,9 @@
 package linkforms.spring
 
+import linkforms.FormsFor
 import linkforms.NoForm
 import linkforms.Operation
 import linkforms.Operations
-import linkforms.PlainJsonForms
 import org.springframework.core.ReactiveAdapterRegistry
 import org.springframework.core.ResolvableType
 import org.springframework.core.annotation.AnnotatedElementUtils
@@ -54,29 +54,6 @@ class ExcludedOperation(text: String) {
 }
 
 /**
- * Which plain `application/json` answers a service opted in to forms. A path matching [paths], or whose handler
- * [marked] says so, is in; a path matching [excludePaths] is out, whatever else says it is in. Patterns are
- * written the way a controller maps them; a slash and two stars match every answer.
- */
-class PlainJson(
-    paths: List<String>,
-    excludePaths: List<String>,
-    private val marked: (method: String, path: String) -> Boolean = { _, _ -> false },
-) {
-    private val included = paths.patterns()
-    private val excluded = excludePaths.patterns()
-
-    fun opted(method: String, path: String): Boolean {
-        val container = PathContainer.parsePath(path)
-        return excluded.none { it.matches(container) } &&
-            (included.any { it.matches(container) } || marked(method, path))
-    }
-
-    private fun List<String>.patterns(): List<PathPattern> =
-        map(String::trim).filter(String::isNotEmpty).map(PathPatternParser.defaultInstance::parse)
-}
-
-/**
  * The acts a Spring service answers at a path, read from its request mappings. For each method the most
  * specific pattern that matches wins, as it does when Spring dispatches. Mappings are read once, at the
  * first request, when every handler is registered.
@@ -97,10 +74,16 @@ class HandlerOperations(
         }
     }
 
-    /** Whether the handler that answers [method] at [path] is marked [PlainJsonForms], or its controller is. */
-    fun plainJsonForms(method: String, path: String): Boolean {
-        val mapping = handlers(PathContainer.parsePath(path))[method.uppercase()] ?: return false
-        return marked(mapping.handler, PlainJsonForms::class.java)
+    /**
+     * The media types the handler that answers [method] at [path] names in [FormsFor], with its controller's,
+     * each as type and subtype in lower case.
+     */
+    fun formsFor(method: String, path: String): Set<String> {
+        val handler = handlers(PathContainer.parsePath(path))[method.uppercase()]?.handler ?: return emptySet()
+        return listOfNotNull(
+            handler.getMethodAnnotation(FormsFor::class.java),
+            AnnotatedElementUtils.findMergedAnnotation(handler.beanType, FormsFor::class.java),
+        ).flatMap { it.value.toList() }.map(MediaTypeNames::essence).toSet()
     }
 
     /** By method, the mapping that answers it at [path]: the most specific pattern wins, as when Spring dispatches. */

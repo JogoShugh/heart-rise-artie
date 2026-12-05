@@ -1,8 +1,8 @@
 package linkforms.workflow.webflux
 
 import jakarta.validation.Valid
+import linkforms.FormsFor
 import linkforms.NoForm
-import linkforms.PlainJsonForms
 import linkforms.workflow.Reassign
 import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
@@ -51,7 +51,7 @@ class WebFluxRuns(private val store: WorkflowStore) {
     @GetMapping("/runs/{id}/log", produces = [MediaType.TEXT_PLAIN_VALUE])
     fun log(@PathVariable id: String): Mono<String> = Mono.fromCallable { store.run(id).log }
 
-    @PlainJsonForms
+    @FormsFor(MediaType.APPLICATION_JSON_VALUE)
     @GetMapping("/runs/{id}/steps/{name}")
     fun step(@PathVariable id: String, @PathVariable name: String, request: ServerHttpRequest): Mono<EntityModel<*>> =
         Mono.fromCallable { WorkflowModels.step(store.run(id), store.step(id, name), base(request)) }

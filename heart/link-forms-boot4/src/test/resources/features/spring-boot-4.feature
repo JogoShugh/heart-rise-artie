@@ -62,3 +62,28 @@ Feature: The same jar on Spring Boot 4
       | stack   |
       | MVC     |
       | WebFlux |
+
+  Scenario Outline: Plain JSON gets forms only where the service opts in, on Spring Boot 4
+    Given the workflow service on <stack>, configured with:
+      | <type>.paths | <paths> |
+    When a client reads "<path>" as "application/json", asking for forms
+    Then the answer <offers> a "<form>" form
+
+    Examples:
+      | stack   | type                                    | paths      | path                     | form     | offers        |
+      | MVC     | linkforms.media-types.json              | /runs/{id} | /runs/1                  | reassign | offers        |
+      | MVC     | linkforms.media-types[application/json] | /orders/** | /runs/1                  | reassign | doesn't offer |
+      | MVC     | linkforms.media-types.application-json  | /orders/** | /runs/1/steps/unit-tests | restart  | offers        |
+      | WebFlux | linkforms.media-types.json              | /runs/{id} | /runs/1                  | reassign | offers        |
+      | WebFlux | linkforms.media-types[application/json] | /orders/** | /runs/1                  | reassign | doesn't offer |
+      | WebFlux | linkforms.media-types.application-json  | /orders/** | /runs/1/steps/unit-tests | restart  | offers        |
+
+  Scenario Outline: A media type link-forms doesn't know stops the service, on Spring Boot 4
+    When the workflow service starts on <stack>, configured with:
+      | linkforms.media-types.jsno.paths | /** |
+    Then it fails to start, naming "jsno"
+
+    Examples:
+      | stack   |
+      | MVC     |
+      | WebFlux |

@@ -1,8 +1,8 @@
 package linkforms.workflow.mvc
 
 import jakarta.validation.Valid
+import linkforms.FormsFor
 import linkforms.NoForm
-import linkforms.PlainJsonForms
 import linkforms.workflow.Reassign
 import linkforms.workflow.Status
 import linkforms.workflow.WorkflowModels
@@ -38,7 +38,7 @@ class MvcRuns(private val store: WorkflowStore) {
     @GetMapping("/runs/{id}/log", produces = [MediaType.TEXT_PLAIN_VALUE])
     fun log(@PathVariable id: String): String = store.run(id).log
 
-    @PlainJsonForms
+    @FormsFor(MediaType.APPLICATION_JSON_VALUE)
     @GetMapping("/runs/{id}/steps/{name}")
     fun step(@PathVariable id: String, @PathVariable name: String): EntityModel<*> =
         WorkflowModels.step(store.run(id), store.step(id, name), base())

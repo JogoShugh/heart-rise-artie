@@ -254,13 +254,15 @@ Feature: Forms beside the links a resource offers now
       | MVC     |
       | WebFlux |
 
-  Scenario Outline: A service that sends HAL as plain JSON opts in by path pattern
-    Path patterns are written the way a controller maps them, separated by commas. Every answer is
-    "/**", and even that must be written. An excluded pattern wins over an included one.
+  Scenario Outline: A service that sends HAL as plain JSON opts in by media type and path pattern
+    A media type is named the way Spring names it: "json" or "application-json" for
+    MediaType.APPLICATION_JSON. Any type can be written whole, in brackets. Path patterns are
+    written the way a controller maps them, separated by commas. Every answer is "/**", and even
+    that must be written. An excluded pattern wins over an included one.
 
     Given the workflow service on <stack>, configured with:
-      | linkforms.plain-json.paths         | <paths>   |
-      | linkforms.plain-json.exclude-paths | <exclude> |
+      | <type>.paths         | <paths>   |
+      | <type>.exclude-paths | <exclude> |
     When a client reads "/runs/1" as "application/json", asking for forms
     Then the steps offer these forms:
       | step       | form    | method | target                           |
@@ -271,18 +273,18 @@ Feature: Forms beside the links a resource offers now
       | Content-Type | application/json;profile="https://github.com/jbadeau/hal-schema-forms" |
 
     Examples:
-      | stack   | paths                | exclude     |
-      | MVC     | /**                  | /admin/**   |
-      | MVC     | /runs/{id}           | /admin/**   |
-      | MVC     | /orders/**, /runs/** | /runs/*/log |
-      | WebFlux | /**                  | /admin/**   |
-      | WebFlux | /runs/{id}           | /admin/**   |
-      | WebFlux | /orders/**, /runs/** | /runs/*/log |
+      | stack   | type                                    | paths                | exclude     |
+      | MVC     | linkforms.media-types.json              | /**                  | /admin/**   |
+      | MVC     | linkforms.media-types.application-json  | /runs/{id}           | /admin/**   |
+      | MVC     | linkforms.media-types[application/json] | /orders/**, /runs/** | /runs/*/log |
+      | WebFlux | linkforms.media-types.json              | /**                  | /admin/**   |
+      | WebFlux | linkforms.media-types.application-json  | /runs/{id}           | /admin/**   |
+      | WebFlux | linkforms.media-types[application/json] | /orders/**, /runs/** | /runs/*/log |
 
   Scenario Outline: A plain JSON answer outside the opted-in paths gets no forms
     Given the workflow service on <stack>, configured with:
-      | linkforms.plain-json.paths         | <paths>   |
-      | linkforms.plain-json.exclude-paths | <exclude> |
+      | linkforms.media-types.json.paths         | <paths>   |
+      | linkforms.media-types.json.exclude-paths | <exclude> |
     When a client reads "/runs/1" as "application/json", asking for forms
     Then the answer has no forms anywhere
     And the answer names no profile
@@ -296,15 +298,45 @@ Feature: Forms beside the links a resource offers now
       | WebFlux | /**        | /runs/{id} |
       | WebFlux | /runs/**   | /runs/1    |
 
-  Scenario Outline: A handler marked @PlainJsonForms opts its plain JSON answers in
-    The step handler is marked @PlainJsonForms; the run handler is not. A controller can be
-    marked too, for all its handlers.
+  Scenario Outline: HAL gets forms on every path unless the service narrows it
+    Given the workflow service on <stack>, configured with:
+      | <setting> | <value> |
+    When a client reads "/runs/1" asking for forms
+    Then the answer has no forms anywhere
 
-    Given the workflow service on <stack>
-    When a client reads "/runs/1/steps/unit-tests" as "application/json", asking for forms
-    Then the answer offers a "restart" form to POST "/runs/1/steps/unit-tests/restart"
+    Examples:
+      | stack   | setting                                                   | value      |
+      | MVC     | linkforms.media-types.hal-json.exclude-paths              | /runs/{id} |
+      | MVC     | linkforms.media-types.hal-json.paths                      | /orders/** |
+      | MVC     | linkforms.media-types[application/hal+json].exclude-paths | /runs/**   |
+      | WebFlux | linkforms.media-types.hal-json.exclude-paths              | /runs/{id} |
+      | WebFlux | linkforms.media-types.hal-json.paths                      | /orders/** |
+      | WebFlux | linkforms.media-types[application/hal+json].exclude-paths | /runs/**   |
+
+  Scenario Outline: A media type link-forms doesn't know stops the service at startup
+    A misspelt name never quietly turns forms off.
+
+    When the workflow service starts on <stack>, configured with:
+      | linkforms.media-types.jsno.paths | /** |
+    Then it fails to start, naming "jsno"
 
     Examples:
       | stack   |
       | MVC     |
       | WebFlux |
+
+  Scenario Outline: A handler marked @FormsFor a media type opts its answers of that type in
+    The step handler is marked @FormsFor(MediaType.APPLICATION_JSON_VALUE); the run handler is not.
+    A controller can be marked too, for all its handlers. An excluded path still wins.
+
+    Given the workflow service on <stack>, configured with:
+      | linkforms.media-types.json.exclude-paths | <exclude> |
+    When a client reads "/runs/1/steps/unit-tests" as "application/json", asking for forms
+    Then the answer <offers> a "restart" form
+
+    Examples:
+      | stack   | exclude          | offers        |
+      | MVC     | /admin/**        | offers        |
+      | MVC     | /runs/*/steps/** | doesn't offer |
+      | WebFlux | /admin/**        | offers        |
+      | WebFlux | /runs/*/steps/** | doesn't offer |
