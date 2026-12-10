@@ -1,0 +1,379 @@
+<title>Freehand and HEART</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f7f5f0; --panel: #fffdf8; --fg: #1d1f24; --muted: #5d6069; --rule: #d9d4c8;
+  --accent: #b4441f; --accent-soft: #f3dfd5; --cool: #24618f; --cool-soft: #dbe7f1;
+  --ok: #2f7a4a; --code-bg: #efebe2;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15171b; --panel: #1c1f24; --fg: #e8e6e1; --muted: #a3a6ad; --rule: #343841;
+  --accent: #ec8a62; --accent-soft: #3a2620; --cool: #7fb4dd; --cool-soft: #1f2d3a;
+  --ok: #7cc495; --code-bg: #24272d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15171b; --panel: #1c1f24; --fg: #e8e6e1; --muted: #a3a6ad; --rule: #343841;
+  --accent: #ec8a62; --accent-soft: #3a2620; --cool: #7fb4dd; --cool-soft: #1f2d3a;
+  --ok: #7cc495; --code-bg: #24272d; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 Inter, system-ui, sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.3rem; margin: 0 0 .4rem; }
+h2 { font-size: 1.55rem; margin: 3rem 0 .8rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
+p, li { max-width: 68ch; }
+.kicker { font: 600 .75rem/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.dek { font-size: 1.12rem; color: var(--muted); max-width: 64ch; }
+.meta { font-size: .85rem; color: var(--muted); }
+a { color: var(--cool); }
+code { font: .88em "JetBrains Mono", ui-monospace, monospace; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+.callout { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 1.4rem 0; }
+.callout p { margin: .3rem 0; }
+figure { margin: 1.8rem 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; }
+figure svg { width: 100%; height: auto; display: block; color: var(--fg); }
+figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; max-width: 72ch; }
+.tbl { overflow-x: auto; margin: 1.2rem 0; }
+table { border-collapse: collapse; font-size: .9rem; min-width: 520px; width: 100%; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+details { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 16px; margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid2 > div { min-width: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+ol.refs { font-size: .88rem; } ol.refs li { margin-bottom: .4rem; }
+.tag { display: inline-block; font: 600 .7rem/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; }
+.tag.have { background: var(--cool-soft); color: var(--cool); }
+.tag.todo { background: var(--accent-soft); color: var(--accent); }
+/* SVG classes, styled from the page so both themes work */
+.s-line { stroke: currentColor; fill: none; stroke-width: 1.4; }
+.s-box { stroke: currentColor; fill: var(--panel); stroke-width: 1.2; }
+.s-muted { fill: var(--muted); }
+.s-acc { fill: var(--accent); } .s-acc-stroke { stroke: var(--accent); fill: none; stroke-width: 2; }
+.s-accbox { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.s-coolbox { fill: var(--cool-soft); stroke: var(--cool); stroke-width: 1.4; }
+.s-cool { fill: var(--cool); } .s-cool-stroke { stroke: var(--cool); fill: none; stroke-width: 2; }
+.s-grid { stroke: var(--rule); stroke-width: 1; }
+.s-dash { stroke: currentColor; fill: none; stroke-width: 1.2; stroke-dasharray: 4 4; }
+svg text { fill: currentColor; font-family: Inter, sans-serif; font-size: 12px; }
+svg text.t-s { font-size: 10.5px; } svg text.t-b { font-weight: 600; } svg text.t-l { font-size: 14px; font-weight: 600; }
+svg text.t-m { fill: var(--muted); } svg text.t-a { fill: var(--accent); } svg text.t-c { fill: var(--cool); }
+</style>
+
+<div class="wrap">
+<div class="kicker">Report · HEART and ARTIE · 2026-12-09</div>
+<h1>Freehand and HEART: the boundary belongs in the answer</h1>
+<p class="dek">A new paper finds that frontier agents do better, cheaper and faster when the harness decides less, and keeps only the
+boundaries. This report reads it against HEART and ARTIE: what we already do, what we should change, what we should
+test, and what it says about MCP.</p>
+<p class="meta">Source paper: Zeng, Zhao, Tian, Yang, Dai, Liu, Qiu, Zhuang, Zhu and Luo, <a href="https://arxiv.org/abs/2612.02442">“Freehand: The Bitter Lesson Comes to Agent Harnesses”</a>, arXiv:2612.02442v1, 1 Dec 2026. Code: <a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a>. Every number from the paper below is quoted from v1; numbers are the paper’s, not ours.</p>
+
+<div class="callout">
+<p><strong>In one paragraph.</strong> Harnesses fix three decisions before the model sees the task: how to approach it, how to act, and what to remember. Freehand hands all three back, gives the model a shell with its own timeouts, its transcript as an editable file, and a meter of cost and time, and keeps only boundaries (sandbox, permissions, budgets) in the environment. On frontier models it beat every first-party harness in all 11 settings, +5.1 points on average at 49% lower cost. On weaker models the heavy harnesses win. HEART is the same split, applied to APIs: the client decides how; the server’s answer carries what is allowed now. The paper is evidence for that split, and it points at experiments we have not run yet.</p>
+</div>
+
+<h2>1. What the paper claims</h2>
+<p>The authors start from Sutton’s <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Bitter Lesson</a> (2019): knowledge built into AI systems helps at first and is outgrown by general methods. Their claim is that this has now reached agent harnesses, the loop that sends context to a model, runs its actions, and returns what it observes.</p>
+<p>They audited eight harnesses (Codex, Gemini CLI, Claude Code, DeepSeek Harness, OpenCode, Pi, GitHub Copilot CLI, Aider) through source code and captured requests, and found three kinds of decision fixed in advance:</p>
+<ul>
+<li><strong>A1, strategy:</strong> prescribed workflows and runtime reminders (Gemini CLI’s “Research → Strategy → Execution” lifecycle; Claude Code’s read-before-edit rule and recurring <code>&lt;system-reminder&gt;</code> blocks).</li>
+<li><strong>A2, execution:</strong> wrapped tools and fixed timeouts (Codex 23 entry points, Claude Code 22, DeepSeek Harness 34), including domain tools mounted through MCP.</li>
+<li><strong>A3, memory:</strong> append-only history with automatic compaction at a threshold (Codex at 90% of the window, DeepSeek at 80%).</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 820 330" role="img" aria-label="Mainstream harnesses fix strategy, execution and memory before the task; Freehand returns all three to the model and keeps only boundaries in the environment.">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="190" y="22" text-anchor="middle" class="t-l">Mainstream harness</text>
+<text x="620" y="22" text-anchor="middle" class="t-l">Freehand</text>
+<!-- left -->
+<rect x="20" y="40" width="340" height="240" rx="10" class="s-dash"/>
+<text x="34" y="60" class="t-s t-m">decided before the task</text>
+<rect x="40" y="72" width="300" height="34" rx="6" class="s-accbox"/><text x="54" y="94">A1  workflow rules + reminders</text>
+<rect x="40" y="114" width="300" height="34" rx="6" class="s-accbox"/><text x="54" y="136">A2  16–34 wrapped tools, fixed timeouts</text>
+<rect x="40" y="156" width="300" height="34" rx="6" class="s-accbox"/><text x="54" y="178">A3  compaction at 80–90% of window</text>
+<rect x="130" y="215" width="120" height="44" rx="22" class="s-box"/><text x="190" y="242" text-anchor="middle" class="t-b">model</text>
+<line x1="190" y1="190" x2="190" y2="213" class="s-line" marker-end="url(#ar1)"/>
+<text x="190" y="304" text-anchor="middle" class="t-s t-m">static prefix 5.2K–15.1K tokens, every turn</text>
+<!-- right -->
+<rect x="460" y="40" width="340" height="240" rx="10" class="s-dash"/>
+<text x="474" y="60" class="t-s t-m">environment: sandbox, permissions, budget</text>
+<rect x="560" y="100" width="120" height="44" rx="22" class="s-coolbox"/><text x="620" y="127" text-anchor="middle" class="t-b t-c">model decides</text>
+<text x="620" y="162" text-anchor="middle" class="t-s t-m">strategy · timeouts · what to keep</text>
+<rect x="476" y="190" width="96" height="58" rx="6" class="s-box"/><text x="524" y="214" text-anchor="middle" class="t-b">shell</text><text x="524" y="232" text-anchor="middle" class="t-s t-m">bash(cmd, timeout_s)</text>
+<rect x="582" y="190" width="96" height="58" rx="6" class="s-box"/><text x="630" y="214" text-anchor="middle" class="t-b">memory</text><text x="630" y="232" text-anchor="middle" class="t-s t-m">transcript.json</text>
+<rect x="688" y="190" width="96" height="58" rx="6" class="s-box"/><text x="736" y="214" text-anchor="middle" class="t-b">meter</text><text x="736" y="232" text-anchor="middle" class="t-s t-m">ctx · tokens · $ · time</text>
+<line x1="590" y1="146" x2="530" y2="188" class="s-line" marker-end="url(#ar1)"/>
+<line x1="620" y1="170" x2="628" y2="188" class="s-line" marker-end="url(#ar1)"/>
+<line x1="736" y1="188" x2="668" y2="140" class="s-line" marker-end="url(#ar1)"/>
+<text x="740" y="166" class="t-s t-m">reports, never rules</text>
+<text x="620" y="304" text-anchor="middle" class="t-s t-m">static prefix ~0.35K tokens; ~200-word prompt</text>
+</svg>
+<figcaption>Figure 1. The paper’s split. On the left, the harness answers the three per-turn questions in advance. On the right, the model answers them with the evidence the task produces, and the only fixed things are the boundaries around it. Prefix sizes are from the paper’s Table 1.</figcaption>
+</figure>
+
+<h3>The results</h3>
+<p>Five benchmarks (Terminal-Bench 4, Terminal-Bench Science, Agents’ Last Exam, OSWorld 2.1, AutomationBench), three frontier families (GPT-6-astra, Claude Opus 5.5, Gemini 4 Carbon), 11 settings, 191 evaluation rounds.</p>
+<div class="tbl"><table>
+<tr><th>Mean of the ten GPT-6-astra and Opus 5.5 settings</th><th>Score</th><th>Cost per task</th><th>Normalized runtime</th></tr>
+<tr><td><strong>Freehand</strong></td><td class="num"><strong>63.2%</strong></td><td class="num"><strong>$3.23</strong></td><td class="num"><strong>31.7 min</strong></td></tr>
+<tr><td>First-party (Codex, Claude Code)</td><td class="num">58.4%</td><td class="num">$6.70</td><td class="num">33.0 min</td></tr>
+<tr><td>Pi</td><td class="num">59.3%</td><td class="num">$4.49</td><td class="num">36.5 min</td></tr>
+<tr><td>DeepSeek Harness</td><td class="num">57.4%</td><td class="num">$12.76</td><td class="num">35.1 min</td></tr>
+<tr><td>OpenCode</td><td class="num">56.8%</td><td class="num">$5.16</td><td class="num">32.0 min</td></tr>
+</table></div>
+<p>Against each model’s own first-party harness, across all 11 settings: +5.1 points on average, and 49% lower cost per task ($3.73 against $7.34). The paper reports these gains as significant at p &lt; 0.001.</p>
+
+<h3>Crutch, then cage</h3>
+<p>The same presets help weaker models. On Terminal-Bench 4, each first-party harness beats Freehand on a lower-tier model of its own family, and loses to it on the frontier model.</p>
+<figure>
+<svg viewBox="0 0 820 300" role="img" aria-label="On Terminal-Bench 4, first-party harnesses beat Freehand on three lower-tier models by 5.1 to 6.7 points, and lose to it on three frontier models by 2.5 to 7.6 points.">
+<line x1="60" y1="250" x2="800" y2="250" class="s-grid"/>
+<line x1="60" y1="190" x2="800" y2="190" class="s-grid"/><line x1="60" y1="130" x2="800" y2="130" class="s-grid"/><line x1="60" y1="70" x2="800" y2="70" class="s-grid"/>
+<text x="52" y="254" text-anchor="end" class="t-s t-m">20%</text><text x="52" y="194" text-anchor="end" class="t-s t-m">35%</text><text x="52" y="134" text-anchor="end" class="t-s t-m">50%</text><text x="52" y="74" text-anchor="end" class="t-s t-m">65%</text>
+<!-- y = 250 - (v-20)*4 -->
+<text x="240" y="24" text-anchor="middle" class="t-b">lower-tier models: preset wins</text>
+<text x="620" y="24" text-anchor="middle" class="t-b">frontier models: Freehand wins</text>
+<line x1="430" y1="40" x2="430" y2="262" class="s-dash"/>
+<!-- GPT-6 Sol 34.9 vs 29.2 -->
+<line x1="120" y1="190.4" x2="120" y2="213.2" class="s-line"/>
+<circle cx="120" cy="190.4" r="6" class="s-acc"/><circle cx="120" cy="213.2" r="6" class="s-cool"/>
+<text x="120" y="280" text-anchor="middle" class="t-s">GPT-6 Sol</text><text x="132" y="194" class="t-s">34.9</text><text x="132" y="217" class="t-s">29.2</text>
+<!-- Sonnet 5.5 41.6 vs 34.9 -->
+<line x1="240" y1="163.6" x2="240" y2="190.4" class="s-line"/>
+<circle cx="240" cy="163.6" r="6" class="s-acc"/><circle cx="240" cy="190.4" r="6" class="s-cool"/>
+<text x="240" y="280" text-anchor="middle" class="t-s">Claude Sonnet 5.5</text><text x="252" y="167" class="t-s">41.6</text><text x="252" y="194" class="t-s">34.9</text>
+<!-- DeepSeek V4.1 Flash 28.9 vs 23.8 -->
+<line x1="360" y1="214.4" x2="360" y2="234.8" class="s-line"/>
+<circle cx="360" cy="214.4" r="6" class="s-acc"/><circle cx="360" cy="234.8" r="6" class="s-cool"/>
+<text x="360" y="280" text-anchor="middle" class="t-s">DeepSeek V4.1 Flash</text><text x="372" y="218" class="t-s">28.9</text><text x="372" y="238" class="t-s">23.8</text>
+<!-- Astra 54.6 vs 57.1 -->
+<line x1="500" y1="111.6" x2="500" y2="101.6" class="s-line"/>
+<circle cx="500" cy="111.6" r="6" class="s-acc"/><circle cx="500" cy="101.6" r="6" class="s-cool"/>
+<text x="500" y="280" text-anchor="middle" class="t-s">GPT-6-astra</text><text x="512" y="116" class="t-s">54.6</text><text x="512" y="99" class="t-s">57.1</text>
+<!-- Opus 54.9 vs 61.9 -->
+<line x1="620" y1="110.4" x2="620" y2="82.4" class="s-line"/>
+<circle cx="620" cy="110.4" r="6" class="s-acc"/><circle cx="620" cy="82.4" r="6" class="s-cool"/>
+<text x="620" y="280" text-anchor="middle" class="t-s">Claude Opus 5.5</text><text x="632" y="114" class="t-s">54.9</text><text x="632" y="86" class="t-s">61.9</text>
+<!-- Carbon 49.5 vs 57.1 -->
+<line x1="740" y1="132" x2="740" y2="101.6" class="s-line"/>
+<circle cx="740" cy="132" r="6" class="s-acc"/><circle cx="740" cy="101.6" r="6" class="s-cool"/>
+<text x="740" y="280" text-anchor="middle" class="t-s">Gemini 4 Carbon</text><text x="752" y="136" class="t-s">49.5</text><text x="752" y="105" class="t-s">57.1</text>
+<circle cx="80" cy="44" r="5" class="s-acc"/><text x="90" y="48" class="t-s">first-party harness</text>
+<circle cx="80" cy="60" r="5" class="s-cool"/><text x="90" y="64" class="t-s">Freehand</text>
+</svg>
+<figcaption>Figure 2. Terminal-Bench 4 scores, 5-round means (paper, Figure 5 and Table 7). The ordering reverses with model capability; the same DeepSeek Harness helps DeepSeek V4.1 Flash by 5.1 points and trails Freehand on frontier models.</figcaption>
+</figure>
+
+<h3>Where the cost goes</h3>
+<p>The ablations put the accuracy loss and most of the cost on prescriptive prompts and specialized tools (A1, A2). Self-managed memory (A3) mainly saves cost on long tasks.</p>
+<ul>
+<li>Putting Codex’s prompt and tools back inside Freehand’s loop: −3.8 points at +68% cost on Agents’ Last Exam; −2.5 points at +53% on Terminal-Bench 4.</li>
+<li>Replacing self-managed memory with 90% auto-compaction: accuracy unchanged, cost +19% and +7%.</li>
+<li>mini-swe-agent, also bash-only but with a six-step template and a 30-second timeout: −3.5 points at 35% higher cost. Fewer tools alone is not the gain; returning control is.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 820 250" role="img" aria-label="Static prompt and tool prefix per harness: Codex about 15.1 thousand tokens, Gemini CLI 9.5, Claude Code 8.5, DeepSeek 6.5, OpenCode 5.2, Pi 1.2, Freehand 0.35.">
+<!-- scale: 15.1K -> 600px ; 39.7 px per K -->
+<g>
+<text x="130" y="34" text-anchor="end">Codex CLI</text><rect x="140" y="22" width="600" height="18" class="s-accbox"/><text x="748" y="36" class="t-s">~15.1K · 23 tools</text>
+<text x="130" y="62" text-anchor="end">Gemini CLI</text><rect x="140" y="50" width="377" height="18" class="s-accbox"/><text x="525" y="64" class="t-s">~9.5K · 16 tools</text>
+<text x="130" y="90" text-anchor="end">Claude Code</text><rect x="140" y="78" width="338" height="18" class="s-accbox"/><text x="486" y="92" class="t-s">~8.5K · 22 tools</text>
+<text x="130" y="118" text-anchor="end">DeepSeek</text><rect x="140" y="106" width="258" height="18" class="s-accbox"/><text x="406" y="120" class="t-s">~6.5K · 34 tools</text>
+<text x="130" y="146" text-anchor="end">OpenCode</text><rect x="140" y="134" width="207" height="18" class="s-accbox"/><text x="355" y="148" class="t-s">~5.2K · 10 tools</text>
+<text x="130" y="174" text-anchor="end">Pi</text><rect x="140" y="162" width="48" height="18" class="s-accbox"/><text x="196" y="176" class="t-s">~1.2K · 4 tools</text>
+<text x="130" y="202" text-anchor="end" class="t-b">Freehand</text><rect x="140" y="190" width="14" height="18" class="s-coolbox"/><text x="162" y="204" class="t-s t-b">~0.35K · 1 tool (bash)</text>
+</g>
+<text x="140" y="236" class="t-s t-m">tokens of default instructions and tool schemas sent before the task, on every turn</text>
+</svg>
+<figcaption>Figure 3. The static prefix each harness carries (paper, Table 1). Most of it is tool schemas. Across all 11 settings cumulative input tokens fell 44–91% against first-party harnesses.</figcaption>
+</figure>
+
+<details><summary>Three case studies from the paper, with numbers</summary>
+<ul>
+<li><strong>Fixed timeout, 334 polls.</strong> On Terminal-Bench 4’s ctr-optimization, mini-swe-agent’s 30-second cutoff turned one long computation into 334 polling calls (403 calls, $70.77). Freehand set its own <code>timeout_s</code> and waited up to 24 minutes in one call (42 calls, $2.28).</li>
+<li><strong>A wrapped read tool, 9.09M tokens.</strong> On an SEC 10-K parsing task, OpenCode’s read tool loaded a whole 78-page filing into context, which 44 later calls re-sent (9.09M input tokens, $13.09). Freehand converted with <code>pdftotext</code> and piped only the needed lines in with grep and sed (27 calls, 1.16M tokens, $2.66), at the same accuracy.</li>
+<li><strong>A heavy prompt, false refusals.</strong> On a benign protein-docking task, native Codex refused on turn 1 in 3 of 3 rounds. Swapping only Codex’s system prompt into Freehand caused turn-1 refusals in 10 of 10 runs; unmodified Freehand passed 10 of 10.</li>
+</ul>
+</details>
+
+<div class="callout">
+<p><strong>The paper’s own conclusion on safety</strong>, quoted: “decisions about how to solve a task are best left to the model, while safety boundaries such as permissions and sandboxing are best enforced by the execution environment rather than by prompt-level rules.”</p>
+</div>
+
+<h2>2. HEART makes the same split, for APIs</h2>
+<p>HEART’s founding move is the one the paper ends on. The server owns the boundary, and says it in each answer: the links and forms present are the acts legal now, for this resource in this state. The client, a script or a model, owns the strategy. Fielding put the principle in his <a href="https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm">dissertation</a> (2000, chapter 5) and said it bluntly in <a href="https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven">“REST APIs must be hypertext-driven”</a> (2008): a client should need only the entry point and the media types.</p>
+
+<figure>
+<svg viewBox="0 0 820 300" role="img" aria-label="Freehand and HEART divide responsibility the same way: strategy with the model or client, boundaries with the environment or server, and the boundary is reported as evidence rather than prescribed as rules.">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="205" y="24" text-anchor="middle" class="t-l">Freehand (agent harness)</text>
+<text x="615" y="24" text-anchor="middle" class="t-l">HEART (an API)</text>
+<rect x="40" y="44" width="330" height="70" rx="8" class="s-coolbox"/>
+<text x="56" y="68" class="t-b t-c">the model decides how</text>
+<text x="56" y="88" class="t-s">strategy, which commands, how long to wait,</text><text x="56" y="102" class="t-s">what to keep in memory</text>
+<rect x="450" y="44" width="330" height="70" rx="8" class="s-coolbox"/>
+<text x="466" y="68" class="t-b t-c">the client decides how</text>
+<text x="466" y="88" class="t-s">which link to follow toward the goal, in what order,</text><text x="466" y="102" class="t-s">scripted once or reasoned each time</text>
+<rect x="40" y="134" width="330" height="56" rx="8" class="s-box"/>
+<text x="56" y="158" class="t-b">evidence, reported each turn</text><text x="56" y="176" class="t-s">command output, the meter</text>
+<rect x="450" y="134" width="330" height="56" rx="8" class="s-box"/>
+<text x="466" y="158" class="t-b">evidence, in each answer</text><text x="466" y="176" class="t-s">state, links, forms legal now, status codes</text>
+<rect x="40" y="210" width="330" height="70" rx="8" class="s-accbox"/>
+<text x="56" y="234" class="t-b t-a">the environment holds the boundary</text>
+<text x="56" y="254" class="t-s">container, scoped credentials, budget</text>
+<rect x="450" y="210" width="330" height="70" rx="8" class="s-accbox"/>
+<text x="466" y="234" class="t-b t-a">the server holds the boundary</text>
+<text x="466" y="254" class="t-s">an act not legal now has no form; a request</text><text x="466" y="268" class="t-s">for it is refused, whatever the prompt said</text>
+<line x1="370" y1="80" x2="448" y2="80" class="s-dash"/><line x1="370" y1="162" x2="448" y2="162" class="s-dash"/><line x1="370" y1="245" x2="448" y2="245" class="s-dash"/>
+<text x="410" y="74" text-anchor="middle" class="t-s t-m">same</text><text x="410" y="156" text-anchor="middle" class="t-s t-m">same</text><text x="410" y="239" text-anchor="middle" class="t-s t-m">same</text>
+</svg>
+<figcaption>Figure 4. One division of responsibility, two layers. Freehand applies it to the harness around a model; HEART applies it to the API the model works on. In both, the fixed part is the boundary, and it is reported as evidence, not written as advice.</figcaption>
+</figure>
+
+<h3>Point by point</h3>
+<div class="tbl"><table>
+<tr><th>Freehand finding</th><th>HEART / ARTIE counterpart</th><th></th></tr>
+<tr><td>One general primitive (<code>bash</code>) beats a vocabulary of wrapped tools.</td><td>One uniform interface: read, follow a link, submit a form. The links-forms MCP door is two tools, <code>look</code> and <code>act</code>, for any service, and does not grow with the API.</td><td><span class="tag have">have</span></td></tr>
+<tr><td>Decisions made with in-task evidence beat decisions fixed in advance.</td><td>The forms in an answer are the acts legal now; a static tool list is a guess made before the task.</td><td><span class="tag have">have</span></td></tr>
+<tr><td>Boundaries belong to the environment, not to prompt rules.</td><td>The server refuses what is not legal; the merge form isn’t offered for an unreviewed pull request behind the gateway. No prompt rule needed.</td><td><span class="tag have">have</span></td></tr>
+<tr><td>Models write task-specific scripts (85.1% of Freehand calls on ALE with GPT-6-astra, against 51.5% in Codex).</td><td>ARTIE turns a goal into a script once, from the links, and later runs need no model.</td><td><span class="tag have">have</span></td></tr>
+<tr><td>The caller should set its own wait; fixed timeouts cause polling storms.</td><td>HTTP lets the caller say how long it will wait (<code>Prefer: wait</code>, RFC 7240); the server can answer <code>202 Accepted</code> with a <code>Location</code> to watch and a <code>Retry-After</code> (RFC 9110); RISE calls back when the work ends.</td><td><span class="tag have">have</span></td></tr>
+<tr><td>Observations should be right-sized by the caller (grep the filing, don’t load it).</td><td>Profiles and detail levels, a link instead of an embedded copy, a hash instead of a body.</td><td><span class="tag have">have</span></td></tr>
+<tr><td>A meter, never rules.</td><td>ARTIE reports progress but not a running meter of calls, tokens, cost and budget left.</td><td><span class="tag todo">gap</span></td></tr>
+<tr><td>Heavy, prescriptive prompts lower scores and cause false refusals.</td><td>ARTIE’s reasoning prompt and the agent skill prescribe some workflow. Unmeasured.</td><td><span class="tag todo">gap</span></td></tr>
+<tr><td>The crossover moves with model capability.</td><td>We have not measured ARTIE’s modes on a small model against a frontier one.</td><td><span class="tag todo">gap</span></td></tr>
+</table></div>
+
+<h3>Tools fixed in advance, or acts in the answer</h3>
+<figure>
+<svg viewBox="0 0 820 310" role="img" aria-label="A per-operation MCP server sends every tool schema before the task, whatever the state; HEART's two-tool door sends a fixed small prefix and each answer carries only the acts legal for that resource now.">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="200" y="24" text-anchor="middle" class="t-l">A tool per operation</text>
+<text x="620" y="24" text-anchor="middle" class="t-l">HEART door: look and act</text>
+<rect x="30" y="40" width="340" height="150" rx="8" class="s-accbox"/>
+<text x="46" y="62" class="t-s t-b t-a">in the prefix, every turn, before the task (illustrative)</text>
+<text x="46" y="84" class="t-s">restart_step · cancel_step · skip_step · reassign_run</text>
+<text x="46" y="102" class="t-s">escalate_run · comment_on_run · discard_run · lock_run</text>
+<text x="46" y="120" class="t-s">prioritize_run · get_run · get_step · list_runs …</text>
+<text x="46" y="148" class="t-s t-m">the same menu whether the run is finished or not;</text>
+<text x="46" y="164" class="t-s t-m">legality learned by trying, or from prompt rules</text>
+<rect x="120" y="230" width="160" height="44" rx="22" class="s-box"/><text x="200" y="257" text-anchor="middle" class="t-b">model</text>
+<line x1="200" y1="190" x2="200" y2="228" class="s-line" marker-end="url(#ar3)"/>
+<rect x="450" y="40" width="340" height="50" rx="8" class="s-coolbox"/>
+<text x="466" y="62" class="t-s t-b t-c">in the prefix: two tools</text><text x="466" y="80" class="t-s">look(resource) · act(resource, rel, fields)</text>
+<rect x="450" y="110" width="340" height="80" rx="8" class="s-box"/>
+<text x="466" y="132" class="t-s t-b">in the answer to look /runs/1/steps/unit-tests</text>
+<text x="466" y="152" class="t-s">state: failed</text>
+<text x="466" y="170" class="t-s">acts now: restart (POST, no body)</text>
+<text x="466" y="186" class="t-s t-m">cancel: not offered in this state</text>
+<rect x="540" y="230" width="160" height="44" rx="22" class="s-box"/><text x="620" y="257" text-anchor="middle" class="t-b">model</text>
+<line x1="620" y1="190" x2="620" y2="228" class="s-line" marker-end="url(#ar3)"/>
+</svg>
+<figcaption>Figure 5. The difference that matters is when the menu is decided. The left is a preset in the paper’s sense (A2). On the right the prefix is fixed and small, and the menu comes from the resource’s current state, which is the in-task evidence the paper says frontier models use well. The rels are those of the links-forms test workflow.</figcaption>
+</figure>
+
+<h3>Waiting, not polling</h3>
+<figure>
+<svg viewBox="0 0 820 260" role="img" aria-label="With a fixed 30 second timeout, one long job became 334 polls. With the caller choosing its wait, HTTP needs one request, or a 202 with a Location and a callback.">
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="200" y="22" text-anchor="middle" class="t-l">Fixed 30 s timeout</text>
+<text x="620" y="22" text-anchor="middle" class="t-l">Caller chooses its wait</text>
+<line x1="80" y1="40" x2="80" y2="240" class="s-line"/><line x1="320" y1="40" x2="320" y2="240" class="s-line"/>
+<text x="80" y="36" text-anchor="middle" class="t-s t-b">agent</text><text x="320" y="36" text-anchor="middle" class="t-s t-b">job</text>
+<line x1="80" y1="56" x2="318" y2="56" class="s-line" marker-end="url(#ar4)"/><text x="200" y="52" text-anchor="middle" class="t-s">start</text>
+<line x1="80" y1="80" x2="318" y2="80" class="s-acc-stroke" marker-end="url(#ar4)"/>
+<line x1="80" y1="96" x2="318" y2="96" class="s-acc-stroke" marker-end="url(#ar4)"/>
+<line x1="80" y1="112" x2="318" y2="112" class="s-acc-stroke" marker-end="url(#ar4)"/>
+<text x="200" y="140" text-anchor="middle" class="t-a t-b">… 334 polls …</text>
+<line x1="80" y1="160" x2="318" y2="160" class="s-acc-stroke" marker-end="url(#ar4)"/>
+<line x1="80" y1="176" x2="318" y2="176" class="s-acc-stroke" marker-end="url(#ar4)"/>
+<line x1="318" y1="200" x2="82" y2="200" class="s-line" marker-end="url(#ar4)"/><text x="200" y="196" text-anchor="middle" class="t-s">done</text>
+<text x="200" y="232" text-anchor="middle" class="t-s t-m">403 calls, $70.77 (mini-swe-agent, one run)</text>
+<line x1="500" y1="40" x2="500" y2="240" class="s-line"/><line x1="740" y1="40" x2="740" y2="240" class="s-line"/>
+<text x="500" y="36" text-anchor="middle" class="t-s t-b">client</text><text x="740" y="36" text-anchor="middle" class="t-s t-b">server</text>
+<line x1="500" y1="60" x2="738" y2="60" class="s-cool-stroke" marker-end="url(#ar4)"/><text x="620" y="54" text-anchor="middle" class="t-s">POST … Prefer: wait=1440</text>
+<line x1="738" y1="100" x2="502" y2="100" class="s-line" marker-end="url(#ar4)"/><text x="620" y="94" text-anchor="middle" class="t-s">200, if done in time, or</text>
+<line x1="738" y1="134" x2="502" y2="134" class="s-line" marker-end="url(#ar4)"/><text x="620" y="128" text-anchor="middle" class="t-s">202 Accepted · Location · Retry-After</text>
+<line x1="738" y1="176" x2="502" y2="176" class="s-cool-stroke" marker-end="url(#ar4)"/><text x="620" y="170" text-anchor="middle" class="t-s">RISE callback when the work ends</text>
+<text x="620" y="232" text-anchor="middle" class="t-s t-m">Freehand, same task: one 24-minute wait, 42 calls, $2.28</text>
+</svg>
+<figcaption>Figure 6. The polling storm the paper measured, and the HTTP mechanisms that let a caller set its own patience: <code>Prefer: wait</code> (RFC 7240 §4.3), <code>202 Accepted</code> with <code>Retry-After</code> (RFC 9110 §15.3.3, §10.2.3), and RISE’s callback.</figcaption>
+</figure>
+
+<h2>3. Lessons and experiments for HEART and ARTIE</h2>
+<ol>
+<li><strong>Run “Freehand on HEART.”</strong> A frontier model with one tool, a shell with <code>curl</code>, a HEART entry point and a goal. No door, no skill, a prompt that only describes the runtime. Compare score, calls, input tokens, cost and time against ARTIE reasoning, ARTIE hybrid, the MCP door, and the OpenAPI twin, on the same goals. This is the cleanest test we can run of “the answer is the interface.”</li>
+<li><strong>Find our crossover.</strong> Run the same goals on a small model and a frontier model, each with and without the agent skill and ARTIE’s reasoning prompt. The paper predicts the guidance helps the small model and hurts the frontier one. We should know where our line falls before we tune either.</li>
+<li><strong>Describe, don’t prescribe.</strong> Rewrite ARTIE’s prompt and the agent skill as a description of the runtime: what a link is, what a form is, what an answer’s status means, what the meter shows. No workflow, no recurring reminders. The paper’s single-variable test is the warning: a heavy prompt alone produced refusals of a benign task in 10 of 10 runs.</li>
+<li><strong>Give ARTIE a meter.</strong> After each step, one line: calls, tokens, cost, elapsed time, budget left. Report, don’t rule. The paper’s A3 ablation shows the meter plus self-managed memory cuts cost on long tasks without changing accuracy.</li>
+<li><strong>Memory is the resource.</strong> Under HATEOAS the client keeps little: the current representation and its bookmarks. ARTIE should forget the path it took, keep the bookmark, and re-read. The paper’s editable transcript is the general form of this; a bookmark is the domain form.</li>
+<li><strong>Keep answers right-sized.</strong> A form with a large schema in every answer is a static prefix of its own. Prefer schemas by reference where a client can cache them, and let the client pick the detail it needs.</li>
+<li><strong>Keep every boundary on the server.</strong> If frontier models need fewer rules, the rules that remain must be ones a model cannot talk its way around. That is the case for HEART over prompt guardrails, and the paper supplies it with numbers.</li>
+</ol>
+
+<h3>Where the paper pushes back</h3>
+<p>The Bitter Lesson cuts toward HEART’s critics too: a strong model with a shell can read an OpenAPI document and work an API out for itself. Two answers. First, what is legal now is not in any document; it is the server’s current state, and only the server has it. Second, working it out again on every run costs a model call every time, where a script made from links once can run with none. The paper does not test either point; our experiment 1 would.</p>
+
+<h2>4. MCP, converging on HTTP</h2>
+<p>MCP began in 2024 as JSON-RPC with its own transports, sessions and discovery. Release by release, it has moved toward the shape the web settled on decades ago. The latest release, 2026-07-28, makes the core stateless and adds cache hints. Each step is a good change. Each is also something HTTP already specifies.</p>
+
+<figure>
+<svg viewBox="0 0 820 400" role="img" aria-label="Timeline of MCP releases from 2025-03-26 to 2026-07-28, each paired with the HTTP or REST mechanism it parallels.">
+<line x1="150" y1="30" x2="150" y2="385" class="s-line"/>
+<g>
+<circle cx="150" cy="50" r="6" class="s-acc"/><text x="136" y="54" text-anchor="end" class="t-b">2025-03-26</text>
+<text x="168" y="46" class="t-s">Streamable HTTP replaces HTTP+SSE; OAuth 2.1 authorization</text>
+<text x="168" y="62" class="t-s t-c">≈ an HTTP endpoint; the web’s OAuth</text>
+<circle cx="150" cy="105" r="6" class="s-acc"/><text x="136" y="109" text-anchor="end" class="t-b">2025-06-18</text>
+<text x="168" y="101" class="t-s">resource links in tool results; elicitation; MCP-Protocol-Version header</text>
+<text x="168" y="117" class="t-s t-c">≈ hyperlinks; forms; a version in a header</text>
+<circle cx="150" cy="160" r="6" class="s-acc"/><text x="136" y="164" text-anchor="end" class="t-b">2025-11-25</text>
+<text x="168" y="156" class="t-s">URL-mode elicitation; experimental tasks; JSON Schema 2020-12 default</text>
+<text x="168" y="172" class="t-s t-c">≈ sending the user to a page; 202 Accepted and a job resource</text>
+<circle cx="150" cy="215" r="6" class="s-acc"/><text x="136" y="219" text-anchor="end" class="t-b">2026-07-28</text>
+<text x="168" y="211" class="t-s">sessions and Mcp-Session-Id removed; initialize handshake removed</text>
+<text x="168" y="227" class="t-s t-c">≈ REST’s stateless constraint (Fielding 2000, §5.1.3)</text>
+<text x="168" y="251" class="t-s">every POST carries Mcp-Method and Mcp-Name headers</text>
+<text x="168" y="267" class="t-s t-c">≈ the request line: a method and the name of what it acts on</text>
+<text x="168" y="291" class="t-s">ttlMs and cacheScope (“public” | “private”) on list and read results</text>
+<text x="168" y="307" class="t-s t-c">≈ Cache-Control: max-age, public, private (RFC 9111)</text>
+<text x="168" y="331" class="t-s">server/discover</text>
+<text x="168" y="347" class="t-s t-c">≈ an entry point you can GET</text>
+<text x="168" y="371" class="t-s">tasks polled with tasks/get; input_required results, retried with answers</text>
+</g>
+</svg>
+<figcaption>Figure 7. MCP releases and the HTTP or REST mechanism each parallels. MCP facts are from the official changelogs for <a href="https://modelcontextprotocol.io/specification/2025-03-26/changelog">2025-03-26</a>, <a href="https://modelcontextprotocol.io/specification/2025-06-18/changelog">2025-06-18</a>, <a href="https://modelcontextprotocol.io/specification/2025-11-25/changelog">2025-11-25</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">2026-07-28</a> and the <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">2026-07-28 release post</a>. The right-hand parallels are our reading.</figcaption>
+</figure>
+
+<h3>Caching, accurately</h3>
+<p>MCP does have caching now. The 2026-07-28 changelog entry reads: “Require <code>ttlMs</code> and <code>cacheScope</code> fields on results returned by <code>server/discover</code>, <code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, <code>resources/read</code>, and <code>resources/templates/list</code> via a new <code>CacheableResult</code> interface.” The release post lists four of those methods. <code>ttlMs</code> is a freshness hint in milliseconds; <code>cacheScope</code> is <code>"public"</code> or <code>"private"</code> and says whether shared intermediaries may cache. That is HTTP’s <code>max-age</code>, <code>public</code> and <code>private</code>, carried inside the JSON body.</p>
+<p>What the pages we read do not describe is the rest of HTTP caching: validators (<code>ETag</code>, <code>Last-Modified</code>) and conditional requests (<code>If-None-Match</code>, <code>304 Not Modified</code>), which let a cache revalidate cheaply when the time runs out (RFC 9110 §13, RFC 9111 §4.3). And the hints sit in the body of a POST, where the caches already deployed on the web, which key on GET and read headers, will not see them unless something MCP-aware sits in between.</p>
+
+<h3>What is still not there</h3>
+<ul>
+<li><strong>Acts that depend on state.</strong> <code>tools/list</code> is a list for the server, not for a resource in a state. A change to it is announced by subscribing to a list-changed stream. In HEART, the acts are in each answer and differ by resource and state; that is the property the paper’s results reward.</li>
+<li><strong>Media types and negotiation.</strong> The changelogs we read discuss no <code>Accept</code> or content negotiation. One door, one format.</li>
+<li><strong>Waiting on the caller’s terms.</strong> Tasks are now polled with <code>tasks/get</code>; the changelog describes no callback. The paper measured what polling costs.</li>
+</ul>
+
+<div class="callout">
+<p><strong>The verdict.</strong> MCP is how agents plug into things today, and its direction is right: stateless, cacheable, links, forms. That is why links-forms ships an MCP door. But the door is two tools, and everything behind it is HTTP and hypermedia, because that is where MCP is heading and HEART already is. Use MCP as the doorway. Don’t build the house out of it.</p>
+</div>
+
+<h2>Sources</h2>
+<ol class="refs">
+<li>Z. Zeng, Y. Zhao, M. Tian, Y. Yang, Q. Dai, B. Liu, K. Qiu, B. Zhuang, J. Zhu, C. Luo. <a href="https://arxiv.org/abs/2612.02442">Freehand: The Bitter Lesson Comes to Agent Harnesses</a>. arXiv:2612.02442v1, 1 Dec 2026. Code: <a href="https://github.com/microsoft/FreeHand">github.com/microsoft/FreeHand</a>. Tables 1, 2, 5, 7 and Figures 4–7 are the source of every Freehand number here.</li>
+<li>R. Sutton. <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. 2019.</li>
+<li>R. T. Fielding. <a href="https://ics.uci.edu/~fielding/pubs/dissertation/top.htm">Architectural Styles and the Design of Network-based Software Architectures</a>. Doctoral dissertation, UC Irvine, 2000. Chapter 5, REST.</li>
+<li>R. T. Fielding. <a href="https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven">REST APIs must be hypertext-driven</a>. 2008.</li>
+<li>Model Context Protocol. Changelogs: <a href="https://modelcontextprotocol.io/specification/2025-03-26/changelog">2025-03-26</a>, <a href="https://modelcontextprotocol.io/specification/2025-06-18/changelog">2025-06-18</a>, <a href="https://modelcontextprotocol.io/specification/2025-11-25/changelog">2025-11-25</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">2026-07-28</a>; release post <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">The 2026-07-28 Specification</a>.</li>
+<li>RFC 9110, <a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP Semantics</a>; RFC 9111, <a href="https://www.rfc-editor.org/rfc/rfc9111">HTTP Caching</a>; RFC 7240, <a href="https://www.rfc-editor.org/rfc/rfc7240">Prefer Header for HTTP</a>.</li>
+<li><a href="https://github.com/JogoShugh/spring-hateoas-links-forms">spring-hateoas-links-forms</a>: the forms library and its two-tool MCP door, after <a href="https://github.com/jbadeau/hal-schema-forms">HAL Schema Forms</a> by jbadeau.</li>
+</ol>
+</div>
