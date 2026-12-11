@@ -1,0 +1,19 @@
+# Written by slides.mjs: edit there, not here.
+name: title
+part: "The finding"
+tone: dark
+title: "Where a Finding Comes From"
+kicker: "Two scanners, one profile, and the lineage that says how"
+say: "SonarQube and Veracode both find security problems in code, and each says what it found in its own words. We put a gateway in front of each one. Both gateways answer in one profile, finding, so a client never has to know which tool is behind it. Today I want to show where a finding comes from: the tool's own words, the rules that change them, and the lineage Marquez draws from those rules. Every picture is from runs on December 11."
+sources:
+  - ["The report beside this deck", "../"]
+html: |
+  <h1>Where a Finding Comes From</h1>
+  <div class="goal-hero">
+    <p class="goal-line">Two tools say what they found in their own words. One profile says it in one set of words, and Marquez shows how.</p>
+  </div>
+  <div class="four" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <div><span class="n">2</span><b>tools, one profile</b><span>SonarQube and Veracode, the same fields and relations</span></div>
+    <div><span class="n">12</span><b>fields, each traced</b><span>to the tool fields it is made from, and how</span></div>
+    <div><span class="n">1</span><b>rule changed</b><span>a new version in Marquez, and no code</span></div>
+  </div>

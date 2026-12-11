@@ -1,0 +1,42 @@
+{
+  "name": "own-words",
+  "title": "Each Tool, in Its Own Words",
+  "part": "The tools' own words",
+  "kicker": "SonarQube's issue and Veracode's finding, as their APIs answer",
+  "tone": "light",
+  "number": 3,
+  "of": 18,
+  "html": "<h2>Each Tool, in Its Own Words</h2>\n<div class=\"shots2\">\n  <figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/01-sq-own.jpg\" alt=\"SonarQube's API answering for one issue\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:3.97%;top:37.64%;width:34.39%;height:15.97%\"></i></div></figure>\n  <figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/02-vc-own.jpg\" alt=\"Veracode's API answering for finding 1048602\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:6.61%;top:44.61%;width:31.08%;height:14.45%\"></i><i class=\"mk\" style=\"left:6.61%;top:66.03%;width:11.9%;height:2.79%\"></i></div></figure>\n</div>\n<p class=\"shot-lead\">SonarQube: severity <code>MAJOR</code>, a <code>component</code> written <code>project:file</code>. Veracode: where a finding stands takes <code>status</code>, <code>resolution</code> and <code>resolution_status</code>; its severity is <code>5</code>.</p>\n",
+  "say": "First, the tools as they are. SonarQube calls a problem an issue: severity MAJOR, a rule key, a component written project colon file. Veracode calls it a finding, and it takes three fields to say where one stands: status, resolution, and resolution status. Its severity is a number, five. Neither is wrong. They just don't agree.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "own-words.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "where.json",
+      "title": "Where It Runs"
+    },
+    "next": {
+      "href": "ask.json",
+      "title": "Ask the Gateway"
+    },
+    "alternate": {
+      "href": "own-words.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    }
+  }
+}

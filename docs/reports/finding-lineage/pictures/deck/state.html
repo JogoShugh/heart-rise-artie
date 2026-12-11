@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How state Is Made · Where a Finding Comes From</title>
+<base href="../">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="deck-extra.css">
+</head><body>
+<div class="deck" style="grid-template-columns: minmax(0, 1fr)"><main class="stage">
+<article class="slide"><header><span class="part">Every field: what it is made from, and how, in words</span></header>
+<h2>How state Is Made</h2>
+<figure class="shot"><div class="shot-in" style="aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))"><img src="media/07-mapping-state.jpg" alt="The mapping's state field: its inputs and its description marked" width="1512" height="789"><i class="mk" style="left:12.57%;top:18.12%;width:24.47%;height:3.04%"></i><i class="mk" style="left:12.57%;top:57.92%;width:32.41%;height:3.04%"></i><i class="mk" style="left:0%;top:31.31%;width:99.87%;height:8.37%"></i></div></figure>
+<p class="shot-lead"><code>state</code> is made from <code>finding_status.status</code> and <code>resolution_status</code>. <details class="fragment-plain"><summary>The state rule (veracode/finding.resource.yaml)</summary><pre><code>state:
+  from: &quot;{/finding_status/status} {/finding_status/resolution_status}&quot;
+  values:
+    OPEN NONE: open
+    OPEN PROPOSED: pending
+    OPEN APPROVED: dismissed
+    OPEN REJECTED: open
+    CLOSED NONE: fixed
+    CLOSED PROPOSED: fixed
+    CLOSED APPROVED: fixed
+    CLOSED REJECTED: fixed</code></pre></details></p>
+</article>
+<nav class="foot"><a href="deck/describedby.html" rel="prev"><small>Back</small><b>Follow describedby</b></a>
+<span class="where"><a href="deck/contents.html">Contents</a> · <a href="index.html#state">with heart-ts</a></span>
+<a href="deck/lineage.html" rel="next"><small>Next</small><b>Two Tools, One Finding</b></a></nav>
+</main></div></body></html>

@@ -1,0 +1,205 @@
+{
+  "title": "Where a Finding Comes From",
+  "tagline": "Two scanners, one profile, and the lineage that says how",
+  "_links": {
+    "self": {
+      "href": "contents.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "first": {
+      "href": "title.json",
+      "title": "Where a Finding Comes From"
+    },
+    "alternate": {
+      "href": "contents.html",
+      "type": "text/html",
+      "title": "The deck as plain pages"
+    }
+  },
+  "_embedded": {
+    "item": [
+      {
+        "name": "title",
+        "part": "The finding",
+        "_links": {
+          "self": {
+            "href": "title.json",
+            "title": "Where a Finding Comes From"
+          }
+        }
+      },
+      {
+        "name": "where",
+        "part": "The finding",
+        "_links": {
+          "self": {
+            "href": "where.json",
+            "title": "Where It Runs"
+          }
+        }
+      },
+      {
+        "name": "own-words",
+        "part": "The tools' own words",
+        "_links": {
+          "self": {
+            "href": "own-words.json",
+            "title": "Each Tool, in Its Own Words"
+          }
+        }
+      },
+      {
+        "name": "ask",
+        "part": "The gateway",
+        "_links": {
+          "self": {
+            "href": "ask.json",
+            "title": "Ask the Gateway"
+          }
+        }
+      },
+      {
+        "name": "profile-words",
+        "part": "The gateway",
+        "_links": {
+          "self": {
+            "href": "profile-words.json",
+            "title": "One Finding, in the Profile's Words"
+          }
+        }
+      },
+      {
+        "name": "nothing-lost",
+        "part": "The gateway",
+        "_links": {
+          "self": {
+            "href": "nothing-lost.json",
+            "title": "Nothing Is Thrown Away"
+          }
+        }
+      },
+      {
+        "name": "sonarqube",
+        "part": "The gateway",
+        "_links": {
+          "self": {
+            "href": "sonarqube.json",
+            "title": "The Same Profile, over SonarQube"
+          }
+        }
+      },
+      {
+        "name": "describedby",
+        "part": "The mapping",
+        "_links": {
+          "self": {
+            "href": "describedby.json",
+            "title": "Follow describedby"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "part": "The mapping",
+        "_links": {
+          "self": {
+            "href": "state.json",
+            "title": "How state Is Made"
+          }
+        }
+      },
+      {
+        "name": "lineage",
+        "part": "Marquez",
+        "_links": {
+          "self": {
+            "href": "lineage.json",
+            "title": "Two Tools, One Finding"
+          }
+        }
+      },
+      {
+        "name": "columns",
+        "part": "Marquez",
+        "_links": {
+          "self": {
+            "href": "columns.json",
+            "title": "Every Field, Wired"
+          }
+        }
+      },
+      {
+        "name": "how",
+        "part": "Marquez",
+        "_links": {
+          "self": {
+            "href": "how.json",
+            "title": "And How Each Was Made"
+          }
+        }
+      },
+      {
+        "name": "versions",
+        "part": "Marquez",
+        "_links": {
+          "self": {
+            "href": "versions.json",
+            "title": "Every Change, a Version"
+          }
+        }
+      },
+      {
+        "name": "change-rule",
+        "part": "A change",
+        "_links": {
+          "self": {
+            "href": "change-rule.json",
+            "title": "Change One Rule"
+          }
+        }
+      },
+      {
+        "name": "restart",
+        "part": "A change",
+        "_links": {
+          "self": {
+            "href": "restart.json",
+            "title": "Restart, and the Gateway Says It"
+          }
+        }
+      },
+      {
+        "name": "new-line",
+        "part": "A change",
+        "_links": {
+          "self": {
+            "href": "new-line.json",
+            "title": "A New Version, and a New Line"
+          }
+        }
+      },
+      {
+        "name": "location",
+        "part": "A change",
+        "_links": {
+          "self": {
+            "href": "location.json",
+            "title": "Where the Rule Is Written"
+          }
+        }
+      },
+      {
+        "name": "close",
+        "part": "A change",
+        "_links": {
+          "self": {
+            "href": "close.json",
+            "title": "From the Tool's Words to Marquez"
+          }
+        }
+      }
+    ]
+  }
+}

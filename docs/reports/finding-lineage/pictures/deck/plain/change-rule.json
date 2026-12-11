@@ -1,0 +1,21 @@
+{
+  "name": "change-rule",
+  "title": "Change One Rule",
+  "part": "A change",
+  "kicker": "Severity, read from SonarQube's impacts instead",
+  "tone": "light",
+  "number": 14,
+  "of": 18,
+  "html": "<h2>Change One Rule</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1164/607;width:min(100%, calc(var(--shot-h) * 1164 / 607))\"><img src=\"media/17-change-diff.jpg\" alt=\"The change: severity read from impacts.0.severity, with HIGH, MEDIUM and LOW\" width=\"1164\" height=\"607\"><i class=\"mk\" style=\"left:2.66%;top:40.69%;width:94.67%;height:19.44%\"></i></div></figure>\n<p class=\"shot-lead\">Tried on a copy of the connector, beside the shipped one. <deck-fragment name=\"severity-rule\">the rule as shipped</deck-fragment></p>\n",
+  "say": "So let's change one. SonarQube now rates each issue by its impact: HIGH, MEDIUM, LOW. I changed one rule, on a copy of the connector, to read severity from there instead. Two lines of YAML, and no code. The fragment shows the rule as shipped.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    },
+    {
+      "label": "sonarqube/finding.resource.yaml",
+      "href": "https://github.com/JogoShugh/heart-rise-artie/blob/main/heart/heart-gateway/connectors/sonarqube/finding.resource.yaml"
+    }
+  ]
+}

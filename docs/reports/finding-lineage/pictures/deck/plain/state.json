@@ -1,0 +1,21 @@
+{
+  "name": "state",
+  "title": "How state Is Made",
+  "part": "The mapping",
+  "kicker": "Every field: what it is made from, and how, in words",
+  "tone": "light",
+  "number": 9,
+  "of": 18,
+  "html": "<h2>How state Is Made</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/07-mapping-state.jpg\" alt=\"The mapping's state field: its inputs and its description marked\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:12.57%;top:18.12%;width:24.47%;height:3.04%\"></i><i class=\"mk\" style=\"left:12.57%;top:57.92%;width:32.41%;height:3.04%\"></i><i class=\"mk\" style=\"left:0%;top:31.31%;width:99.87%;height:8.37%\"></i></div></figure>\n<p class=\"shot-lead\"><code>state</code> is made from <code>finding_status.status</code> and <code>resolution_status</code>. <deck-fragment name=\"state-rule\">the rule itself</deck-fragment></p>\n",
+  "say": "For every field: the tool fields it's made from, and how, in words. state comes from finding_status.status and resolution_status. Open the fragment to see the rule itself: eight cases in a table. A proposed mitigation stays pending, never dismissed, until an approver accepts it.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    },
+    {
+      "label": "veracode/finding.resource.yaml",
+      "href": "https://github.com/JogoShugh/heart-rise-artie/blob/main/heart/heart-gateway/connectors/veracode/finding.resource.yaml"
+    }
+  ]
+}

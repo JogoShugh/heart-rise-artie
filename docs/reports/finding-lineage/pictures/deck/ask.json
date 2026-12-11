@@ -1,0 +1,42 @@
+{
+  "name": "ask",
+  "title": "Ask the Gateway",
+  "part": "The gateway",
+  "kicker": "Any browser is a client: two forms, find-by-id and find",
+  "tone": "light",
+  "number": 4,
+  "of": 18,
+  "html": "<h2>Ask the Gateway</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/03-ask.jpg\" alt=\"The Veracode gateway's index in a browser, offering find-by-id and find\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:32.87%;top:32.7%;width:34.33%;height:34.73%\"></i></div></figure>\n<p class=\"shot-lead\">The form asks for a finding by its id, and says what the id is: Veracode's <code>issue_id</code>.</p>\n",
+  "say": "Now the gateway. Any browser can be its client, because it answers in HTML as well as HAL. It offers two forms: find by id, and find by field and value. Notice the form says what the id is: Veracode's issue_id. The client didn't have to read Veracode's docs to know that.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "ask.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "own-words.json",
+      "title": "Each Tool, in Its Own Words"
+    },
+    "next": {
+      "href": "profile-words.json",
+      "title": "One Finding, in the Profile's Words"
+    },
+    "alternate": {
+      "href": "ask.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    }
+  }
+}

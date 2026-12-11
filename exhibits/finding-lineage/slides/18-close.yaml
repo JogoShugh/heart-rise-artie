@@ -1,0 +1,16 @@
+# Written by slides.mjs: edit there, not here.
+name: close
+part: "A change"
+tone: dark
+title: "From the Tool's Words to Marquez"
+kicker: "The rules are the lineage"
+say: "So: the tool's words, the connector's rules, the profile's words, and Marquez showing how each field was made, from the rules themselves. Two limits worth saying out loud. Marquez draws every version's lines at once. And LOCATION opens GitHub only once the commit it names is pushed. The report beside this deck has every screenshot and every setting."
+sources:
+  - ["The report beside this deck", "../"]
+  - ["artie (repository)", "https://github.com/JogoShugh/heart-rise-artie"]
+html: |
+  <h1>From the Tool's Words to Marquez</h1>
+  <div class="trip">
+    <span>The tool's words</span><i aria-hidden="true">➜</i><span>The connector's rules</span><i aria-hidden="true">➜</i><span>The profile's words</span><i aria-hidden="true">➜</i><span class="free">Marquez: how each field was made</span>
+  </div>
+  <p class="lead">Marquez draws every version's lines at once. LOCATION opens GitHub once the commit it names is pushed. Every screenshot and setting: <a href="../">the report</a>.</p>

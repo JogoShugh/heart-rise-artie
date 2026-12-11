@@ -1,0 +1,38 @@
+{
+  "name": "title",
+  "title": "Where a Finding Comes From",
+  "part": "The finding",
+  "kicker": "Two scanners, one profile, and the lineage that says how",
+  "tone": "dark",
+  "number": 1,
+  "of": 18,
+  "html": "<h1>Where a Finding Comes From</h1>\n<div class=\"goal-hero\">\n  <p class=\"goal-line\">Two tools say what they found in their own words. One profile says it in one set of words, and Marquez shows how.</p>\n</div>\n<div class=\"four\" style=\"grid-template-columns: repeat(3, minmax(0, 1fr))\">\n  <div><span class=\"n\">2</span><b>tools, one profile</b><span>SonarQube and Veracode, the same fields and relations</span></div>\n  <div><span class=\"n\">12</span><b>fields, each traced</b><span>to the tool fields it is made from, and how</span></div>\n  <div><span class=\"n\">1</span><b>rule changed</b><span>a new version in Marquez, and no code</span></div>\n</div>\n",
+  "say": "SonarQube and Veracode both find security problems in code, and each says what it found in its own words. We put a gateway in front of each one. Both gateways answer in one profile, finding, so a client never has to know which tool is behind it. Today I want to show where a finding comes from: the tool's own words, the rules that change them, and the lineage Marquez draws from those rules. Every picture is from runs on December 11.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "title.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "next": {
+      "href": "where.json",
+      "title": "Where It Runs"
+    },
+    "alternate": {
+      "href": "title.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    }
+  }
+}

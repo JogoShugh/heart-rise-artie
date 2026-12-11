@@ -1,0 +1,21 @@
+{
+  "name": "state-rule",
+  "label": "The state rule (veracode/finding.resource.yaml)",
+  "lang": "yaml",
+  "path": "heart/heart-gateway/connectors/veracode/finding.resource.yaml",
+  "lines": "23–33",
+  "of": 87,
+  "text": "state:\n  from: \"{/finding_status/status} {/finding_status/resolution_status}\"\n  values:\n    OPEN NONE: open\n    OPEN PROPOSED: pending\n    OPEN APPROVED: dismissed\n    OPEN REJECTED: open\n    CLOSED NONE: fixed\n    CLOSED PROPOSED: fixed\n    CLOSED APPROVED: fixed\n    CLOSED REJECTED: fixed",
+  "_links": {
+    "self": {
+      "href": "state--state-rule.json"
+    },
+    "via": {
+      "href": "https://github.com/JogoShugh/heart-rise-artie/blob/main/heart/heart-gateway/connectors/veracode/finding.resource.yaml#L23-L33",
+      "title": "heart/heart-gateway/connectors/veracode/finding.resource.yaml, lines 23–33"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}

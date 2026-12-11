@@ -1,0 +1,46 @@
+{
+  "name": "columns",
+  "title": "Every Field, Wired",
+  "part": "Marquez",
+  "kicker": "Column level, with the profile's own descriptions",
+  "tone": "light",
+  "number": 11,
+  "of": 18,
+  "html": "<h2>Every Field, Wired</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/10-marquez-columns.jpg\" alt=\"Marquez's column lineage: every finding field with its lines\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:56.35%;top:52.6%;width:11.77%;height:46.26%\"></i></div></figure>\n<p class=\"shot-lead\">Each <code>finding</code> field, with a line from every tool field it is made from.</p>\n",
+  "say": "Column level: every finding field, with a line from each tool field it's made from. Click a field, and the profile's own description shows beside its type. The gateway sends those descriptions from the profile too.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    },
+    {
+      "label": "OpenLineage: column lineage facet",
+      "href": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "columns.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "lineage.json",
+      "title": "Two Tools, One Finding"
+    },
+    "next": {
+      "href": "how.json",
+      "title": "And How Each Was Made"
+    },
+    "alternate": {
+      "href": "columns.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    }
+  }
+}

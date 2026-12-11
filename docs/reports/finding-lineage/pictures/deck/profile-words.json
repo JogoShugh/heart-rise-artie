@@ -1,0 +1,42 @@
+{
+  "name": "profile-words",
+  "title": "One Finding, in the Profile's Words",
+  "part": "The gateway",
+  "kicker": "Three status fields became one state",
+  "tone": "light",
+  "number": 5,
+  "of": 18,
+  "html": "<h2>One Finding, in the Profile's Words</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/05-vc-finding.jpg\" alt=\"Veracode finding 1048602 through the gateway: state, reason and severity marked\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:56.61%;top:15.34%;width:15.61%;height:8.62%\"></i><i class=\"mk\" style=\"left:24.01%;top:25.22%;width:15.61%;height:8.62%\"></i><i class=\"mk\" style=\"left:7.67%;top:25.22%;width:15.67%;height:8.62%\"></i></div></figure>\n<p class=\"shot-lead\"><code>state</code> dismissed, with <code>reason</code> false-positive. Severity <code>5</code> became critical. The acts on the right are what Veracode allows next.</p>\n",
+  "say": "Here's that Veracode finding, in the profile's words. Three status fields became one state: dismissed, with the reason false-positive. Severity five became critical. On the right are the acts Veracode allows next, as forms. An act Veracode doesn't have is never offered.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "profile-words.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "ask.json",
+      "title": "Ask the Gateway"
+    },
+    "next": {
+      "href": "nothing-lost.json",
+      "title": "Nothing Is Thrown Away"
+    },
+    "alternate": {
+      "href": "profile-words.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    }
+  }
+}

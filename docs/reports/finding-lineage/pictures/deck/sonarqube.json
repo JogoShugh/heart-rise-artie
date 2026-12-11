@@ -1,0 +1,42 @@
+{
+  "name": "sonarqube",
+  "title": "The Same Profile, over SonarQube",
+  "part": "The gateway",
+  "kicker": "Same fields, same relations, another tool's acts",
+  "tone": "light",
+  "number": 7,
+  "of": 18,
+  "html": "<h2>The Same Profile, over SonarQube</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/04-sq-finding.jpg\" alt=\"A SonarQube issue through the gateway: its fields and its acts marked\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:7.67%;top:35.11%;width:48.28%;height:8.75%\"></i><i class=\"mk\" style=\"left:73.88%;top:15.46%;width:18.45%;height:27.25%\"></i></div></figure>\n<p class=\"shot-lead\"><code>MAJOR</code> became medium; the impact <code>RELIABILITY</code> became the kind bug. The acts are SonarQube's: reopen and assign, which Veracode has not.</p>\n",
+  "say": "The same profile over SonarQube. MAJOR became medium. The impact RELIABILITY became the kind bug. And the acts are SonarQube's own: reopen and assign, which Veracode doesn't have. Same fields, same relations, a different tool behind them.",
+  "sources": [
+    {
+      "label": "The report beside this deck",
+      "href": "../"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "sonarqube.json"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    },
+    "contents": {
+      "href": "contents.json",
+      "title": "Contents"
+    },
+    "prev": {
+      "href": "nothing-lost.json",
+      "title": "Nothing Is Thrown Away"
+    },
+    "next": {
+      "href": "describedby.json",
+      "title": "Follow describedby"
+    },
+    "alternate": {
+      "href": "sonarqube.html",
+      "type": "text/html",
+      "title": "This slide as a plain page"
+    }
+  }
+}

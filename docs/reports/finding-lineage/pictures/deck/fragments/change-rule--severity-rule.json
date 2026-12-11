@@ -1,0 +1,21 @@
+{
+  "name": "severity-rule",
+  "label": "The severity rule as shipped (sonarqube/finding.resource.yaml)",
+  "lang": "yaml",
+  "path": "heart/heart-gateway/connectors/sonarqube/finding.resource.yaml",
+  "lines": "27–29",
+  "of": 73,
+  "text": "severity:\n  from: /severity\n  values: { BLOCKER: critical, CRITICAL: high, MAJOR: medium, MINOR: low, INFO: info }",
+  "_links": {
+    "self": {
+      "href": "change-rule--severity-rule.json"
+    },
+    "via": {
+      "href": "https://github.com/JogoShugh/heart-rise-artie/blob/main/heart/heart-gateway/connectors/sonarqube/finding.resource.yaml#L27-L29",
+      "title": "heart/heart-gateway/connectors/sonarqube/finding.resource.yaml, lines 27–29"
+    },
+    "profile": {
+      "href": "https://w3id.org/heart-rise/hal-schema-forms"
+    }
+  }
+}
