@@ -8,7 +8,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
 # shellcheck disable=SC1090
 . "$here/sonar.env"
-connector="$root/heart/heart-gateway/connectors/sonarqube"
+# GATEWAY_CONNECTOR, when set, is a connector folder to try instead, such as a copy with a change not yet
+# committed; its folder's name is the job's name in the lineage.
+connector="${GATEWAY_CONNECTOR:-$root/heart/heart-gateway/connectors/sonarqube}"
 export GATEWAY_CONNECTOR="$connector" UPSTREAM_SPEC="$connector/upstream.openapi.yaml"
 export UPSTREAM_URL=http://localhost:9000 UPSTREAM_AUTH=bearer UPSTREAM_TOKEN="$SONAR_TOKEN"
 # The gateway keeps only each client token's SHA-256.

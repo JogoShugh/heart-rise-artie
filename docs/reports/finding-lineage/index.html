@@ -178,7 +178,7 @@ details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; g
 <section class="reel" id="reel" aria-roledescription="slideshow" aria-label="The whole path, in screenshots">
   <div class="wrap">
     <div class="reel-top">
-      <p class="kicker">The whole path in 17 screenshots</p>
+      <p class="kicker">The whole path, and one change, in 22 screenshots</p>
       <div class="chaps" role="group" aria-label="Chapters"></div>
     </div>
     <div class="bars" role="group" aria-label="Screenshots"></div>
@@ -222,6 +222,7 @@ details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; g
           maintenance and for audit.</li>
         <li><b>Each gateway sends its lineage itself</b>, when it starts, to the lineage server named by
           <code>OPENLINEAGE_URL</code>. Restart a gateway after a connector change, and Marquez has the new version.
+          Each job names the file its mapping is written in, so Marquez's <code>LOCATION</code> opens it.
           Marquez 0.50.0's limits are listed under <a href="#limits">Where it stops</a>.</li>
       </ul>
     </aside>
@@ -454,7 +455,9 @@ outputs:
       <p>Marquez is the open-source reference server for OpenLineage. It stores lineage events and draws them. It
         doesn't read findings, and it doesn't call the gateways. Each gateway sends Marquez its mapping when it starts
         (<code>OPENLINEAGE_URL</code>): the job event it serves at <code>/mappings/finding</code>, then one run of
-        it. Marquez keeps every version it is sent.</p>
+        it. Marquez keeps every version it is sent. Each job also says where its mapping is written
+        (<code>GATEWAY_CONNECTOR_URL</code>, OpenLineage's <code>sourceCodeLocation</code> facet), so the job's
+        <code>LOCATION</code> button opens the connector's <code>finding.resource.yaml</code> on GitHub.</p>
       <figure>
         <img src="marquez-jobs.jpg" alt="Marquez table-level lineage: two input datasets, SonarQube's api/issues/search and Veracode's findings, each feed a job, sonarqube and veracode, which both write the finding dataset with its 12 fields." loading="lazy">
         <figcaption>Table level: each tool's records feed its gateway job, and both jobs write the one <code>finding</code> dataset.</figcaption>
@@ -614,6 +617,8 @@ outputs:
             <tr><td>Which tool instance is read</td><td><code>UPSTREAM_URL</code></td><td><code>exhibits/findings/&lt;tool&gt;/gateway.sh</code></td><td>A new input dataset</td></tr>
             <tr><td>Who may call the gateway</td><td><code>HEART_AUTH_BEARER_TOKENS</code> (hashes only)</td><td><code>gateway.sh</code></td><td>Nothing</td></tr>
             <tr><td>Which lineage server gets the lineage</td><td><code>OPENLINEAGE_URL</code> (empty sends none)</td><td><code>exhibits/findings/&lt;tool&gt;/gateway.sh</code></td><td>Nothing</td></tr>
+            <tr><td>Where a job's <code>LOCATION</code> opens</td><td><code>GATEWAY_CONNECTOR_URL</code> (default: the connector on GitHub, at the commit checked out)</td><td><code>exhibits/findings/&lt;tool&gt;/gateway.sh</code></td><td>The job's location</td></tr>
+            <tr><td>Try a changed connector before committing it</td><td><code>GATEWAY_CONNECTOR</code>: a copy of the folder, beside <code>profiles/</code></td><td><code>exhibits/findings/&lt;tool&gt;/gateway.sh</code></td><td>A new version of <code>finding</code></td></tr>
             <tr><td>Marquez's ports and version</td><td>the services</td><td><code>exhibits/findings/marquez/compose.yaml</code></td><td>Nothing</td></tr>
           </tbody>
         </table>
@@ -633,6 +638,8 @@ outputs:
             <tr><td>When two tools feed one field, Marquez keeps one how, not one per tool</td><td>Each gateway's <code>/mappings/finding</code> keeps its own</td></tr>
             <tr><td>The lineage query starting from a tool's field fails (HTTP 500)</td><td>Start from <code>finding</code>; the column view shows both directions</td></tr>
             <tr><td>Reasons for absent fields have no place in OpenLineage</td><td>They are in the connector YAML; next, in a mapping resource</td></tr>
+            <tr><td>Marquez draws every version's column lines at once, old ones included</td><td>The newest version's lines are in its run's event and in the dataset's facets</td></tr>
+            <tr><td><code>LOCATION</code> opens GitHub at the commit the gateway runs, so an unpushed commit opens nothing yet</td><td>Push, or set <code>GATEWAY_CONNECTOR_URL</code> to another place the folder is read</td></tr>
             <tr><td>Marquez has no authentication by default</td><td>The exhibit binds it to <code>127.0.0.1</code></td></tr>
             <tr><td>Veracode here is a stand-in: the test suite's fake, holding three findings</td><td>Real Veracode needs request signing, which the gateway lacks so far</td></tr>
           </tbody>
@@ -700,7 +707,7 @@ exhibits/findings/marquez/post.sh             # only for gateways started before
 
 <script>
 (() => {
-  const CHAPTERS = ["The tools' own words", "The gateway", "The mapping", "Marquez"];
+  const CHAPTERS = ["The tools' own words", "The gateway", "The mapping", "Marquez", "A change"];
   // Each frame: the shot, its chapter, a title and one sentence, and what to mark, in the shot's own pixels.
   const FRAMES = [
     { src: "01-sq-own.jpg", c: 0, t: "SonarQube's own answer",
@@ -754,6 +761,21 @@ exhibits/findings/marquez/post.sh             # only for gateways started before
     { src: "16-marquez-event.jpg", c: 3, t: "The event, as sent",
       p: "Marquez keeps every event it receives: the run, the job, its inputs and outputs, and who produced it.",
       m: [[232, 322, 440, 372]] },
+    { src: "17-change-diff.jpg", w: 1164, h: 607, c: 4, t: "Change one rule",
+      p: "SonarQube now rates each issue by its impact: HIGH, MEDIUM, LOW. One rule reads severity there instead, tried on a copy of the connector.",
+      m: [[31, 247, 1102, 118]] },
+    { src: "18-change-gateway.jpg", w: 1164, h: 607, c: 4, t: "Restart, and the gateway says it",
+      p: "Before it serves, the gateway sends the new mapping: <code>severity</code> now made from <code>impacts.0.severity</code>, and how, in the rule's own words.",
+      m: [[180, 136, 305, 24], [0, 236, 1164, 48]] },
+    { src: "19-change-version.jpg", w: 1164, h: 607, c: 4, t: "A new version in Marquez",
+      p: "The run that just started made a new version of <code>finding</code>, on top. The versions before it stay below.",
+      m: [[380, 419, 768, 42]] },
+    { src: "20-change-columns.jpg", w: 1164, h: 607, c: 4, t: "The new line",
+      p: "Column level: <code>severity</code> now has a line from <code>impacts.0.severity</code>. The old line stays too: Marquez draws every version at once.",
+      m: [[188, 374, 228, 30], [691, 324, 228, 30]], f: [550, 358] },
+    { src: "21-marquez-location.jpg", w: 1164, h: 607, c: 4, t: "Where the rule is written",
+      p: "Each job now names its mapping's file. <code>LOCATION</code> opens the connector's <code>finding.resource.yaml</code> on GitHub, at the commit the gateway runs.",
+      m: [[1032, 48, 80, 34]], f: [900, 128] },
   ];
   const DUR = 7000;
   const PAUSE = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>';

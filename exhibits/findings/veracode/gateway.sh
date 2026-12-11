@@ -7,7 +7,9 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
-connector="$root/heart/heart-gateway/connectors/veracode"
+# GATEWAY_CONNECTOR, when set, is a connector folder to try instead, such as a copy with a change not yet
+# committed; its folder's name is the job's name in the lineage.
+connector="${GATEWAY_CONNECTOR:-$root/heart/heart-gateway/connectors/veracode}"
 export GATEWAY_CONNECTOR="$connector" UPSTREAM_SPEC="$connector/upstream.openapi.yaml"
 export UPSTREAM_URL="${VERACODE_URL:-http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90}"
 export UPSTREAM_AUTH=none
