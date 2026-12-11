@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings, Live on SonarQube</title>
+<meta name="description" content="A real SonarQube's issues served as finding: findings by the HEART gateway; ARTIE walks a triage goal once with Claude, then replays it with no model.">
+<style>
+  :root { --bg: #f6f5f1; --fg: #1d211f; --soft: #5b625e; --line: #dcdcd4; --card: #ffffff; --code: #f0efe9;
+    --pass: #e6f4ea; --pass-edge: #2f6b4f; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #151816; --fg: #e4e8e5; --soft: #9aa39e; --line: #2f3632; --card: #1d2220;
+      --code: #1f2522; --pass: #16321f; --pass-edge: #7cc4a0; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #151816; --fg: #e4e8e5; --soft: #9aa39e; --line: #2f3632; --card: #1d2220;
+    --code: #1f2522; --pass: #16321f; --pass-edge: #7cc4a0; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 1rem max(16px, env(safe-area-inset-right, 0px)) 3rem max(16px, env(safe-area-inset-left, 0px)); }
+  h1 { font-size: 1.5rem; margin: .2rem 0 .3rem; text-wrap: balance; }
+  h2 { font-size: 1.1rem; margin: 1.6rem 0 .5rem; }
+  p, li { color: var(--soft); max-width: 78ch; }
+  a { color: inherit; }
+  code { font: .88em ui-monospace, Menlo, monospace; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .tile { border-radius: 8px; padding: .7rem .8rem; border: 1px solid var(--pass-edge); background: var(--pass); }
+  .tile b { display: block; font-size: 1.15rem; }
+  .tile span { color: var(--soft); font-size: .9rem; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .9rem; }
+  th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: .4rem .55rem; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: .5rem 0; }
+  summary { cursor: pointer; padding: .55rem .8rem; font-weight: 600; }
+  pre { margin: 0; padding: .7rem .8rem; background: var(--code); overflow-x: auto; font: 12.5px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Findings, Live on SonarQube</h1>
+<p>A SonarQube 26.10 in Docker on this Mac, its issues served by the HEART gateway as <code>finding:</code> findings. ARTIE walks a triage goal once with Claude, then replays it on another finding with no model. 11 Dec 2026.</p>
+
+<div class="tiles">
+  <div class="tile"><b>Walk: 17 of 17 done</b><span>Claude choosing each step; acts: find 1, find-by-id 4, comment 1, dismiss 1, reopen 1</span></div>
+  <div class="tile"><b>Replay: 16 of 16 done</b><span>No model, held to triage.pins.yaml (5 forms), on finding 36bf9713</span></div>
+  <div class="tile"><b>SonarQube agreed</b><span>Its own changelog, for each run: FALSE_POSITIVE, then OPEN again; both findings end open, each with its comment</span></div>
+  <div class="tile"><b>Refusals by the gateway</b><span>stale If-Match 412; unknown id 404; dismiss on a dismissed finding refused before sending, with the reason</span></div>
+</div>
+
+<h2>The runs</h2>
+<div class="wrap"><table>
+  <tr><th>Run</th><th>What</th></tr>
+  <tr><td><a href="walk/">Walk, with Claude</a></td><td><code>triage.goal.md</code> on finding <code>75284fa3</code>: search MAJOR, look up by id, comment, dismiss as false positive, reopen.</td></tr>
+  <tr><td><a href="replay/">Replay, line by line</a></td><td>The kept <code>triage.heart.yaml</code> on finding <code>36bf9713</code>, no model, <code>--guard strict</code>.</td></tr>
+  <tr><td><a href="replay/run.html">Replay, step by step</a></td><td>The same replay as a run report.</td></tr>
+</table></div>
+
+<h2>What a client sees</h2>
+<div class="wrap"><table>
+  <tr><th>Relation</th><th>Gateway</th><th>SonarQube Web API</th></tr>
+  <tr><td><code>finding:find-by-id</code></td><td><code>GET /findings/{id}</code></td><td><code>GET /api/issues/search?issues={id}</code>, one item or 404</td></tr>
+  <tr><td><code>finding:find</code></td><td><code>GET /api/issues/search{?severities,issueStatuses}</code></td><td>the same, paged by <code>p</code>, items from <code>/issues</code></td></tr>
+  <tr><td><code>finding:dismiss</code></td><td><code>reason</code>: false-positive, accepted-risk</td><td><code>POST /api/issues/do_transition</code>, form: falsepositive, accept</td></tr>
+  <tr><td><code>finding:reopen</code></td><td>no fields</td><td><code>do_transition</code> reopen</td></tr>
+  <tr><td><code>finding:comment</code></td><td><code>comment</code></td><td><code>POST /api/issues/add_comment</code>, form, as <code>text</code></td></tr>
+  <tr><td><code>finding:assign</code></td><td><code>assignee</code></td><td><code>POST /api/issues/assign</code>, form</td></tr>
+</table></div>
+<p>States in the profile's words: open, dismissed, fixed (and pending, for Veracode). Severity: BLOCKER critical, CRITICAL high, MAJOR medium, MINOR low, INFO info; the tool's own value under <code>upstream</code>.</p>
+
+<details><summary>The goal, as written: triage.goal.md</summary>
+<pre>---
+start: "{gateway}"
+inputs:
+  gateway:  { default: "http://localhost:8095/" }
+  id:       { question: "Which finding, by its id?" }
+  severity: { default: MAJOR, question: "Which severity to search?" }
+  note:     { default: "Same name on both sides on purpose; Miller checked it." }
+---
+
+Triage one finding: look it up, see what else is at its severity, dismiss it as a false positive with a note, then
+reopen it so the next run finds it as it was.
+
+- Find the findings of severity {severity} `as found`
+- Find the finding {id} `as finding`
+- Comment {note} on {finding}
+- Dismiss {finding} as a false positive `as dismissed`
+- Reopen {dismissed}</pre>
+</details>
+
+<details><summary>Notes</summary>
+<ul>
+  <li>The kept script drops the search: nothing later used <code>found</code>. One value is marked for review: <code>reason: false-positive</code>, chosen by the model from "as a false positive".</li>
+  <li>SonarQube unassigns an issue when it is accepted; an assign before an accept does not stick. Assign on an open issue does.</li>
+  <li>A read by id does not carry comments: the gateway reads through <code>api/issues/search</code> without <code>additionalFields=comments</code>.</li>
+  <li>The sample project's Python scan holds 2 issues under the default quality profile, both MAJOR.</li>
+  <li>Set up: <code>exhibits/findings/sonarqube/</code>: <code>run.sh</code>, <code>seed.sh</code> (random admin password and token in <code>sonar.env</code>, never printed), <code>gateway.sh</code> on port 8095.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

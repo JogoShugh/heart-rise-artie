@@ -1,0 +1,9 @@
+# A local SonarQube for the findings exhibit, on port 9000. Its embedded database is enough for a demo.
+name: findings-sonar
+services:
+  sonarqube:
+    image: sonarqube:26.10.0.133078-community
+    container_name: findings-sonarqube
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: [sonar-data:/opt/sonarqube/data]
+volumes: {sonar-data: {}}

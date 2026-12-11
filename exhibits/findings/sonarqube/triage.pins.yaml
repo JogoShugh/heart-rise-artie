@@ -1,0 +1,38 @@
+# What triage.heart.yaml was recorded against, from runs/walk.trace.yaml. artie run holds the script to it before every act:
+# --guard lenient (the default) refuses a form no longer offered, or whose integrity changed, unless only its
+# target did (its act, the form with its target set aside, as pinned); --guard strict refuses any change, and
+# one offered in a set not recorded for it.
+rung: L2
+digest: sha256-pEWsYFJYnJnybO0boyoaA0lLMQTEtRxhP3PcIJ7NZCg=
+forms:
+  finding:find:
+    integrity: sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+    act: sha256-GUAKVlcjpvXjgpaKolu2FGdkHUUZvO1XKbGazvDHqcI=
+    method: GET
+    sets:
+      - sha256-JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=
+  finding:find-by-id:
+    integrity: sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+    act: sha256-karNg8d4rQbMWCkPtcQDtMTInjVjUk0gjWoE9uzOdBE=
+    method: GET
+    sets:
+      - sha256-JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=
+  finding:comment:
+    integrity: sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+    act: sha256-iT5uGvHz8upMwM/LsNZTfMsWUy/Tqn0pGamUrcFgZb0=
+    method: POST
+    sets:
+      - sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+  finding:dismiss:
+    integrity: sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+    act: sha256-ezAXjW5gyCigG5BVnl63AaN3SmzZrKtrTcVwx4Jn7es=
+    method: POST
+    sets:
+      - sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+  finding:reopen:
+    integrity: sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+    act: sha256-WCBBNtzEMQ5oQU37qPZYYD4yfwqAPjIyKcboCr1L/9Y=
+    method: POST
+    sets:
+      - sha256-3yEWRzhWBDQa2svdk4futsmiGFZ6emkPYl3TGJL5Cww=
+links: {}

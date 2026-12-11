@@ -1,0 +1,2020 @@
+---
+at: 2026-12-11T06:28:57.378575Z
+ms: 29
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-1e96ae4f15deff99-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:03+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.429271Z
+ms: 18
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-afcf4fcfcca4c79f-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:03+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.461624Z
+ms: 13
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e4c0d081b4199a5f-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:03+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.478737Z
+ms: 19
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e4c0d081b4199a5f-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:03+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.499333Z
+ms: 41
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e4c0d081b4199a5f-01
+request:
+  method: POST
+  url: http://localhost:9000/api/issues/add_comment
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+    Authorization: <token>
+    Accept: application/json
+  body: text=Same%20name%20on%20both%20sides%20on%20purpose%3B%20Miller%20checked%20it.&issue=36bf9713-78df-41ab-91f8-41b194c6d78a
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    issue:
+      key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      transitions:
+      - accept
+      - falsepositive
+      - confirm
+      - resolve
+      - wontfix
+      actions:
+      - set_type
+      - set_tags
+      - comment
+      - set_severity
+      - assign
+      comments:
+      - key: a96cfb86-01b4-4f8e-94c0-1353dadd3896
+        login: admin
+        htmlText: Both branches set the same label; Miller will fold them.
+        markdown: Both branches set the same label; Miller will fold them.
+        updatable: true
+        createdAt: 2026-12-11T06:26:07+0000
+      - key: f687e16b-f842-4907-8bf9-cf42871ab591
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:31+0000
+      - key: 202c6eaf-8bcd-42ce-8f01-0a230a901f7f
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:28:57+0000
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    rules:
+    - key: python:S3923
+      name: All branches in a conditional structure should not have exactly the same implementation
+      lang: py
+      status: READY
+      langName: Python
+    users:
+    - login: admin
+      name: Administrator
+      active: true
+---
+at: 2026-12-11T06:28:57.541977Z
+ms: 10
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e4c0d081b4199a5f-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.562354Z
+ms: 11
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e9b4df56ae8273b3-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.582332Z
+ms: 10
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e539938966c2e1f9-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.602223Z
+ms: 10
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e78afac2b16cd07b-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.616046Z
+ms: 9
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e78afac2b16cd07b-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.626293Z
+ms: 46
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e78afac2b16cd07b-01
+request:
+  method: POST
+  url: http://localhost:9000/api/issues/do_transition
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+    Authorization: <token>
+    Accept: application/json
+  body: transition=falsepositive&issue=36bf9713-78df-41ab-91f8-41b194c6d78a
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    issue:
+      key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      transitions:
+      - reopen
+      actions:
+      - set_tags
+      - comment
+      comments:
+      - key: a96cfb86-01b4-4f8e-94c0-1353dadd3896
+        login: admin
+        htmlText: Both branches set the same label; Miller will fold them.
+        markdown: Both branches set the same label; Miller will fold them.
+        updatable: true
+        createdAt: 2026-12-11T06:26:07+0000
+      - key: f687e16b-f842-4907-8bf9-cf42871ab591
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:31+0000
+      - key: 202c6eaf-8bcd-42ce-8f01-0a230a901f7f
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:28:57+0000
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    rules:
+    - key: python:S3923
+      name: All branches in a conditional structure should not have exactly the same implementation
+      lang: py
+      status: READY
+      langName: Python
+    users:
+    - login: admin
+      name: Administrator
+      active: true
+---
+at: 2026-12-11T06:28:57.673169Z
+ms: 10
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e78afac2b16cd07b-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.695767Z
+ms: 11
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-ee774212585dd467-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.716188Z
+ms: 10
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-3294f6d9e795ffaa-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.734520Z
+ms: 10
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-a426fb0079ed59dd-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.747543Z
+ms: 9
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-a426fb0079ed59dd-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.758196Z
+ms: 42
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-a426fb0079ed59dd-01
+request:
+  method: POST
+  url: http://localhost:9000/api/issues/do_transition
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+    Authorization: <token>
+    Accept: application/json
+  body: transition=reopen&issue=36bf9713-78df-41ab-91f8-41b194c6d78a
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    issue:
+      key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      transitions:
+      - accept
+      - falsepositive
+      - confirm
+      - resolve
+      - wontfix
+      actions:
+      - set_type
+      - set_tags
+      - comment
+      - set_severity
+      - assign
+      comments:
+      - key: a96cfb86-01b4-4f8e-94c0-1353dadd3896
+        login: admin
+        htmlText: Both branches set the same label; Miller will fold them.
+        markdown: Both branches set the same label; Miller will fold them.
+        updatable: true
+        createdAt: 2026-12-11T06:26:07+0000
+      - key: f687e16b-f842-4907-8bf9-cf42871ab591
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:31+0000
+      - key: 202c6eaf-8bcd-42ce-8f01-0a230a901f7f
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:28:57+0000
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    rules:
+    - key: python:S3923
+      name: All branches in a conditional structure should not have exactly the same implementation
+      lang: py
+      status: READY
+      langName: Python
+    users:
+    - login: admin
+      name: Administrator
+      active: true
+---
+at: 2026-12-11T06:28:57.801128Z
+ms: 9
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-a426fb0079ed59dd-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:57.818684Z
+ms: 10
+traceparent: 00-b637c2926a84eb614097c73e7779cdfc-8facaaa25c2560e5-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=36bf9713-78df-41ab-91f8-41b194c6d78a
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:57 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 15
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:57+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []

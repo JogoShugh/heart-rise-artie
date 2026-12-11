@@ -1,0 +1,2228 @@
+---
+at: 2026-12-11T06:28:16.536808Z
+ms: 43
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-1b455b37dc116901-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?severities=MAJOR
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:16 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 2
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 2
+    effortTotal: 17
+    issues:
+    - key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      rule: python:S3923
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 29
+      hash: 2bb9ffbac497b5a71272fb96ff9fe355
+      textRange:
+        startLine: 29
+        endLine: 29
+        startOffset: 4
+        endOffset: 6
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 30
+            endLine: 30
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 32
+            endLine: 32
+            startOffset: 8
+            endOffset: 35
+          msg: Duplicated statements.
+          msgFormattings: []
+      status: REOPENED
+      message: Remove this if statement or edit its code blocks so that they're not all the same.
+      effort: 15min
+      debt: 15min
+      author: ""
+      tags:
+      - convention
+      - suspicious
+      creationDate: 2026-12-11T06:24:59+0000
+      updateDate: 2026-12-11T06:28:03+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: CLEAR
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:27:40+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:21.185379Z
+ms: 53
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-c856085a59419e70-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:21 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:27:40+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:27.726279Z
+ms: 40
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-346716a441f10e7b-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:27 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:27:40+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:29.080597Z
+ms: 43
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-24bc2c553671eb32-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:29 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:27:40+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:30.305072Z
+ms: 44
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-57f14be26dc276c4-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:30 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:27:40+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:30.354792Z
+ms: 18
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-57f14be26dc276c4-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:30 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:27:40+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:30.375820Z
+ms: 53
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-57f14be26dc276c4-01
+request:
+  method: POST
+  url: http://localhost:9000/api/issues/add_comment
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+    Authorization: <token>
+    Accept: application/json
+  body: text=Same%20name%20on%20both%20sides%20on%20purpose%3B%20Miller%20checked%20it.&issue=75284fa3-80ad-445e-aa53-748fb1aa5411
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:30 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    issue:
+      key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      transitions:
+      - accept
+      - falsepositive
+      - confirm
+      - resolve
+      - wontfix
+      actions:
+      - set_type
+      - set_tags
+      - comment
+      - set_severity
+      - assign
+      comments:
+      - key: 4713c77e-0814-467a-9282-ccef6e6c4449
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:08+0000
+      - key: aeb96530-8a3d-4c86-a661-965adaa0c0b0
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:39+0000
+      - key: 7e9fa21e-b638-4286-aee4-49b37984f5cd
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:28:30+0000
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:30+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    rules:
+    - key: python:S1764
+      name: Identical expressions should not be used on both sides of a binary operator
+      lang: py
+      status: READY
+      langName: Python
+    users:
+    - login: admin
+      name: Administrator
+      active: true
+---
+at: 2026-12-11T06:28:30.431308Z
+ms: 19
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-57f14be26dc276c4-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:30 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:30+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:32.694889Z
+ms: 43
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-78ae8e9fdb22a628-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:32 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:30+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:36.009226Z
+ms: 108
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-d53b45341ba1adb4-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:36 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:30+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:37.573418Z
+ms: 38
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-179f7c9e2fc67917-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:37 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:30+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:38.855336Z
+ms: 41
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-de499f21d01a7e7a-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:38 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:30+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:38.905908Z
+ms: 24
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-de499f21d01a7e7a-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:38 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:30+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:38.932744Z
+ms: 88
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-de499f21d01a7e7a-01
+request:
+  method: POST
+  url: http://localhost:9000/api/issues/do_transition
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+    Authorization: <token>
+    Accept: application/json
+  body: transition=falsepositive&issue=75284fa3-80ad-445e-aa53-748fb1aa5411
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:39 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    issue:
+      key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      transitions:
+      - reopen
+      actions:
+      - set_tags
+      - comment
+      comments:
+      - key: 4713c77e-0814-467a-9282-ccef6e6c4449
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:08+0000
+      - key: aeb96530-8a3d-4c86-a661-965adaa0c0b0
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:39+0000
+      - key: 7e9fa21e-b638-4286-aee4-49b37984f5cd
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:28:30+0000
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:38+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    rules:
+    - key: python:S1764
+      name: Identical expressions should not be used on both sides of a binary operator
+      lang: py
+      status: READY
+      langName: Python
+    users:
+    - login: admin
+      name: Administrator
+      active: true
+---
+at: 2026-12-11T06:28:39.027026Z
+ms: 17
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-de499f21d01a7e7a-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:39 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:38+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:40.641653Z
+ms: 43
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-280197ee13512309-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:40 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:38+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:44.536259Z
+ms: 42
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-af1b9b80d6cc3a0f-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:44 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:38+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:45.938482Z
+ms: 40
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-df01bee7e543b75b-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:45 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:38+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:47.318276Z
+ms: 39
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-e2f20b76d757afed-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:47 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:38+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:47.363197Z
+ms: 19
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-e2f20b76d757afed-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:47 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      resolution: FALSE-POSITIVE
+      status: RESOLVED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:38+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: FALSE_POSITIVE
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:47.384563Z
+ms: 76
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-e2f20b76d757afed-01
+request:
+  method: POST
+  url: http://localhost:9000/api/issues/do_transition
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+    Authorization: <token>
+    Accept: application/json
+  body: transition=reopen&issue=75284fa3-80ad-445e-aa53-748fb1aa5411
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:47 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    issue:
+      key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      transitions:
+      - accept
+      - falsepositive
+      - confirm
+      - resolve
+      - wontfix
+      actions:
+      - set_type
+      - set_tags
+      - comment
+      - set_severity
+      - assign
+      comments:
+      - key: 4713c77e-0814-467a-9282-ccef6e6c4449
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:08+0000
+      - key: aeb96530-8a3d-4c86-a661-965adaa0c0b0
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:27:39+0000
+      - key: 7e9fa21e-b638-4286-aee4-49b37984f5cd
+        login: admin
+        htmlText: Same name on both sides on purpose; Miller checked it.
+        markdown: Same name on both sides on purpose; Miller checked it.
+        updatable: true
+        createdAt: 2026-12-11T06:28:30+0000
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:47+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    rules:
+    - key: python:S1764
+      name: Identical expressions should not be used on both sides of a binary operator
+      lang: py
+      status: READY
+      langName: Python
+    users:
+    - login: admin
+      name: Administrator
+      active: true
+---
+at: 2026-12-11T06:28:47.462499Z
+ms: 23
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-e2f20b76d757afed-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:47 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:47+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []
+---
+at: 2026-12-11T06:28:49.909830Z
+ms: 48
+traceparent: 00-defa82da7803a22599cbed84e85dcd13-c4b60aa45c48cf4d-01
+request:
+  method: GET
+  url: http://localhost:9000/api/issues/search?issues=75284fa3-80ad-445e-aa53-748fb1aa5411
+  headers:
+    Authorization: <token>
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    cache-control: "no-cache, no-store, must-revalidate"
+    content-security-policy: "default-src 'self'; base-uri 'none'; connect-src 'self' http: https:; font-src 'self' data:; frame-src; img-src * data: blob:; object-src 'none'; script-src 'self' 'sha256-oih2JXtlruHFLwqXZ0sBVpl+P8ux3mGb96nJG12Hw+I='; style-src 'self' 'unsafe-inline'; worker-src 'self'"
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 06:28:49 GMT"
+    transfer-encoding: chunked
+    vary: accept-encoding
+    x-content-type-options: nosniff
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 0
+  body:
+    total: 1
+    p: 1
+    ps: 100
+    paging:
+      pageIndex: 1
+      pageSize: 100
+      total: 1
+    effortTotal: 2
+    issues:
+    - key: 75284fa3-80ad-445e-aa53-748fb1aa5411
+      rule: python:S1764
+      severity: MAJOR
+      component: orders:orders.py
+      project: orders
+      line: 20
+      hash: e242b8325f44b9b0f3effed18ab710a9
+      textRange:
+        startLine: 20
+        endLine: 20
+        startOffset: 15
+        endOffset: 19
+      flows:
+      - locations:
+        - component: orders:orders.py
+          textRange:
+            startLine: 20
+            endLine: 20
+            startOffset: 7
+            endOffset: 11
+          msgFormattings: []
+      status: REOPENED
+      message: Correct one of the identical sub-expressions on both sides of operator "==".
+      effort: 2min
+      debt: 2min
+      author: ""
+      tags:
+      - suspicious
+      creationDate: 2026-12-11T06:24:34+0000
+      updateDate: 2026-12-11T06:28:47+0000
+      type: BUG
+      scope: MAIN
+      quickFixAvailable: false
+      messageFormattings: []
+      codeVariants: []
+      cleanCodeAttribute: LOGICAL
+      cleanCodeAttributeCategory: INTENTIONAL
+      impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+      issueStatus: OPEN
+      prioritizedRule: false
+      fromSonarQubeUpdate: false
+      internalTags: []
+      linkedTicketStatus: NOT_LINKED
+    components:
+    - key: orders:orders.py
+      enabled: true
+      qualifier: FIL
+      name: orders.py
+      longName: orders.py
+      path: orders.py
+    - key: orders
+      enabled: true
+      qualifier: TRK
+      name: orders
+      longName: orders
+    facets: []

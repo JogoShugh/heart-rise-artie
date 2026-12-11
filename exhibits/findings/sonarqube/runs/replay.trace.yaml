@@ -1,0 +1,2793 @@
+---
+run:
+  inputs:
+    gateway:
+      value: http://localhost:8095/
+      given: default
+      default: http://localhost:8095/
+    id:
+      value: 36bf9713-78df-41ab-91f8-41b194c6d78a
+      given: given
+      question: Which finding, by its id?
+    note:
+      value: Same name on both sides on purpose; Miller checked it.
+      given: default
+      default: Same name on both sides on purpose; Miller checked it.
+---
+at: '2026-12-11T06:28:57.243558Z'
+ms: 87
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8095/
+opens: true
+exchanges:
+  - at: '2026-12-11T06:28:57.246304Z'
+    ms: 68
+    request:
+      method: GET
+      url: http://localhost:8095/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-d9d965da47e86b2c-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"index-hsf-d5ab8e83474e36b9"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        title: SonarQube Web API v1, issues
+        _links:
+          self:
+            href: /
+          alternate:
+            - href: /
+              type: application/hal+json
+              profile: https://w3id.org/heart-rise/hal-schema-forms
+            - href: /
+              type: application/prs.hal-forms+json
+              profile: https://w3id.org/heart-rise/hal-forms
+            - href: /
+              type: text/html
+            - href: /
+              type: application/json
+          service-desc:
+            href: /openapi.json
+            type: application/vnd.oai.openapi+json;version=3.1
+          curies:
+            - name: finding
+              href: /profiles/finding#{rel}
+              templated: true
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:affordances:
+            href: /affordances
+            type: application/hal+json
+          hr:forms:
+            href: /affordance-sets/271ba6b54623e3d9
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=
+        hr:manifest:
+          forms:
+            finding:assign:
+              - sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+            finding:comment:
+              - sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+            finding:dismiss:
+              - sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+            finding:find:
+              - sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+            finding:find-by-id:
+              - sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+            finding:reopen:
+              - sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+          digest: sha256-pEWsYFJYnJnybO0boyoaA0lLMQTEtRxhP3PcIJ7NZCg=
+  - at: '2026-12-11T06:28:57.324827Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/affordance-sets/271ba6b54623e3d9
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-25046d947855ff9d-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        _forms:
+          finding:find:
+            _links:
+              target:
+                href: /api/issues/search{?severities,issueStatuses}
+                templated: true
+            description: Search for issues, a page at a time.
+            hr:integrity: sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+            method: GET
+            schema:
+              '$ref': /schemas/651172cb13c1661b
+              hr:integrity: sha256-ZRFyyxPBZhtXS4RUfpYOCSYy2vIi0YrznuADntk9hDg=
+            title: Search for issues
+          finding:find-by-id:
+            _links:
+              target:
+                href: /findings/{id}
+                templated: true
+            description: One issue, by its key. SonarQube has no read of one issue; the gateway finds it by api/issues/search.
+            hr:integrity: sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+            method: GET
+            schema:
+              '$ref': /schemas/5776fcde881808e3
+              hr:integrity: sha256-V3b83ogYCOPvCGePW8A+Rs1idKXuljG5nu7ogBngOsw=
+            title: A finding, by its key
+        _links:
+          curies:
+            - href: /profiles/finding#{rel}
+              name: finding
+              templated: true
+            - href: https://w3id.org/heart-rise/rels/{rel}
+              name: hr
+              templated: true
+  - at: '2026-12-11T06:28:57.327733Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/schemas/651172cb13c1661b
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-3d8055c877fd6f8e-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:ZRFyyxPBZhtXS4RUfpYOCSYy2vIi0YrznuADntk9hDg=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        properties:
+          issueStatuses:
+            description: Comma-separated list of issue statuses, of OPEN, CONFIRMED, FALSE_POSITIVE, ACCEPTED and FIXED.
+            title: IssueStatuses
+            type: string
+          severities:
+            description: Comma-separated list of severities, of INFO, MINOR, MAJOR, CRITICAL and BLOCKER.
+            title: Severities
+            type: string
+        required: []
+        type: object
+  - at: '2026-12-11T06:28:57.329475Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/schemas/5776fcde881808e3
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-5d7d0fcfa0fd5046-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:V3b83ogYCOPvCGePW8A+Rs1idKXuljG5nu7ogBngOsw=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        properties:
+          id:
+            description: The issue's key, as SonarQube names it.
+            title: Id
+            type: string
+        required:
+          - id
+        type: object
+outcome: done
+address: http://localhost:8095/
+now:
+  state:
+    title: SonarQube Web API v1, issues
+    hr:manifest:
+      forms:
+        finding:assign:
+          - sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+        finding:comment:
+          - sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+        finding:dismiss:
+          - sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+        finding:find:
+          - sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+        finding:find-by-id:
+          - sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+        finding:reopen:
+          - sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+      digest: sha256-pEWsYFJYnJnybO0boyoaA0lLMQTEtRxhP3PcIJ7NZCg=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.338544Z'
+ms: 81
+mode: script
+say: act {relation}, id {id}
+intent: Find the finding 36bf9713-78df-41ab-91f8-41b194c6d78a
+params:
+  relation: finding:find-by-id
+  id: 36bf9713-78df-41ab-91f8-41b194c6d78a
+values:
+  id:
+    value: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    type: string
+    from:
+      - input: id
+opens: true
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its key
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8095/affordance-sets/271ba6b54623e3d9
+    integrity: sha256-JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=
+  form: sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+  act: sha256-karNg8d4rQbMWCkPtcQDtMTInjVjUk0gjWoE9uzOdBE=
+  schema:
+    href: http://localhost:8095/schemas/5776fcde881808e3
+    integrity: sha256-V3b83ogYCOPvCGePW8A+Rs1idKXuljG5nu7ogBngOsw=
+  checked: strict
+  held: set
+exchanges:
+  - at: '2026-12-11T06:28:57.377265Z'
+    ms: 35
+    request:
+      method: GET
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-1e96ae4f15deff99-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.9d7044be87baea35"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+        rule: python:S3923
+        severity: medium
+        component: orders:orders.py
+        project: orders
+        line: 29
+        hash: 2bb9ffbac497b5a71272fb96ff9fe355
+        textRange:
+          startLine: 29
+          endLine: 29
+          startOffset: 4
+          endOffset: 6
+        flows:
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 30
+                  endLine: 30
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 32
+                  endLine: 32
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+        status: REOPENED
+        message: Remove this if statement or edit its code blocks so that they're not all the same.
+        effort: 15min
+        debt: 15min
+        author: ''
+        tags:
+          - convention
+          - suspicious
+        creationDate: '2026-12-11T06:24:59+0000'
+        updateDate: '2026-12-11T06:28:03+0000'
+        type: BUG
+        scope: MAIN
+        quickFixAvailable: false
+        messageFormattings: []
+        codeVariants: []
+        cleanCodeAttribute: CLEAR
+        cleanCodeAttributeCategory: INTENTIONAL
+        impacts:
+          - softwareQuality: RELIABILITY
+            severity: MEDIUM
+        issueStatus: OPEN
+        prioritizedRule: false
+        fromSonarQubeUpdate: false
+        internalTags: []
+        linkedTicketStatus: NOT_LINKED
+        state: open
+        upstream:
+          severity: MAJOR
+        _links:
+          self:
+            href: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/32b0d102887fd2b9
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+  - at: '2026-12-11T06:28:57.413163Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/affordance-sets/32b0d102887fd2b9
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-ad5a2aba1bfbdfec-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        _forms:
+          finding:assign:
+            _links:
+              target:
+                href: /findings/{id}/actions/assign
+                templated: true
+            contentType: application/json
+            description: Assign the finding to someone, by their login.
+            hr:integrity: sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+            hr:templatePointers:
+              id: /key
+            method: POST
+            schema:
+              '$ref': /schemas/07e908a715786fdc
+              hr:integrity: sha256-B+kIpxV4b9z188J3N1TlW2G5nsyNxv6dNA4TMmgEjDI=
+            title: Assign
+          finding:comment:
+            _links:
+              target:
+                href: /findings/{id}/actions/comment
+                templated: true
+            contentType: application/json
+            description: Comment on the finding.
+            hr:integrity: sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+            hr:templatePointers:
+              id: /key
+            method: POST
+            schema:
+              '$ref': /schemas/8f29637d64d24cde
+              hr:integrity: sha256-jyljfWTSTN7FmMB6LOfd6wWNBvE0mguCjhckbqAMqbw=
+            title: Comment
+          finding:dismiss:
+            _links:
+              target:
+                href: /findings/{id}/actions/dismiss
+                templated: true
+            contentType: application/json
+            description: Dismiss the finding, saying why. SonarQube dismisses it at once.
+            hr:integrity: sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+            hr:templatePointers:
+              id: /key
+            method: POST
+            schema:
+              '$ref': /schemas/f5f7c8236abf7c70
+              hr:integrity: sha256-9ffII2q/fHDANe9h1SAa6xYxrvWE8Dz712F3xaOL1XA=
+            title: Dismiss
+        _links:
+          curies:
+            - href: /profiles/finding#{rel}
+              name: finding
+              templated: true
+            - href: https://w3id.org/heart-rise/rels/{rel}
+              name: hr
+              templated: true
+          hr:unavailable:
+            href: /unavailable/1b26fb638029b381
+            integrity: sha256-Gyb7Y4Aps4FWtb4hTrf8jcTg1//dZbBnJJQfiVB5dcw=
+            type: application/json
+  - at: '2026-12-11T06:28:57.415482Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/schemas/07e908a715786fdc
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-9ce40222781b80ec-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:B+kIpxV4b9z188J3N1TlW2G5nsyNxv6dNA4TMmgEjDI=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties:
+          assignee:
+            description: Login of the assignee; none unassigns the issue.
+            title: Assignee
+            type: string
+        required: []
+        title: Assign
+        type: object
+  - at: '2026-12-11T06:28:57.417054Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/schemas/8f29637d64d24cde
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-06896ee216768f9a-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:jyljfWTSTN7FmMB6LOfd6wWNBvE0mguCjhckbqAMqbw=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties:
+          comment:
+            description: Comment text.
+            title: Comment
+            type: string
+        required:
+          - comment
+        title: Comment
+        type: object
+  - at: '2026-12-11T06:28:57.418374Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/schemas/f5f7c8236abf7c70
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-2077f1128e0eac7f-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:9ffII2q/fHDANe9h1SAa6xYxrvWE8Dz712F3xaOL1XA=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties:
+          reason:
+            description: Why the finding needs no fix.
+            enum:
+              - false-positive
+              - accepted-risk
+            title: Reason
+            type: string
+        required:
+          - reason
+        title: Dismiss
+        type: object
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:03+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /key:
+    - 4
+    - 8
+    - 12
+  /quickFixAvailable:
+    - 9
+---
+at: '2026-12-11T06:28:57.424057Z'
+ms: 3
+mode: script
+say: return to {address}
+params:
+  address: http://localhost:8095/
+exchanges:
+  - at: '2026-12-11T06:28:57.424524Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8095/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-d5ab8e83474e36b9"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-46a680217f3effcd-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"index-hsf-d5ab8e83474e36b9"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8095/
+now:
+  state:
+    title: SonarQube Web API v1, issues
+    hr:manifest:
+      forms:
+        finding:assign:
+          - sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+        finding:comment:
+          - sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+        finding:dismiss:
+          - sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+        finding:find:
+          - sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+        finding:find-by-id:
+          - sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+        finding:reopen:
+          - sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+      digest: sha256-pEWsYFJYnJnybO0boyoaA0lLMQTEtRxhP3PcIJ7NZCg=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.427834Z'
+ms: 25
+mode: script
+say: act {relation}, id {id}
+inferred: Find the finding with key 36bf9713-78df-41ab-91f8-41b194c6d78a
+fromIntent: Comment Same name on both sides on purpose; Miller checked it. on {finding}
+params:
+  relation: finding:find-by-id
+  id: 36bf9713-78df-41ab-91f8-41b194c6d78a
+values:
+  id:
+    value: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    type: string
+    from:
+      - input: id
+      - step: 2
+        pointer: /key
+opens: true
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its key
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8095/affordance-sets/271ba6b54623e3d9
+    integrity: sha256-JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=
+  form: sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+  act: sha256-karNg8d4rQbMWCkPtcQDtMTInjVjUk0gjWoE9uzOdBE=
+  schema:
+    href: http://localhost:8095/schemas/5776fcde881808e3
+    integrity: sha256-V3b83ogYCOPvCGePW8A+Rs1idKXuljG5nu7ogBngOsw=
+  checked: strict
+  held: set
+exchanges:
+  - at: '2026-12-11T06:28:57.428357Z'
+    ms: 24
+    request:
+      method: GET
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.9d7044be87baea35"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-afcf4fcfcca4c79f-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.9d7044be87baea35"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:03+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /key:
+    - 8
+    - 12
+---
+at: '2026-12-11T06:28:57.455439Z'
+ms: 102
+mode: script
+say: act {relation}, comment {comment}
+intent: Comment Same name on both sides on purpose; Miller checked it. on {finding}
+params:
+  relation: finding:comment
+  comment: Same name on both sides on purpose; Miller checked it.
+values:
+  comment:
+    value: Same name on both sides on purpose; Miller checked it.
+    type: string
+    from:
+      - input: note
+opens: true
+chose:
+  kind: form
+  relation: finding:comment
+  title: Comment
+  method: POST
+  target: /findings/{id}/actions/comment
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a/actions/comment
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8095/affordance-sets/32b0d102887fd2b9
+    integrity: sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+  form: sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+  act: sha256-iT5uGvHz8upMwM/LsNZTfMsWUy/Tqn0pGamUrcFgZb0=
+  schema:
+    href: http://localhost:8095/schemas/8f29637d64d24cde
+    integrity: sha256-jyljfWTSTN7FmMB6LOfd6wWNBvE0mguCjhckbqAMqbw=
+  if-match: '"seq-0.hsf.L2.9d7044be87baea35"'
+  checked: strict
+  held: set
+exchanges:
+  - at: '2026-12-11T06:28:57.459536Z'
+    ms: 97
+    request:
+      method: POST
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a/actions/comment
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Content-Type: application/json
+        If-Match: '"seq-0.hsf.L2.9d7044be87baea35"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e4c0d081b4199a5f-01
+        User-Agent: ARTIE/0.5
+      body:
+        comment: Same name on both sides on purpose; Miller checked it.
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-location: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+        rule: python:S3923
+        severity: medium
+        component: orders:orders.py
+        project: orders
+        line: 29
+        hash: 2bb9ffbac497b5a71272fb96ff9fe355
+        textRange:
+          startLine: 29
+          endLine: 29
+          startOffset: 4
+          endOffset: 6
+        flows:
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 30
+                  endLine: 30
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 32
+                  endLine: 32
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+        status: REOPENED
+        message: Remove this if statement or edit its code blocks so that they're not all the same.
+        effort: 15min
+        debt: 15min
+        author: ''
+        tags:
+          - convention
+          - suspicious
+        creationDate: '2026-12-11T06:24:59+0000'
+        updateDate: '2026-12-11T06:28:57+0000'
+        type: BUG
+        scope: MAIN
+        quickFixAvailable: false
+        messageFormattings: []
+        codeVariants: []
+        cleanCodeAttribute: CLEAR
+        cleanCodeAttributeCategory: INTENTIONAL
+        impacts:
+          - softwareQuality: RELIABILITY
+            severity: MEDIUM
+        issueStatus: OPEN
+        prioritizedRule: false
+        fromSonarQubeUpdate: false
+        internalTags: []
+        linkedTicketStatus: NOT_LINKED
+        state: open
+        upstream:
+          severity: MAJOR
+        _links:
+          self:
+            href: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/32b0d102887fd2b9
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+offered:
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    - hr:forms
+    - self
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /key:
+    - 8
+    - 12
+---
+at: '2026-12-11T06:28:57.561086Z'
+ms: 17
+mode: script
+say: return to {address}
+params:
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+exchanges:
+  - at: '2026-12-11T06:28:57.561283Z'
+    ms: 16
+    request:
+      method: GET
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.9d7044be87baea35"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e9b4df56ae8273b3-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+        rule: python:S3923
+        severity: medium
+        component: orders:orders.py
+        project: orders
+        line: 29
+        hash: 2bb9ffbac497b5a71272fb96ff9fe355
+        textRange:
+          startLine: 29
+          endLine: 29
+          startOffset: 4
+          endOffset: 6
+        flows:
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 30
+                  endLine: 30
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 32
+                  endLine: 32
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+        status: REOPENED
+        message: Remove this if statement or edit its code blocks so that they're not all the same.
+        effort: 15min
+        debt: 15min
+        author: ''
+        tags:
+          - convention
+          - suspicious
+        creationDate: '2026-12-11T06:24:59+0000'
+        updateDate: '2026-12-11T06:28:57+0000'
+        type: BUG
+        scope: MAIN
+        quickFixAvailable: false
+        messageFormattings: []
+        codeVariants: []
+        cleanCodeAttribute: CLEAR
+        cleanCodeAttributeCategory: INTENTIONAL
+        impacts:
+          - softwareQuality: RELIABILITY
+            severity: MEDIUM
+        issueStatus: OPEN
+        prioritizedRule: false
+        fromSonarQubeUpdate: false
+        internalTags: []
+        linkedTicketStatus: NOT_LINKED
+        state: open
+        upstream:
+          severity: MAJOR
+        _links:
+          self:
+            href: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/32b0d102887fd2b9
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.578696Z'
+ms: 2
+mode: script
+say: return to {address}
+params:
+  address: http://localhost:8095/
+exchanges:
+  - at: '2026-12-11T06:28:57.578845Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-d5ab8e83474e36b9"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-19a4f3d22c060781-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"index-hsf-d5ab8e83474e36b9"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8095/
+now:
+  state:
+    title: SonarQube Web API v1, issues
+    hr:manifest:
+      forms:
+        finding:assign:
+          - sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+        finding:comment:
+          - sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+        finding:dismiss:
+          - sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+        finding:find:
+          - sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+        finding:find-by-id:
+          - sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+        finding:reopen:
+          - sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+      digest: sha256-pEWsYFJYnJnybO0boyoaA0lLMQTEtRxhP3PcIJ7NZCg=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.581111Z'
+ms: 16
+mode: script
+say: act {relation}, id {id}
+inferred: Find the finding with key 36bf9713-78df-41ab-91f8-41b194c6d78a
+fromIntent: Dismiss {finding} as a false positive
+params:
+  relation: finding:find-by-id
+  id: 36bf9713-78df-41ab-91f8-41b194c6d78a
+values:
+  id:
+    value: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    type: string
+    from:
+      - input: id
+      - step: 2
+        pointer: /key
+      - step: 4
+        pointer: /key
+      - step: 5
+        pointer: /key
+opens: true
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its key
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8095/affordance-sets/271ba6b54623e3d9
+    integrity: sha256-JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=
+  form: sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+  act: sha256-karNg8d4rQbMWCkPtcQDtMTInjVjUk0gjWoE9uzOdBE=
+  schema:
+    href: http://localhost:8095/schemas/5776fcde881808e3
+    integrity: sha256-V3b83ogYCOPvCGePW8A+Rs1idKXuljG5nu7ogBngOsw=
+  checked: strict
+  held: set
+exchanges:
+  - at: '2026-12-11T06:28:57.581540Z'
+    ms: 15
+    request:
+      method: GET
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e539938966c2e1f9-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /key:
+    - 12
+---
+at: '2026-12-11T06:28:57.600037Z'
+ms: 93
+mode: script
+say: act {relation}, reason {reason}
+intent: Dismiss {finding} as a false positive
+params:
+  relation: finding:dismiss
+  reason: false-positive
+values:
+  reason:
+    value: false-positive
+    type: string
+    from:
+      - parts:
+          false:
+            step: 2
+            pointer: /quickFixAvailable
+opens: true
+chose:
+  kind: form
+  relation: finding:dismiss
+  title: Dismiss
+  method: POST
+  target: /findings/{id}/actions/dismiss
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a/actions/dismiss
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8095/affordance-sets/32b0d102887fd2b9
+    integrity: sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+  form: sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+  act: sha256-ezAXjW5gyCigG5BVnl63AaN3SmzZrKtrTcVwx4Jn7es=
+  schema:
+    href: http://localhost:8095/schemas/f5f7c8236abf7c70
+    integrity: sha256-9ffII2q/fHDANe9h1SAa6xYxrvWE8Dz712F3xaOL1XA=
+  if-match: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+  checked: strict
+  held: set
+exchanges:
+  - at: '2026-12-11T06:28:57.601190Z'
+    ms: 87
+    request:
+      method: POST
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a/actions/dismiss
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Content-Type: application/json
+        If-Match: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-e78afac2b16cd07b-01
+        User-Agent: ARTIE/0.5
+      body:
+        reason: false-positive
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-location: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.07f9cea99d870c11"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+        rule: python:S3923
+        severity: medium
+        component: orders:orders.py
+        project: orders
+        line: 29
+        hash: 2bb9ffbac497b5a71272fb96ff9fe355
+        textRange:
+          startLine: 29
+          endLine: 29
+          startOffset: 4
+          endOffset: 6
+        flows:
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 30
+                  endLine: 30
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 32
+                  endLine: 32
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+        resolution: FALSE-POSITIVE
+        status: RESOLVED
+        message: Remove this if statement or edit its code blocks so that they're not all the same.
+        effort: 15min
+        debt: 15min
+        author: ''
+        tags:
+          - convention
+          - suspicious
+        creationDate: '2026-12-11T06:24:59+0000'
+        updateDate: '2026-12-11T06:28:57+0000'
+        type: BUG
+        scope: MAIN
+        quickFixAvailable: false
+        messageFormattings: []
+        codeVariants: []
+        cleanCodeAttribute: CLEAR
+        cleanCodeAttributeCategory: INTENTIONAL
+        impacts:
+          - softwareQuality: RELIABILITY
+            severity: MEDIUM
+        issueStatus: FALSE_POSITIVE
+        prioritizedRule: false
+        fromSonarQubeUpdate: false
+        internalTags: []
+        linkedTicketStatus: NOT_LINKED
+        state: dismissed
+        upstream:
+          severity: MAJOR
+        _links:
+          self:
+            href: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/df21164738560434
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-3yEWRzhWBDQa2svdk4futsmiGFZ6emkPYl3TGJL5Cww=
+  - at: '2026-12-11T06:28:57.689405Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/affordance-sets/df21164738560434
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-52ba3c10c17c874a-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:3yEWRzhWBDQa2svdk4futsmiGFZ6emkPYl3TGJL5Cww=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        _forms:
+          finding:assign:
+            _links:
+              target:
+                href: /findings/{id}/actions/assign
+                templated: true
+            contentType: application/json
+            description: Assign the finding to someone, by their login.
+            hr:integrity: sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+            hr:templatePointers:
+              id: /key
+            method: POST
+            schema:
+              '$ref': /schemas/07e908a715786fdc
+              hr:integrity: sha256-B+kIpxV4b9z188J3N1TlW2G5nsyNxv6dNA4TMmgEjDI=
+            title: Assign
+          finding:comment:
+            _links:
+              target:
+                href: /findings/{id}/actions/comment
+                templated: true
+            contentType: application/json
+            description: Comment on the finding.
+            hr:integrity: sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+            hr:templatePointers:
+              id: /key
+            method: POST
+            schema:
+              '$ref': /schemas/8f29637d64d24cde
+              hr:integrity: sha256-jyljfWTSTN7FmMB6LOfd6wWNBvE0mguCjhckbqAMqbw=
+            title: Comment
+          finding:reopen:
+            _links:
+              target:
+                href: /findings/{id}/actions/reopen
+                templated: true
+            contentType: application/json
+            description: Reopen a dismissed finding.
+            hr:integrity: sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+            hr:templatePointers:
+              id: /key
+            method: POST
+            schema:
+              '$ref': /schemas/ea900f9397f7ba77
+              hr:integrity: sha256-6pAPk5f3unfHVowbrigIfkS5jPwjAmA7NY7h+7LLKBs=
+            title: Reopen
+        _links:
+          curies:
+            - href: /profiles/finding#{rel}
+              name: finding
+              templated: true
+            - href: https://w3id.org/heart-rise/rels/{rel}
+              name: hr
+              templated: true
+          hr:unavailable:
+            href: /unavailable/ecb4bc2639a808e1
+            integrity: sha256-7LS8JjmoCOGot2cAAVdCSfShCuhcArS/4+7bpdNvqwE=
+            type: application/json
+  - at: '2026-12-11T06:28:57.691694Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/schemas/ea900f9397f7ba77
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-4e11151167c7e4e5-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        repr-digest: 'sha-256=:6pAPk5f3unfHVowbrigIfkS5jPwjAmA7NY7h+7LLKBs=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties: {}
+        required: []
+        title: Reopen
+        type: object
+offered:
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    - hr:forms
+    - self
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    resolution: FALSE-POSITIVE
+    status: RESOLVED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: FALSE_POSITIVE
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: dismissed
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:reopen
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /key:
+    - 12
+---
+at: '2026-12-11T06:28:57.694768Z'
+ms: 17
+mode: script
+say: return to {address}
+params:
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+exchanges:
+  - at: '2026-12-11T06:28:57.694953Z'
+    ms: 16
+    request:
+      method: GET
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-ee774212585dd467-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.07f9cea99d870c11"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+        rule: python:S3923
+        severity: medium
+        component: orders:orders.py
+        project: orders
+        line: 29
+        hash: 2bb9ffbac497b5a71272fb96ff9fe355
+        textRange:
+          startLine: 29
+          endLine: 29
+          startOffset: 4
+          endOffset: 6
+        flows:
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 30
+                  endLine: 30
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 32
+                  endLine: 32
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+        resolution: FALSE-POSITIVE
+        status: RESOLVED
+        message: Remove this if statement or edit its code blocks so that they're not all the same.
+        effort: 15min
+        debt: 15min
+        author: ''
+        tags:
+          - convention
+          - suspicious
+        creationDate: '2026-12-11T06:24:59+0000'
+        updateDate: '2026-12-11T06:28:57+0000'
+        type: BUG
+        scope: MAIN
+        quickFixAvailable: false
+        messageFormattings: []
+        codeVariants: []
+        cleanCodeAttribute: CLEAR
+        cleanCodeAttributeCategory: INTENTIONAL
+        impacts:
+          - softwareQuality: RELIABILITY
+            severity: MEDIUM
+        issueStatus: FALSE_POSITIVE
+        prioritizedRule: false
+        fromSonarQubeUpdate: false
+        internalTags: []
+        linkedTicketStatus: NOT_LINKED
+        state: dismissed
+        upstream:
+          severity: MAJOR
+        _links:
+          self:
+            href: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/df21164738560434
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-3yEWRzhWBDQa2svdk4futsmiGFZ6emkPYl3TGJL5Cww=
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    resolution: FALSE-POSITIVE
+    status: RESOLVED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: FALSE_POSITIVE
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: dismissed
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:reopen
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.712449Z'
+ms: 2
+mode: script
+say: return to {address}
+params:
+  address: http://localhost:8095/
+exchanges:
+  - at: '2026-12-11T06:28:57.712605Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-d5ab8e83474e36b9"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-b48876a8ac7abed7-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"index-hsf-d5ab8e83474e36b9"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8095/
+now:
+  state:
+    title: SonarQube Web API v1, issues
+    hr:manifest:
+      forms:
+        finding:assign:
+          - sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+        finding:comment:
+          - sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+        finding:dismiss:
+          - sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+        finding:find:
+          - sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+        finding:find-by-id:
+          - sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+        finding:reopen:
+          - sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+      digest: sha256-pEWsYFJYnJnybO0boyoaA0lLMQTEtRxhP3PcIJ7NZCg=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.714937Z'
+ms: 16
+mode: script
+say: act {relation}, id {id}
+inferred: Find the finding with key 36bf9713-78df-41ab-91f8-41b194c6d78a
+fromIntent: Reopen {dismissed}
+params:
+  relation: finding:find-by-id
+  id: 36bf9713-78df-41ab-91f8-41b194c6d78a
+values:
+  id:
+    value: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    type: string
+    from:
+      - input: id
+      - step: 2
+        pointer: /key
+      - step: 4
+        pointer: /key
+      - step: 5
+        pointer: /key
+      - step: 8
+        pointer: /key
+      - step: 9
+        pointer: /key
+opens: true
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its key
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8095/affordance-sets/271ba6b54623e3d9
+    integrity: sha256-JxumtUYj49mJZmBLgEhvPbOtk2EcaBM3A0WhZ3X0QF0=
+  form: sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+  act: sha256-karNg8d4rQbMWCkPtcQDtMTInjVjUk0gjWoE9uzOdBE=
+  schema:
+    href: http://localhost:8095/schemas/5776fcde881808e3
+    integrity: sha256-V3b83ogYCOPvCGePW8A+Rs1idKXuljG5nu7ogBngOsw=
+  checked: strict
+  held: set
+exchanges:
+  - at: '2026-12-11T06:28:57.715368Z'
+    ms: 15
+    request:
+      method: GET
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.07f9cea99d870c11"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-3294f6d9e795ffaa-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.07f9cea99d870c11"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    resolution: FALSE-POSITIVE
+    status: RESOLVED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: FALSE_POSITIVE
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: dismissed
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:reopen
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.732714Z'
+ms: 82
+mode: script
+say: act {relation}
+intent: Reopen {dismissed}
+params:
+  relation: finding:reopen
+opens: true
+chose:
+  kind: form
+  relation: finding:reopen
+  title: Reopen
+  method: POST
+  target: /findings/{id}/actions/reopen
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a/actions/reopen
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8095/affordance-sets/df21164738560434
+    integrity: sha256-3yEWRzhWBDQa2svdk4futsmiGFZ6emkPYl3TGJL5Cww=
+  form: sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+  act: sha256-WCBBNtzEMQ5oQU37qPZYYD4yfwqAPjIyKcboCr1L/9Y=
+  schema:
+    href: http://localhost:8095/schemas/ea900f9397f7ba77
+    integrity: sha256-6pAPk5f3unfHVowbrigIfkS5jPwjAmA7NY7h+7LLKBs=
+  if-match: '"seq-0.hsf.L2.07f9cea99d870c11"'
+  checked: strict
+  held: set
+exchanges:
+  - at: '2026-12-11T06:28:57.733430Z'
+    ms: 80
+    request:
+      method: POST
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a/actions/reopen
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Content-Type: application/json
+        If-Match: '"seq-0.hsf.L2.07f9cea99d870c11"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-a426fb0079ed59dd-01
+        User-Agent: ARTIE/0.5
+      body: {}
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-location: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+        rule: python:S3923
+        severity: medium
+        component: orders:orders.py
+        project: orders
+        line: 29
+        hash: 2bb9ffbac497b5a71272fb96ff9fe355
+        textRange:
+          startLine: 29
+          endLine: 29
+          startOffset: 4
+          endOffset: 6
+        flows:
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 30
+                  endLine: 30
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 32
+                  endLine: 32
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+        status: REOPENED
+        message: Remove this if statement or edit its code blocks so that they're not all the same.
+        effort: 15min
+        debt: 15min
+        author: ''
+        tags:
+          - convention
+          - suspicious
+        creationDate: '2026-12-11T06:24:59+0000'
+        updateDate: '2026-12-11T06:28:57+0000'
+        type: BUG
+        scope: MAIN
+        quickFixAvailable: false
+        messageFormattings: []
+        codeVariants: []
+        cleanCodeAttribute: CLEAR
+        cleanCodeAttributeCategory: INTENTIONAL
+        impacts:
+          - softwareQuality: RELIABILITY
+            severity: MEDIUM
+        issueStatus: OPEN
+        prioritizedRule: false
+        fromSonarQubeUpdate: false
+        internalTags: []
+        linkedTicketStatus: NOT_LINKED
+        state: open
+        upstream:
+          severity: MAJOR
+        _links:
+          self:
+            href: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/32b0d102887fd2b9
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+offered:
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:reopen
+  links:
+    - hr:forms
+    - self
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.817165Z'
+ms: 0
+mode: script
+say: check
+params:
+  facts:
+    - member: status
+      test: eq REOPENED
+      held: REOPENED
+      holds: true
+    - member: issueStatus
+      test: eq OPEN
+      held: OPEN
+      holds: true
+    - member: state
+      test: eq open
+      held: open
+      holds: true
+outcome: held
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.817363Z'
+ms: 16
+mode: script
+say: return to {address}
+params:
+  address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+exchanges:
+  - at: '2026-12-11T06:28:57.817563Z'
+    ms: 15
+    request:
+      method: GET
+      url: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.07f9cea99d870c11"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-8facaaa25c2560e5-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"seq-0.hsf.L2.d1ce105a4a0f42b8"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="text/html", </findings/36bf9713-78df-41ab-91f8-41b194c6d78a>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+        rule: python:S3923
+        severity: medium
+        component: orders:orders.py
+        project: orders
+        line: 29
+        hash: 2bb9ffbac497b5a71272fb96ff9fe355
+        textRange:
+          startLine: 29
+          endLine: 29
+          startOffset: 4
+          endOffset: 6
+        flows:
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 30
+                  endLine: 30
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+          - locations:
+              - component: orders:orders.py
+                textRange:
+                  startLine: 32
+                  endLine: 32
+                  startOffset: 8
+                  endOffset: 35
+                msg: Duplicated statements.
+                msgFormattings: []
+        status: REOPENED
+        message: Remove this if statement or edit its code blocks so that they're not all the same.
+        effort: 15min
+        debt: 15min
+        author: ''
+        tags:
+          - convention
+          - suspicious
+        creationDate: '2026-12-11T06:24:59+0000'
+        updateDate: '2026-12-11T06:28:57+0000'
+        type: BUG
+        scope: MAIN
+        quickFixAvailable: false
+        messageFormattings: []
+        codeVariants: []
+        cleanCodeAttribute: CLEAR
+        cleanCodeAttributeCategory: INTENTIONAL
+        impacts:
+          - softwareQuality: RELIABILITY
+            severity: MEDIUM
+        issueStatus: OPEN
+        prioritizedRule: false
+        fromSonarQubeUpdate: false
+        internalTags: []
+        linkedTicketStatus: NOT_LINKED
+        state: open
+        upstream:
+          severity: MAJOR
+        _links:
+          self:
+            href: /findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/32b0d102887fd2b9
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-MrDRAoh/0rkNdMF6B9Zf4meIlh+imxHAKeyVDFfvbtI=
+outcome: done
+address: http://localhost:8095/findings/36bf9713-78df-41ab-91f8-41b194c6d78a
+now:
+  state:
+    key: 36bf9713-78df-41ab-91f8-41b194c6d78a
+    rule: python:S3923
+    severity: medium
+    component: orders:orders.py
+    project: orders
+    line: 29
+    hash: 2bb9ffbac497b5a71272fb96ff9fe355
+    textRange:
+      startLine: 29
+      endLine: 29
+      startOffset: 4
+      endOffset: 6
+    flows:
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 30
+              endLine: 30
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+      - locations:
+          - component: orders:orders.py
+            textRange:
+              startLine: 32
+              endLine: 32
+              startOffset: 8
+              endOffset: 35
+            msg: Duplicated statements.
+            msgFormattings: []
+    status: REOPENED
+    message: Remove this if statement or edit its code blocks so that they're not all the same.
+    effort: 15min
+    debt: 15min
+    author: ''
+    tags:
+      - convention
+      - suspicious
+    creationDate: '2026-12-11T06:24:59+0000'
+    updateDate: '2026-12-11T06:28:57+0000'
+    type: BUG
+    scope: MAIN
+    quickFixAvailable: false
+    messageFormattings: []
+    codeVariants: []
+    cleanCodeAttribute: CLEAR
+    cleanCodeAttributeCategory: INTENTIONAL
+    impacts:
+      - softwareQuality: RELIABILITY
+        severity: MEDIUM
+    issueStatus: OPEN
+    prioritizedRule: false
+    fromSonarQubeUpdate: false
+    internalTags: []
+    linkedTicketStatus: NOT_LINKED
+    state: open
+    upstream:
+      severity: MAJOR
+  forms:
+    - finding:assign
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T06:28:57.833681Z'
+ms: 1
+mode: script
+say: return to {address}
+params:
+  address: http://localhost:8095/
+exchanges:
+  - at: '2026-12-11T06:28:57.833812Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8095/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-d5ab8e83474e36b9"'
+        Authorization: <token>
+        traceparent: 00-b637c2926a84eb614097c73e7779cdfc-c4af2811e0be4697-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 06:28:57 GMT
+        etag: '"index-hsf-d5ab8e83474e36b9"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8095/
+now:
+  state:
+    title: SonarQube Web API v1, issues
+    hr:manifest:
+      forms:
+        finding:assign:
+          - sha256-/iEAwOrj6CqReZaL7HEP3MXTeONTfC8JG1QaFfLA/sg=
+        finding:comment:
+          - sha256-RXNJV0l0W1Nt0kE0yUtlVn3xxRis5sMLU4W+GroViJ8=
+        finding:dismiss:
+          - sha256-jQUx+QmjMHgNb2UZ3F5KgcYCU7ntwgFFTyfzMycZFlU=
+        finding:find:
+          - sha256-i08Kn2ayQ7PMbXLl73aKWaKLOraVgeoCUQUOq4DxJOk=
+        finding:find-by-id:
+          - sha256-8TcvMya09edv0EpYetQ6fQNbWt414uNGcYC6Y40oeSU=
+        finding:reopen:
+          - sha256-bmhGDW1lL9C1O37vylTjuqnv4EHPzKlqBzAtSfl2Wrg=
+      digest: sha256-pEWsYFJYnJnybO0boyoaA0lLMQTEtRxhP3PcIJ7NZCg=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
