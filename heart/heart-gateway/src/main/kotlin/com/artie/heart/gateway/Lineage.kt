@@ -26,6 +26,8 @@ internal class Lineage(
     private val profile: SharedProfile,
     private val input: Pair<String, String>,
     private val time: Instant = Instant.now(),
+    /** Where the file the [mapping] is written in is to be read, such as on GitHub; null when not said. */
+    private val source: String? = null,
 ) {
     private val output = profile.id.substringBeforeLast('/') to profile.id.substringAfterLast('/')
 
@@ -47,11 +49,17 @@ internal class Lineage(
                 "eventTime" to time.toString(),
                 "producer" to PRODUCER,
                 "schemaURL" to SPEC,
-                "job" to mapOf("namespace" to NAMESPACE, "name" to job),
+                "job" to mapOf("namespace" to NAMESPACE, "name" to job) + located(),
                 "inputs" to listOf(dataset(input, mapOf("schema" to schema(sources.map { mapOf("name" to it) })))),
                 "outputs" to listOf(dataset(output, made)),
             )
         }
+
+    /** The job's facets: where its code is (OpenLineage's sourceCodeLocation), when the [source] is known. */
+    private fun located(): Map<String, Any?> = source?.let { url ->
+        val location = facet(SOURCE_CODE_LOCATION) + mapOf("type" to "git", "url" to url)
+        mapOf("facets" to mapOf("sourceCodeLocation" to location))
+    }.orEmpty()
 
     /**
      * Each profile field made from upstream fields, in the profile's order: those fields, and how. How is said
@@ -125,20 +133,24 @@ internal class Lineage(
 
         private const val SCHEMA = "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json"
         private const val COLUMN_LINEAGE = "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json"
+        private const val SOURCE_CODE_LOCATION =
+            "https://openlineage.io/spec/facets/1-0-1/SourceCodeLocationJobFacet.json"
         private const val JSON = "application/json"
 
         /**
          * The lineage of [connector]'s resource served in its shared profile's fields, if it has one: read from the
-         * upstream at [upstreamUrl], by the operation [spec] describes for it.
+         * upstream at [upstreamUrl], by the operation [spec] describes for it. With [connectorUrl], the address of the
+         * connector's folder, its job names the file in it the mapping is written in.
          */
-        fun of(connector: Connector?, spec: GatewaySpec, upstreamUrl: String): Lineage? {
+        fun of(connector: Connector?, spec: GatewaySpec, upstreamUrl: String, connectorUrl: String? = null): Lineage? {
             val shared = connector?.shared ?: return null
             return connector.resources.firstOrNull { it.mapping.fields.isNotEmpty() }?.let { file ->
                 val upstream = URI(upstreamUrl)
                 val path = spec.route(file.readBy?.operation ?: file.search ?: file.read).path
                 val name = (upstream.rawPath.orEmpty().trimEnd('/') + path).removePrefix("/")
                 val namespace = "${upstream.scheme}://${upstream.rawAuthority}"
-                Lineage(connector.name, file.mapping, shared, namespace to name)
+                val source = connectorUrl?.let { "${it.trimEnd('/')}/${file.file.substringAfter('/')}" }
+                Lineage(connector.name, file.mapping, shared, namespace to name, source = source)
             }
         }
 

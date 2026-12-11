@@ -55,6 +55,11 @@ class GatewayConfig private constructor(
      * it, the gateway sends its mapping's lineage there when it starts; without, it sends none.
      */
     val lineage: String? = null,
+    /**
+     * Where the connector's folder is to be read, such as on GitHub at the commit the gateway runs
+     * (GATEWAY_CONNECTOR_URL): with it, the mapping's lineage names the file it is written in.
+     */
+    val connectorUrl: String? = null,
 ) {
     companion object {
         const val DEFAULT_PORT = 8090
@@ -71,7 +76,9 @@ class GatewayConfig private constructor(
             val record = value("GATEWAY_RECORD")?.let { Path.of(it) }
             val secret = value("GATEWAY_WEBHOOK_SECRET")
             val lineage = value("OPENLINEAGE_URL")?.trimEnd('/')
-            return GatewayConfig(upstream, profile, connector, serving(::value, upstream.auth), record, secret, lineage)
+            val served = serving(::value, upstream.auth)
+            val connectorUrl = value("GATEWAY_CONNECTOR_URL")
+            return GatewayConfig(upstream, profile, connector, served, record, secret, lineage, connectorUrl)
         }
 
         /** How the gateway serves its callers, from [value]s, calling the upstream as [auth] says. */

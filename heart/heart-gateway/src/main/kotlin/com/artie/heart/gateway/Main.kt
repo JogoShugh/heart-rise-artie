@@ -40,6 +40,7 @@ fun main() {
         connector,
         upstreamUrl = settings.url,
         record = config.record?.let { UpstreamRecord(it, mapper, settings.url) },
+        connectorUrl = config.connectorUrl,
     )
     config.lineage?.let { url ->
         val answers = gateway.sendLineage(ClientFilters.SetBaseUriFrom(Uri.of(url)).then(JavaHttpClient()))

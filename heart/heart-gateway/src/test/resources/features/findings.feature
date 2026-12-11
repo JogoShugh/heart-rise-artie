@@ -240,6 +240,19 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | Veracode  | assignee  |
     And each mapping's input lists every field the output is made from, as its schema
 
+  Scenario: A gateway told where its connector's files are names the file its mapping is written in
+    A mapping's job says where its code is, in OpenLineage's sourceCodeLocation job facet, so a lineage tool can
+    open it: Marquez shows it as the job's location. The gateway is told the address of its connector's folder
+    (GATEWAY_CONNECTOR_URL), such as the folder on GitHub at the commit it runs, and names the file in it that
+    holds the mapping.
+    Given each tool's gateway with its shipped connector, its folder under "https://github.com/acme/gateways/blob/4f2c9e1/connectors"
+    When a client reads each gateway's mapping
+    Then each mapping's job says where its code is
+      | tool      | type | url                                                                                      |
+      | SonarQube | git  | https://github.com/acme/gateways/blob/4f2c9e1/connectors/sonarqube/finding.resource.yaml |
+      | Veracode  | git  | https://github.com/acme/gateways/blob/4f2c9e1/connectors/veracode/finding.resource.yaml  |
+    And each mapping's job names the facet's schema "https://openlineage.io/spec/facets/1-0-1/SourceCodeLocationJobFacet.json"
+
   Scenario: Each gateway sends its mapping to a lineage server when it starts, as a job and one run of it
     A lineage server such as Marquez learns the mapping without anyone posting it for the gateway. The gateway
     sends the job event it serves at /mappings/finding, then one run of that job, started and completed, so the

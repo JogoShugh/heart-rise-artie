@@ -17,4 +17,7 @@ export JAVA_HOME="${JAVA_HOME:-$HOME/.sdkman/candidates/java/21.0.12-graal}"
 # Where the gateway sends its mapping's lineage when it starts: the exhibit's Marquez (marquez/compose.yaml).
 # Set OPENLINEAGE_URL empty to send none; a Marquez that is down is said, and the gateway serves all the same.
 export OPENLINEAGE_URL="${OPENLINEAGE_URL-http://localhost:5050}"
+# Where the connector's files are read: on GitHub, at the commit this runs, so Marquez's LOCATION opens the
+# mapping as it is now. A commit not yet pushed opens nothing there until it is.
+export GATEWAY_CONNECTOR_URL="${GATEWAY_CONNECTOR_URL-https://github.com/JogoShugh/heart-rise-artie/blob/$(git -C "$root" rev-parse HEAD)/heart/heart-gateway/connectors/veracode}"
 exec "$root/heart/heart-gateway/build/install/heart-gateway/bin/heart-gateway"

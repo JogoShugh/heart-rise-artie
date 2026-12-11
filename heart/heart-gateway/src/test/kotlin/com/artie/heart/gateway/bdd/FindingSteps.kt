@@ -87,6 +87,32 @@ class FindingSteps {
         gateway = handler
     }
 
+    /** Each tool's gateway, told its connector's folder is [base] and then the folder's own name. */
+    @Given("each tool's gateway with its shipped connector, its folder under {string}")
+    fun everyShippedAt(base: String) = Tool.entries.forEach { tool ->
+        val (upstream, connector, url) = shippedFor(tool)
+        serving(tool, FindingGateway.handler(upstream, connector, url, "$base/${connector.fileName}"))
+    }
+
+    @When("a client reads each gateway's mapping")
+    fun readMappings() = gateways.forEach { (tool, handler) ->
+        gateway = handler
+        mappings[tool] = mapper.readTree(call(Request(Method.GET, "/mappings/finding")).bodyString())
+    }
+
+    @Then("each mapping's job says where its code is")
+    fun codeLocation(table: DataTable) = table.asMaps().forEach { row ->
+        val facet = mappings.getValue(tool(row.getValue("tool"))).at("/job/facets/sourceCodeLocation")
+        assertEquals(row["type"] to row["url"], facet.path("type").asText() to facet.path("url").asText(), "$facet")
+    }
+
+    @Then("each mapping's job names the facet's schema {string}")
+    fun codeLocationSchema(schema: String) = mappings.forEach { (tool, event) ->
+        val facet = event.at("/job/facets/sourceCodeLocation")
+        assertEquals(schema, facet.path("_schemaURL").asText(), "$tool: $facet")
+        assertTrue(facet.path("_producer").asText().isNotEmpty(), "$tool: $facet")
+    }
+
     @Given("a lineage server that takes OpenLineage events")
     fun lineageServer() {
         lineageAnswer = Status.CREATED

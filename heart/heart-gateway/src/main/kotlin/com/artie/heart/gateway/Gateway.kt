@@ -48,6 +48,8 @@ class Gateway(
     upstreamUrl: String? = null,
     /** Where the gateway keeps its record of upstream calls (GATEWAY_RECORD); null when it keeps none. */
     private val record: UpstreamRecord? = null,
+    /** Where the connector's folder is to be read, such as on GitHub (GATEWAY_CONNECTOR_URL); null when not said. */
+    connectorUrl: String? = null,
 ) {
     private val recorded = record?.around(upstream) ?: upstream
 
@@ -95,7 +97,7 @@ class Gateway(
     )
 
     /** How the connector's resource is made in its shared profile's fields, as OpenLineage says it, if it is. */
-    private val lineage = Lineage.of(connector, spec, upstreamUrl.orEmpty())
+    private val lineage = Lineage.of(connector, spec, upstreamUrl.orEmpty(), connectorUrl)
 
     private fun linkRelations(spec: GatewaySpec): List<Relation> {
         val linked = rules ?: return emptyList()
