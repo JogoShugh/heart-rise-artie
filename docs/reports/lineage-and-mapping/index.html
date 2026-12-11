@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lineage, Ontology and the Gateway</title>
+<meta name="description" content="How to map many upstream systems into one shared meaning without losing precision or provenance, on open standards: lineage, provenance, ontologies, and a design for the HEART gateway.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>/*
+VOICE: a standards-desk research note, calm and exact.
+IDEA: an annotated crosswalk table, the library catalogue's old tool, redrawn as lineage.
+PICTURE: one lineage figure: upstream fields flowing into profile fields, each edge graded.
+COLOUR and TYPE: paper white and ink, teal for lineage, violet for transformation, amber for close matches; IBM Plex Sans and Mono.
+LAYOUT: one reading column, wide tables scrolling, paired code panes that stack on phones.
+*/
+:root { --bg:#fbfbf9; --ink:#17202a; --soft:#556070; --line:#dfe2e6; --card:#ffffff; --code:#f3f4f2;
+  --teal:#0f766e; --teal-tint:#e6f4f2; --violet:#6d28d9; --amber:#b45309; --amber-tint:#fdf3e4;
+  --mast:#0e2a2f; --mast-ink:#e8f3f1; --k:#6d28d9; --s:#0f766e; --n:#b45309; --c:#7a8592; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#101417; --ink:#e6eaee; --soft:#9aa5b1; --line:#2a3138; --card:#161b20; --code:#12171b;
+  --teal:#4fd1c0; --teal-tint:#10282a; --violet:#b597f6; --amber:#f2b25c; --amber-tint:#2c2214;
+  --mast:#0a1f23; --mast-ink:#e8f3f1; --k:#b597f6; --s:#4fd1c0; --n:#f2b25c; --c:#8893a0; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#101417; --ink:#e6eaee; --soft:#9aa5b1; --line:#2a3138; --card:#161b20; --code:#12171b;
+  --teal:#4fd1c0; --teal-tint:#10282a; --violet:#b597f6; --amber:#f2b25c; --amber-tint:#2c2214;
+  --mast:#0a1f23; --mast-ink:#e8f3f1; --k:#b597f6; --s:#4fd1c0; --n:#f2b25c; --c:#8893a0; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mast { background: var(--mast); color: var(--mast-ink); }
+.mast .wrap { padding-block: clamp(28px, 5vw, 56px) clamp(22px, 4vw, 40px); }
+.kicker { margin: 0 0 .4rem; opacity: .8; font-size: .92rem; }
+h1 { font: 600 clamp(32px, 5vw, 48px)/1.05 "IBM Plex Sans", system-ui, sans-serif; margin: 0 0 .8rem; text-wrap: balance; }
+.lede { font-size: 1.1rem; max-width: 68ch; margin: 0; opacity: .92; }
+.toc { display: flex; gap: .3rem 1rem; flex-wrap: wrap; padding-block: .8rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.toc a { color: var(--teal); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+main { padding-block: .5rem 4rem; }
+section { margin-top: 2.4rem; }
+h2 { font: 600 1.45rem/1.25 "IBM Plex Sans", sans-serif; margin: 0 0 .7rem; text-wrap: balance; }
+h3 { font: 600 1.02rem/1.3 "IBM Plex Sans", sans-serif; margin: 0 0 .5rem; }
+p, li { max-width: 70ch; }
+a { color: var(--teal); }
+code { font: .88em "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.aside { border-left: 3px solid var(--teal); padding: .2rem 0 .2rem 1rem; color: var(--soft); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .95rem; margin: .6rem 0 1rem; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .55rem .7rem; }
+thead th { font-weight: 600; color: var(--soft); border-bottom: 2px solid var(--ink); }
+.timeline td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--soft); }
+.tag { display: inline-block; font-size: .78rem; padding: .05rem .45rem; border-radius: 999px; margin-left: .25rem; white-space: nowrap; }
+.tag.gap { background: var(--amber-tint); color: var(--amber); }
+.tag.ours { background: var(--teal-tint); color: var(--teal); }
+.fig { margin: 1.4rem 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.fig svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: "IBM Plex Sans", sans-serif; }
+.fig figcaption { color: var(--soft); font-size: .93rem; margin-top: .6rem; }
+.colhead { fill: var(--soft); font-size: 13px; font-weight: 600; }
+.src rect { fill: var(--code); stroke: var(--line); }
+.s1 rect { stroke: #126ed3; } .s2 rect { stroke: #0089d6; stroke-dasharray: 4 3; }
+.dst rect { fill: var(--teal-tint); stroke: var(--teal); stroke-width: 1.5; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; fill: var(--ink); }
+.mono.strong { font-weight: 600; font-size: 15px; }
+.val { font-size: 12.5px; fill: var(--soft); }
+.edge { fill: none; stroke-width: 2; }
+.edge.close { stroke: var(--amber); }
+.edge.xform { stroke: var(--violet); }
+.arrow { fill: var(--soft); }
+.lbl rect { fill: var(--card); stroke: var(--amber); }
+.lbl.x rect { stroke: var(--violet); }
+.lbl text { font-size: 11.5px; fill: var(--ink); text-anchor: middle; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
+pre.yaml { margin: 0; padding: .9rem 1rem; background: var(--code); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font: 13px/1.55 "IBM Plex Mono", ui-monospace, Menlo, monospace; white-space: pre; }
+.k { color: var(--k); } .s { color: var(--s); } .n { color: var(--n); } .c { color: var(--c); font-style: italic; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: .7rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .8rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+.card.std { border-top: 4px solid var(--teal); } .card.ours { border-top: 4px solid var(--violet); }
+.card ul { margin: 0; padding-left: 1.1rem; }
+.steps { padding-left: 1.3rem; } .steps li { margin: .45rem 0; }
+.src li { margin: .3rem 0; }
+@media (max-width: 760px) { .pair, .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  table { font-size: 13.5px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 7.5em; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 7em; margin-inline-start: -7.5em; color: var(--soft); font-size: .85em; }
+}
+</style></head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">A research note for the HEART gateway · 11 Dec 2026</p>
+    <h1>Lineage, Ontology and the Gateway</h1>
+    <p class="lede">How to bring many upstream systems into one shared meaning without losing precision or
+    provenance, built on open standards that will outlast any one product. Our findings work with SonarQube and
+    Veracode is the small proving ground. A strangler-fig exit off Palantir Foundry is the large one.</p>
+  </div>
+</header>
+
+<nav class="toc wrap" aria-label="Sections">
+  <a href="#why">Why</a><a href="#words">Five words</a><a href="#history">History</a><a href="#foundry">Beyond the product</a>
+  <a href="#needs">What we need</a><a href="#design">The design</a><a href="#ours">Standard or ours</a><a href="#plan">Plan</a><a href="#sources">Sources</a>
+</nav>
+
+<main class="wrap">
+
+<section id="why">
+<h2>Why this, why now</h2>
+<p>The findings gateways showed both the strength and the gap. SonarQube and Veracode answer with the same
+relations: <code>finding:dismiss</code> means the same thing on both, and a client walks either one without
+knowing which is behind it. The <em>data</em> is a different story. Only two fields are shared, state and
+severity. Everything else is each tool's own JSON, mixed in at the top of the answer, with nothing saying which
+fields belong to the profile and which to the tool.</p>
+<p>That is the same problem a Foundry exit faces, only larger. The parts of Foundry that are hardest to leave
+aren't its pipelines or its apps. They are its <strong>ontology</strong>, the shared meaning of the
+organization's data, and its <strong>lineage</strong>, the record of where each value came from. If both are
+kept in open standards, any system can hold them, and leaving one product is a migration, not a rewrite.</p>
+<figure class="fig" aria-label="Lineage of two profile fields, from each tool's own fields">
+  <div class="scroll">
+  <svg viewBox="0 0 860 330" role="img" aria-labelledby="figt">
+    <title id="figt">Upstream fields flow into the finding profile's state and severity, each edge graded</title>
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker>
+    </defs>
+    <text x="20" y="26" class="colhead">Upstream fields, as each tool keeps them</text>
+    <text x="600" y="26" class="colhead">The profile's words</text>
+    <g class="src s1"><rect x="20" y="44" width="300" height="46" rx="8"/><text x="34" y="64" class="mono">Sonar /issueStatus</text><text x="34" y="81" class="val">"FALSE_POSITIVE"</text></g>
+    <g class="src s1"><rect x="20" y="102" width="300" height="46" rx="8"/><text x="34" y="122" class="mono">Sonar /severity</text><text x="34" y="139" class="val">"CRITICAL"</text></g>
+    <g class="src s2"><rect x="20" y="172" width="300" height="46" rx="8"/><text x="34" y="192" class="mono">Veracode /finding_status/status</text><text x="34" y="209" class="val">"OPEN"</text></g>
+    <g class="src s2"><rect x="20" y="226" width="300" height="46" rx="8"/><text x="34" y="246" class="mono">Veracode …/resolution_status</text><text x="34" y="263" class="val">"PROPOSED"</text></g>
+    <g class="src s2"><rect x="20" y="280" width="300" height="40" rx="8"/><text x="34" y="305" class="mono">Veracode /finding_details/severity  3</text></g>
+    <g class="dst"><rect x="600" y="70" width="240" height="56" rx="10"/><text x="616" y="94" class="mono strong">state</text><text x="616" y="113" class="val">dismissed · pending</text></g>
+    <g class="dst"><rect x="600" y="200" width="240" height="56" rx="10"/><text x="616" y="224" class="mono strong">severity</text><text x="616" y="243" class="val">high · medium</text></g>
+    <path d="M320,67 C450,67 470,92 598,92" class="edge close" marker-end="url(#ar)"/>
+    <path d="M320,195 C450,195 470,104 598,104" class="edge xform" marker-end="url(#ar)"/>
+    <path d="M320,249 C450,249 470,112 598,112" class="edge xform" marker-end="url(#ar)"/>
+    <path d="M320,125 C450,125 470,218 598,218" class="edge close" marker-end="url(#ar)"/>
+    <path d="M320,300 C450,300 470,236 598,236" class="edge close" marker-end="url(#ar)"/>
+    <g class="lbl"><rect x="392" y="52" width="140" height="20" rx="10"/><text x="462" y="66">close · loses the reason</text></g>
+    <g class="lbl x"><rect x="392" y="150" width="140" height="20" rx="10"/><text x="462" y="164">two fields → one</text></g>
+    <g class="lbl"><rect x="392" y="272" width="140" height="20" rx="10"/><text x="462" y="286">close · 2 and 1 → low</text></g>
+  </svg>
+  </div>
+  <figcaption>Today's mappings, drawn as lineage. Every edge is a choice someone made, and most are
+  <em>close</em>, not exact: Sonar's CRITICAL becomes <code>high</code>, a false positive and an accepted risk both
+  become <code>dismissed</code>, Veracode's 2 and 1 both become <code>low</code>. None of that is written down in
+  the answer today. The design below writes it down, in standard terms.</figcaption>
+</figure>
+</section>
+
+<section id="words">
+<h2>Five words, kept apart</h2>
+<p>These words get blurred, by vendors most of all. Each one has a standard home.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Word</th><th>What it means here</th><th>Standard home</th></tr></thead>
+<tbody>
+<tr><td><b>Schema</b></td><td>The shape of one data format: which fields, which types.</td><td>JSON Schema, XML Schema, Avro</td></tr>
+<tr><td><b>Ontology</b></td><td>Shared meaning, independent of any one store: the kinds of things, their properties, how they relate. Ours adds what may be done to them.</td><td>OWL 2, RDFS, SKOS, schema.org; LinkML as a YAML front end</td></tr>
+<tr><td><b>Mapping</b> (crosswalk)</td><td>How one schema's fields stand to another's or to the ontology, and how exactly.</td><td>SSSOM, R2RML and RML; library crosswalks</td></tr>
+<tr><td><b>Provenance</b></td><td>The history of one piece of data: what it was derived from, by what activity, by whom, when.</td><td>W3C PROV (PROV-DM, PROV-O, PROV-AQ)</td></tr>
+<tr><td><b>Lineage</b></td><td>Provenance at the scale of datasets and columns moving through jobs, kept as a graph.</td><td>OpenLineage (Marquez is its reference store)</td></tr>
+</tbody></table></div>
+<p class="aside">Lineage is provenance seen from far away. PROV answers "where did this value come from?" for one
+value. OpenLineage answers "which jobs feed this table, and from which columns?" for a whole estate. A gateway
+needs both: a mapping that is declared once (lineage, at the field level) and an answer that can say, for this
+value, which upstream fields made it (provenance).</p>
+</section>
+
+<section id="history">
+<h2>None of this is new, which is the good news</h2>
+<p>Libraries have been mapping one catalogue format onto another for decades. Their name for it is a
+<em>crosswalk</em>. The Library of Congress says plainly that its MARC to Dublin Core crosswalk can't be round-tripped,
+because Dublin Core is poorer than MARC and several fields fold into one. That is the honest stance to copy:
+say where a mapping loses.</p>
+<div class="scroll"><table class="timeline">
+<thead><tr><th>Year</th><th>Standard</th><th>What it settled</th></tr></thead>
+<tbody>
+<tr><td>1995 on</td><td>Dublin Core; LoC crosswalks</td><td>Shared core fields across catalogues, and published mapping tables with their gaps</td></tr>
+<tr><td>2009</td><td>OWL 2, SKOS (W3C)</td><td>Ontologies; and SKOS's mapping grades: exact, close, broad, narrow, related</td></tr>
+<tr><td>2012</td><td>R2RML (W3C)</td><td>Declarative mappings from relational tables to a shared vocabulary</td></tr>
+<tr><td>2013</td><td>PROV (W3C)</td><td>A model of provenance: entities, activities, agents, derivation; PROV-AQ for finding it over HTTP</td></tr>
+<tr><td>2014, 2020</td><td>JSON-LD 1.0, 1.1 (W3C)</td><td>Plain JSON given shared meaning by a context, even from a Link header</td></tr>
+<tr><td>2015</td><td>CSV on the Web (W3C)</td><td>Metadata found from the data by <code>Link: rel="describedby"</code></td></tr>
+<tr><td>2017</td><td>SHACL (W3C)</td><td>Validation of data against shapes</td></tr>
+<tr><td>2010s</td><td>OBDA, e.g. Ontop</td><td>An ontology served <em>virtually</em> over sources that stay put, queries translated at run time</td></tr>
+<tr><td>2020 on</td><td>OpenLineage (LF AI &amp; Data)</td><td>Run, job and dataset events; column lineage with DIRECT or INDIRECT kinds, IDENTITY or TRANSFORMATION subtypes, a masking flag</td></tr>
+<tr><td>2021</td><td>BFO as ISO/IEC 21838-2</td><td>A top-level ontology standardized by ISO</td></tr>
+<tr><td>2022</td><td>SSSOM; OCSF</td><td>Mapping tables with grades and justifications; a common security schema with <code>raw_data</code>, <code>unmapped</code> and extensions</td></tr>
+<tr><td>2024</td><td>DCAT 3 (W3C); ODCS v3 (Linux Foundation); OCSF to the Linux Foundation</td><td>Catalogues of datasets; data contracts in YAML; neutral governance for the security schema</td></tr>
+</tbody></table></div>
+<p>The ideas are settled. What has changed is the cost of using them: YAML front ends such as LinkML and
+YARRRML, and models that can draft a mapping in seconds. A drafted mapping still has to be <em>kept</em>
+somewhere a person can review and a machine can check, and that place should be a standard.</p>
+</section>
+
+<section id="foundry">
+<h2>Beyond the product</h2>
+<p>Foundry bundles all five words into one platform. Its ontology has object types with properties, link types,
+<strong>interfaces</strong> (abstract shapes that object types implement, built from shared properties) and action
+types with submission criteria. Its pipelines carry lineage, branch-aware. Its definitions live in Foundry, reached
+through Foundry's APIs and through OSDK, code generated from a chosen subset of the ontology and compiled into each app.
+Each piece has an open counterpart, and most already have a HEART counterpart too.</p>
+<div class="scroll"><table class="stack cross">
+<thead><tr><th>In Foundry</th><th>Open standard</th><th>In HEART</th></tr></thead>
+<tbody>
+<tr><td>Object type, properties</td><td>OWL or LinkML class; JSON Schema for shape</td><td>A resource type; its state</td></tr>
+<tr><td>Interface: abstract, implemented by object types</td><td>A superclass or mixin; <code>Link: rel="type"</code> (RFC 6903) names it</td><td>The <code>finding</code> profile, implemented by each connector <span class="tag gap">fields to add</span></td></tr>
+<tr><td>Shared property type</td><td>One ontology property reused across classes</td><td>A profile field <span class="tag gap">to add</span></td></tr>
+<tr><td>Link type</td><td>A relation (RFC 8288 link relation, RDF property)</td><td>HAL links and relations</td></tr>
+<tr><td>Action type, submission criteria</td><td>No settled open standard; Hydra operations come closest</td><td>Forms, and absent acts with reasons <span class="tag ours">HEART's contribution</span></td></tr>
+<tr><td>Backing datasets mapped to objects</td><td>R2RML, RML; OBDA serves them virtually</td><td>Connector YAML: <code>normal</code>, <code>read-by</code>, served virtually</td></tr>
+<tr><td>Data Lineage graph</td><td>OpenLineage; PROV</td><td>Upstream records tied by traceparent <span class="tag gap">not standard yet</span></td></tr>
+<tr><td>Catalogue of datasets</td><td>DCAT 3</td><td>None yet</td></tr>
+<tr><td>Expectations between producer and consumer</td><td>ODCS data contracts</td><td>Pins and form integrity, for acts</td></tr>
+</tbody></table></div>
+<p>Two things stand out. First, the gateway is already an OBDA system for HTTP: it serves a shared model over
+sources that stay where they are, and translates at request time. Second, the one row with no open standard,
+<em>actions</em>, is the row where HEART is strongest. That is the case for HEART in a Foundry exit. Interfaces and lineage
+move to open standards that already exist. Actions move to HEART's forms. Clients that know only those standards
+no longer care what answers behind the gateway.</p>
+</section>
+
+<section id="needs">
+<h2>What we need, and the standard that already does it</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Need</th><th>How</th><th>Borrowed from</th></tr></thead>
+<tbody>
+<tr><td>Common fields where possible</td><td>The profile defines its fields; each connector maps every one, or says why it can't</td><td>Interfaces and shared properties; OCSF classes; LinkML</td></tr>
+<tr><td>No loss of precision</td><td>The tool's record kept whole, under <code>upstream</code>, its schema linked</td><td>OCSF <code>raw_data</code>; AWS Security Finding Format's original severity; SARIF property bags</td></tr>
+<tr><td>Say how exact each mapping is</td><td>Every mapping graded: exact, close, broad or narrow; values listed; losses noted</td><td>SKOS mapping properties, through SSSOM; library crosswalks</td></tr>
+<tr><td>Field-level lineage</td><td>Each profile field names its source pointers and the kind of step</td><td>OpenLineage column lineage; R2RML</td></tr>
+<tr><td>Value-level provenance</td><td>On request, each value with the upstream fields that made it, as JSON Pointer links</td><td>W3C PROV, PROV-AQ; JSON Pointer fragments (RFC 6901)</td></tr>
+<tr><td>Upstream-specific extensions</td><td>Named, versioned, declared extensions, never loose top-level keys</td><td>STIX 2.1 extension definitions; OCSF extensions</td></tr>
+<tr><td>Find all of it from the answer</td><td>Registered link relations on every finding, in the body and the <code>Link</code> header</td><td>RFC 6906 <code>profile</code>, RFC 6903 <code>type</code>, RFC 4287 <code>via</code>, POWDER <code>describedby</code>; CSVW's discovery</td></tr>
+<tr><td>Portability</td><td>The same mapping offered as standard alternates: an SSSOM table, a JSON-LD context, PROV</td><td>SSSOM, JSON-LD 1.1, PROV-O</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="design">
+<h2>The design, on one finding</h2>
+<p>A finding gets three layers and four links. The top is the profile's, and only the profile's. The tool's
+record rides along whole. A tool-specific meaning worth naming becomes a declared extension.</p>
+<div class="pair">
+<div>
+<h3>The finding</h3>
+<pre class="yaml"><span class="c"># GET /findings/1048603, the Veracode gateway</span>
+<span class="k">id</span>: <span class="s">"1048603"</span>
+<span class="k">state</span>: <span class="s">pending</span>
+<span class="k">severity</span>: <span class="s">medium</span>
+<span class="k">title</span>: <span class="s">SQL Injection</span>
+<span class="k">rule</span>: <span class="s">CWE-89</span>
+<span class="k">location</span>: { <span class="k">file</span>: <span class="s">src/main/java/acme/web/Orders.java</span>, <span class="k">line</span>: <span class="n">42</span> }
+<span class="k">dismissal</span>: { <span class="k">reason</span>: <span class="s">false-positive</span>, <span class="k">decided</span>: <span class="n">false</span> }
+
+<span class="k">upstream</span>:                <span class="c"># the tool's record, verbatim</span>
+  <span class="k">issue_id</span>: <span class="n">1048603</span>
+  <span class="k">finding_status</span>: { <span class="k">status</span>: <span class="s">OPEN</span>, <span class="k">resolution_status</span>: <span class="s">PROPOSED</span>, … }
+  <span class="k">finding_details</span>: { <span class="k">severity</span>: <span class="n">3</span>, <span class="k">cwe</span>: { <span class="k">id</span>: <span class="n">89</span> }, … }
+
+<span class="k">extensions</span>:              <span class="c"># declared, versioned</span>
+  <span class="k">veracode-mitigation/1</span>:
+    <span class="k">action</span>: <span class="s">FP</span>
+
+<span class="k">_links</span>:
+  <span class="k">profile</span>:     { <span class="k">href</span>: <span class="s">/profiles/finding</span> }
+  <span class="k">type</span>:        { <span class="k">href</span>: <span class="s">/profiles/finding#Finding</span> }
+  <span class="k">via</span>:         { <span class="k">href</span>: <span class="s">https://api.veracode.com/appsec/v2/…</span> }
+  <span class="k">describedby</span>: { <span class="k">href</span>: <span class="s">/mappings/finding/veracode</span> }</pre>
+</div>
+<div>
+<h3>The mapping it links to</h3>
+<pre class="yaml"><span class="c"># GET /mappings/finding/veracode</span>
+<span class="k">profile</span>: <span class="s">/profiles/finding</span>
+<span class="k">source</span>:
+  <span class="k">title</span>: <span class="s">Veracode Findings API v2</span>
+  <span class="k">schema</span>: <span class="s">/upstream.openapi.yaml#/components/…</span>
+<span class="k">fields</span>:
+  - <span class="k">field</span>: <span class="s">id</span>
+    <span class="k">from</span>: [<span class="s">/issue_id</span>]
+    <span class="k">match</span>: <span class="s">skos:exactMatch</span>
+    <span class="k">step</span>: <span class="s">DIRECT/IDENTITY</span>
+  - <span class="k">field</span>: <span class="s">state</span>
+    <span class="k">from</span>: [<span class="s">/finding_status/status</span>,
+           <span class="s">/finding_status/resolution_status</span>]
+    <span class="k">match</span>: <span class="s">skos:closeMatch</span>
+    <span class="k">step</span>: <span class="s">DIRECT/TRANSFORMATION</span>
+    <span class="k">values</span>: { <span class="k">OPEN NONE</span>: <span class="s">open</span>, <span class="k">OPEN PROPOSED</span>: <span class="s">pending</span>, … }
+  - <span class="k">field</span>: <span class="s">severity</span>
+    <span class="k">from</span>: [<span class="s">/finding_details/severity</span>]
+    <span class="k">match</span>: <span class="s">skos:closeMatch</span>
+    <span class="k">values</span>: { <span class="k">"2"</span>: <span class="s">low</span>, <span class="k">"1"</span>: <span class="s">low</span>, … }
+    <span class="k">loses</span>: <span class="s">2 and 1 both become low</span>
+  - <span class="k">field</span>: <span class="s">assignee</span>
+    <span class="k">absent</span>: <span class="s">Veracode findings have no assignee.</span>
+<span class="k">alternates</span>:
+  <span class="k">sssom</span>: <span class="s">/mappings/finding/veracode.sssom.tsv</span>
+  <span class="k">jsonld</span>: <span class="s">/mappings/finding/veracode.context.jsonld</span></pre>
+</div>
+</div>
+<details>
+<summary>What each link means, and why that one</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Link</th><th>Registered by</th><th>Points to</th></tr></thead>
+<tbody>
+<tr><td><code>profile</code></td><td>RFC 6906</td><td>The <code>finding</code> profile: its relations, and now its fields. One document shared by every gateway. Today each gateway serves its own, titled for its tool.</td></tr>
+<tr><td><code>type</code></td><td>RFC 6903: the abstract semantic type the context is an instance of</td><td>The abstract type itself, the interface every connector implements</td></tr>
+<tr><td><code>via</code></td><td>RFC 4287: the source of the information</td><td>The upstream request the record came from. It's provenance, so the link needn't be fetchable by the client.</td></tr>
+<tr><td><code>describedby</code></td><td>POWDER: information about the context</td><td>This connector's mapping. CSV on the Web finds its metadata the same way.</td></tr>
+</tbody></table></div>
+<p>With <code>Prefer: provenance</code>, an answer can also carry, for each profile value, the JSON Pointer
+links into the upstream record that made it, in PROV terms (<code>wasDerivedFrom</code>). PROV-AQ's
+<code>has_provenance</code> relation is the standard way to point at a separate provenance record, if we keep one.</p>
+</details>
+<details>
+<summary>The same thing in HTML, for people</summary>
+<p>The gateway's page shows the profile's fields first, each with a small note of where it came from, and the
+tool's record folded beneath. HTML's <code>&lt;data&gt;</code> element carries the upstream value beside the
+shown one, so a script or a copy-paste keeps both:</p>
+<pre class="yaml">&lt;dt&gt;Severity&lt;/dt&gt;
+&lt;dd&gt;&lt;data value="3"&gt;medium&lt;/data&gt; &lt;small&gt;from /finding_details/severity · close&lt;/small&gt;&lt;/dd&gt;</pre>
+<p>Microformats have no provenance vocabulary of their own, so they add nothing here beyond another rendering.</p>
+</details>
+<details>
+<summary>Where the profile's fields are defined</summary>
+<p>Two options, and I'd start with the first:</p>
+<ul>
+<li><b>In the ALPS profile we already serve.</b> Add a semantic descriptor per field, each pointing at its
+definition in a shared vocabulary. The ALPS draft has a property for exactly that. It is an expired IETF draft,
+but a stable and simple one.</li>
+<li><b>In LinkML, as the source.</b> One YAML schema from which JSON Schema, SHACL and OWL are generated, so the
+same definition serves a validator, a triple store and a Foundry replacement. OCSF already has a LinkML
+rendering, and SSSOM's own schema is written in LinkML. Heavier, but the most portable.</li>
+</ul>
+<p>Either way, field names and triage words are borrowed, not invented: OCSF's Vulnerability Finding for fields,
+CycloneDX VEX's analysis states and justifications for triage.</p>
+</details>
+</section>
+
+<section id="ours">
+<h2>What is standard, and what would be ours</h2>
+<div class="split">
+<div class="card std"><h3>Standard, used as written</h3><ul>
+<li>Link relations: <code>profile</code>, <code>type</code>, <code>via</code>, <code>describedby</code></li>
+<li>JSON Pointer, as fragments</li>
+<li>SKOS mapping grades</li>
+<li>PROV terms for derivation</li>
+<li>OpenLineage's step kinds</li>
+<li>SSSOM's columns, as an export</li>
+<li>JSON-LD contexts, as an export</li>
+<li>HTML <code>&lt;data&gt;</code></li>
+</ul></div>
+<div class="card ours"><h3>Ours, kept thin</h3><ul>
+<li>The <code>finding:</code> relations and field names, borrowed where we can</li>
+<li>The HAL shape of the mapping document, one row per field, every column a standard term</li>
+<li>Absent fields with reasons, as absent acts have now</li>
+<li>Forms and the reasons an act is absent, which have no settled open standard anywhere</li>
+</ul></div>
+</div>
+<p>The test of the design: if HEART went away tomorrow, the mapping would still be readable as an SSSOM table
+and a JSON-LD context, the provenance as PROV, and the lineage as OpenLineage. Nothing would be locked in our own
+format.</p>
+</section>
+
+<section id="plan">
+<h2>The plan, proven on findings first</h2>
+<ol class="steps">
+<li><b>One shared <code>finding</code> profile with fields:</b> id, state, severity, title, rule, location,
+dismissal reason. Tests first, both tools in one outline.</li>
+<li><b>Each connector maps every field</b> or says why not. The tool's record moves whole under <code>upstream</code>.</li>
+<li><b>The four links</b> on every finding, in the body and the <code>Link</code> header.</li>
+<li><b>The mapping document</b> per connector, generated from its YAML so it can't drift, with the SSSOM table
+and JSON-LD context as alternates.</li>
+<li><b>Provenance on request</b> with <code>Prefer: provenance</code>.</li>
+<li><b>The page for people</b>: profile fields first, each with where it came from.</li>
+<li><b>Semgrep through a small SARIF store</b>, the third tool, built against the field contract from the start.</li>
+<li><b>Then the same pattern for Foundry</b>: a Foundry connector whose mapping document maps object type
+properties to a profile, interfaces to <code>type</code>, and whose upstream calls become OpenLineage events.</li>
+</ol>
+<details>
+<summary>Risks and open questions</summary>
+<ul>
+<li><b>RDF weight.</b> Keep JSON first. RDF forms are alternates for those who want them, never required.</li>
+<li><b>Standing of the pieces.</b> PROV-AQ is a W3C Note, not a Recommendation. ALPS is an expired IETF draft.
+SSSOM and RML come from community groups. All are stable, but none is a full standard.</li>
+<li><b>OpenLineage is about jobs.</b> We'd borrow its vocabulary for field steps, and emit events only for real
+runs, such as a migration batch.</li>
+<li><b>Scales that don't line up.</b> Veracode's 0 to 5 and Sonar's five words aren't the same scale. The answer is
+<code>closeMatch</code> and the original value kept, never pretending.</li>
+<li><b>Foundry facts.</b> Interfaces are marked beta in some of Palantir's docs. What its APIs export needs
+checking against a real enrollment.</li>
+</ul>
+</details>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<details open>
+<summary>Standards and specifications</summary>
+<ul class="src">
+<li>W3C PROV: <a href="https://www.w3.org/TR/prov-aq/">PROV-AQ, Provenance Access and Query</a></li>
+<li>OpenLineage: <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">column lineage facet</a>, <a href="https://github.com/OpenLineage/OpenLineage">repository</a></li>
+<li>SSSOM: <a href="https://arxiv.org/pdf/2112.07051">paper</a>, <a href="https://github.com/OBOFoundry/SSSOM">repository</a></li>
+<li>RML and YARRRML: <a href="https://w3id.org/yarrrml/spec">YARRRML spec</a>, <a href="https://www.w3.org/groups/cg/kg-construct/activity/2025/">KG-Construct Community Group</a></li>
+<li>Ontop: <a href="https://www.inf.unibz.it/~calvanese/papers/calv-etal-SWJ-2017.pdf">Semantic Web journal, 2017</a></li>
+<li>CSV on the Web: <a href="https://www.w3.org/TR/tabular-metadata/">tabular metadata</a></li>
+<li>DCAT 3: <a href="https://www.w3.org/TR/2024/REC-vocab-dcat-3-20240822/">W3C Recommendation, 22 Aug 2024</a></li>
+<li>LinkML: <a href="https://linkml.io/linkml/generators/index.html">generators</a>; OCSF in LinkML: <a href="https://lmodel.github.io/ocsf/elements/">elements</a></li>
+<li>ODCS: <a href="https://github.com/bitol-io/open-data-contract-standard">repository</a></li>
+<li>ALPS: <a href="https://datatracker.ietf.org/doc/html/draft-amundsen-richardson-foster-alps">IETF draft</a></li>
+<li>Link relations: <a href="https://www.iana.org/assignments/link-relations/">IANA registry</a> (via, describedby, profile, type)</li>
+<li>STIX extensions: <a href="https://stix2.readthedocs.io/en/latest/guide/extensions.html">guide</a>, <a href="https://docs.oasis-open.org/cti/stix-edp/v1.0/stix-edp-v1.0.html">extension definitions note</a></li>
+</ul>
+</details>
+<details>
+<summary>Security findings</summary>
+<ul class="src">
+<li>OCSF: <a href="https://github.com/ocsf/ocsf-docs/blob/main/overview/understanding-ocsf.md">understanding OCSF</a>, <a href="https://docs.tenzir.com/reference/ocsf/1-3-0/classes/vulnerability_finding">Vulnerability Finding</a>, <a href="https://www.linuxfoundation.org/press/open-cybersecurity-schema-framework-ocsf-joins-the-linux-foundation-to-optimize-critical-security-data">joins the Linux Foundation</a></li>
+<li>AWS Security Finding Format: <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/asff-top-level-attributes.html">attributes</a>, <a href="https://docs.aws.amazon.com/securityhub/latest/partnerguide/guidelines-asff-mapping.html">mapping guidelines</a></li>
+<li>CycloneDX VEX: <a href="https://cyclonedx.org/use-cases/vulnerability-exploitability">use case</a></li>
+<li>DefectDojo: <a href="https://docs.defectdojo.com/en/working_with_findings/intro_to_findings">findings</a></li>
+</ul>
+</details>
+<details>
+<summary>Crosswalks and Foundry</summary>
+<ul class="src">
+<li>Library of Congress: <a href="https://www.loc.gov/marc/marc2dc.html">MARC to Dublin Core crosswalk</a>; <a href="https://en.wikipedia.org/wiki/Schema_crosswalk">schema crosswalk</a></li>
+<li>Palantir Foundry: <a href="https://palantir.com/docs/foundry/interfaces/interface-overview/">interfaces</a>, <a href="https://www.palantir.com/docs/foundry/object-link-types/shared-property-overview">shared properties</a>, <a href="https://www.palantir.com/docs/foundry/data-lineage/overview/">Data Lineage</a>, <a href="https://www.palantir.com/docs/foundry/data-lineage/branching-data-lineage">branching lineage</a></li>
+<li>Earlier note in the repo: <code>spec/ideas/palantir-ontology-as-heart.md</code>, the strangler fig in full</li>
+</ul>
+</details>
+</section>
+</main>
+
+<script>{ const label = () => { for (const t of document.querySelectorAll('table.stack')) { const h = [...t.querySelectorAll('thead th')].map(x => x.textContent); for (const r of t.querySelectorAll('tbody tr')) [...r.cells].forEach((c, i) => { if (!c.dataset.l) c.dataset.l = h[i] || ''; }); } }; label(); }</script>
+</body></html>
