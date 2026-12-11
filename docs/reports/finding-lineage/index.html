@@ -106,6 +106,63 @@ details > summary { cursor: pointer; padding: .7rem .9rem; font-weight: 600; }
 details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; gap: .7rem; }
 .foot { color: var(--soft); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 @media (max-width: 560px) { body { font-size: 15.5px; } td.f { white-space: normal; } }
+
+/* The reel: the whole path in screenshots, before any prose. A dark band in both themes, as the shots are dark. */
+.reel { background: var(--mast); color: var(--mast-ink); border-top: 1px solid rgba(255,255,255,.08); }
+.reel .wrap { padding-block: 1rem 1.4rem; display: flex; flex-direction: column; gap: .7rem; }
+.reel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.reel-top .kicker { margin: 0; }
+.chaps { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chaps button { font: 500 .78rem/1 "IBM Plex Sans", system-ui, sans-serif; color: var(--mast-soft);
+  background: transparent; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: .4rem .7rem;
+  cursor: pointer; }
+.chaps button[aria-current="true"] { color: var(--mast); background: #5fd4c4; border-color: #5fd4c4; }
+.bars { display: flex; gap: 3px; }
+.bars button { flex: 1; height: 14px; padding: 5px 0; background: none; border: 0; cursor: pointer; }
+.bars button span { display: block; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18);
+  overflow: hidden; }
+.bars button span i { display: block; height: 100%; width: 0; background: #5fd4c4; }
+.bars button.done span i { width: 100%; }
+.bars button.now span i { animation: fill var(--dur, 7s) linear forwards; }
+.reel.paused .bars button.now span i { animation-play-state: paused; }
+@keyframes fill { to { width: 100%; } }
+.stage { position: relative; aspect-ratio: 1512 / 789; max-width: 100%; border-radius: 10px; overflow: hidden;
+  background: #111518; box-shadow: 0 10px 40px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1);
+  cursor: pointer; }
+.shot { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+.shot.on { opacity: 1; }
+.shot .pan { position: absolute; inset: 0; transform-origin: 0 0; }
+.shot.on .pan { animation: push var(--dur, 7s) ease-out forwards; }
+.reel.paused .shot.on .pan { animation-play-state: paused; }
+@keyframes push { from { transform: none; } to { transform: var(--end); } }
+@keyframes push-phone { from { transform: none; } to { transform: var(--end-phone); } }
+@media (max-width: 760px) { .shot.on .pan { animation: push-phone 2.6s ease-in-out .4s forwards; } }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; border-radius: 0; }
+.mark { position: absolute; border: 2px solid #ffc857; border-radius: 5px; opacity: 0;
+  box-shadow: 0 0 8px rgba(255,200,87,.45); }
+.shot.on .mark { animation: mark .6s ease-out .7s forwards, glow 2.2s ease-in-out 1.3s infinite; }
+@keyframes mark { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+@keyframes glow { 50% { box-shadow: 0 0 14px rgba(255,200,87,.8); } }
+.cap { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem 1rem; align-items: start; min-height: 5.2em; }
+.cap .n { font: 500 .8rem/1.6 "IBM Plex Mono", ui-monospace, monospace; color: var(--mast-soft); padding-top: .15rem; }
+.cap h3 { margin: 0; font-size: 1.1rem; color: var(--mast-ink); }
+.cap p { margin: .15rem 0 0; color: #c9dbd8; font-size: .97rem; max-width: 80ch; }
+.cap code { background: rgba(255,255,255,.12); color: inherit; }
+.ctl { display: flex; gap: .35rem; }
+.ctl button { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06); color: var(--mast-ink); font: 600 1rem/1 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer; display: grid; place-items: center; }
+.ctl button:focus-visible, .chaps button:focus-visible, .bars button:focus-visible { outline: 2px solid #5fd4c4;
+  outline-offset: 2px; }
+.reel .hint { margin: 0; color: var(--mast-soft); font-size: .82rem; }
+@media (max-width: 640px) {
+  .cap { grid-template-columns: 1fr auto; }
+  .cap .n { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot.on .pan, .shot.on .mark { animation: none; } .shot.on .mark { opacity: 1; }
+  .shot { transition: none; }
+}
 </style>
 
 <header class="mast">
@@ -117,6 +174,28 @@ details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; g
       how it was made.</p>
   </div>
 </header>
+
+<section class="reel" id="reel" aria-roledescription="slideshow" aria-label="The whole path, in screenshots">
+  <div class="wrap">
+    <div class="reel-top">
+      <p class="kicker">The whole path in 17 screenshots</p>
+      <div class="chaps" role="group" aria-label="Chapters"></div>
+    </div>
+    <div class="bars" role="group" aria-label="Screenshots"></div>
+    <div class="stage" aria-live="off"></div>
+    <div class="cap">
+      <span class="n"></span>
+      <div><h3></h3><p></p></div>
+      <div class="ctl">
+        <button type="button" data-go="-1" aria-label="Previous screenshot">‹</button>
+        <button type="button" data-play aria-label="Pause"></button>
+        <button type="button" data-go="1" aria-label="Next screenshot">›</button>
+      </div>
+    </div>
+    <p class="hint">Every frame is a live screenshot from 11 Dec 2026: the tools, the two gateways and Marquez,
+      all on one laptop. Tap the left or right of a picture to step; the details follow below.</p>
+  </div>
+</section>
 
 <main>
   <div class="wrap">
@@ -617,3 +696,168 @@ open http://localhost:3000</pre>
       <a href="../lineage-and-mapping/">Lineage, Ontology and the Gateway</a>.</p>
   </div>
 </main>
+
+<script>
+(() => {
+  const CHAPTERS = ["The tools' own words", "The gateway", "The mapping", "Marquez"];
+  // Each frame: the shot, its chapter, a title and one sentence, and what to mark, in the shot's own pixels.
+  const FRAMES = [
+    { src: "01-sq-own.jpg", c: 0, t: "SonarQube's own answer",
+      p: "SonarQube's API, asked for one issue. Its own words: a <code>key</code>, a <code>rule</code>, severity <code>MAJOR</code>, and a <code>component</code> written <code>project:file</code>.",
+      m: [[60, 297, 520, 126]] },
+    { src: "02-vc-own.jpg", c: 0, t: "Veracode's own answer",
+      p: "Finding 1048602, in Veracode's words. Where it stands takes three fields: <code>status</code> OPEN, <code>resolution</code> POTENTIAL_FALSE_POSITIVE and <code>resolution_status</code> APPROVED. Its severity is a number, 5.",
+      m: [[100, 352, 470, 114], [100, 521, 180, 22]] },
+    { src: "03-ask.jpg", c: 1, t: "Ask the gateway",
+      p: "Any browser can be the client. The gateway offers two forms; this one asks for a finding by its id, and says what the id is: Veracode's <code>issue_id</code>.",
+      m: [[497, 258, 519, 274]] },
+    { src: "05-vc-finding.jpg", c: 1, t: "One finding, in the profile's words",
+      p: "Three status fields became one: <code>state</code> dismissed, with <code>reason</code> false-positive. Severity 5 became critical. The acts on the right are what Veracode allows next.",
+      m: [[856, 121, 236, 68], [363, 199, 236, 68], [116, 199, 237, 68]], f: [600, 190] },
+    { src: "05-vc-finding.jpg", c: 1, t: "Nothing is thrown away",
+      p: "What the profile has no field for waits under <code>unmapped</code>, in the tool's own terms. The <code>Describedby</code> link at the top leads to how this finding was made.",
+      m: [[116, 434, 976, 355], [255, 24, 98, 24]], f: [300, 60], z: 1.1 },
+    { src: "04-sq-finding.jpg", c: 1, t: "The same profile, over SonarQube",
+      p: "The same fields, from another tool. <code>MAJOR</code> became medium, and the impact <code>RELIABILITY</code> became the kind bug. The acts are SonarQube's own: reopen and assign, which Veracode has not.",
+      m: [[116, 277, 730, 69], [1117, 122, 279, 215]], f: [760, 230] },
+    { src: "06-mapping-top.jpg", c: 2, t: "Follow describedby",
+      p: "The link leads to <code>/mappings/finding</code>: an OpenLineage job event. The job is the connector; its input, Veracode's findings; its output, the finding profile.",
+      m: [[15, 108, 905, 96], [60, 256, 875, 44]], f: [300, 160] },
+    { src: "07-mapping-state.jpg", c: 2, t: "How state is made",
+      p: "For every profile field: the tool fields it is made from, and how, in words. <code>state</code> is made from <code>finding_status.status</code> and <code>resolution_status</code>.",
+      m: [[190, 143, 370, 24], [190, 457, 490, 24], [0, 247, 1510, 66]], f: [400, 300] },
+    { src: "08-marquez-dashboard.jpg", c: 3, t: "Marquez, fed by post.sh",
+      p: "<code>post.sh</code> reads each gateway's mapping and sends it to Marquez. Two jobs appear, <code>veracode</code> and <code>sonarqube</code>, in the namespace <code>heart-gateway</code>.",
+      m: [[240, 445, 1109, 252]] },
+    { src: "09-marquez-lineage.jpg", c: 3, t: "Two tools, one finding",
+      p: "Table level: each tool's records feed its connector's job, and both jobs write the <code>finding</code> dataset.",
+      m: [[918, 245, 185, 253], [703, 310, 183, 40], [703, 570, 183, 40]], f: [900, 420] },
+    { src: "10-marquez-columns.jpg", c: 3, t: "Every field, wired",
+      p: "Column level: each <code>finding</code> field, with a line from every tool field it is made from.",
+      m: [[852, 415, 178, 365]], f: [800, 500] },
+    { src: "11-marquez-columns-state.jpg", c: 3, t: "What each field means",
+      p: "Click a field, and the profile's own descriptions appear beside each field's type. The gateway sends them from the profile.",
+      m: [[1165, 215, 320, 560]] },
+    { src: "12-marquez-how.jpg", w: 1221, h: 637, c: 3, t: "And how it was made",
+      p: "Each field's how: <code>IDENTITY</code> when taken as it is, <code>TRANSFORMATION</code> with the mapping's own words. <code>state</code> has three inputs, from both tools.",
+      m: [[100, 245, 1010, 180]] },
+    { src: "13-marquez-schema.jpg", c: 3, t: "The finding dataset",
+      p: "One click on the graph: 12 columns, each with its type and what it means.",
+      m: [[757, 395, 740, 394]] },
+    { src: "14-marquez-versions.jpg", c: 3, t: "Every change, a version",
+      p: "Each run that sends a mapping makes a version of <code>finding</code>, tied to its run. Change a connector, and the new version shows here.",
+      m: [[757, 433, 740, 124]] },
+    { src: "15-marquez-job-runs.jpg", c: 3, t: "Each connector's runs",
+      p: "The <code>veracode</code> job: when its mapping was last sent, and whether the run completed.",
+      m: [[757, 437, 740, 51]] },
+    { src: "16-marquez-event.jpg", c: 3, t: "The event, as sent",
+      p: "Marquez keeps every event it receives: the run, the job, its inputs and outputs, and who produced it.",
+      m: [[232, 322, 440, 372]] },
+  ];
+  const DUR = 7000;
+  const PAUSE = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>';
+  const PLAY = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>';
+  const reel = document.getElementById("reel");
+  const stage = reel.querySelector(".stage");
+  const bars = reel.querySelector(".bars");
+  const chaps = reel.querySelector(".chaps");
+  const n = reel.querySelector(".cap .n"), h = reel.querySelector(".cap h3"), p = reel.querySelector(".cap p");
+  const play = reel.querySelector("[data-play]");
+  reel.style.setProperty("--dur", DUR / 1000 + "s");
+  const pct = (v, of) => (100 * v / of).toFixed(2) + "%";
+
+  const shots = FRAMES.map((f, k) => {
+    const w = f.w || 1512, hh = f.h || 789;
+    const shot = document.createElement("div");
+    shot.className = "shot";
+    const pan = document.createElement("div");
+    pan.className = "pan";
+    // The marks' bounding box; the push ends with it in view, nearer centre the more it zooms.
+    const x0 = Math.min(...f.m.map(m => m[0])), y0 = Math.min(...f.m.map(m => m[1]));
+    const x1 = Math.max(...f.m.map(m => m[0] + m[2])), y1 = Math.max(...f.m.map(m => m[1] + m[3]));
+    const end = (z, cx, cy) => {
+      const L = Math.min(Math.max(cx - w / (2 * z), 0), w - w / z);
+      const T = Math.min(Math.max(cy - hh / (2 * z), 0), hh - hh / z);
+      return `scale(${z}) translate(${(-100 * L / w).toFixed(2)}%, ${(-100 * T / hh).toFixed(2)}%)`;
+    };
+    const [fx, fy] = f.f || [(x0 + x1) / 2, (y0 + y1) / 2];
+    const zp = Math.min(Math.max(Math.min(0.92 * w / (x1 - x0), 0.92 * hh / (y1 - y0)), 1.15), 2.6);
+    pan.style.setProperty("--end", end(f.z || 1.12, fx, fy));
+    pan.style.setProperty("--end-phone", end(zp, (x0 + x1) / 2, (y0 + y1) / 2));
+    const img = document.createElement("img");
+    img.src = "story/" + f.src;
+    img.alt = f.t;
+    img.decoding = "async";
+    pan.append(img);
+    f.m.forEach(([mx, my, mww, mhh]) => {
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      Object.assign(mark.style, { left: pct(mx, w), top: pct(my, hh), width: pct(mww, w), height: pct(mhh, hh) });
+      pan.append(mark);
+    });
+    shot.append(pan);
+    stage.append(shot);
+    const bar = document.createElement("button");
+    bar.type = "button";
+    bar.setAttribute("aria-label", (k + 1) + ": " + f.t);
+    bar.innerHTML = "<span><i></i></span>";
+    bar.addEventListener("click", () => go(k));
+    bars.append(bar);
+    return { shot, bar };
+  });
+  CHAPTERS.forEach((name, c) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = name;
+    b.addEventListener("click", () => go(FRAMES.findIndex(f => f.c === c)));
+    chaps.append(b);
+  });
+
+  let i = 0, playing = true, visible = true, running = false, timer = 0, started = 0, left = DUR;
+  const restart = el => { el.classList.remove("on", "now"); void el.offsetWidth; };
+  function show() {
+    shots.forEach(({ shot, bar }, k) => {
+      if (k === i) { restart(shot); restart(bar); shot.classList.add("on"); bar.classList.add("now"); }
+      else { shot.classList.remove("on"); bar.classList.remove("now"); }
+      bar.classList.toggle("done", k < i);
+      bar.setAttribute("aria-current", k === i ? "step" : "false");
+    });
+    const f = FRAMES[i];
+    n.textContent = (i + 1) + " / " + FRAMES.length + " · " + CHAPTERS[f.c];
+    h.textContent = f.t;
+    p.innerHTML = f.p;
+    [...chaps.children].forEach((b, c) => b.setAttribute("aria-current", c === f.c ? "true" : "false"));
+  }
+  function update() {
+    const want = playing && visible && !document.hidden;
+    if (want && !running) { started = Date.now(); timer = setTimeout(() => go(i + 1), Math.max(0, left)); running = true; }
+    if (!want && running) { clearTimeout(timer); left -= Date.now() - started; running = false; }
+    reel.classList.toggle("paused", !want);
+    play.innerHTML = playing ? PAUSE : PLAY;
+    play.setAttribute("aria-label", playing ? "Pause" : "Play");
+  }
+  function go(k) {
+    if (running) { clearTimeout(timer); running = false; }
+    i = (k + FRAMES.length) % FRAMES.length;
+    left = DUR;
+    show();
+    update();
+  }
+  play.addEventListener("click", () => { playing = !playing; update(); });
+  reel.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(i + Number(b.dataset.go))));
+  stage.addEventListener("click", e => {
+    const r = stage.getBoundingClientRect();
+    go(e.clientX - r.left < r.width * 0.35 ? i - 1 : i + 1);
+  });
+  reel.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { go(i - 1); e.preventDefault(); }
+    if (e.key === "ArrowRight") { go(i + 1); e.preventDefault(); }
+  });
+  document.addEventListener("visibilitychange", update);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; update(); }, { threshold: 0.4 }).observe(stage);
+  }
+  show();
+  update();
+})();
+</script>
