@@ -59,6 +59,9 @@ object ContentAddress {
         is Int -> Json.createValue(value)
         is Long -> Json.createValue(value)
         is Double -> Json.createValue(value)
+        // A description's numbers, read by swagger-parser: a parameter's minimum and maximum (Veracode's severity).
+        is java.math.BigDecimal -> Json.createValue(value)
+        is java.math.BigInteger -> Json.createValue(value)
         is Boolean -> if (value) JsonValue.TRUE else JsonValue.FALSE
         else -> throw IllegalArgumentException("Unsupported value type for JCS canonicalization: ${value::class}")
     }

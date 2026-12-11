@@ -1,0 +1,14 @@
+# Veracode's Findings API and Annotations API, for one application: findings, served as finding: findings, the
+# profile SonarQube's issues share. Run the gateway with GATEWAY_CONNECTOR pointing here, UPSTREAM_URL at the
+# application's own address (https://api.veracode.com/appsec/v2/applications/{application_guid}), UPSTREAM_SPEC at
+# upstream.openapi.yaml beside this file, and UPSTREAM_AUTH. Veracode signs requests with HMAC or takes OAuth client
+# credentials; the gateway has neither yet, so it runs against Veracode only once one is added.
+profile: finding
+include:
+  - findings/get
+  - findings/list
+  - annotations/create
+resources:
+  - finding.resource.yaml
+readers:
+  - finding.reader.yaml

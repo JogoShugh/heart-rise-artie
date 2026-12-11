@@ -1,0 +1,24 @@
+# A SonarQube issue says nothing of what may be done to it now, so the rules are written here, by its issue status.
+matches:
+  path: /findings/{id}
+allowed:
+  table: /issueStatus
+  rows:
+    OPEN:
+      allow: [comment, dismiss, assign]
+      absent: { reopen: "The finding is open; there is nothing to reopen." }
+    CONFIRMED:
+      allow: [comment, dismiss, assign]
+      absent: { reopen: "The finding is open; there is nothing to reopen." }
+    FALSE_POSITIVE:
+      allow: [comment, reopen, assign]
+      absent: { dismiss: The finding is already dismissed. }
+    ACCEPTED:
+      allow: [comment, reopen, assign]
+      absent: { dismiss: The finding is already dismissed. }
+    FIXED:
+      allow: [comment]
+      absent:
+        reopen: "SonarQube closes a fixed finding itself; a scan that finds it reopens it."
+        dismiss: "The finding is fixed: the last scan no longer found it."
+        assign: "The finding is fixed; there is nothing left to do."

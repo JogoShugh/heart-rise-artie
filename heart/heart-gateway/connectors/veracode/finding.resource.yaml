@@ -1,0 +1,68 @@
+# A Veracode finding of one application. Veracode reads no one finding by itself, so the gateway reads it from the
+# application's findings, by its issue_id (read-by), and serves it at /findings/{id}. The list answers HAL: its
+# findings are under /_embedded/findings, the next page at /_links/next/href.
+noun: finding
+collection: findings
+read: findings/get
+read-by:
+  operation: findings/list
+search: findings/list
+items: /_embedded/findings
+next: /_links/next/href
+pointers:
+  id: /issue_id
+filters: [severity]
+title: /description
+normal:
+  # A mitigation is only proposed until an approver accepts it: pending, never dismissed.
+  state:
+    from: "{/finding_status/status} {/finding_status/resolution_status}"
+    values:
+      OPEN NONE: open
+      OPEN PROPOSED: pending
+      OPEN APPROVED: dismissed
+      OPEN REJECTED: open
+      CLOSED NONE: fixed
+      CLOSED PROPOSED: fixed
+      CLOSED APPROVED: fixed
+      CLOSED REJECTED: fixed
+  severity:
+    from: /finding_details/severity
+    values: { "5": critical, "4": high, "3": medium, "2": low, "1": low, "0": info }
+acts:
+  dismiss:
+    operation: annotations/create
+    title: Dismiss
+    description: Propose that the finding needs no fix, saying why. An approver accepts or rejects it.
+    inputs:
+      reason:
+        type: string
+        enum: [false-positive, by-design, by-environment, accepted-risk]
+        title: Reason
+        description: Why the finding needs no fix.
+    values:
+      reason:
+        false-positive: { action: FP }
+        by-design: { action: APPDESIGN }
+        by-environment: { action: OSENV }
+        accepted-risk: { action: ACCEPTRISK }
+    fields: [comment]
+    body: { issue_list: "{/issue_id}" }
+  comment:
+    operation: annotations/create
+    title: Comment
+    description: Comment on the finding.
+    fields: [comment]
+    body: { issue_list: "{/issue_id}", action: COMMENT }
+  approve-dismissal:
+    operation: annotations/create
+    title: Approve the dismissal
+    description: Accept the proposed dismissal. Needs Veracode's Mitigation Approver role.
+    fields: [comment]
+    body: { issue_list: "{/issue_id}", action: ACCEPTED }
+  reject-dismissal:
+    operation: annotations/create
+    title: Reject the dismissal
+    description: Reject the proposed dismissal; the finding is open again. Needs Veracode's Mitigation Approver role.
+    fields: [comment]
+    body: { issue_list: "{/issue_id}", action: REJECTED }

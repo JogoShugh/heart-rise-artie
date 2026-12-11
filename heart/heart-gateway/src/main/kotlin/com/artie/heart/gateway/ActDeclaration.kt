@@ -64,9 +64,17 @@ class ActDeclaration(
     fun encoded(field: String, value: Any?): Any? =
         if (encode[field] == BASE64) Base64.getEncoder().encodeToString(value.toString().toByteArray()) else value
 
-    /** The [fixed] body, each string value a template filled from the act's [inputs]: `refs/heads/{name}`. */
-    fun filled(inputs: Map<String, String>): Map<String, Any?> = fixed.mapValues { (_, value) ->
-        if (value is String) TEMPLATE.replace(value) { inputs[it.groupValues[1]] ?: it.value } else value
+    /**
+     * The [fixed] body, each string value a template filled from the act's [inputs], `refs/heads/{name}`, and from
+     * the [state] the act is on, by pointer: Veracode's `issue_list` is the finding's id as text, `{/issue_id}`.
+     */
+    fun filled(inputs: Map<String, String>, state: JsonNode): Map<String, Any?> = fixed.mapValues { (_, value) ->
+        if (value is String) {
+            val named = TEMPLATE.replace(value) { inputs[it.groupValues[1]] ?: it.value }
+            FactDeclaration.MEMBER.replace(named) { state.at(it.groupValues[1]).asText() }
+        } else {
+            value
+        }
     }
 
     companion object {

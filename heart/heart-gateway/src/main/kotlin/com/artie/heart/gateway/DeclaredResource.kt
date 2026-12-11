@@ -12,6 +12,7 @@ import com.artie.heart.Layers
 import com.artie.heart.Named
 import com.artie.heart.NotOfferedException
 import com.artie.heart.Profile
+import com.artie.heart.ResourceNotFoundException
 import com.artie.heart.ResourceType
 import com.artie.heart.SearchField
 import com.artie.heart.SearchValues
@@ -41,11 +42,18 @@ internal class DeclaredResource(
     private val mapper: ObjectMapper,
     /** Lifts the state's link members into HEART links, when the connector says which they are. */
     private val lifter: LinkLifter? = null,
+    /**
+     * The path of the upstream's own address, where it has one: Veracode's application. A list's next page named by
+     * its whole address is called at its path under it.
+     */
+    upstreamPath: String = "",
     /** Where a resource of another declared type lives, by its noun and the upstream's answer for it. */
     private val locate: (noun: String, body: JsonNode) -> String = { noun, _ -> error("no resource $noun") },
 ) {
     private val reading = spec.route(declared.read)
     private val listing = declared.search?.let { spec.route(it) }
+    private val readBy = declared.readBy?.let { spec.route(it.operation) }
+    private val paged = Listing(calls, declared, upstreamPath)
     private val address = declared.address?.let { ItemAddress(it, declared.addressPath ?: reading.path, declared.file) }
 
     /** Each variable of the read's path, where in the state it is: by the file's pointers, or in `hr:address`. */
@@ -111,7 +119,7 @@ internal class DeclaredResource(
 
     val resource: HeartResource<UpstreamState, String> = HeartResource(
         layers = Layers(type),
-        loadAt = { at -> keys.state(calls.get(ItemPath.fill(reading.path, at))) },
+        loadAt = { at -> keys.state(read(at)) },
         perform = { checked, name, input -> perform(checked, declared.acts.first { actName(it) == name }, input.json) },
         search = listing?.let { search -> { values -> find(search, values) } },
         lists = declared.lists.map { spec.route(it) }.associate { list ->
@@ -131,8 +139,9 @@ internal class DeclaredResource(
      */
     private fun perform(checked: UpstreamState, act: ActDeclaration, input: JsonNode): Acted<UpstreamState> {
         val item = itemPath.expand(mapper.convertValue(checked.json, BODY))
+        val at = pointers.mapValues { (_, pointer) -> checked.json.at(pointer).asText() }
         val care = GatewayCare.now()
-        if (care.race) raced(item, checked, actName(act))
+        if (care.race) raced(at, checked, actName(act))
         val route = spec.route(act.operation)
         val sent = mapper.convertValue(input, BODY)
         val fields = sent.filterKeys { it in act.fields }.mapValues { (field, value) -> act.encoded(field, value) }
@@ -145,29 +154,46 @@ internal class DeclaredResource(
         val variables = pointers.mapValues { (_, pointer) -> checked.json.at(pointer).asText() } +
             fields.filterKeys { it in inPath }.entries.associate { (field, value) -> act.upstream(field) to "$value" } +
             boundInPath.associate { (name, pointer) -> name to checked.json.at(pointer).asText() }
-        val body = act.filled(inputs) + act.valued(sent) +
+        val body = act.filled(inputs, checked.json) + act.valued(sent) +
             fields.filterKeys { it !in inPath && it !in act.values }.mapKeys { (field, _) -> act.upstream(field) } +
             boundInBody.associate { (name, pointer) ->
                 name to mapper.convertValue(checked.json.at(pointer), Any::class.java)
             }
         val statuses = RefusalStatuses(act.stale, act.refused)
         val path = ItemPath.fill(route.path, variables)
-        val answer = calls.act(route.method, path, mapper.writeValueAsString(body), statuses)
+        val answer = calls.act(route.method, path, mapper.writeValueAsString(body), statuses, route.bodyType)
         // An act that makes another resource names it in Location (201): where the act says it is, or as its answer.
         val created = act.at?.let { ItemPath.fill(it, variables + inputs) }
             ?: act.creates?.let { locate(it, answer.body) }
-        val left = if (!care.reread && route.path == reading.path) answer else calls.get(item)
+        val left = if (!care.reread && route.path == reading.path && readBy == null) answer else read(at)
         return Acted(keys.state(left), created = created)
     }
 
     /**
-     * [item] read again just before the act [name]: stale if it changed since [checked], its volatile members
-     * aside; refused if those members, worked out meanwhile, mean the act is no longer offered.
+     * The resource at [at], its read's path variables: read at its path, or, where the upstream reads none by
+     * itself, found in its list (read-by), the one item whose pointers are those variables; none is not found.
      */
-    private fun raced(item: String, checked: UpstreamState, name: String) {
-        val now = keys.state(calls.get(item))
+    private fun read(at: Map<String, String>): Answer {
+        val by = declared.readBy ?: return calls.get(ItemPath.fill(reading.path, at))
+        val query = by.query.entries.joinToString("&") { (name, template) ->
+            "$name=" + URLEncoder.encode(TEMPLATE.replace(template) { at[it.groupValues[1]].orEmpty() }, Charsets.UTF_8)
+        }
+        val path = checkNotNull(readBy).path
+        val matches = paged.items(if (query.isEmpty()) path else "$path?$query")
+            .filter { item -> pointers.all { (variable, pointer) -> item.at(pointer).asText() == at[variable] } }
+        if (matches.isEmpty()) throw ResourceNotFoundException("No ${declared.noun} ${at.values.joinToString()}.")
+        check(matches.size == 1) { "${matches.size} ${declared.collection} are ${at.values.joinToString()}" }
+        return Answer(matches.single(), emptyMap(), ItemPath.fill(reading.path, at), null)
+    }
+
+    /**
+     * The resource at [at] read again just before the act [name]: stale if it changed since [checked], its volatile
+     * members aside; refused if those members, worked out meanwhile, mean the act is no longer offered.
+     */
+    private fun raced(at: Map<String, String>, checked: UpstreamState, name: String) {
+        val now = keys.state(read(at))
         if (declared.steady(now.json) != declared.steady(checked.json)) {
-            throw ConcurrentWriteException("$item changed upstream since it was checked")
+            throw ConcurrentWriteException("${ItemPath.fill(reading.path, at)} changed upstream since it was checked")
         }
         if (name !in keys.offers.offered(now.key)) throw NotOfferedException(keys.offers.whyAbsent(now.key, name))
     }
@@ -227,19 +253,11 @@ internal class DeclaredResource(
     private fun pages(
         first: String,
         known: Map<String, String>,
-        kept: (JsonNode) -> Boolean = { !skipped(it) },
+        kept: (JsonNode) -> Boolean = { item ->
+            declared.skip.isEmpty() || !declared.skip.all { it.holds(Answer(item, emptyMap(), "", null)) }
+        },
         found: (JsonNode, Map<String, String>) -> Found = ::found,
-    ): List<Found> {
-        val all = mutableListOf<Found>()
-        var next: String? = first
-        while (next != null) {
-            val answer = calls.get(next)
-            all += answer.body.filter(kept).map { found(it, known) }
-            // GitHub's next link is absolute; the gateway calls its upstream by path.
-            next = answer.links["next"]?.let { if (it.query.isEmpty()) it.path else "${it.path}?${it.query}" }
-        }
-        return all
-    }
+    ): List<Found> = paged.items(first).filter(kept).map { found(it, known) }
 
     /** A filter [by] another operation serves, at [route]. */
     private inner class Served(val by: SearchedBy, val route: SpecRoute) {
@@ -257,9 +275,6 @@ internal class DeclaredResource(
             return Found(item.path("id").asLong(), title, variables)
         }
     }
-
-    private fun skipped(item: JsonNode): Boolean =
-        declared.skip.isNotEmpty() && declared.skip.all { it.holds(Answer(item, emptyMap(), "", null)) }
 
     private fun found(item: JsonNode, known: Map<String, String>): Found {
         // A listed item without its own address names its path's variables where the file's listed says;
@@ -279,5 +294,8 @@ internal class DeclaredResource(
 
     private companion object {
         val BODY = object : TypeReference<Map<String, Any?>>() {}
+
+        /** A variable of the read's path in a read-by query's value: `{id}`. */
+        val TEMPLATE = Regex("\\{([A-Za-z0-9_]+)}")
     }
 }

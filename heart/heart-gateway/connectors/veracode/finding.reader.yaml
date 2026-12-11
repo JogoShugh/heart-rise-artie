@@ -1,0 +1,32 @@
+# A Veracode finding says nothing of what may be done to it now, so the rules are written here: by the status of
+# the mitigation proposed for it, then by whether the last scan still found it.
+matches:
+  path: /findings/{id}
+allowed:
+  table: /finding_status/resolution_status
+  rows:
+    NONE:
+      allow: [comment, dismiss]
+      absent:
+        approve-dismissal: No dismissal is proposed.
+        reject-dismissal: No dismissal is proposed.
+    REJECTED:
+      allow: [comment, dismiss]
+      absent:
+        approve-dismissal: No dismissal is proposed.
+        reject-dismissal: No dismissal is proposed.
+    PROPOSED:
+      allow: [comment, approve-dismissal, reject-dismissal]
+      absent: { dismiss: "A dismissal is already proposed; an approver accepts or rejects it." }
+    APPROVED:
+      allow: [comment]
+      absent:
+        dismiss: The finding is already dismissed.
+        approve-dismissal: The dismissal is already approved.
+        reject-dismissal: The dismissal is already approved.
+  rules:
+    - when: { /finding_status/status: CLOSED }
+      absent:
+        dismiss: "The finding is fixed: the last scan no longer found it."
+        approve-dismissal: "The finding is fixed: the last scan no longer found it."
+        reject-dismissal: "The finding is fixed: the last scan no longer found it."

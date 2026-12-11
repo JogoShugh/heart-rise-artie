@@ -1,0 +1,73 @@
+openapi: 3.0.3
+# The part of Veracode's Findings API and Annotations API the veracode connector reads (connector.yaml), described
+# here from Veracode's documentation, for one application: UPSTREAM_URL is the application's own address,
+# https://api.veracode.com/appsec/v2/applications/{application_guid}, so every path is under it. One path is the
+# gateway's, not Veracode's: /findings/{id}, where the gateway serves one finding, read from the application's
+# findings by its issue_id (finding.resource.yaml).
+info:
+  title: Veracode Findings and Annotations APIs, one application
+  version: "2"
+servers:
+  - url: https://api.veracode.com/appsec/v2/applications/APPLICATION_GUID
+paths:
+  /findings/{id}:
+    get:
+      operationId: findings/get
+      x-heart-relation: find-by-id
+      summary: A finding, by its issue id
+      description: One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway
+        finds it among the application's findings.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The finding's issue_id, as Veracode names it.
+          schema: { type: string }
+      responses:
+        "200": { description: The finding, content: { application/json: { schema: { type: object } } } }
+  /findings:
+    get:
+      operationId: findings/list
+      x-heart-relation: find
+      summary: Get findings of an application
+      description: The application's findings, a page at a time.
+      parameters:
+        - name: severity
+          in: query
+          description: Severity, from 0 (informational) to 5 (very high).
+          schema: { type: integer, minimum: 0, maximum: 5 }
+        - name: scan_type
+          in: query
+          description: Scan type, of STATIC, DYNAMIC, MANUAL and SCA. SCA can't be combined with another.
+          schema: { type: string }
+        - name: page
+          in: query
+          description: Page number, from 0.
+          schema: { type: integer }
+        - name: size
+          in: query
+          description: Page size, at most 500.
+          schema: { type: integer }
+      responses:
+        "200": { description: A page of findings, content: { application/hal+json: { schema: { type: object } } } }
+  /annotations:
+    post:
+      operationId: annotations/create
+      summary: Add annotations to findings
+      description: Comment on findings, propose a mitigation, or approve or reject one. Approving or rejecting needs
+        the Mitigation Approver role.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [issue_list, action, comment]
+              properties:
+                issue_list: { type: string, description: Comma-separated issue ids. }
+                comment: { type: string, maxLength: 2048, description: The comment. }
+                action:
+                  type: string
+                  enum: [COMMENT, FP, APPDESIGN, OSENV, NETENV, LIBRARY, ACCEPTRISK, ACCEPTED, REJECTED]
+                  description: The annotation's action.
+      responses:
+        "200": { description: The findings annotated, content: { application/json: { schema: { type: object } } } }

@@ -1,0 +1,15 @@
+# SonarQube's Web API v1: issues, served as finding: findings, the profile Veracode's findings share (a relation
+# names what a client may do, not which tool does it). Run the gateway with GATEWAY_CONNECTOR pointing here,
+# UPSTREAM_URL at SonarQube, UPSTREAM_SPEC at upstream.openapi.yaml beside this file, and UPSTREAM_AUTH=bearer with
+# a SonarQube user token in UPSTREAM_TOKEN.
+profile: finding
+include:
+  - findings/get
+  - issues/search
+  - issues/do-transition
+  - issues/add-comment
+  - issues/assign
+resources:
+  - finding.resource.yaml
+readers:
+  - finding.reader.yaml

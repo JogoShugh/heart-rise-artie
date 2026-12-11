@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonPointer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
+import com.fasterxml.jackson.databind.node.TextNode
 
 /**
  * One resource of an upstream whose paths aren't HEART's, from its
@@ -68,9 +69,20 @@ class ResourceDeclaration(
      * only in its page's address, `/{owner}/{repo}/-/merge_requests/{pull_number}` (normalized.feature).
      */
     val addressPath: String? = null,
+    /**
+     * How one resource is read when the upstream reads no one of them by itself, as neither SonarQube nor Veracode
+     * does: from a list (findings.feature). The read then names the gateway's own path for it.
+     */
+    val readBy: ReadBy? = null,
+    /** Where a list answer's items are, when it is an envelope rather than a bare array: SonarQube's /issues. */
+    val items: JsonPointer? = null,
+    /** Where a list answer names its next page's address, when not in its Link header: HAL's /_links/next/href. */
+    val next: JsonPointer? = null,
+    /** How a list answer is paged by number, when it names no next page: SonarQube's p, by its /paging. */
+    val pages: PageNumbers? = null,
 ) {
     /** The operations the file names, checked against the description at start. */
-    val named: Set<OperationId> = setOfNotNull(read, search) + acts.map { it.operation } +
+    val named: Set<OperationId> = setOfNotNull(read, search, readBy?.operation) + acts.map { it.operation } +
         facts.values.map { it.operation } + lists + links + searchedBy.map { it.operation }
 
     /**
@@ -146,11 +158,37 @@ class ResourceDeclaration(
                 normal = node.path("normal").properties().associate { (member, said) ->
                     val from = checkNotNull(said.path("from").asText(null)) { "$label: normal $member has no from" }
                     member to Normal(
-                        pointer(label, from),
+                        members(label, from),
                         said.path("values").takeIf { it.isObject }?.properties()?.associate { (k, v) -> k to v },
                     )
                 },
+                readBy = node.path("read-by").takeIf { it.isObject }?.let { readBy(label, it) },
+                items = node.path("items").asText(null)?.let { pointer(label, it) },
+                next = node.path("next").asText(null)?.let { pointer(label, it) },
+                pages = node.path("pages").takeIf { it.isObject }?.let { pages(label, it) },
             )
+        }
+
+        private fun readBy(label: String, by: JsonNode) = ReadBy(
+            checkNotNull(by.path("operation").asText(null)) { "$label: read-by has no operation" },
+            by.path("query").properties().associate { (name, value) -> name to value.asText() },
+        )
+
+        private fun pages(label: String, pages: JsonNode): PageNumbers {
+            fun text(key: String) = checkNotNull(pages.path(key).asText(null)) { "$label: pages has no $key" }
+            return PageNumbers(
+                text("page"),
+                pointer(label, text("index")),
+                pointer(label, text("size")),
+                pointer(label, text("total")),
+            )
+        }
+
+        /** [text], one member's pointer or a template of several, each in braces, checked. */
+        private fun members(label: String, text: String): String {
+            if ('{' !in text) return pointer(label, text).toString()
+            FactDeclaration.MEMBER.findAll(text).forEach { pointer(label, it.groupValues[1]) }
+            return text
         }
 
         private fun pointer(label: String, text: String): JsonPointer =
@@ -158,14 +196,41 @@ class ResourceDeclaration(
     }
 }
 
-/** A profile's member, made from the upstream's member at [from], each of its [values] said as the profile says it. */
-class Normal(val from: JsonPointer, val values: Map<String, JsonNode>?) {
+/**
+ * A profile's member, made from the upstream's member at [from], each of its [values] said as the profile says it.
+ * [from] may be a template of several members, each by its pointer in braces, when the profile's one member is
+ * several of the upstream's: Veracode's `{/finding_status/status} {/finding_status/resolution_status}`.
+ */
+class Normal(val from: StatePointer, val values: Map<String, JsonNode>?) {
     /** The member, from [state], the upstream's: its value as the profile says it; null when the upstream has none. */
     fun of(state: JsonNode): JsonNode? {
-        val upstream = state.at(from).takeUnless { it.isMissingNode } ?: return null
+        val upstream = said(state) ?: return null
         return values?.get(upstream.asText()) ?: upstream
     }
+
+    private fun said(state: JsonNode): JsonNode? {
+        if ('{' !in from) return state.at(from).takeUnless { it.isMissingNode }
+        val parts = FactDeclaration.MEMBER.findAll(from).map { state.at(it.groupValues[1]) }.toList()
+        return if (parts.any { it.isMissingNode }) {
+            null
+        } else {
+            TextNode(FactDeclaration.MEMBER.replace(from) { state.at(it.groupValues[1]).asText() })
+        }
+    }
 }
+
+/**
+ * One resource read from the list [operation], when the upstream reads no one by itself: its [query], each value a
+ * template of the read's path variables (`issues: "{id}"`), and of what it lists, the one item whose pointers are
+ * those variables.
+ */
+class ReadBy(val operation: OperationId, val query: Map<String, String>)
+
+/**
+ * A list paged by number: the query parameter [page] names the page; the answer says which page it is ([index]),
+ * how many a page holds ([size]) and how many there are in all ([total]).
+ */
+class PageNumbers(val page: String, val index: JsonPointer, val size: JsonPointer, val total: JsonPointer)
 
 /**
  * A search [filter] the search's own operation lacks, served by another list [operation]: of what it lists, only the

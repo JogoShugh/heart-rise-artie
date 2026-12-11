@@ -87,10 +87,15 @@ class Upstream(
      * say what its own refusals mean, where it names them: GitHub answers a
      * merge whose `sha` no longer matches with 409, which is a stale view.
      */
-    fun act(method: String, path: String, body: String, statuses: RefusalStatuses): Answer {
+    fun act(method: String, path: String, body: String, statuses: RefusalStatuses, type: String = JSON): Answer {
         // A DELETE with nothing to say sends no body, as GitHub's unlock and remove-label expect.
         val request = Request(Method.valueOf(method), path)
-        val sent = if (method == "DELETE" && body == "{}") request else request.header(CONTENT_TYPE, JSON).body(body)
+        val sent = when {
+            method == "DELETE" && body == "{}" -> request
+            // An operation that takes a form gets the body's members as its fields: SonarQube's Web API v1.
+            type == FORM -> request.header(CONTENT_TYPE, FORM).body(Queries.of(mapper.readTree(body)).removePrefix("?"))
+            else -> request.header(CONTENT_TYPE, JSON).body(body)
+        }
         return send(sent, statuses)
     }
 
@@ -167,6 +172,7 @@ class Upstream(
 
     private companion object {
         const val JSON = "application/json"
+        const val FORM = "application/x-www-form-urlencoded"
         const val CONTENT_TYPE = "Content-Type"
 
         /** How many times a read from a copy that is behind is asked again, and how long apart. */

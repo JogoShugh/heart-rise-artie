@@ -1,0 +1,104 @@
+openapi: 3.0.3
+# The part of SonarQube's Web API v1 the sonarqube connector reads (connector.yaml), described here from SonarQube's
+# own API documentation (api/webservices/list), since v1 has no OpenAPI description: issues, their transitions,
+# comments and assignees. v1's writes take form parameters, not JSON. One path is the gateway's, not SonarQube's:
+# /findings/{id}, where the gateway serves one issue, read from api/issues/search by its key (finding.resource.yaml).
+info:
+  title: SonarQube Web API v1, issues
+  version: "1"
+servers:
+  - url: http://localhost:9000
+paths:
+  /findings/{id}:
+    get:
+      operationId: findings/get
+      x-heart-relation: find-by-id
+      summary: A finding, by its key
+      description: One issue, by its key. SonarQube has no read of one issue; the gateway finds it by api/issues/search.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The issue's key, as SonarQube names it.
+          schema: { type: string }
+      responses:
+        "200": { description: The issue, content: { application/json: { schema: { type: object } } } }
+  /api/issues/search:
+    get:
+      operationId: issues/search
+      x-heart-relation: find
+      summary: Search for issues
+      description: Search for issues, a page at a time.
+      parameters:
+        - name: issues
+          in: query
+          description: Comma-separated list of issue keys.
+          schema: { type: string }
+        - name: severities
+          in: query
+          description: Comma-separated list of severities, of INFO, MINOR, MAJOR, CRITICAL and BLOCKER.
+          schema: { type: string }
+        - name: issueStatuses
+          in: query
+          description: Comma-separated list of issue statuses, of OPEN, CONFIRMED, FALSE_POSITIVE, ACCEPTED and FIXED.
+          schema: { type: string }
+        - name: p
+          in: query
+          description: 1-based page number.
+          schema: { type: integer }
+        - name: ps
+          in: query
+          description: Page size, at most 500.
+          schema: { type: integer }
+      responses:
+        "200": { description: A page of issues, content: { application/json: { schema: { type: object } } } }
+  /api/issues/do_transition:
+    post:
+      operationId: issues/do-transition
+      summary: Do workflow transition on an issue
+      description: Do a workflow transition on an issue. Requires the Browse permission on the project, and the
+        Administer Issues permission for accept and falsepositive.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [issue, transition]
+              properties:
+                issue: { type: string, description: Issue key. }
+                transition: { type: string, enum: [confirm, unconfirm, reopen, resolve, falsepositive, accept, wontfix],
+                  description: Transition. }
+      responses:
+        "200": { description: The issue, content: { application/json: { schema: { type: object } } } }
+  /api/issues/add_comment:
+    post:
+      operationId: issues/add-comment
+      summary: Add a comment
+      description: Add a comment. Requires the Browse permission on the project of the issue.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [issue, text]
+              properties:
+                issue: { type: string, description: Issue key. }
+                text: { type: string, description: Comment text. }
+      responses:
+        "200": { description: The issue, content: { application/json: { schema: { type: object } } } }
+  /api/issues/assign:
+    post:
+      operationId: issues/assign
+      summary: Assign or unassign an issue
+      description: Assign or unassign an issue. Requires the Browse permission on the project.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [issue]
+              properties:
+                issue: { type: string, description: Issue key. }
+                assignee: { type: string, description: Login of the assignee; none unassigns the issue. }
+      responses:
+        "200": { description: The issue, content: { application/json: { schema: { type: object } } } }

@@ -1,0 +1,58 @@
+# A SonarQube issue, as a finding. SonarQube reads no one issue by itself, so the gateway reads it from the search,
+# by its key (read-by), and serves it at /findings/{id}. The search answers an envelope: its issues are under
+# /issues, paged by p, as /paging says.
+noun: finding
+collection: findings
+read: findings/get
+read-by:
+  operation: issues/search
+  query: { issues: "{id}" }
+search: issues/search
+items: /issues
+pages: { page: p, index: /paging/pageIndex, size: /paging/pageSize, total: /paging/total }
+pointers:
+  id: /key
+filters: [severities, issueStatuses]
+title: /message
+normal:
+  state:
+    from: /issueStatus
+    values: { OPEN: open, CONFIRMED: open, FALSE_POSITIVE: dismissed, ACCEPTED: dismissed, FIXED: fixed }
+  severity:
+    from: /severity
+    values: { BLOCKER: critical, CRITICAL: high, MAJOR: medium, MINOR: low, INFO: info }
+acts:
+  dismiss:
+    operation: issues/do-transition
+    title: Dismiss
+    description: Dismiss the finding, saying why. SonarQube dismisses it at once.
+    inputs:
+      reason:
+        type: string
+        enum: [false-positive, accepted-risk]
+        title: Reason
+        description: Why the finding needs no fix.
+    values:
+      reason:
+        false-positive: { transition: falsepositive }
+        accepted-risk: { transition: accept }
+    bind: { issue: /key }
+  reopen:
+    operation: issues/do-transition
+    title: Reopen
+    description: Reopen a dismissed finding.
+    body: { transition: reopen }
+    bind: { issue: /key }
+  comment:
+    operation: issues/add-comment
+    title: Comment
+    description: Comment on the finding.
+    fields: [comment]
+    rename: { comment: text }
+    bind: { issue: /key }
+  assign:
+    operation: issues/assign
+    title: Assign
+    description: Assign the finding to someone, by their login.
+    fields: [assignee]
+    bind: { issue: /key }

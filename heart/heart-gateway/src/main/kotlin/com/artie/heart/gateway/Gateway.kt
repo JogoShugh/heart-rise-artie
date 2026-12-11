@@ -49,6 +49,9 @@ class Gateway(
     private val record: UpstreamRecord? = null,
 ) {
     private val recorded = record?.around(upstream) ?: upstream
+
+    /** The path of the upstream's own address: Veracode's application, under which its findings are. */
+    private val upstreamPath = upstreamUrl?.let { java.net.URI(it).rawPath }.orEmpty().trimEnd('/')
     private val calls = Upstream(recorded, auth, mapper, connector?.headers.orEmpty())
     private val links = AffordanceLinks(calls)
 
@@ -110,7 +113,9 @@ class Gateway(
         connector?.resources.orEmpty().associate { file ->
             val read = reader(connector, standards)
             val lifter = rules?.let { linked -> writer?.let { LinkLifter(linked.embedding(file.embed), it, profile) } }
-            file.noun to DeclaredResource(file, spec, vocabulary, calls, read, mapper, lifter) { noun, body ->
+            file.noun to DeclaredResource(
+                file, spec, vocabulary, calls, read, mapper, lifter, upstreamPath = upstreamPath,
+            ) { noun, body ->
                 checkNotNull(declared[noun]) { "${file.file}: no resource $noun" }.location(body)
             }
         }
@@ -122,7 +127,10 @@ class Gateway(
      * standard the gateway detects by itself.
      */
     // A read passed through is not modelled, even where its path looks like a collection's (/users/{username}).
-    val resources: List<HeartResource<*, *>> = spec.types.filter { it.read.name !in passed }.map { type ->
+    // A resource file's read is its own, even where it looks like a collection's: the gateway's /findings/{id}.
+    val resources: List<HeartResource<*, *>> = spec.types.filter {
+        it.read.name !in passed && it.read.name !in connector?.resources.orEmpty().map { file -> file.read }
+    }.map { type ->
         val standards = Standards(
             links.signal(
                 byPath = type.acts.associate { it.path to it.operation.name },

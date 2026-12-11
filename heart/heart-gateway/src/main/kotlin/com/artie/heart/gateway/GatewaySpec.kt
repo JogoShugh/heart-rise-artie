@@ -42,6 +42,8 @@ class SpecParameter(val name: String, val location: String, val description: Str
  * An operation where it is served: its method, its path template, its parameters, its JSON body's schema,
  * and the schema of its JSON answer when it succeeds.
  */
+// A route names each part of its operation once, as OpenAPI does; grouping them would only rename them.
+@Suppress("LongParameterList")
 class SpecRoute(
     val operation: SpecOperation,
     val method: String,
@@ -49,6 +51,8 @@ class SpecRoute(
     val parameters: List<SpecParameter>,
     val body: Map<String, Any>?,
     val response: Map<String, Any>? = null,
+    /** The media type the operation takes its body as: JSON, or a form (`application/x-www-form-urlencoded`). */
+    val bodyType: String = "application/json",
 )
 
 /**
@@ -150,9 +154,12 @@ class GatewaySpec(text: String, include: Set<OperationId>? = null) {
             val schema = plain(parameter.schema).orEmpty()
             SpecParameter(parameter.name, parameter.`in`, parameter.description.orEmpty(), schema)
         }
-        val body = plain(operation.requestBody?.content?.get(JSON)?.schema)
+        // A body is JSON, or a form where the operation takes only that: SonarQube's Web API v1.
+        val content = operation.requestBody?.content.orEmpty()
+        val bodyType = if (JSON !in content && FORM in content) FORM else JSON
+        val body = plain(content[bodyType]?.schema)
         val response = plain(operation.responses?.get("200")?.content?.get(JSON)?.schema)
-        return SpecRoute(operation(operation), method, path, parameters, body, response)
+        return SpecRoute(operation(operation), method, path, parameters, body, response, bodyType)
     }
 
     /** A schema as plain JSON values. */
@@ -170,6 +177,7 @@ class GatewaySpec(text: String, include: Set<OperationId>? = null) {
 
     private companion object {
         const val JSON = "application/json"
+        const val FORM = "application/x-www-form-urlencoded"
         const val MERGE_PATCH = "application/merge-patch+json"
 
         /** The methods an act is served by; a GET reads. */
