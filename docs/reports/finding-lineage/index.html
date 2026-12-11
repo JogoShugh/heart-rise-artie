@@ -1,0 +1,619 @@
+<title>Where a Finding Comes From</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*
+VOICE: a field guide for the people who keep a mapping alive; plain, exact, a little dry.
+IDEA: a surveyor's map legend: every line on the map is a field feeding a field, and the guide says how to walk it.
+COLOUR and TYPE: paper and ink, teal for lineage (as in "Lineage, Ontology and the Gateway"), indigo for SonarQube,
+sky for Veracode, amber for a gap; IBM Plex Sans and Mono.
+*/
+:root { --bg:#f8f8f5; --ink:#172029; --soft:#56616d; --line:#dfe2e4; --card:#ffffff; --code:#f1f2ef;
+  --teal:#0f766e; --teal-tint:#e5f3f1; --sonar:#4338ca; --sonar-tint:#ecebfb; --vera:#0369a1; --vera-tint:#e4f2fa;
+  --amber:#a8520a; --amber-tint:#fcf1e2; --mast:#0d262b; --mast-ink:#e7f2f0; --mast-soft:#a9c4c0; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0f1417; --ink:#e5e9ec; --soft:#9aa5b0; --line:#283037; --card:#151b20; --code:#12181c;
+  --teal:#4fd1c0; --teal-tint:#0f2829; --sonar:#a5a8f6; --sonar-tint:#1b1d3a; --vera:#6cc4f2; --vera-tint:#0d2434;
+  --amber:#f0ae58; --amber-tint:#2b2013; --mast:#0a1d21; --mast-ink:#e7f2f0; --mast-soft:#8fb0ab; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f1417; --ink:#e5e9ec; --soft:#9aa5b0; --line:#283037; --card:#151b20; --code:#12181c;
+  --teal:#4fd1c0; --teal-tint:#0f2829; --sonar:#a5a8f6; --sonar-tint:#1b1d3a; --vera:#6cc4f2; --vera-tint:#0d2434;
+  --amber:#f0ae58; --amber-tint:#2b2013; --mast:#0a1d21; --mast-ink:#e7f2f0; --mast-soft:#8fb0ab; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+.wrap { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mast { background: var(--mast); color: var(--mast-ink); }
+.mast .wrap { padding-block: clamp(28px, 5vw, 52px) clamp(22px, 4vw, 36px); }
+.kicker { margin: 0 0 .5rem; color: var(--mast-soft); font: 500 .8rem/1.4 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .06em; text-transform: uppercase; }
+h1 { font: 700 clamp(30px, 5vw, 46px)/1.08 "IBM Plex Sans", system-ui, sans-serif; margin: 0 0 .8rem; text-wrap: balance; }
+.lede { font-size: 1.12rem; max-width: 66ch; margin: 0; }
+.mast code { background: rgba(255,255,255,.14); color: inherit; }
+table.wide { min-width: 980px; } table.wide code { overflow-wrap: normal; }
+figure.narrow img { max-width: 560px; }
+.toc { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; padding-block: .8rem; border-bottom: 1px solid var(--line);
+  font-size: .92rem; }
+.toc a { color: var(--teal); text-decoration: none; }
+main .wrap { padding-block: 1.2rem 3rem; display: flex; flex-direction: column; gap: 1.2rem; }
+section { display: flex; flex-direction: column; gap: .8rem; }
+h2 { font: 700 1.45rem/1.25 "IBM Plex Sans", system-ui, sans-serif; margin: 1.4rem 0 0; text-wrap: balance; }
+h3 { font: 600 1.05rem/1.35 "IBM Plex Sans", system-ui, sans-serif; margin: 0; }
+p, ul, ol { margin: 0; max-width: 72ch; }
+ul, ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .3rem; }
+a { color: var(--teal); }
+code, .mono { font: .87em/1.5 "IBM Plex Mono", ui-monospace, monospace; }
+code { background: var(--code); padding: .05em .3em; border-radius: 4px; overflow-wrap: anywhere; }
+.short { background: var(--teal-tint); border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0;
+  padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .5rem; }
+.short h2 { margin: 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; }
+.short ul { max-width: none; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+th { font: 600 .74rem/1.3 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--soft); background: var(--code); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.f, td.r code { white-space: nowrap; } td.f { font: 600 .9rem/1.4 "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; }
+.how { display: block; color: var(--soft); font-size: .84rem; margin-top: .15rem; }
+.chip { display: inline-block; font: 500 .7rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em;
+  padding: .18em .5em; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.id { color: var(--teal); } .tf { color: var(--sonar); } .gap { color: var(--amber); }
+.sq { color: var(--sonar); } .vc { color: var(--vera); }
+.tool { display: inline-block; font: 600 .72rem/1.2 "IBM Plex Mono", ui-monospace, monospace; padding: .2em .5em;
+  border-radius: 4px; }
+.tool.sq { background: var(--sonar-tint); } .tool.vc { background: var(--vera-tint); }
+figure { margin: 0; display: flex; flex-direction: column; gap: .4rem; }
+figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+figcaption { color: var(--soft); font-size: .88rem; max-width: 72ch; }
+.diagram { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: .6rem; }
+.diagram svg { display: block; min-width: 760px; width: 100%; height: auto; }
+svg .box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+svg .box.sq { stroke: var(--sonar); } svg .box.vc { stroke: var(--vera); }
+svg .box.lin { fill: var(--teal-tint); stroke: var(--teal); }
+svg .box.prof { fill: var(--code); stroke: var(--soft); stroke-dasharray: 5 4; }
+svg .t { fill: var(--ink); font: 600 14px "IBM Plex Sans", system-ui, sans-serif; }
+svg .s { fill: var(--soft); font: 11.5px "IBM Plex Mono", ui-monospace, monospace; }
+svg .e { stroke: var(--soft); stroke-width: 1.5; fill: none; }
+svg .e.lin { stroke: var(--teal); }
+svg .e.dash { stroke-dasharray: 5 4; }
+svg .l { fill: var(--soft); font: italic 11.5px "IBM Plex Sans", system-ui, sans-serif; }
+svg .ah { fill: var(--soft); } svg .ah.lin { fill: var(--teal); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: .8rem; }
+.two > * { min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;
+  display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1rem; }
+.story { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem;
+  display: flex; flex-direction: column; gap: .7rem; }
+.story .q { font: 600 1.08rem/1.4 "IBM Plex Sans", system-ui, sans-serif; margin: 0; }
+.story .who { color: var(--soft); font-size: .9rem; }
+.story .tag { font: 600 .72rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--teal); }
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .6rem; }
+.status > div { border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; min-width: 0; }
+.status .now { background: var(--teal-tint); }
+.status .next { background: var(--amber-tint); }
+.status b { display: block; font: 600 .72rem/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em;
+  text-transform: uppercase; }
+.status .now b { color: var(--teal); } .status .next b { color: var(--amber); }
+pre { margin: 0; background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: .8rem .9rem;
+  overflow-x: auto; font: .82rem/1.5 "IBM Plex Mono", ui-monospace, monospace; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+details > summary { cursor: pointer; padding: .7rem .9rem; font-weight: 600; }
+details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; gap: .7rem; }
+.foot { color: var(--soft); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (max-width: 560px) { body { font-size: 15.5px; } td.f { white-space: normal; } }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">Findings gateway · lineage in Marquez · 11 Dec 2026</p>
+    <h1>Where a Finding Comes From</h1>
+    <p class="lede">SonarQube and Veracode describe the same kind of problem in different words. The gateway serves
+      both as one <code>finding</code>, and Marquez shows, field by field, which tool field each one came from and
+      how it was made.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="toc" aria-label="Contents">
+      <a href="#path">The path</a><a href="#read">One finding</a><a href="#mapping">The mapping</a>
+      <a href="#marquez">Where Marquez fits</a><a href="#stories">Stories</a><a href="#knobs">What you can change</a>
+      <a href="#limits">Where it stops</a><a href="#next">Next</a>
+    </nav>
+
+    <aside class="short">
+      <h2>In short</h2>
+      <ul>
+        <li><b>Two scanners, one profile.</b> SonarQube and Veracode each sit behind their own gateway. Both serve a
+          finding in the same 12 fields. Everything else a tool says goes under <code>unmapped</code>, and the tool's
+          whole record is added on request.</li>
+        <li><b>Each finding says where it came from.</b> Its links name the tool's own answer (<code>via</code>), the
+          profile and its type, and the mapping it was made by (<code>describedby</code>).</li>
+        <li><b>The mapping is served as OpenLineage</b>, the open standard for lineage. The event is generated from
+          the connector's YAML, never written by hand.</li>
+        <li><b>Marquez</b>, OpenLineage's reference server and UI, draws that mapping. It shows both tools' fields
+          wired into the finding's fields, with a version of each per run.</li>
+        <li><b>Each tool answers half the question.</b> Marquez answers "which tool field feeds this field, and how?"
+          The gateway answers "which values made this finding?" Together they are the path for troubleshooting, for
+          maintenance and for audit.</li>
+        <li><b>Marquez 0.50.0 has limits.</b> The exhibit's <code>post.sh</code> works around three of them; the rest
+          are listed under <a href="#limits">Where it stops</a>.</li>
+      </ul>
+    </aside>
+
+    <section id="path">
+      <h2>The Path, End to End</h2>
+      <p>Each gateway is our own control in front of a tool we don't control. It reads the tool's API and serves
+        findings in the shared profile. It also serves the mapping it used, in a form any lineage tool can read.</p>
+      <div class="diagram" role="img" aria-label="SonarQube and Veracode feed their gateways, which share the finding profile and serve findings to clients; each finding links its mapping, which post.sh sends to Marquez.">
+        <svg viewBox="0 45 920 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah lin" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+          <rect class="box sq" x="20" y="60" width="190" height="62" rx="8"/>
+          <text class="t" x="34" y="86">SonarQube</text><text class="s" x="34" y="106">api/issues/search · :9000</text>
+          <rect class="box vc" x="20" y="260" width="190" height="62" rx="8"/>
+          <text class="t" x="34" y="286">Veracode (stand-in)</text><text class="s" x="34" y="306">…/findings · :9100</text>
+          <rect class="box sq" x="270" y="60" width="190" height="62" rx="8"/>
+          <text class="t" x="284" y="86">sonarqube gateway</text><text class="s" x="284" y="106">connector mapping · :8095</text>
+          <rect class="box vc" x="270" y="260" width="190" height="62" rx="8"/>
+          <text class="t" x="284" y="286">veracode gateway</text><text class="s" x="284" y="306">connector mapping · :8096</text>
+          <rect class="box prof" x="280" y="160" width="170" height="62" rx="8"/>
+          <text class="t" x="294" y="186">Shared profile</text><text class="s" x="294" y="206">finding.linkml.yaml</text>
+          <path class="e dash" d="M365 160 V126" marker-end="url(#a)"/><path class="e dash" d="M365 222 V256" marker-end="url(#a)"/>
+          <path class="e" d="M210 91 H266" marker-end="url(#a)"/><text class="l" x="218" y="84">reads</text>
+          <path class="e" d="M210 291 H266" marker-end="url(#a)"/><text class="l" x="218" y="284">reads</text>
+          <rect class="box" x="520" y="150" width="170" height="82" rx="8"/>
+          <text class="t" x="534" y="176">finding</text><text class="s" x="534" y="196">12 fields · unmapped</text>
+          <text class="s" x="534" y="214">via · profile · type</text>
+          <path class="e" d="M460 91 C495 91 495 168 516 168" marker-end="url(#a)"/>
+          <path class="e" d="M460 291 C495 291 495 214 516 214" marker-end="url(#a)"/>
+          
+          <rect class="box" x="740" y="165" width="160" height="52" rx="8"/>
+          <text class="t" x="754" y="187">Clients</text><text class="s" x="754" y="205">ARTIE · browser</text>
+          <path class="e" d="M690 191 H736" marker-end="url(#a)"/><text class="l" x="698" y="184">HAL</text>
+          <rect class="box lin" x="520" y="300" width="170" height="62" rx="8"/>
+          <text class="t" x="534" y="326">/mappings/finding</text><text class="s" x="534" y="346">OpenLineage event</text>
+          <path class="e lin" d="M605 232 V296" marker-end="url(#al)"/><text class="l" x="612" y="270">describedby</text>
+          <rect class="box" x="740" y="305" width="160" height="52" rx="8"/>
+          <text class="t" x="754" y="327">post.sh</text><text class="s" x="754" y="345">exhibit script</text>
+          <path class="e lin" d="M690 331 H736" marker-end="url(#al)"/>
+          <rect class="box lin" x="680" y="395" width="220" height="62" rx="8"/>
+          <text class="t" x="694" y="421">Marquez 0.50.0</text><text class="s" x="694" y="441">API :5050 · UI :3000</text>
+          <path class="e lin" d="M820 357 V391" marker-end="url(#al)"/>
+        </svg>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Piece</th><th>Holds</th><th>Lives in</th></tr></thead>
+          <tbody>
+            <tr><td>Shared profile</td><td>The 12 fields, their types and allowed values, and each field's match to OCSF 1.10.0</td><td><code>heart/heart-gateway/profiles/finding/finding.linkml.yaml</code></td></tr>
+            <tr><td>Relations</td><td>What each act means, whichever tool does it: <code>dismiss</code>, <code>comment</code>, <code>assign</code> and others</td><td><code>profiles/finding/relations.yaml</code></td></tr>
+            <tr><td>Connector mapping</td><td>For one tool: each profile field, made from that tool's fields</td><td><code>connectors/&lt;tool&gt;/finding.resource.yaml</code>, under <code>mapping:</code></td></tr>
+            <tr><td>Gateway</td><td>Serves findings, the profile (ALPS) and the mapping (OpenLineage)</td><td>One process per tool; set by environment variables</td></tr>
+            <tr><td>Lineage event</td><td>The mapping, generated from the connector</td><td>Served at <code>/mappings/finding</code></td></tr>
+            <tr><td>Marquez</td><td>Every event it is sent, with versions, graphs and search</td><td><code>exhibits/findings/marquez/compose.yaml</code>, fed by <code>post.sh</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="read">
+      <h2>One Finding, as a Client Reads It</h2>
+      <p>A Veracode finding that a reviewer has dismissed. The fields are the profile's. The links say where the
+        finding came from. With <code>Prefer: provenance</code>, the answer also carries the tool's own record, and
+        <code>Preference-Applied: provenance</code> confirms it.</p>
+      <div class="two">
+        <div class="card">
+          <h3><span class="tool vc">Veracode</span> <code>/findings/1048602</code></h3>
+<pre>id: 1048602
+title: SQL Injection
+kind: vulnerability
+state: dismissed
+severity: critical
+reason: false-positive
+rule: CWE-89
+file: src/main/java/acme/web/Orders.java
+line: 42
+first_seen: "2026-11-02T10:00:00Z"
+last_seen: "2026-12-08T10:00:00Z"</pre>
+        </div>
+        <div class="card">
+          <h3>Its links</h3>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Relation</th><th>Points to</th></tr></thead>
+              <tbody>
+                <tr><td class="r"><code>via</code> <span class="how">RFC 4287</span></td><td>The tool's own answer it was read from</td></tr>
+                <tr><td class="r"><code>profile</code> <span class="how">RFC 6906</span></td><td><code>/profiles/finding</code>: the fields and acts, as ALPS</td></tr>
+                <tr><td class="r"><code>type</code> <span class="how">RFC 6903</span></td><td><code>/profiles/finding#Finding</code></td></tr>
+                <tr><td class="r"><code>describedby</code> <span class="how">W3C POWDER</span></td><td><code>/mappings/finding</code>: how it was made, as OpenLineage</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="how">Each relation is also in the <code>Link</code> header, so a client sees them before it reads the body.</p>
+        </div>
+      </div>
+      <details>
+        <summary>The same finding with <code>Prefer: provenance</code> (YAML, trimmed to the status)</summary>
+        <div>
+<pre>state: dismissed
+reason: false-positive
+raw_data:
+  finding_status:
+    first_found_date: "2026-11-02T10:00:00.000Z"
+    status: OPEN
+    resolution: POTENTIAL_FALSE_POSITIVE
+    mitigation_review_status: NONE
+    new: false
+    resolution_status: APPROVED
+    last_seen_date: "2026-12-08T10:00:00.000Z"
+_links:
+  profile: { href: /profiles/finding }
+  via: { href: "http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings" }
+  describedby: { href: /mappings/finding, type: application/json }</pre>
+        </div>
+      </details>
+      <details>
+        <summary>A live SonarQube finding, with what the profile leaves to <code>unmapped</code></summary>
+        <div>
+<pre>id: 36bf9713-78df-41ab-91f8-41b194c6d78a
+title: Remove this if statement or edit its code blocks so that they're not all the same.
+kind: bug
+state: open
+severity: medium
+rule: python:S3923
+file: orders.py
+line: 29
+first_seen: "2026-12-11T06:24:59Z"
+unmapped:
+  project: orders
+  status: REOPENED
+  effort: 15min
+  tags: [convention, suspicious]
+  updateDate: 2026-12-11T08:49:20+0000
+  type: BUG
+  cleanCodeAttribute: CLEAR
+  impacts:
+    - severity: MEDIUM
+  # … textRange, flows, hash and 12 more of SonarQube's own fields</pre>
+          <p>The profile takes <code>impacts[0].softwareQuality</code> for <code>kind</code>.
+            <code>impacts[0].severity</code> stays under <code>unmapped</code>, ready if the mapping ever needs it.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="mapping">
+      <h2>The Mapping, Field by Field</h2>
+      <p>One row per profile field. Each tool's cell names the field it is made from and, in grey, how.
+        <span class="chip id">IDENTITY</span> means the value is taken unchanged;
+        <span class="chip tf">TRANSFORMATION</span> means it is rewritten (OpenLineage's terms);
+        <span class="chip gap">ABSENT</span> means the tool has nothing for that field.</p>
+      <div class="scroll">
+        <table class="wide">
+          <thead><tr><th>Field</th><th>SonarQube</th><th>Veracode</th><th>OCSF 1.10.0</th></tr></thead>
+          <tbody>
+            <tr><td class="f">id</td><td><code>key</code> <span class="chip id">IDENTITY</span></td><td><code>issue_id</code> <span class="chip id">IDENTITY</span></td><td><code>finding_info.uid</code> <span class="how">exact</span></td></tr>
+            <tr><td class="f">title</td><td><code>message</code> <span class="chip id">IDENTITY</span></td><td><code>finding_details.cwe.name</code> <span class="chip id">IDENTITY</span></td><td><code>finding_info.title</code> <span class="how">exact</span></td></tr>
+            <tr><td class="f">kind</td><td><code>impacts.0.softwareQuality</code> <span class="chip tf">TRANSFORMATION</span><span class="how">SECURITY → vulnerability, RELIABILITY → bug, MAINTAINABILITY → code-smell</span></td><td>always <code>vulnerability</code><span class="how">a constant; no input field</span></td><td><code>finding_info.types</code> <span class="how">close</span></td></tr>
+            <tr><td class="f">state</td><td><code>issueStatus</code> <span class="chip tf">TRANSFORMATION</span><span class="how">OPEN, CONFIRMED → open; FALSE_POSITIVE, ACCEPTED → dismissed; FIXED → fixed</span></td><td><code>finding_status.status</code> + <code>resolution_status</code> <span class="chip tf">TRANSFORMATION</span><span class="how">OPEN PROPOSED → pending; OPEN APPROVED → dismissed; CLOSED any → fixed</span></td><td><code>status_id</code> <span class="how">close</span></td></tr>
+            <tr><td class="f">severity</td><td><code>severity</code> <span class="chip tf">TRANSFORMATION</span><span class="how">BLOCKER → critical, CRITICAL → high, MAJOR → medium, MINOR → low, INFO → info</span></td><td><code>finding_details.severity</code> <span class="chip tf">TRANSFORMATION</span><span class="how">5 → critical, 4 → high, 3 → medium, 2 and 1 → low, 0 → info</span></td><td><code>severity_id</code> <span class="how">close</span></td></tr>
+            <tr><td class="f">reason</td><td><code>issueStatus</code> <span class="chip tf">TRANSFORMATION</span><span class="how">FALSE_POSITIVE → false-positive, ACCEPTED → accepted-risk</span></td><td><code>resolution_status</code> + <code>resolution</code> <span class="chip tf">TRANSFORMATION</span><span class="how">POTENTIAL_FALSE_POSITIVE → false-positive, MITIGATED → mitigated</span></td><td><span class="chip gap">NONE</span><span class="how">OCSF has no such attribute; <code>status_detail</code> is nearest</span></td></tr>
+            <tr><td class="f">rule</td><td><code>rule</code> <span class="chip id">IDENTITY</span></td><td><code>finding_details.cwe.id</code> <span class="chip tf">TRANSFORMATION</span><span class="how">written <code>CWE-{id}</code></span></td><td><code>vulnerabilities.affected_code.rule</code> <span class="how">close</span></td></tr>
+            <tr><td class="f">file</td><td><code>component</code> <span class="chip tf">TRANSFORMATION</span><span class="how">less the prefix <code>{project}:</code></span></td><td><code>finding_details.file_path</code> <span class="chip id">IDENTITY</span></td><td><code>…affected_code.file.path</code> <span class="how">close</span></td></tr>
+            <tr><td class="f">line</td><td><code>line</code> <span class="chip id">IDENTITY</span></td><td><code>finding_details.file_line_number</code> <span class="chip id">IDENTITY</span></td><td><code>…affected_code.start_line</code> <span class="how">exact</span></td></tr>
+            <tr><td class="f">assignee</td><td><code>assignee</code> <span class="chip id">IDENTITY</span></td><td><span class="chip gap">ABSENT</span><span class="how">"Veracode findings have no assignee."</span></td><td><code>assignee</code> <span class="how">close</span></td></tr>
+            <tr><td class="f">first_seen</td><td><code>creationDate</code> <span class="chip tf">TRANSFORMATION</span><span class="how">RFC 3339, in UTC</span></td><td><code>finding_status.first_found_date</code> <span class="chip tf">TRANSFORMATION</span><span class="how">RFC 3339, in UTC</span></td><td><code>finding_info.first_seen_time</code> <span class="how">close</span></td></tr>
+            <tr><td class="f">last_seen</td><td><span class="chip gap">ABSENT</span><span class="how">"SonarQube keeps no date a scan last found the issue; its updateDate changes on any edit."</span></td><td><code>finding_status.last_seen_date</code> <span class="chip tf">TRANSFORMATION</span><span class="how">RFC 3339, in UTC</span></td><td><code>finding_info.last_seen_time</code> <span class="how">close</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Where that is written: one field in each connector</summary>
+        <div>
+          <p><span class="tool sq">SonarQube</span> <code>connectors/sonarqube/finding.resource.yaml</code></p>
+<pre>state:
+  from: /issueStatus
+  values: { OPEN: open, CONFIRMED: open, FALSE_POSITIVE: dismissed, ACCEPTED: dismissed, FIXED: fixed }</pre>
+          <p><span class="tool vc">Veracode</span> <code>connectors/veracode/finding.resource.yaml</code></p>
+<pre># A mitigation is only proposed until an approver accepts it: pending, never dismissed.
+state:
+  from: "{/finding_status/status} {/finding_status/resolution_status}"
+  values:
+    OPEN NONE: open
+    OPEN PROPOSED: pending
+    OPEN APPROVED: dismissed
+    OPEN REJECTED: open
+    CLOSED NONE: fixed
+    CLOSED PROPOSED: fixed
+    CLOSED APPROVED: fixed
+    CLOSED REJECTED: fixed</pre>
+          <p>A value missing from a table makes no field. The gateway leaves the field out rather than guess.</p>
+        </div>
+      </details>
+      <details>
+        <summary>The same field as the gateway serves it, at <code>/mappings/finding</code> (YAML, one field)</summary>
+        <div>
+<pre>schemaURL: https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/JobEvent
+producer: https://w3id.org/heart-rise/heart-gateway
+job: { namespace: heart-gateway, name: veracode }
+inputs:
+  - namespace: http://localhost:9100
+    name: appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+outputs:
+  - namespace: https://w3id.org/heart-rise/profiles
+    name: finding
+    facets:
+      columnLineage:
+        fields:
+          state:
+            inputFields:
+              - field: finding_status.status
+                transformations:
+                  - type: DIRECT
+                    subtype: TRANSFORMATION
+                    description: 'Made from the template {/finding_status/status} {/finding_status/resolution_status}.
+                      Each value as the profile says it: OPEN NONE as open, OPEN PROPOSED as pending,
+                      OPEN APPROVED as dismissed, … CLOSED REJECTED as fixed.'
+              - field: finding_status.resolution_status
+                # … the same transformation</pre>
+          <p>The input's namespace is the tool's host, and its name is the path the gateway reads. Point a gateway
+            at another SonarQube and Marquez shows another input.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="marquez">
+      <h2>Where Marquez Fits</h2>
+      <p>Marquez is the open-source reference server for OpenLineage. It stores lineage events and draws them. It
+        doesn't read findings, and it doesn't call the gateways. <code>post.sh</code> fetches each gateway's
+        <code>/mappings/finding</code> and sends it to Marquez, which keeps every version it is sent.</p>
+      <figure>
+        <img src="marquez-jobs.jpg" alt="Marquez table-level lineage: two input datasets, SonarQube's api/issues/search and Veracode's findings, each feed a job, sonarqube and veracode, which both write the finding dataset with its 12 fields." loading="lazy">
+        <figcaption>Table level: each tool's records feed its gateway job, and both jobs write the one <code>finding</code> dataset.</figcaption>
+      </figure>
+      <figure>
+        <img src="marquez-columns-state.jpg" alt="Marquez column-level lineage of finding with the state field selected: highlighted edges run from SonarQube's issueStatus and Veracode's finding_status fields into state; a side panel lists each finding field with its type and the profile's description of it." loading="lazy">
+        <figcaption>Column level, with <code>state</code> selected. Its edges run from SonarQube's <code>issueStatus</code>
+          and from Veracode's two status fields. The panel lists each profile field with its LinkML type and its
+          description.</figcaption>
+      </figure>
+      <details>
+        <summary>The field panel: how each field is made, as Marquez keeps it</summary>
+        <div>
+          <figure class="narrow">
+            <img src="marquez-field-panel.jpg" alt="Marquez facet panel listing finding fields with transformationType IDENTITY or TRANSFORMATION and a transformation description such as 'Less the prefix {/project}:.'" loading="lazy">
+            <figcaption>One entry per field: <code>IDENTITY</code> or <code>TRANSFORMATION</code>, and the how in words.
+              When two tools feed a field, Marquez keeps one of these entries, not one per tool.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <div class="two">
+        <div class="card">
+          <h3>What it gives the people who keep the mapping</h3>
+          <ul>
+            <li>One picture of every job that feeds the profile, across tools.</li>
+            <li>What each profile field means, in the profile's own words.</li>
+            <li>Field-level edges: which tool field feeds which profile field.</li>
+            <li>The how, per field: identity or transformation, in words.</li>
+            <li>A version of each dataset per run (three of <code>finding</code> so far), and of each job.</li>
+            <li>Search and an HTTP API over the same graph.</li>
+            <li>An open format: any tool that reads OpenLineage reads the same events.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What stays with the gateway</h3>
+          <ul>
+            <li>The findings themselves, and their values.</li>
+            <li>The tool's own answer, at <code>via</code>.</li>
+            <li>The tool's whole record, with <code>Prefer: provenance</code>.</li>
+            <li>Each tool's own how, at its <code>/mappings/finding</code>.</li>
+            <li>Why a tool has nothing for a field (<code>absent:</code>), in the connector.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <h2>Stories: Troubleshooting, Maintenance, Change, Configuration</h2>
+
+      <article class="story">
+        <span class="tag">Troubleshooting</span>
+        <p class="q">"Why does Veracode finding 1048602 say dismissed?"</p>
+        <p class="who">Dana Miller, security lead, before a release review.</p>
+        <ol>
+          <li>Read the finding. It shows <code>state: dismissed</code> and <code>reason: false-positive</code>.</li>
+          <li>Open Marquez's column view of <code>finding</code> and select <code>state</code>. It is made from
+            <code>finding_status.status</code> and <code>finding_status.resolution_status</code>.</li>
+          <li>Follow the finding's <code>describedby</code> link. The Veracode gateway's mapping lists the rule
+            that applies: <code>OPEN APPROVED</code> becomes dismissed.</li>
+          <li>Read the finding again with <code>Prefer: provenance</code>. The tool's record shows
+            <code>status: OPEN</code>, <code>resolution_status: APPROVED</code> and
+            <code>resolution: POTENTIAL_FALSE_POSITIVE</code>.</li>
+          <li>So an approver approved a proposed false positive. If that looks wrong, <code>via</code> gives
+            Veracode's own address to check it there.</li>
+        </ol>
+        <div class="status">
+          <div class="now"><b>Works today</b>All five steps.</div>
+          <div class="next"><b>Next</b>Each value names its own sources (W3C PROV), so steps 2 to 4 become one read.</div>
+        </div>
+      </article>
+
+      <article class="story">
+        <span class="tag">Troubleshooting a gap</span>
+        <p class="q">"Why has SonarQube finding 36bf9713 no <code>last_seen</code>, and no <code>assignee</code>?"</p>
+        <p class="who">Sam Ortiz, platform engineer, comparing the two tools' findings side by side.</p>
+        <ul>
+          <li><b>last_seen:</b> Marquez shows no SonarQube edge into it. The connector says why: SonarQube keeps no
+            date a scan last found the issue, and its <code>updateDate</code> changes on any edit.</li>
+          <li><b>assignee:</b> Marquez shows the edge from SonarQube's <code>assignee</code>. This issue has no
+            assignee, so the finding leaves the field out rather than send an empty value.</li>
+        </ul>
+        <div class="status">
+          <div class="now"><b>Works today</b>The missing edge is visible in Marquez, and the reason is in the connector.</div>
+          <div class="next"><b>Next</b>The gateway serves the reason too, in a mapping resource of its own; OpenLineage has no place for it.</div>
+        </div>
+      </article>
+
+      <article class="story">
+        <span class="tag">Maintenance</span>
+        <p class="q">"SonarQube is changing its issues API. Which finding fields do we need to check?"</p>
+        <p class="who">Sam Ortiz, before a SonarQube upgrade.</p>
+        <ul>
+          <li>SonarQube's own changelog for <code>api/issues/search</code> shows the churn. Version 10.4 replaced
+            <code>statuses</code> with <code>issueStatuses</code> and deprecated <code>severity</code> and
+            <code>type</code> in favour of impacts. Version 10.8 says: "The response fields 'severity' and 'type' are
+            not deprecated anymore."</li>
+          <li>Marquez lists the fields to check: <code>issueStatus</code> feeds <code>state</code> and
+            <code>reason</code>; <code>severity</code> feeds <code>severity</code>;
+            <code>impacts.0.softwareQuality</code> feeds <code>kind</code>. You get that from the picture, without
+            reading code.</li>
+          <li>The replacements are already in hand. The old <code>status</code> and <code>impacts[0].severity</code>
+            are served under <code>unmapped</code>, so a change is one line in the connector.</li>
+          <li>After the change, restart the gateway and run <code>post.sh</code>. Marquez keeps a new version of
+            <code>finding</code> beside the old one.</li>
+        </ul>
+        <div class="status">
+          <div class="now"><b>Works today</b>Start from <code>finding</code> and follow the edges back to the tool.</div>
+          <div class="next"><b>Limit</b>Starting from the tool's field instead fails in Marquez 0.50.0 (HTTP 500).</div>
+        </div>
+      </article>
+
+      <article class="story">
+        <span class="tag">Change and audit</span>
+        <p class="q">"What did the mapping say when this finding was dismissed, and who changed it since?"</p>
+        <p class="who">Priya Raman, internal audit.</p>
+        <ul>
+          <li><b>Who and why:</b> the connector YAML is in git. Each line of the mapping has an author, a date and a
+            commit message.</li>
+          <li><b>What it was:</b> Marquez keeps a version of <code>finding</code> and of each job for every run it
+            is sent, with that run's column lineage.</li>
+          <li><b>What this finding was made by:</b> its <code>describedby</code> link points to the mapping the
+            gateway serves now.</li>
+        </ul>
+        <div class="status">
+          <div class="now"><b>Works today</b>Git history and Marquez versions.</div>
+          <div class="next"><b>Next</b>A version in the <code>describedby</code> link, so an old answer still points to the mapping it was made by.</div>
+        </div>
+      </article>
+
+      <article class="story">
+        <span class="tag">Configuration</span>
+        <p class="q">"Can we point this at staging, or add a third scanner, without touching the profile?"</p>
+        <p class="who">Sam Ortiz, setting up a second environment.</p>
+        <ul>
+          <li><b>Staging SonarQube:</b> change <code>UPSTREAM_URL</code>. The input dataset's namespace is that
+            host, so Marquez shows staging and production as two separate inputs.</li>
+          <li><b>A third scanner (Semgrep):</b> add a connector folder whose <code>connector.yaml</code> says
+            <code>shared-profile: ../../profiles/finding</code>, with its own <code>mapping:</code>. The profile
+            stays as it is, and Marquez shows a third job writing <code>finding</code>.</li>
+        </ul>
+        <div class="status">
+          <div class="now"><b>Works today</b>Any number of connectors, one per tool; this was proven with two.</div>
+          <div class="next"><b>Next</b>Semgrep, through its SARIF output.</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="knobs">
+      <h2>What You Can Change, and Where</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>To change</th><th>Edit</th><th>In</th><th>Marquez then shows</th></tr></thead>
+          <tbody>
+            <tr><td>How one field is made</td><td>its entry under <code>mapping:</code></td><td><code>connectors/&lt;tool&gt;/finding.resource.yaml</code></td><td>A new version of <code>finding</code>; the edges move</td></tr>
+            <tr><td>A field's meaning, type or allowed values</td><td>the field (slot) or an enum</td><td><code>profiles/finding/finding.linkml.yaml</code></td><td>A new column or type in <code>finding</code>'s schema</td></tr>
+            <tr><td>What an act means</td><td>the relation</td><td><code>profiles/finding/relations.yaml</code></td><td>Nothing: acts aren't lineage</td></tr>
+            <tr><td>Which tool instance is read</td><td><code>UPSTREAM_URL</code></td><td><code>exhibits/findings/&lt;tool&gt;/gateway.sh</code></td><td>A new input dataset</td></tr>
+            <tr><td>Who may call the gateway</td><td><code>HEART_AUTH_BEARER_TOKENS</code> (hashes only)</td><td><code>gateway.sh</code></td><td>Nothing</td></tr>
+            <tr><td>Which Marquez gets the lineage</td><td><code>MARQUEZ_URL</code>, <code>GATEWAY_TOKEN</code></td><td><code>exhibits/findings/marquez/post.sh</code></td><td>Nothing</td></tr>
+            <tr><td>Marquez's ports and version</td><td>the services</td><td><code>exhibits/findings/marquez/compose.yaml</code></td><td>Nothing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Where It Stops</h2>
+      <p>These are limits of Marquez 0.50.0 as it runs here, and of our setup today.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Limit</th><th>Today</th></tr></thead>
+          <tbody>
+            <tr><td>Marquez sees fields, never findings or values</td><td>Values come from the gateway: <code>via</code> and <code>Prefer: provenance</code></td></tr>
+            <tr><td>Marquez keeps column lineage only from a run, not from the design-time JobEvent the gateway serves</td><td><code>post.sh</code> also sends the same lineage as one run</td></tr>
+            <tr><td>Marquez reads the how only from the older, deprecated facet members</td><td><code>post.sh</code> copies the how into them</td></tr>
+            <tr><td>When two tools feed one field, Marquez keeps one how, not one per tool</td><td>Each gateway's <code>/mappings/finding</code> keeps its own</td></tr>
+            <tr><td>The lineage query starting from a tool's field fails (HTTP 500)</td><td>Start from <code>finding</code>; the column view shows both directions</td></tr>
+            <tr><td>Reasons for absent fields have no place in OpenLineage</td><td>They are in the connector YAML; next, in a mapping resource</td></tr>
+            <tr><td>The gateways don't send lineage on their own</td><td><code>post.sh</code> sends it; next, the gateway posts at start</td></tr>
+            <tr><td>Marquez has no authentication by default</td><td>The exhibit binds it to <code>127.0.0.1</code></td></tr>
+            <tr><td>Veracode here is a stand-in: the test suite's fake, holding three findings</td><td>Real Veracode needs request signing, which the gateway lacks so far</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="next">
+      <h2>Next</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Step</th><th>What it gives</th></tr></thead>
+          <tbody>
+            <tr><td>The gateway posts to <code>OPENLINEAGE_URL</code> at start</td><td>No script; Marquez stays current whenever a connector changes</td></tr>
+            <tr><td>A mapping resource: absent reasons, exact or close matches, and SSSOM</td><td>The why behind each edge, served with the mapping</td></tr>
+            <tr><td>Per-value provenance (W3C PROV)</td><td>Each value in an answer names its own sources</td></tr>
+            <tr><td>Semgrep as a third connector</td><td>A third tool, with the profile unchanged</td></tr>
+            <tr><td>Marquez reachable on the same Wi-Fi</td><td>The picture on a phone</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Run it yourself</summary>
+        <div>
+<pre># SonarQube on :9000, seeded with a small sample project
+exhibits/findings/sonarqube/run.sh
+exhibits/findings/sonarqube/seed.sh
+exhibits/findings/sonarqube/gateway.sh        # gateway on :8095
+
+# Veracode stand-in on :9100 (exhibits/findings/veracode/standin.jsh, run in jshell)
+exhibits/findings/veracode/gateway.sh         # gateway on :8096
+
+# Marquez: API on :5050, UI on :3000
+docker compose -f exhibits/findings/marquez/compose.yaml up -d
+exhibits/findings/marquez/post.sh
+open http://localhost:3000</pre>
+        </div>
+      </details>
+      <details>
+        <summary>Standards in play</summary>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Standard</th><th>Used for</th></tr></thead>
+            <tbody>
+              <tr><td>HAL, with HEART's schema forms</td><td>The finding, its links and its acts</td></tr>
+              <tr><td>ALPS</td><td>The profile served at <code>/profiles/finding</code></td></tr>
+              <tr><td>LinkML</td><td>The source of the profile's fields, types and enums</td></tr>
+              <tr><td>OCSF 1.10.0</td><td>Field matches (Application Security Posture Finding, class 2007); <code>unmapped</code>, <code>raw_data</code></td></tr>
+              <tr><td>RFC 6906, RFC 6903, RFC 4287, W3C POWDER</td><td>The <code>profile</code>, <code>type</code>, <code>via</code> and <code>describedby</code> links</td></tr>
+              <tr><td>RFC 7240</td><td><code>Prefer: provenance</code> and <code>Preference-Applied</code></td></tr>
+              <tr><td>RFC 3339</td><td>Times, in UTC</td></tr>
+              <tr><td>OpenLineage 2-0-2</td><td>JobEvent and RunEvent; column lineage facet 1-2-0; schema facet 1-1-1</td></tr>
+              <tr><td>Marquez 0.50.0</td><td>OpenLineage's reference server and UI</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <p class="foot">Built on the findings gateway's local commits of 11 Dec 2026. The run before this one is in
+      <a href="../findings-two-scanners/">One Profile, Two Scanners</a>, and the design behind it is in
+      <a href="../lineage-and-mapping/">Lineage, Ontology and the Gateway</a>.</p>
+  </div>
+</main>
