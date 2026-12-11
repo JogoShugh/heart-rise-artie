@@ -11,7 +11,13 @@ import com.artie.heart.Profile
 internal class ProfileLinks(private val profile: Profile, private val upstreamUrl: String) {
     /** [lifted], the state's other links, with these, its source the upstream's answer at [source]. */
     fun of(lifted: Hypermedia, source: String): Hypermedia {
-        val type = profile.semantics?.let { mapOf("type" to mapOf("href" to "${profile.path}#${it.type}")) }
+        // A shared profile says its type; the gateway then serves the mapping too, as OpenLineage (Lineage).
+        val type = profile.semantics?.let {
+            mapOf(
+                "type" to mapOf("href" to "${profile.path}#${it.type}"),
+                "describedby" to mapOf("href" to "/mappings/${profile.name}", "type" to "application/json"),
+            )
+        }
         val said = mapOf(
             "profile" to mapOf("href" to profile.path),
             "via" to mapOf("href" to upstreamUrl.trimEnd('/') + source),

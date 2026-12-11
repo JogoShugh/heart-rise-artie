@@ -93,6 +93,9 @@ class Gateway(
         (relations(spec, connector) + linkRelations(spec)).distinctBy { it.id },
     )
 
+    /** How the connector's resource is made in its shared profile's fields, as OpenLineage says it, if it is. */
+    private val lineage = Lineage.of(connector, spec, upstreamUrl.orEmpty())
+
     private fun linkRelations(spec: GatewaySpec): List<Relation> {
         val linked = rules ?: return emptyList()
         val reads = spec.routes.values.filter { it.method == "GET" }
@@ -163,7 +166,8 @@ class Gateway(
         /** The controls the owner puts in front of the upstream for a client passing through (GATEWAY_DAM). */
         dam: Dam = Dam.NONE,
     ): HttpHandler {
-        val heart = HeartHttp(resources, credentials, settings, passthrough?.routes.orEmpty())
+        val mapped = listOfNotNull(lineage?.route(vocabulary.name, mapper))
+        val heart = HeartHttp(resources, credentials, settings, passthrough?.routes.orEmpty() + mapped)
         val passing = PassThroughMode(recorded, auth, credentials, dam, readable, rungs)
         val served = passing.then(CareAsked(care)).then(ProvenanceAsked).then(heart)
         val recording = record?.servingFilter?.then(served) ?: served

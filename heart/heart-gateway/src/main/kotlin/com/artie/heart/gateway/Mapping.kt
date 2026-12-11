@@ -86,6 +86,24 @@ class FieldMapping(
         else -> listOf(JsonPointer.compile(from))
     }
 
+    /** The upstream fields it is made from, each named as OpenLineage names a nested field: `finding_status.status`. */
+    val sources: List<String> = members.map { it.toString().removePrefix("/").replace('/', '.') }
+
+    /** Whether the field is its one upstream field's value unchanged (OpenLineage's IDENTITY), not made from it. */
+    val identity: Boolean = members.size == 1 && from == members.single().toString() && values == null &&
+        type == null && dropPrefix == null
+
+    /** How the field is made from its upstream fields, in words; none when it is one of them, unchanged. */
+    val how: String?
+        get() = listOfNotNull(
+            from?.takeIf { '{' in it }?.let { "Made from the template $it." },
+            values?.entries?.joinToString(", ", "Each value as the profile says it: ", ".") { (k, v) ->
+                "$k as ${v.asText()}"
+            },
+            dropPrefix?.let { "Less the prefix $it." },
+            type?.let { "Written as an RFC 3339 $it, in UTC." },
+        ).joinToString(" ").ifEmpty { null }
+
     /** The field, from [state], the upstream's; null when the upstream has nothing for it. */
     fun of(state: JsonNode): JsonNode? {
         val upstream = from?.let { Normal(it, null).of(state) } ?: return value

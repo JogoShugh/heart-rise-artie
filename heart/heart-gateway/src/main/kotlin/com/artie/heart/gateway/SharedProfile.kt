@@ -15,7 +15,16 @@ import java.nio.file.Path
  * profile's type and that class's slots its fields, and its relations, `relations.yaml`, each with what it means
  * whichever tool does it. A connector names the folder by its `shared-profile`.
  */
-class SharedProfile(val title: String, val doc: String, val semantics: Semantics, val relations: List<Relation>) {
+class SharedProfile(
+    /** The profile's own URI, its LinkML schema's id: `https://w3id.org/heart-rise/profiles/finding`. */
+    val id: String,
+    val title: String,
+    val doc: String,
+    val semantics: Semantics,
+    val relations: List<Relation>,
+    /** Each field's range, by its name, as LinkML names it: `string`, `datetime`, an enum's name. */
+    val ranges: Map<String, String>,
+) {
     companion object {
         /** The shared profile [name] in [folder], or a refusal naming what is missing. */
         fun load(folder: Path, name: String): SharedProfile {
@@ -31,15 +40,21 @@ class SharedProfile(val title: String, val doc: String, val semantics: Semantics
                 SemanticField(slot, about.path("description").asText())
             }
             val relations = yaml.readTree(folder.resolve(RELATIONS).toFile()).map { relation(folder, it) }
+            val range = schema.path("default_range").asText(DEFAULT_RANGE)
             return SharedProfile(
+                text(schema, "id", folder, file),
                 text(schema, "title", folder, file),
                 text(schema, "description", folder, file),
                 Semantics(type, described.path("description").asText(), fields),
                 relations,
+                fields.associate { it.id to schema.path("slots").path(it.id).path("range").asText(range) },
             )
         }
 
         private const val RELATIONS = "relations.yaml"
+
+        /** LinkML's own default range, when the schema names none. */
+        private const val DEFAULT_RANGE = "string"
 
         private fun relation(folder: Path, node: JsonNode): Relation {
             val id = text(node, "id", folder, RELATIONS)

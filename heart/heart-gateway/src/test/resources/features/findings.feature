@@ -176,6 +176,67 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          | http://localhost:9000/api/issues/search?issues=AZy1-Lp0c                                  |
       | Veracode  | 1234      | OPEN NONE       | 4                 | https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings |
 
+  Scenario: A finding links the mapping it was made by, as OpenLineage's lineage of each of its fields
+    The mapping is an OpenLineage job event: lineage known by design, which lineage tools such as Marquez read.
+    The gateway's connector is the job, the tool's records its input, the profile its output, and each field of
+    the output names the input's fields it is made from, and how (OpenLineage's column lineage).
+    Given each tool's gateway with its shipped connector
+    And the tools hold these findings
+      | tool      | id        | status upstream | severity upstream |
+      | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          |
+      | Veracode  | 1234      | OPEN NONE       | 4                 |
+    When a client reads each finding by its id, through its tool's gateway
+    And the client follows each finding's "describedby" link
+    Then each mapping is an OpenLineage job event
+      | tool      | job namespace | job name  | input namespace          | input name                                                            | output namespace                     | output name |
+      | SonarQube | heart-gateway | sonarqube | http://localhost:9000    | api/issues/search                                                     | https://w3id.org/heart-rise/profiles | finding     |
+      | Veracode  | heart-gateway | veracode  | https://api.veracode.com | appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings | https://w3id.org/heart-rise/profiles | finding     |
+    And each mapping's output has the profile's fields as its schema
+      | field      | type     |
+      | id         | string   |
+      | title      | string   |
+      | kind       | Kind     |
+      | state      | State    |
+      | severity   | Severity |
+      | reason     | Reason   |
+      | rule       | string   |
+      | file       | string   |
+      | line       | integer  |
+      | assignee   | string   |
+      | first_seen | datetime |
+      | last_seen  | datetime |
+    And each mapping's output fields are made from these input fields
+      | tool      | field      | from                             | type   | subtype        |
+      | SonarQube | id         | key                              | DIRECT | IDENTITY       |
+      | SonarQube | title      | message                          | DIRECT | IDENTITY       |
+      | SonarQube | kind       | impacts.0.softwareQuality        | DIRECT | TRANSFORMATION |
+      | SonarQube | state      | issueStatus                      | DIRECT | TRANSFORMATION |
+      | SonarQube | severity   | severity                         | DIRECT | TRANSFORMATION |
+      | SonarQube | reason     | issueStatus                      | DIRECT | TRANSFORMATION |
+      | SonarQube | rule       | rule                             | DIRECT | IDENTITY       |
+      | SonarQube | file       | component                        | DIRECT | TRANSFORMATION |
+      | SonarQube | line       | line                             | DIRECT | IDENTITY       |
+      | SonarQube | assignee   | assignee                         | DIRECT | IDENTITY       |
+      | SonarQube | first_seen | creationDate                     | DIRECT | TRANSFORMATION |
+      | Veracode  | id         | issue_id                         | DIRECT | IDENTITY       |
+      | Veracode  | title      | finding_details.cwe.name         | DIRECT | IDENTITY       |
+      | Veracode  | state      | finding_status.status            | DIRECT | TRANSFORMATION |
+      | Veracode  | state      | finding_status.resolution_status | DIRECT | TRANSFORMATION |
+      | Veracode  | severity   | finding_details.severity         | DIRECT | TRANSFORMATION |
+      | Veracode  | reason     | finding_status.resolution_status | DIRECT | TRANSFORMATION |
+      | Veracode  | reason     | finding_status.resolution        | DIRECT | TRANSFORMATION |
+      | Veracode  | rule       | finding_details.cwe.id           | DIRECT | TRANSFORMATION |
+      | Veracode  | file       | finding_details.file_path        | DIRECT | IDENTITY       |
+      | Veracode  | line       | finding_details.file_line_number | DIRECT | IDENTITY       |
+      | Veracode  | first_seen | finding_status.first_found_date  | DIRECT | TRANSFORMATION |
+      | Veracode  | last_seen  | finding_status.last_seen_date    | DIRECT | TRANSFORMATION |
+    And no mapping names an input field for these
+      | tool      | field     |
+      | SonarQube | last_seen |
+      | Veracode  | kind      |
+      | Veracode  | assignee  |
+    And each mapping's input lists every field the output is made from, as its schema
+
   Scenario Outline: A finding's form keeps its tool's own words, beside the profile's
     Given the <tool> gateway with the shipped connector
     And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"

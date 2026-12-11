@@ -39,6 +39,9 @@ class FindingSteps {
     /** The finding profile, as each tool's gateway serves it. */
     private val profiles = mutableMapOf<Tool, Response>()
 
+    /** The mapping each tool's finding links, as its gateway serves it. */
+    private val mappings = mutableMapOf<Tool, JsonNode>()
+
     /** The profile's ALPS descriptors, by id, as the first gateway serves them. */
     private val descriptors: Map<String, JsonNode>
         get() = mapper.readTree(profiles.values.first().bodyString()).path("alps").path("descriptor")
@@ -141,6 +144,16 @@ class FindingSteps {
         gateway = gateways.getValue(tool)
         follows("finding:find-by-id", id, tool)
         read[tool to id] = responses.last()
+    }
+
+    /** Each finding read, its link [relation] followed through its tool's gateway: the mapping it was made by. */
+    @When("the client follows each finding's {string} link")
+    fun followEach(relation: String) = read.forEach { (finding, response) ->
+        val href = mapper.readTree(response.bodyString()).path("_links").path(relation).path("href").asText()
+        gateway = gateways.getValue(finding.first)
+        val answer = call(Request(Method.GET, href))
+        assertEquals(200, answer.status.code, "$href: ${answer.bodyString()}")
+        mappings[finding.first] = mapper.readTree(answer.bodyString())
     }
 
     /** The finding profile, as ALPS, from each tool's gateway. */
@@ -262,6 +275,61 @@ class FindingSteps {
         }
     }
 
+    /** Each tool's mapping is an OpenLineage 2-0-2 JobEvent (no run): its job, its one input, its one output. */
+    @Then("each mapping is an OpenLineage job event")
+    fun jobEvents(table: DataTable) = table.asMaps().forEach { row ->
+        val event = mappings.getValue(tool(row.getValue("tool")))
+        assertEquals(OPENLINEAGE, event.path("schemaURL").asText(), "$event")
+        assertTrue(event.path("run").isMissingNode, "a job event has no run: $event")
+        assertTrue(event.path("eventTime").asText().isNotEmpty() && event.path("producer").asText().isNotEmpty())
+        val named = { node: JsonNode -> node.path("namespace").asText() to node.path("name").asText() }
+        assertEquals(row["job namespace"] to row["job name"], named(event.path("job")), "$event")
+        assertEquals(listOf(row["input namespace"] to row["input name"]), event.path("inputs").map(named), "$event")
+        assertEquals(listOf(row["output namespace"] to row["output name"]), event.path("outputs").map(named), "$event")
+    }
+
+    @Then("each mapping's output has the profile's fields as its schema")
+    fun outputSchema(table: DataTable) = mappings.forEach { (tool, event) ->
+        val schema = event.path("outputs").path(0).path("facets").path("schema")
+        val fields = schema.path("fields").map { it.path("name").asText() to it.path("type").asText() }
+        assertEquals(table.asMaps().map { it["field"] to it["type"] }, fields, "$tool: $schema")
+    }
+
+    /** For each tool and field, its column lineage names exactly these input fields, each by its transformation. */
+    @Then("each mapping's output fields are made from these input fields")
+    fun madeFrom(table: DataTable) = table.asMaps().groupBy { tool(it.getValue("tool")) to it.getValue("field") }
+        .forEach { (at, rows) ->
+            val (tool, field) = at
+            val event = mappings.getValue(tool)
+            val input = event.path("inputs").path(0)
+            val named = { node: JsonNode -> node.path("namespace").asText() to node.path("name").asText() }
+            val said = lineage(event).path(field).path("inputFields").map { from ->
+                assertEquals(named(input), named(from), "$tool $field: $from")
+                val how = from.path("transformations").path(0)
+                listOf(from.path("field").asText(), how.path("type").asText(), how.path("subtype").asText())
+            }.toSet()
+            assertEquals(rows.map { listOf(it["from"], it["type"], it["subtype"]) }.toSet(), said, "$tool $field")
+        }
+
+    @Then("no mapping names an input field for these")
+    fun noInput(table: DataTable) = table.asMaps().forEach { row ->
+        val fields = lineage(mappings.getValue(tool(row.getValue("tool")))).path(row.getValue("field"))
+        assertTrue(fields.path("inputFields").isEmpty, "${row["tool"]} ${row["field"]}: $fields")
+    }
+
+    @Then("each mapping's input lists every field the output is made from, as its schema")
+    fun inputSchema() = mappings.forEach { (tool, event) ->
+        val listed = event.path("inputs").path(0).path("facets").path("schema").path("fields")
+            .map { it.path("name").asText() }.toSet()
+        val used = lineage(event).properties().flatMap { (_, made) -> made.path("inputFields").toList() }
+            .map { it.path("field").asText() }.toSet()
+        assertEquals(used, listed, "$tool")
+    }
+
+    /** The column lineage of [event]'s output: each output field, with the input fields it is made from. */
+    private fun lineage(event: JsonNode): JsonNode = event.path("outputs").path(0).path("facets")
+        .path("columnLineage").path("fields")
+
     @Then("the finding's form {string} says {string}")
     fun formSays(key: String, description: String) =
         assertEquals(description, json.path("_forms").path(key).path("description").asText(), "${json.path("_forms")}")
@@ -313,6 +381,7 @@ class FindingSteps {
     private companion object {
         const val HAL = "application/hal+json"
         const val ALPS = "application/alps+json"
+        const val OPENLINEAGE = "https://openlineage.io/spec/2-0-2/OpenLineage.json"
         const val JSON = "application/json"
         const val FORM = "application/x-www-form-urlencoded"
         const val SONAR = "http://localhost:9000"
