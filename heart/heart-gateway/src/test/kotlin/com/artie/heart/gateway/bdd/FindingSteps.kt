@@ -251,6 +251,17 @@ class FindingSteps {
         assertEquals(row["type"], descriptors[row.getValue("relation")]?.path("type")?.asText(), "${descriptors.keys}")
     }
 
+    /** Each relation is a link in `_links` to its href, and an RFC 8288 link of the answer's Link header too. */
+    @Then("the finding links these, in its body and in its Link header")
+    fun linksThese(table: DataTable) {
+        val header = responses.last().headerValues("Link").filterNotNull().joinToString(", ")
+        table.asMaps().forEach { row ->
+            val (relation, href) = row.getValue("relation") to row.getValue("href")
+            assertEquals(href, json.path("_links").path(relation).path("href").asText(), "${json.path("_links")}")
+            assertTrue("<$href>; rel=\"$relation\"" in header, "Link: $header")
+        }
+    }
+
     @Then("the finding's form {string} says {string}")
     fun formSays(key: String, description: String) =
         assertEquals(description, json.path("_forms").path(key).path("description").asText(), "${json.path("_forms")}")

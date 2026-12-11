@@ -235,6 +235,8 @@ class ResourceHandler<S, K>(
                 .header("Cache-Control", "no-cache")
                 .header(LINK, Negotiation.profileLinks(dialect))
                 .header(LINK, Alternates.links(resource.location(state)))
+                // The state's own links a client may want before reading the body: its profile, its source.
+                .let { r -> type.state.hypermediaOf(state).linkHeader?.let { r.header(LINK, it) } ?: r }
                 .header(Negotiation.CONTENT_PROFILE, Negotiation.contentProfile(dialect))
                 .header(VARY, vary(dialect))
                 // RFC 7240: confirms what was honoured; the payload alone may not say.

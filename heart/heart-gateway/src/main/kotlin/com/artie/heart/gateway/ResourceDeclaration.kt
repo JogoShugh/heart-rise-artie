@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
 import com.fasterxml.jackson.databind.node.TextNode
+import java.net.URLEncoder
 
 /**
  * One resource of an upstream whose paths aren't HEART's, from its
@@ -233,7 +234,20 @@ class Normal(val from: StatePointer, val values: Map<String, JsonNode>?) {
  * template of the read's path variables (`issues: "{id}"`), and of what it lists, the one item whose pointers are
  * those variables.
  */
-class ReadBy(val operation: OperationId, val query: Map<String, String>)
+class ReadBy(val operation: OperationId, val query: Map<String, String>) {
+    /** Where the list at [path] is asked for the resource at [at], the read's path variables: its query filled. */
+    fun address(path: String, at: Map<String, String>): String {
+        val filled = query.entries.joinToString("&") { (name, template) ->
+            "$name=" + URLEncoder.encode(VARIABLE.replace(template) { at[it.groupValues[1]].orEmpty() }, Charsets.UTF_8)
+        }
+        return if (filled.isEmpty()) path else "$path?$filled"
+    }
+
+    private companion object {
+        /** A variable of the read's path in a query's value: `{id}`. */
+        val VARIABLE = Regex("\\{([A-Za-z0-9_]+)}")
+    }
+}
 
 /**
  * A list paged by number: the query parameter [page] names the page; the answer says which page it is ([index]),

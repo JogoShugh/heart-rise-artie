@@ -124,6 +124,7 @@ class Gateway(
             val lifter = rules?.let { linked -> writer?.let { LinkLifter(linked.embedding(file.embed), it, profile) } }
             file.noun to DeclaredResource(
                 file, spec, vocabulary, calls, read, mapper, lifter, upstreamPath = upstreamPath,
+                upstreamUrl = upstreamUrl.orEmpty(),
             ) { noun, body ->
                 checkNotNull(declared[noun]) { "${file.file}: no resource $noun" }.location(body)
             }

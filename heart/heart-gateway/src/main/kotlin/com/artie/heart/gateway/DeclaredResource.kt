@@ -36,7 +36,7 @@ import java.net.URLEncoder
 internal class DeclaredResource(
     private val declared: ResourceDeclaration,
     private val spec: GatewaySpec,
-    profile: Profile,
+    private val profile: Profile,
     private val calls: Upstream,
     read: (Answer) -> Reading,
     private val mapper: ObjectMapper,
@@ -47,6 +47,8 @@ internal class DeclaredResource(
      * its whole address is called at its path under it.
      */
     upstreamPath: String = "",
+    /** The upstream's own address, which a resource's source is named under: SonarQube's, Veracode's application. */
+    private val upstreamUrl: String = "",
     /** Where a resource of another declared type lives, by its noun and the upstream's answer for it. */
     private val locate: (noun: String, body: JsonNode) -> String = { noun, _ -> error("no resource $noun") },
 ) {
@@ -59,6 +61,8 @@ internal class DeclaredResource(
     /** Each variable of the read's path, where in the state it is: by the file's pointers, or in `hr:address`. */
     private val pointers: Map<String, String> = address?.pointers ?: declared.pointers
     private val itemPath = ItemPath(reading.path, pointers)
+
+    private val profileLinks = ProfileLinks(profile, upstreamUrl)
 
     /** The read's path, filled from the state as served: in the profile's fields, where the file maps them. */
     private val servedPath =
@@ -117,7 +121,15 @@ internal class DeclaredResource(
                 declared.normalized(it.json, mapper.convertValue(lifter?.lift(it.json)?.state ?: it.json, BODY), mapper)
             },
             itemPath = servedPath,
-            hypermediaOf = { lifter?.lift(it.json)?.hypermedia ?: Hypermedia.NONE },
+            // The links the connector's rules lift from the state; for a state served in its profile's fields,
+            // its profile, type and source too.
+            hypermediaOf = { state ->
+                val lifted = lifter?.lift(state.json)?.hypermedia ?: Hypermedia.NONE
+                val at = pointers.mapValues { (_, pointer) -> state.json.at(pointer).asText() }
+                // Where the upstream answered it: its read's path, or the list it was found in (read-by).
+                val source = readBy?.let { declared.readBy?.address(it.path, at) } ?: ItemPath.fill(reading.path, at)
+                if (declared.mapping.fields.isEmpty()) lifted else profileLinks.of(lifted, source)
+            },
         ),
         finding = listing?.let { search ->
             Finding(
@@ -188,11 +200,7 @@ internal class DeclaredResource(
      */
     private fun read(at: Map<String, String>): Answer {
         val by = declared.readBy ?: return calls.get(ItemPath.fill(reading.path, at))
-        val query = by.query.entries.joinToString("&") { (name, template) ->
-            "$name=" + URLEncoder.encode(TEMPLATE.replace(template) { at[it.groupValues[1]].orEmpty() }, Charsets.UTF_8)
-        }
-        val path = checkNotNull(readBy).path
-        val matches = paged.items(if (query.isEmpty()) path else "$path?$query")
+        val matches = paged.items(by.address(checkNotNull(readBy).path, at))
             .filter { item -> pointers.all { (variable, pointer) -> item.at(pointer).asText() == at[variable] } }
         if (matches.isEmpty()) throw ResourceNotFoundException("No ${declared.noun} ${at.values.joinToString()}.")
         check(matches.size == 1) { "${matches.size} ${declared.collection} are ${at.values.joinToString()}" }
@@ -307,8 +315,5 @@ internal class DeclaredResource(
 
     private companion object {
         val BODY = object : TypeReference<Map<String, Any?>>() {}
-
-        /** A variable of the read's path in a read-by query's value: `{id}`. */
-        val TEMPLATE = Regex("\\{([A-Za-z0-9_]+)}")
     }
 }

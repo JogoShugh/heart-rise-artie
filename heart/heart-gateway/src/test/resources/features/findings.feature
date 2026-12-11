@@ -160,6 +160,22 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | approve-dismissal | unsafe |
       | reject-dismissal  | unsafe |
 
+  Scenario Outline: A finding links its profile, its type, and the tool's answer it was read from
+    Links named as the IANA registry names them: profile (RFC 6906), type (RFC 6903) and via (RFC 4287).
+    Given the <tool> gateway with the shipped connector
+    And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"
+    When a client follows "finding:find-by-id" with "<id>" through the <tool> gateway
+    Then the finding links these, in its body and in its Link header
+      | relation | href                      |
+      | profile  | /profiles/finding         |
+      | type     | /profiles/finding#Finding |
+      | via      | <via>                     |
+
+    Examples:
+      | tool      | id        | status upstream | severity upstream | via                                                                                       |
+      | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          | http://localhost:9000/api/issues/search?issues=AZy1-Lp0c                                  |
+      | Veracode  | 1234      | OPEN NONE       | 4                 | https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings |
+
   Scenario Outline: A finding's form keeps its tool's own words, beside the profile's
     Given the <tool> gateway with the shipped connector
     And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"

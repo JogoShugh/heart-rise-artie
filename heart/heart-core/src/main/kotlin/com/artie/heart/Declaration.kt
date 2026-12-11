@@ -252,7 +252,20 @@ class StateView<S, K>(
  * A state's own hypermedia: [links] by relation (a link object or an array of them, as HAL writes them)
  * and [embedded] resources by relation (a resource object, with its self link, or an array of them).
  */
-class Hypermedia(val links: Map<String, Any?> = emptyMap(), val embedded: Map<String, Any?> = emptyMap()) {
+class Hypermedia(
+    val links: Map<String, Any?> = emptyMap(),
+    val embedded: Map<String, Any?> = emptyMap(),
+    /** The relations of [links] the answer's Link header carries too (RFC 8288): a profile, a type, a source. */
+    val inHeader: Set<String> = emptySet(),
+) {
+    /** The [inHeader] links, as one Link header's value; none when there are none. */
+    val linkHeader: String?
+        get() = inHeader.flatMap { relation ->
+            val said = links[relation]
+            val each = if (said is List<*>) said else listOf(said)
+            each.mapNotNull { (it as? Map<*, *>)?.get("href") }.map { "<$it>; rel=\"$relation\"" }
+        }.joinToString(", ").ifEmpty { null }
+
     companion object {
         val NONE = Hypermedia()
     }
