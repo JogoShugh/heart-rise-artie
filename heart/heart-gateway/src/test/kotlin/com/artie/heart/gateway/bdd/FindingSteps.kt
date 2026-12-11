@@ -61,18 +61,25 @@ class FindingSteps {
     @Given("the tools hold these findings")
     fun toolsHold(table: DataTable) = table.asMaps().forEach { row ->
         val (status, severity) = row.getValue("status upstream") to row.getValue("severity upstream")
-        holds(tool(row.getValue("tool")), row.getValue("id"), status, severity)
+        holds(tool(row.getValue("tool")), row.getValue("id"), status, severity, row["assignee"])
     }
 
-    /** A finding the tool holds; Veracode's status upstream is its status, then its mitigation's: `OPEN PROPOSED`. */
+    /**
+     * A finding the tool holds. Veracode's status upstream is its status, then its mitigation's, then, if said, its
+     * resolution: `OPEN PROPOSED POTENTIAL_FALSE_POSITIVE`.
+     */
     @Given("{tool} holds the finding {string}, {string}, of severity {string}")
-    fun holds(tool: Tool, id: String, status: String, severity: String) {
+    fun holds(tool: Tool, id: String, status: String, severity: String) = holds(tool, id, status, severity, null)
+
+    private fun holds(tool: Tool, id: String, status: String, severity: String, assignee: String?) {
         held += tool to id
         when (tool) {
-            Tool.SonarQube -> sonar.issues += SonarIssue(id, status, severity)
+            Tool.SonarQube -> sonar.issues += SonarIssue(id, status, severity, assignee)
             Tool.Veracode -> {
-                val (open, resolution) = status.split(' ')
-                veracode.findings += VeracodeFinding(id.toLong(), open, resolution, severity.toInt())
+                val words = status.split(' ')
+                val finding = VeracodeFinding(id.toLong(), words[0], words[1], severity.toInt())
+                words.getOrNull(2)?.let { finding.resolution = it }
+                veracode.findings += finding
             }
         }
     }
@@ -167,6 +174,32 @@ class FindingSteps {
             else -> mapper.readTree(request.bodyString())
         }
         assertEquals(mapper.readTree(sent), body)
+    }
+
+    /**
+     * The one finding read from each tool holds, at each row's pointer, the value in that tool's column; a blank
+     * cell says it holds nothing there.
+     */
+    @Then("the findings hold, by tool")
+    fun holdByTool(table: DataTable) = table.asMaps().forEach { row ->
+        Tool.entries.filter { it.name in row }.forEach { tool ->
+            val body = mapper.readTree(read.entries.single { it.key.first == tool }.value.bodyString())
+            val at = body.at(row.getValue("pointer"))
+            when (val value = row[tool.name]) {
+                null -> assertTrue(at.isMissingNode, "$tool ${row["pointer"]} is $at in $body")
+                else -> assertEquals(value, at.asText(), "$tool ${row["pointer"]} in $body")
+            }
+        }
+    }
+
+    /** No finding read has a top-level member but these. */
+    @Then("each finding's members are among these")
+    fun membersAmong(table: DataTable) {
+        val allowed = table.asMaps().map { it.getValue("member") }.toSet()
+        read.forEach { (finding, response) ->
+            val body = mapper.readTree(response.bodyString())
+            assertEquals(emptySet<String>(), body.fieldNames().asSequence().toSet() - allowed, "$finding: $body")
+        }
     }
 
     /**

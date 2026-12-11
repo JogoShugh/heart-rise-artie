@@ -119,6 +119,9 @@ class SonarUpstream {
             .put("issueStatus", issue.status)
             .put("message", "Change this code to not construct SQL queries directly from user-controlled data.")
             .put("type", "VULNERABILITY")
+            .put("creationDate", "2026-11-02T10:00:00+0000")
+            .put("updateDate", "2026-12-08T10:00:00+0000")
+        node.putArray("impacts").addObject().put("softwareQuality", "SECURITY").put("severity", "HIGH")
         LEGACY.getValue(issue.status).second?.let { node.put("resolution", it) }
         issue.assignee?.let { node.put("assignee", it) }
         node.putArray("comments").addAll(issue.comments.map { mapper.createObjectNode().put("markdown", it) })

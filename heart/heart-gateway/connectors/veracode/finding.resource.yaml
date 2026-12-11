@@ -12,8 +12,13 @@ next: /_links/next/href
 pointers:
   id: /issue_id
 filters: [severity]
-title: /description
-normal:
+title: /finding_details/cwe/name
+# The finding profile's fields, each made from the finding's own; the rest of the finding is served under unmapped.
+mapping:
+  id: { from: /issue_id }
+  title: { from: /finding_details/cwe/name }
+  # Every flaw Veracode's static scan reports is a security flaw.
+  kind: { value: vulnerability }
   # A mitigation is only proposed until an approver accepts it: pending, never dismissed.
   state:
     from: "{/finding_status/status} {/finding_status/resolution_status}"
@@ -29,6 +34,20 @@ normal:
   severity:
     from: /finding_details/severity
     values: { "5": critical, "4": high, "3": medium, "2": low, "1": low, "0": info }
+  # Veracode says a mitigation's kind only as false positive or mitigated, whichever reason was given for it.
+  reason:
+    from: "{/finding_status/resolution_status} {/finding_status/resolution}"
+    values:
+      PROPOSED POTENTIAL_FALSE_POSITIVE: false-positive
+      APPROVED POTENTIAL_FALSE_POSITIVE: false-positive
+      PROPOSED MITIGATED: mitigated
+      APPROVED MITIGATED: mitigated
+  rule: { from: "CWE-{/finding_details/cwe/id}" }
+  file: { from: /finding_details/file_path }
+  line: { from: /finding_details/file_line_number }
+  assignee: { absent: Veracode findings have no assignee. }
+  first_seen: { from: /finding_status/first_found_date, type: date-time }
+  last_seen: { from: /finding_status/last_seen_date, type: date-time }
 acts:
   dismiss:
     operation: annotations/create

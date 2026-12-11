@@ -1,9 +1,11 @@
 Feature: Findings from SonarQube and Veracode, in the finding profile's words
   A security team reads its findings in two tools. Each gateway serves one of
-  them as the profile finding says it: a finding's state is open, pending,
-  dismissed or fixed, its severity critical, high, medium, low or info, and
-  each member said otherwise keeps the tool's own value under upstream. Its
-  acts are the profile's: comment, dismiss, and what each tool does besides.
+  them as the profile finding says it: a finding's fields are the profile's,
+  each mapped from the tool's own (its state is open, pending, dismissed or
+  fixed, its severity critical, high, medium, low or info), and the tool's
+  fields no profile field is made from are kept under unmapped, as OCSF keeps
+  them. A field a tool has nothing for is left out. Its acts are the
+  profile's: comment, dismiss, and what each tool does besides.
   SonarQube dismisses a finding at once. Veracode only takes a proposal, which
   an approver accepts or rejects, so a dismissal there is pending, never
   dismissed. Neither tool reads one finding by its id, so the gateway reads it
@@ -45,6 +47,70 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | Veracode  | 1236      | OPEN APPROVED   | 3                 | dismissed | medium   |
       | Veracode  | 1237      | OPEN REJECTED   | 2                 | open      | low      |
       | Veracode  | 1238      | CLOSED NONE     | 0                 | fixed     | info     |
+
+  Scenario: A finding says the profile's fields, whichever tool it is from
+    A blank cell: the finding has no such field, since its tool has nothing for it.
+    Given each tool's gateway with its shipped connector
+    And the tools hold these findings
+      | tool      | id        | status upstream                        | severity upstream | assignee |
+      | SonarQube | AZy1-Lp0e | FALSE_POSITIVE                         | CRITICAL          | miller   |
+      | Veracode  | 1235      | OPEN PROPOSED POTENTIAL_FALSE_POSITIVE | 4                 |          |
+    When a client reads each finding by its id, through its tool's gateway
+    Then the findings hold, by tool
+      | pointer     | SonarQube                                                                         | Veracode                           |
+      | /id         | AZy1-Lp0e                                                                         | 1235                               |
+      | /title      | Change this code to not construct SQL queries directly from user-controlled data. | SQL Injection                      |
+      | /kind       | vulnerability                                                                     | vulnerability                      |
+      | /state      | dismissed                                                                         | pending                            |
+      | /severity   | high                                                                              | high                               |
+      | /reason     | false-positive                                                                    | false-positive                     |
+      | /rule       | javasecurity:S3649                                                                | CWE-89                             |
+      | /file       | src/main/java/acme/web/Orders.java                                                | src/main/java/acme/web/Orders.java |
+      | /line       | 42                                                                                | 42                                 |
+      | /assignee   | miller                                                                            |                                    |
+      | /first_seen | 2026-11-02T10:00:00Z                                                              | 2026-11-02T10:00:00Z               |
+      | /last_seen  |                                                                                   | 2026-12-08T10:00:00Z               |
+
+  Scenario: A finding keeps the tool's other fields under unmapped, and nothing else beside the profile's
+    A blank cell: the finding has no such member. A field a profile field is made from is not kept twice.
+    Given each tool's gateway with its shipped connector
+    And the tools hold these findings
+      | tool      | id        | status upstream | severity upstream |
+      | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          |
+      | Veracode  | 1234      | OPEN NONE       | 4                 |
+    When a client reads each finding by its id, through its tool's gateway
+    Then each finding's members are among these
+      | member     |
+      | id         |
+      | title      |
+      | kind       |
+      | state      |
+      | severity   |
+      | reason     |
+      | rule       |
+      | file       |
+      | line       |
+      | assignee   |
+      | first_seen |
+      | last_seen  |
+      | unmapped   |
+      | _links     |
+      | _forms     |
+    And the findings hold, by tool
+      | pointer                            | SonarQube                | Veracode |
+      | /unmapped/project                  | acme:web                 |          |
+      | /unmapped/type                     | VULNERABILITY            |          |
+      | /unmapped/status                   | OPEN                     |          |
+      | /unmapped/updateDate               | 2026-12-08T10:00:00+0000 |          |
+      | /unmapped/impacts/0/severity       | HIGH                     |          |
+      | /unmapped/scan_type                |                          | STATIC   |
+      | /unmapped/finding_status/new       |                          | false    |
+      | /unmapped/finding_details/module   |                          | web.jar  |
+      | /unmapped/key                      |                          |          |
+      | /unmapped/issueStatus              |                          |          |
+      | /unmapped/issue_id                 |                          |          |
+      | /unmapped/finding_status/status    |                          |          |
+      | /unmapped/finding_details/severity |                          |          |
 
   Scenario Outline: An id no finding has is not found
     Given the <tool> gateway with the shipped connector

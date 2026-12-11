@@ -14,13 +14,28 @@ pointers:
   id: /key
 filters: [severities, issueStatuses]
 title: /message
-normal:
+# The finding profile's fields, each made from the issue's own; the rest of the issue is served under unmapped.
+mapping:
+  id: { from: /key }
+  title: { from: /message }
+  kind:
+    from: /impacts/0/softwareQuality
+    values: { SECURITY: vulnerability, RELIABILITY: bug, MAINTAINABILITY: code-smell }
   state:
     from: /issueStatus
     values: { OPEN: open, CONFIRMED: open, FALSE_POSITIVE: dismissed, ACCEPTED: dismissed, FIXED: fixed }
   severity:
     from: /severity
     values: { BLOCKER: critical, CRITICAL: high, MAJOR: medium, MINOR: low, INFO: info }
+  reason:
+    from: /issueStatus
+    values: { FALSE_POSITIVE: false-positive, ACCEPTED: accepted-risk }
+  rule: { from: /rule }
+  file: { from: /component, drop-prefix: "{/project}:" }
+  line: { from: /line }
+  assignee: { from: /assignee }
+  first_seen: { from: /creationDate, type: date-time }
+  last_seen: { absent: "SonarQube keeps no date a scan last found the issue; its updateDate changes on any edit." }
 acts:
   dismiss:
     operation: issues/do-transition

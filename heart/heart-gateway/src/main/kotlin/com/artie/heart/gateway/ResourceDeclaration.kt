@@ -80,17 +80,25 @@ class ResourceDeclaration(
     val next: JsonPointer? = null,
     /** How a list answer is paged by number, when it names no next page: SonarQube's p, by its /paging. */
     val pages: PageNumbers? = null,
+    /** The profile's fields the state is served in, each made from the upstream's members: a finding's. */
+    val mapping: Mapping = Mapping.NONE,
 ) {
     /** The operations the file names, checked against the description at start. */
     val named: Set<OperationId> = setOfNotNull(read, search, readBy?.operation) + acts.map { it.operation } +
         facts.values.map { it.operation } + lists + links + searchedBy.map { it.operation }
 
     /**
-     * [body], the state served, with the profile's members [normal] says, each made from [upstream]'s; a member it
-     * had otherwise keeps the upstream's own value under `upstream`.
+     * [body], the state served, in the profile's words: in its fields alone, where the file has a [mapping];
+     * else with the profile's members [normal] says, each made from [upstream]'s.
      */
-    fun normalized(upstream: JsonNode, body: Map<String, Any?>, mapper: ObjectMapper): Map<String, Any?> {
-        if (normal.isEmpty()) return body
+    fun normalized(upstream: JsonNode, body: Map<String, Any?>, mapper: ObjectMapper): Map<String, Any?> = when {
+        mapping.fields.isNotEmpty() -> mapping.served(upstream, body, mapper)
+        normal.isEmpty() -> body
+        else -> said(upstream, body, mapper)
+    }
+
+    /** [body] with the members [normal] says, made from [upstream]'s; one it had keeps its value under `upstream`. */
+    private fun said(upstream: JsonNode, body: Map<String, Any?>, mapper: ObjectMapper): Map<String, Any?> {
         val said = normal.mapNotNull { (member, normal) ->
             normal.of(upstream)?.let { member to mapper.convertValue(it, Any::class.java) }
         }.toMap()
@@ -166,6 +174,7 @@ class ResourceDeclaration(
                 items = node.path("items").asText(null)?.let { pointer(label, it) },
                 next = node.path("next").asText(null)?.let { pointer(label, it) },
                 pages = node.path("pages").takeIf { it.isObject }?.let { pages(label, it) },
+                mapping = Mapping.of(label, node.path("mapping")),
             )
         }
 

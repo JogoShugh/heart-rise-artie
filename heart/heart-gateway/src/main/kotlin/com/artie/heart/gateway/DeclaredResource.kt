@@ -60,6 +60,10 @@ internal class DeclaredResource(
     private val pointers: Map<String, String> = address?.pointers ?: declared.pointers
     private val itemPath = ItemPath(reading.path, pointers)
 
+    /** The read's path, filled from the state as served: in the profile's fields, where the file maps them. */
+    private val servedPath =
+        if (declared.mapping.fields.isEmpty()) itemPath else ItemPath(reading.path, declared.mapping.served(pointers))
+
     /** Each filter another operation serves: its route, its parameters' names, and where its items are. */
     private val searchedBy = declared.searchedBy.map { Served(it, spec.route(it.operation)) }
 
@@ -103,7 +107,7 @@ internal class DeclaredResource(
             bodyOf = {
                 declared.normalized(it.json, mapper.convertValue(lifter?.lift(it.json)?.state ?: it.json, BODY), mapper)
             },
-            itemPath = itemPath,
+            itemPath = servedPath,
             hypermediaOf = { lifter?.lift(it.json)?.hypermedia ?: Hypermedia.NONE },
         ),
         finding = listing?.let { search ->
