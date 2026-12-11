@@ -4,8 +4,8 @@
   "part": "A change",
   "kicker": "LOCATION opens the connector's file on GitHub",
   "tone": "light",
-  "number": 17,
-  "of": 18,
+  "number": 18,
+  "of": 20,
   "html": "<h2>Where the Rule Is Written</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1164/607;width:min(100%, calc(var(--shot-h) * 1164 / 607))\"><img src=\"media/21-marquez-location.jpg\" alt=\"Marquez's job page with its LOCATION button marked\" width=\"1164\" height=\"607\"><i class=\"mk\" style=\"left:88.66%;top:7.91%;width:6.87%;height:5.6%\"></i></div></figure>\n<p class=\"shot-lead\">Each job names its mapping's file: <code>LOCATION</code> opens <code>finding.resource.yaml</code> on GitHub, at the commit the gateway runs.</p>\n",
   "say": "Last, where the rule lives. Each job now names its mapping's file. LOCATION opens the connector's finding.resource.yaml on GitHub, at the commit the gateway runs. So from a line in Marquez you can get to the YAML that drew it.",
   "sources": [
@@ -31,11 +31,11 @@
     },
     "prev": {
       "href": "new-line.json",
-      "title": "A New Version, and a New Line"
+      "title": "The New Line"
     },
     "next": {
-      "href": "close.json",
-      "title": "From the Tool's Words to Marquez"
+      "href": "github-rule.json",
+      "title": "The Rule, on GitHub"
     },
     "alternate": {
       "href": "location.html",

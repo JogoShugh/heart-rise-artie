@@ -21,7 +21,9 @@ function shot(src, alt, marks = [], w = 1512, h = 789) {
 }
 
 // ---------------------------------------------------------------- the C4 picture's parts, as in goal-in-pictures
-function box({ x, y, w, h, title, lines = [], kind = "system" }) {
+// Each part shows from the step its data-at names; code/pictures.js (the one in goal-in-pictures) steps through.
+const at = (a) => (a == null ? "" : ` data-at="${a}"`);
+function box({ x, y, w, h, title, lines = [], kind = "system", a }) {
   const cx = x + w / 2;
   const top = y + h / 2 - (lines.length * 13) / 2 + 3;
   const shape = kind === "doc"
@@ -30,33 +32,40 @@ function box({ x, y, w, h, title, lines = [], kind = "system" }) {
   const head = kind === "person" ? `<circle class="shape" cx="${cx}" cy="${y - 12}" r="12"/>` : "";
   const text = [`<text class="t" x="${cx}" y="${top}" text-anchor="middle">${esc(title)}</text>`]
     .concat(lines.map((l, i) => `<text class="s" x="${cx}" y="${top + 14 + i * 13}" text-anchor="middle">${esc(l)}</text>`));
-  return `<g class="node ${kind}">${head}${shape}${text.join("")}</g>`;
+  return `<g class="node ${kind}"${at(a)}>${head}${shape}${text.join("")}</g>`;
 }
-function arrow({ d, label, lx, ly, style = "heart", anchor = "middle", dash }) {
-  return `<g class="edge ${style}${dash ? " dash" : ""}"><path d="${d}" marker-end="url(#pic-arrow)"/>` +
+function arrow({ d, label, lx, ly, style = "heart", anchor = "middle", dash, a }) {
+  return `<g class="edge ${style}${dash ? " dash" : ""}"${at(a)}><path d="${d}" marker-end="url(#pic-arrow)"/>` +
     (label ? `<text class="l" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(label)}</text>` : "") + `</g>`;
 }
 const defs = `<defs><marker id="pic-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
 
 const context = [
-  `<rect class="bound" x="320" y="26" width="320" height="236" rx="14"/>`,
-  `<text class="bl" x="332" y="46">Our own: a gateway per tool</text>`,
-  box({ x: 24, y: 70, w: 190, h: 66, kind: "person", title: "Security engineer", lines: ["reads findings in a browser,", "or with ARTIE"] }),
-  box({ x: 340, y: 60, w: 280, h: 74, title: "SonarQube gateway", lines: ["HEART: the finding profile,", "connector sonarqube"] }),
-  box({ x: 340, y: 168, w: 280, h: 74, title: "Veracode gateway", lines: ["HEART: the finding profile,", "connector veracode"] }),
-  box({ x: 750, y: 60, w: 200, h: 74, kind: "ext", title: "SonarQube", lines: ["issues, in its own words"] }),
-  box({ x: 750, y: 168, w: 200, h: 74, kind: "ext", title: "Veracode", lines: ["findings, in its own words"] }),
-  box({ x: 340, y: 330, w: 280, h: 74, title: "Marquez", lines: ["OpenLineage: jobs, datasets,", "columns, versions"] }),
-  box({ x: 750, y: 330, w: 200, h: 74, kind: "doc", title: "Connector files", lines: ["finding.resource.yaml,", "on GitHub"] }),
-  arrow({ d: "M214 98 H338", label: "find-by-id, find", lx: 274, ly: 90 }),
-  arrow({ d: "M214 112 C280 122 300 205 338 205", label: "act", lx: 292, ly: 170 }),
-  arrow({ d: "M620 97 H748", label: "its own API", lx: 684, ly: 89, style: "own" }),
-  arrow({ d: "M620 205 H748", label: "its own API", lx: 684, ly: 197, style: "own" }),
-  arrow({ d: "M480 242 V328", label: "its mapping, as it starts", lx: 488, ly: 292, anchor: "start", style: "rise" }),
-  arrow({ d: "M342 134 C300 170 300 300 372 328", style: "rise" }),
-  arrow({ d: "M620 367 H748", label: "LOCATION opens", lx: 684, ly: 359, style: "alt", dash: true }),
-  arrow({ d: "M119 138 C119 300 230 367 338 367", label: "reads the lineage", lx: 129, ly: 300, anchor: "start", style: "alt", dash: true }),
+  `<rect class="bound" x="320" y="26" width="320" height="236" rx="14" data-at="1"/>`,
+  `<text class="bl" x="332" y="46" data-at="1">Our own: a gateway per tool</text>`,
+  box({ x: 24, y: 70, w: 190, h: 66, kind: "person", title: "Security engineer", lines: ["reads findings in a browser,", "or with ARTIE"], a: "1" }),
+  box({ x: 340, y: 60, w: 280, h: 74, title: "SonarQube gateway", lines: ["HEART: the finding profile,", "connector sonarqube"], a: "1 2 3" }),
+  box({ x: 340, y: 168, w: 280, h: 74, title: "Veracode gateway", lines: ["HEART: the finding profile,", "connector veracode"], a: "1 2 3" }),
+  box({ x: 750, y: 60, w: 200, h: 74, kind: "ext", title: "SonarQube", lines: ["issues, in its own words"], a: "2" }),
+  box({ x: 750, y: 168, w: 200, h: 74, kind: "ext", title: "Veracode", lines: ["findings, in its own words"], a: "2" }),
+  box({ x: 340, y: 330, w: 280, h: 74, title: "Marquez", lines: ["OpenLineage: jobs, datasets,", "columns, versions"], a: "3 4 5" }),
+  box({ x: 750, y: 330, w: 200, h: 74, kind: "doc", title: "Connector files", lines: ["finding.resource.yaml,", "on GitHub"], a: "5" }),
+  arrow({ d: "M214 98 H338", label: "find-by-id, find", lx: 274, ly: 90, a: "1" }),
+  arrow({ d: "M214 112 C280 122 300 205 338 205", label: "act", lx: 292, ly: 170, a: "1" }),
+  arrow({ d: "M620 97 H748", label: "its own API", lx: 684, ly: 89, style: "own", a: "2" }),
+  arrow({ d: "M620 205 H748", label: "its own API", lx: 684, ly: 197, style: "own", a: "2" }),
+  arrow({ d: "M480 242 V328", label: "its mapping, as it starts", lx: 488, ly: 292, anchor: "start", style: "rise", a: "3" }),
+  arrow({ d: "M342 134 C300 170 300 300 372 328", style: "rise", a: "3" }),
+  arrow({ d: "M620 367 H748", label: "LOCATION opens", lx: 684, ly: 359, style: "alt", dash: true, a: "5" }),
+  arrow({ d: "M119 138 C119 300 230 367 338 367", label: "reads the lineage", lx: 129, ly: 300, anchor: "start", style: "alt", dash: true, a: "4" }),
 ].join("");
+const STEPS = [
+  "A person asks a gateway, in a browser or with ARTIE: find-by-id, find, and the acts a finding offers.",
+  "Each gateway calls its own tool, in that tool's own words.",
+  "As each starts, a gateway sends its mapping to Marquez, as OpenLineage.",
+  "A person reads in Marquez how each field was made.",
+  "LOCATION opens the connector file each rule is written in, on GitHub.",
+];
 const contextSvg = `<svg class="pic-svg" viewBox="0 0 980 430" role="img" aria-label="C4 system context: two tools, two gateways, Marquez">${defs}${context}</svg>`;
 
 // ---------------------------------------------------------------- the slides
@@ -83,8 +92,9 @@ const slides = [
     kicker: "C4, system context: who and what a finding touches",
     say: "Here's where it runs. A person reads findings with a browser, or with ARTIE. Each gateway is ours, and holds a connector: a folder of YAML that says how its tool's words become the profile's. Behind each gateway sits a tool we don't control. As each gateway starts, it sends its mapping to Marquez as OpenLineage. And Marquez links each job back to the file its rules are written in.",
     sources: [["C4 model: system context", "https://c4model.com/diagrams/system-context"], ["OpenLineage", "https://openlineage.io/"], ["Marquez", "https://github.com/MarquezProject/marquez"]],
+    code: { file: "pictures.js", title: "Steps through the picture, one part at a time" },
     html: `<h2>Where It Runs</h2>
-<div class="pic pic-c4">
+<div class="pic pic-c4" data-steps="5" data-intro="Play, or step: who asks, who answers, and where the lineage goes." data-captions="${esc(JSON.stringify(STEPS))}">
   ${contextSvg}
 </div>
 <p class="sq-key pic-key"><span><b class="k-heart">━</b> HEART</span><span><b class="k-own">━</b> the tool's own API</span><span><b class="k-rise">━</b> OpenLineage</span><span><b>┅</b> a link a person follows</span></p>`,
@@ -212,16 +222,22 @@ ${shot("18-change-gateway.jpg", "The gateway's new mapping: severity made from i
 <p class="shot-lead"><code>severity</code> now made from <code>impacts.0.severity</code>, and how, in the rule's own words.</p>`,
   },
   {
-    name: "new-line", part: "A change", title: "A New Version, and a New Line",
-    kicker: "Marquez draws every version's lines at once",
-    say: "Marquez made a new version of finding, on top of the others. At column level, severity now has a line from impacts.0.severity. The old line from severity stays too, because Marquez draws every version's lines at once. Then I restarted on the shipped connector, and Marquez got one more version.",
+    name: "new-version", part: "A change", title: "A New Version in Marquez",
+    kicker: "The run that just started made it",
+    say: "Marquez made a new version of finding, on top of the others, tied to the run that just started. The versions before it stay below, so the change has a history before anyone writes one.",
     sources: [REPORT],
-    html: `<h2>A New Version, and a New Line</h2>
-<div class="shots2">
-  ${shot("19-change-version.jpg", "A new version of finding, on top", [[380, 419, 768, 42]], 1164, 607)}
-  ${shot("20-change-columns.jpg", "severity with a new line from impacts.0.severity", [[188, 374, 228, 30], [691, 324, 228, 30]], 1164, 607)}
-</div>
-<p class="shot-lead">The new version on top; <code>severity</code> with a line from <code>impacts.0.severity</code>. The old line stays: Marquez draws every version at once.</p>`,
+    html: `<h2>A New Version in Marquez</h2>
+${shot("19-change-version.jpg", "A new version of finding, on top of the versions before it", [[380, 419, 768, 42]], 1164, 607)}
+<p class="shot-lead">The run that just started made a new version of <code>finding</code>, on top. The versions before it stay below.</p>`,
+  },
+  {
+    name: "new-line", part: "A change", title: "The New Line",
+    kicker: "Marquez draws every version's lines at once",
+    say: "At column level, severity now has a line from impacts.0.severity. The old line from severity stays too, because Marquez draws every version's lines at once. That's honest, if a bit busy. Then I restarted on the shipped connector, and Marquez got one more version.",
+    sources: [REPORT],
+    html: `<h2>The New Line</h2>
+${shot("20-change-columns.jpg", "severity with a new line from impacts.0.severity, and its old line from severity", [[188, 374, 228, 30], [691, 324, 228, 30]], 1164, 607)}
+<p class="shot-lead"><code>severity</code> now has a line from <code>impacts.0.severity</code>. The old line stays: Marquez draws every version at once.</p>`,
   },
   {
     name: "location", part: "A change", title: "Where the Rule Is Written",
@@ -231,6 +247,15 @@ ${shot("18-change-gateway.jpg", "The gateway's new mapping: severity made from i
     html: `<h2>Where the Rule Is Written</h2>
 ${shot("21-marquez-location.jpg", "Marquez's job page with its LOCATION button marked", [[1032, 48, 80, 34]], 1164, 607)}
 <p class="shot-lead">Each job names its mapping's file: <code>LOCATION</code> opens <code>finding.resource.yaml</code> on GitHub, at the commit the gateway runs.</p>`,
+  },
+  {
+    name: "github-rule", part: "A change", title: "The Rule, on GitHub",
+    kicker: "What LOCATION opens: the file at the commit the gateway ran",
+    say: "And here's what LOCATION opens. GitHub, at commit bbf8880, the one the SonarQube gateway was running, with the severity rule's three lines picked out. Not the latest file: the file as it was when that version of the mapping was sent. So the lineage and the rule that drew it always agree.",
+    sources: [REPORT, ["sonarqube/finding.resource.yaml at bbf8880", `https://github.com/JogoShugh/heart-rise-artie/blob/bbf8880048f3ae66b88a9b47052fb524fac4286c/heart/heart-gateway/connectors/sonarqube/finding.resource.yaml#L27-L29`]],
+    html: `<h2>The Rule, on GitHub</h2>
+${shot("22-github-rule.jpg", "GitHub showing sonarqube/finding.resource.yaml at commit bbf8880, lines 27 to 29, the severity rule, picked out", [[34, 7, 118, 30], [0, 249, 1502, 55]], 1502, 784)}
+<p class="shot-lead">The file at commit <code>bbf8880</code>, the one the gateway ran: <code>severity</code> made <code>from: /severity</code>, value by value.</p>`,
   },
   {
     name: "close", part: "A change", tone: "dark", title: "From the Tool's Words to Marquez",
@@ -253,8 +278,9 @@ slides.forEach((s, i) => {
     ? `fragments:\n${s.fragments.map((f) => Object.entries(f).map(([k, v], j) => `${j ? "    " : "  - "}${k}: ${yamlStr(v)}`).join("\n")).join("\n")}\n`
     : "";
   const tone = s.tone ? `tone: ${s.tone}\n` : "";
+  const code = s.code ? `code:\n  file: ${s.code.file}\n  title: ${yamlStr(s.code.title)}\n` : "";
   writeFileSync(join(dir, `${String(i + 1).padStart(2, "0")}-${s.name}.yaml`),
     `# Written by slides.mjs: edit there, not here.\nname: ${s.name}\npart: ${yamlStr(s.part)}\n${tone}title: ${yamlStr(s.title)}\n` +
-    `kicker: ${yamlStr(s.kicker)}\nsay: ${yamlStr(s.say)}\n${src}${frags}html: |\n${indent(s.html)}\n`);
+    `kicker: ${yamlStr(s.kicker)}\n${code}say: ${yamlStr(s.say)}\n${src}${frags}html: |\n${indent(s.html)}\n`);
 });
 console.log(`${slides.length} slides written`);

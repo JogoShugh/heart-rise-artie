@@ -5,7 +5,7 @@
   "kicker": "Each gateway sends its mapping to Marquez as it starts",
   "tone": "light",
   "number": 10,
-  "of": 18,
+  "of": 20,
   "html": "<h2>Two Tools, One Finding</h2>\n<figure class=\"shot\"><div class=\"shot-in\" style=\"aspect-ratio:1512/789;width:min(100%, calc(var(--shot-h) * 1512 / 789))\"><img src=\"media/09-marquez-lineage.jpg\" alt=\"Marquez's lineage graph: two tools' records, two jobs, one finding dataset\" width=\"1512\" height=\"789\"><i class=\"mk\" style=\"left:60.71%;top:31.05%;width:12.24%;height:32.07%\"></i><i class=\"mk\" style=\"left:46.49%;top:39.29%;width:12.1%;height:5.07%\"></i><i class=\"mk\" style=\"left:46.49%;top:72.24%;width:12.1%;height:5.07%\"></i></div></figure>\n<p class=\"shot-lead\">Table level: each tool's records feed its connector's job, and both jobs write the <code>finding</code> dataset.</p>\n",
   "say": "Marquez is an open source OpenLineage server. Each gateway sends its mapping there as it starts, so two jobs appear, sonarqube and veracode. At table level, each tool's records feed its connector's job, and both jobs write the one finding dataset.",
   "sources": [

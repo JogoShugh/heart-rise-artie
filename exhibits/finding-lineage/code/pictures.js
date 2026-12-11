@@ -1,0 +1,1 @@
+../../goal-in-pictures/code/pictures.js

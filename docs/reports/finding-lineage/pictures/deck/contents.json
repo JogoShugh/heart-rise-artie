@@ -171,12 +171,22 @@
         }
       },
       {
+        "name": "new-version",
+        "part": "A change",
+        "_links": {
+          "self": {
+            "href": "new-version.json",
+            "title": "A New Version in Marquez"
+          }
+        }
+      },
+      {
         "name": "new-line",
         "part": "A change",
         "_links": {
           "self": {
             "href": "new-line.json",
-            "title": "A New Version, and a New Line"
+            "title": "The New Line"
           }
         }
       },
@@ -187,6 +197,16 @@
           "self": {
             "href": "location.json",
             "title": "Where the Rule Is Written"
+          }
+        }
+      },
+      {
+        "name": "github-rule",
+        "part": "A change",
+        "_links": {
+          "self": {
+            "href": "github-rule.json",
+            "title": "The Rule, on GitHub"
           }
         }
       },

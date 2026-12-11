@@ -99,3 +99,18 @@
 /* The picture's key */
 .slide .sq-key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; color: var(--muted); margin: 0; }
 .slide .sq-key b { font-weight: 700; margin-right: .3rem; }
+
+/* Stepping, once code/pictures.js (goal-in-pictures') runs */
+.pic .pic-bar { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.pic .pic-bar button { font: 600 12px var(--mono); padding: .25rem .6rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
+.pic .pic-bar .pic-play { border-color: var(--leaf); min-width: 5.6rem; }
+.pic .pic-where { font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pic .pic-cap { flex: 1 1 260px; font: .92rem/1.35 var(--body); }
+.pic [data-at] { transition: opacity .35s; }
+.pic-on .pic-future { opacity: 0; }
+.pic-on .keep.pic-future { opacity: .35; }
+.pic-on li.pic-now { border-color: var(--pic-now); background: var(--surface); }
+.pic-on .pic-svg .pic-now .shape { stroke: var(--pic-now); stroke-width: 2.6; }
+.pic-on .pic-svg .edge.pic-now path { stroke-width: 2.6; stroke-dasharray: 8 5; animation: pic-flow .8s linear infinite; }
+@keyframes pic-flow { to { stroke-dashoffset: -13; } }
+@media (prefers-reduced-motion: reduce) { .pic-on .pic-svg .edge.pic-now path { animation: none; } }
