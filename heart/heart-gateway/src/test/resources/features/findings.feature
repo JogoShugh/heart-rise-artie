@@ -187,6 +187,7 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | Veracode  | 1234      | OPEN NONE       | 4                 |
     When a client reads each finding by its id, through its tool's gateway
     And the client follows each finding's "describedby" link
+    And a client reads the finding profile through each gateway
     Then each mapping is an OpenLineage job event
       | tool      | job namespace | job name  | input namespace          | input name                                                            | output namespace                     | output name |
       | SonarQube | heart-gateway | sonarqube | http://localhost:9000    | api/issues/search                                                     | https://w3id.org/heart-rise/profiles | finding     |
@@ -206,6 +207,7 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | assignee   | string   |
       | first_seen | datetime |
       | last_seen  | datetime |
+    And each mapping's output field says what it means, as the profile does
     And each mapping's output fields are made from these input fields
       | tool      | field      | from                             | type   | subtype        |
       | SonarQube | id         | key                              | DIRECT | IDENTITY       |

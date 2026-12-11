@@ -300,6 +300,18 @@ class FindingSteps {
         assertEquals(table.asMaps().map { it["field"] to it["type"] }, fields, "$tool: $schema")
     }
 
+    /** Each output field's description is its ALPS descriptor's doc: the profile's own words, from LinkML. */
+    @Then("each mapping's output field says what it means, as the profile does")
+    fun outputDescriptions() = mappings.forEach { (tool, event) ->
+        val fields = event.path("outputs").path(0).path("facets").path("schema").path("fields")
+        fields.forEach { field ->
+            val name = field.path("name").asText()
+            val doc = descriptors[name]?.path("doc")?.path("value")?.asText()
+            assertTrue(!doc.isNullOrEmpty(), "$tool $name: no doc in the profile")
+            assertEquals(doc, field.path("description").asText(), "$tool $name")
+        }
+    }
+
     /** For each tool and field, its column lineage names exactly these input fields, each by its transformation. */
     @Then("each mapping's output fields are made from these input fields")
     fun madeFrom(table: DataTable) = table.asMaps().groupBy { tool(it.getValue("tool")) to it.getValue("field") }

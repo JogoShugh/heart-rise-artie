@@ -32,7 +32,12 @@ internal class Lineage(
     /** The JobEvent. */
     val event: Map<String, Any?>
         get() {
-            val fields = profile.ranges.map { (field, range) -> mapOf("name" to field, "type" to range) }
+            val docs = profile.semantics.fields.associate { it.id to it.doc }
+            val fields = profile.ranges.map { (field, range) ->
+                mapOf("name" to field, "type" to range) + docs[field].orEmpty().let { doc ->
+                    if (doc.isEmpty()) emptyMap() else mapOf("description" to doc)
+                }
+            }
             val lineage = facet(COLUMN_LINEAGE) + ("fields" to columns())
             val made = mapOf("schema" to schema(fields), "columnLineage" to lineage)
             return mapOf(
