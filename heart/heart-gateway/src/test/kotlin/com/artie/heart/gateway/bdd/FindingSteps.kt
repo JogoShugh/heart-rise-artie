@@ -28,6 +28,13 @@ class FindingSteps {
     private val mapper = ObjectMapper()
     private val responses = mutableListOf<Response>()
     private var gateway: HttpHandler? = null
+    private val gateways = mutableMapOf<Tool, HttpHandler>()
+
+    /** Each finding the tools hold, in the order given, by its tool and id. */
+    private val held = mutableListOf<Pair<Tool, String>>()
+
+    /** Each finding read by its id, by its tool and id: what its tool's gateway answered. */
+    private val read = mutableMapOf<Pair<Tool, String>, Response>()
 
     private val json: JsonNode get() = mapper.readTree(responses.last().bodyString())
 
@@ -39,16 +46,28 @@ class FindingSteps {
 
     @Given("the {tool} gateway with the shipped connector")
     fun shipped(tool: Tool) {
-        gateway = when (tool) {
+        val handler = when (tool) {
             Tool.SonarQube -> FindingGateway.handler(sonar.handler, Path.of("connectors", "sonarqube"), SONAR)
             Tool.Veracode ->
                 FindingGateway.handler(veracode.handler, Path.of("connectors", "veracode"), VeracodeUpstream.BASE)
         }
+        gateways[tool] = handler
+        gateway = handler
+    }
+
+    @Given("each tool's gateway with its shipped connector")
+    fun everyShipped() = Tool.entries.forEach(::shipped)
+
+    @Given("the tools hold these findings")
+    fun toolsHold(table: DataTable) = table.asMaps().forEach { row ->
+        val (status, severity) = row.getValue("status upstream") to row.getValue("severity upstream")
+        holds(tool(row.getValue("tool")), row.getValue("id"), status, severity)
     }
 
     /** A finding the tool holds; Veracode's status upstream is its status, then its mitigation's: `OPEN PROPOSED`. */
     @Given("{tool} holds the finding {string}, {string}, of severity {string}")
     fun holds(tool: Tool, id: String, status: String, severity: String) {
+        held += tool to id
         when (tool) {
             Tool.SonarQube -> sonar.issues += SonarIssue(id, status, severity)
             Tool.Veracode -> {
@@ -88,6 +107,14 @@ class FindingSteps {
         get(Forms.filled(link(relation), mapper.createObjectNode().put(field, value)))
     }
 
+    /** Each finding the tools hold, followed from its gateway's index by "finding:find-by-id". */
+    @When("a client reads each finding by its id, through its tool's gateway")
+    fun readEach() = held.forEach { (tool, id) ->
+        gateway = gateways.getValue(tool)
+        follows("finding:find-by-id", id, tool)
+        read[tool to id] = responses.last()
+    }
+
     @When("the client sends {string} with {} and the ETag it holds, through the {tool} gateway")
     fun send(key: String, body: String, @Suppress("UNUSED_PARAMETER") tool: Tool) {
         val etag = checkNotNull(responses.last().header("ETag")) { "no ETag on ${responses.last()}" }
@@ -118,10 +145,10 @@ class FindingSteps {
     }
 
     /** The search's answer lists exactly these findings, each by its id, the last segment of its address. */
-    @Then("the search found the findings {string}")
-    fun found(ids: String) {
+    @Then("the search found these findings")
+    fun found(table: DataTable) {
         val items = json.path("_links").path("item").map { it.path("href").asText().substringAfterLast('/') }
-        assertEquals(ids.split(',').map { it.trim() }.toSet(), items.toSet(), "$json")
+        assertEquals(table.asMaps().map { it.getValue("id") }.toSet(), items.toSet(), "$json")
     }
 
     /** The tool's last POST to [path] carried [sent], encoded as a form or as JSON, as the tool takes it. */
@@ -142,21 +169,24 @@ class FindingSteps {
         assertEquals(mapper.readTree(sent), body)
     }
 
-    @Then("the finding offers {string}")
-    fun offers(acts: String) = assertEquals(
-        acts.split(',').map { "finding:${it.trim()}" }.toSet(),
-        json.path("_forms").fieldNames().asSequence().toSet(),
-        "$json",
-    )
-
-    @Then("the {tool} gateway says {string} is absent because {string}")
-    fun absent(@Suppress("UNUSED_PARAMETER") tool: Tool, key: String, reason: String) {
-        val href = json.path("_links").path("hr:unavailable").path("href").asText()
-        val explanation = mapper.readTree(call(Request(Method.GET, href)).bodyString())
-        val reasons = explanation.path("unavailable")
-            .associate { it.path("rel").asText() to it.path("reason").asText() }
-        assertEquals(reason, reasons["/profiles/finding#${key.substringAfter(':')}"], "$reasons")
-    }
+    /**
+     * Each finding read offers exactly the acts marked yes for it, and its gateway's explanation gives each act
+     * marked no the reason written beside it.
+     */
+    @Then("each finding offers these acts, and says why the others are absent")
+    fun offersEach(table: DataTable) = table.asMaps().groupBy { tool(it.getValue("tool")) to it.getValue("id") }
+        .forEach { (finding, rows) ->
+            val body = mapper.readTree(read.getValue(finding).bodyString())
+            val offered = rows.filter { it["offered"] == "yes" }.map { "finding:${it.getValue("act")}" }.toSet()
+            assertEquals(offered, body.path("_forms").fieldNames().asSequence().toSet(), "$finding: $body")
+            gateway = gateways.getValue(finding.first)
+            val href = body.path("_links").path("hr:unavailable").path("href").asText()
+            val reasons = mapper.readTree(call(Request(Method.GET, href)).bodyString()).path("unavailable")
+                .associate { it.path("rel").asText().substringAfter('#') to it.path("reason").asText() }
+            rows.filter { it["offered"] == "no" }.forEach { row ->
+                assertEquals(row["because"], reasons[row.getValue("act")], "$finding ${row["act"]}: $reasons")
+            }
+        }
 
     /** The target of the index's form [relation]: a URI template. */
     private fun link(relation: String): String {

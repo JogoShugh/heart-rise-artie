@@ -69,12 +69,16 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | <four>  | <open>          | <high>            |
     When a client follows "finding:find" with "<field>" as "<value>" through the <tool> gateway
     Then the <tool> gateway answers 200
-    And the search found the findings "<found>"
+    And the search found these findings
+      | id      |
+      | <one>   |
+      | <three> |
+      | <four>  |
 
     Examples:
-      | tool      | field      | value    | open      | high     | low   | one       | two       | three     | four      | found                         |
-      | SonarQube | severities | CRITICAL | OPEN      | CRITICAL | MINOR | AZy1-Lp0c | AZy1-Lp0d | AZy1-Lp0e | AZy1-Lp0f | AZy1-Lp0c, AZy1-Lp0e, AZy1-Lp0f |
-      | Veracode  | severity   | 4        | OPEN NONE | 4        | 2     | 1234      | 1235      | 1236      | 1237      | 1234, 1236, 1237              |
+      | tool      | field      | value    | open      | high     | low   | one       | two       | three     | four      |
+      | SonarQube | severities | CRITICAL | OPEN      | CRITICAL | MINOR | AZy1-Lp0c | AZy1-Lp0d | AZy1-Lp0e | AZy1-Lp0f |
+      | Veracode  | severity   | 4        | OPEN NONE | 4        | 2     | 1234      | 1235      | 1236      | 1237      |
 
   Scenario Outline: An act is sent to the tool in its own words, and the finding says what it did
     Given the <tool> gateway with the shipped connector
@@ -100,19 +104,45 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | Veracode  | 1235      | OPEN PROPOSED   | 5                 | approve-dismissal | {"comment":"Agreed: escaped."}                                     | /annotations              | {"issue_list":"1235","action":"ACCEPTED","comment":"Agreed: escaped."}                | json     | dismissed |
       | Veracode  | 1235      | OPEN PROPOSED   | 5                 | reject-dismissal  | {"comment":"Not escaped on the admin path."}                       | /annotations              | {"issue_list":"1235","action":"REJECTED","comment":"Not escaped on the admin path."}  | json     | open      |
 
-  Scenario Outline: A finding offers the acts its tool allows now, and says why the others are absent
-    Given the <tool> gateway with the shipped connector
-    And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"
-    When a client follows "finding:find-by-id" with "<id>" through the <tool> gateway
-    Then the finding offers "<offered>"
-    And the <tool> gateway says "finding:<absent>" is absent because "<reason>"
-
-    Examples:
-      | tool      | id        | status upstream | severity upstream | offered                                     | absent  | reason                                                                  |
-      | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          | comment, dismiss, assign                    | reopen  | The finding is open; there is nothing to reopen.                        |
-      | SonarQube | AZy1-Lp0e | FALSE_POSITIVE  | BLOCKER           | comment, reopen, assign                     | dismiss | The finding is already dismissed.                                       |
-      | SonarQube | AZy1-Lp0g | FIXED           | INFO              | comment                                     | reopen  | SonarQube closes a fixed finding itself; a scan that finds it reopens it. |
-      | Veracode  | 1234      | OPEN NONE       | 4                 | comment, dismiss                            | approve-dismissal | No dismissal is proposed.                                     |
-      | Veracode  | 1235      | OPEN PROPOSED   | 5                 | comment, approve-dismissal, reject-dismissal | dismiss | A dismissal is already proposed; an approver accepts or rejects it.     |
-      | Veracode  | 1236      | OPEN APPROVED   | 3                 | comment                                     | dismiss | The finding is already dismissed.                                       |
-      | Veracode  | 1238      | CLOSED NONE     | 0                 | comment                                     | dismiss | The finding is fixed: the last scan no longer found it.                 |
+  Scenario: A finding offers the acts its tool allows now, and says why the others are absent
+    Given each tool's gateway with its shipped connector
+    And the tools hold these findings
+      | tool      | id        | status upstream | severity upstream |
+      | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          |
+      | SonarQube | AZy1-Lp0e | FALSE_POSITIVE  | BLOCKER           |
+      | SonarQube | AZy1-Lp0g | FIXED           | INFO              |
+      | Veracode  | 1234      | OPEN NONE       | 4                 |
+      | Veracode  | 1235      | OPEN PROPOSED   | 5                 |
+      | Veracode  | 1236      | OPEN APPROVED   | 3                 |
+      | Veracode  | 1238      | CLOSED NONE     | 0                 |
+    When a client reads each finding by its id, through its tool's gateway
+    Then each finding offers these acts, and says why the others are absent
+      | tool      | id        | act               | offered | because                                                                   |
+      | SonarQube | AZy1-Lp0c | comment           | yes     |                                                                           |
+      | SonarQube | AZy1-Lp0c | dismiss           | yes     |                                                                           |
+      | SonarQube | AZy1-Lp0c | assign            | yes     |                                                                           |
+      | SonarQube | AZy1-Lp0c | reopen            | no      | The finding is open; there is nothing to reopen.                          |
+      | SonarQube | AZy1-Lp0e | comment           | yes     |                                                                           |
+      | SonarQube | AZy1-Lp0e | reopen            | yes     |                                                                           |
+      | SonarQube | AZy1-Lp0e | assign            | yes     |                                                                           |
+      | SonarQube | AZy1-Lp0e | dismiss           | no      | The finding is already dismissed.                                         |
+      | SonarQube | AZy1-Lp0g | comment           | yes     |                                                                           |
+      | SonarQube | AZy1-Lp0g | reopen            | no      | SonarQube closes a fixed finding itself; a scan that finds it reopens it. |
+      | SonarQube | AZy1-Lp0g | dismiss           | no      | The finding is fixed: the last scan no longer found it.                   |
+      | SonarQube | AZy1-Lp0g | assign            | no      | The finding is fixed; there is nothing left to do.                        |
+      | Veracode  | 1234      | comment           | yes     |                                                                           |
+      | Veracode  | 1234      | dismiss           | yes     |                                                                           |
+      | Veracode  | 1234      | approve-dismissal | no      | No dismissal is proposed.                                                 |
+      | Veracode  | 1234      | reject-dismissal  | no      | No dismissal is proposed.                                                 |
+      | Veracode  | 1235      | comment           | yes     |                                                                           |
+      | Veracode  | 1235      | approve-dismissal | yes     |                                                                           |
+      | Veracode  | 1235      | reject-dismissal  | yes     |                                                                           |
+      | Veracode  | 1235      | dismiss           | no      | A dismissal is already proposed; an approver accepts or rejects it.       |
+      | Veracode  | 1236      | comment           | yes     |                                                                           |
+      | Veracode  | 1236      | dismiss           | no      | The finding is already dismissed.                                         |
+      | Veracode  | 1236      | approve-dismissal | no      | The dismissal is already approved.                                        |
+      | Veracode  | 1236      | reject-dismissal  | no      | The dismissal is already approved.                                        |
+      | Veracode  | 1238      | comment           | yes     |                                                                           |
+      | Veracode  | 1238      | dismiss           | no      | The finding is fixed: the last scan no longer found it.                   |
+      | Veracode  | 1238      | approve-dismissal | no      | No dismissal is proposed.                                                 |
+      | Veracode  | 1238      | reject-dismissal  | no      | No dismissal is proposed.                                                 |
