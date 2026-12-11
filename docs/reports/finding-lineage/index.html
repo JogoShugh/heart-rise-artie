@@ -220,8 +220,9 @@ details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; g
         <li><b>Each tool answers half the question.</b> Marquez answers "which tool field feeds this field, and how?"
           The gateway answers "which values made this finding?" Together they are the path for troubleshooting, for
           maintenance and for audit.</li>
-        <li><b>Marquez 0.50.0 has limits.</b> The exhibit's <code>post.sh</code> works around three of them; the rest
-          are listed under <a href="#limits">Where it stops</a>.</li>
+        <li><b>Each gateway sends its lineage itself</b>, when it starts, to the lineage server named by
+          <code>OPENLINEAGE_URL</code>. Restart a gateway after a connector change, and Marquez has the new version.
+          Marquez 0.50.0's limits are listed under <a href="#limits">Where it stops</a>.</li>
       </ul>
     </aside>
 
@@ -229,7 +230,7 @@ details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; g
       <h2>The Path, End to End</h2>
       <p>Each gateway is our own control in front of a tool we don't control. It reads the tool's API and serves
         findings in the shared profile. It also serves the mapping it used, in a form any lineage tool can read.</p>
-      <div class="diagram" role="img" aria-label="SonarQube and Veracode feed their gateways, which share the finding profile and serve findings to clients; each finding links its mapping, which post.sh sends to Marquez.">
+      <div class="diagram" role="img" aria-label="SonarQube and Veracode feed their gateways, which share the finding profile and serve findings to clients; each finding links its mapping, which each gateway sends to Marquez when it starts.">
         <svg viewBox="0 45 920 420" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -261,7 +262,7 @@ details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; g
           <text class="t" x="534" y="326">/mappings/finding</text><text class="s" x="534" y="346">OpenLineage event</text>
           <path class="e lin" d="M605 232 V296" marker-end="url(#al)"/><text class="l" x="612" y="270">describedby</text>
           <rect class="box" x="740" y="305" width="160" height="52" rx="8"/>
-          <text class="t" x="754" y="327">post.sh</text><text class="s" x="754" y="345">exhibit script</text>
+          <text class="t" x="754" y="327">sent at start</text><text class="s" x="754" y="345">OPENLINEAGE_URL</text>
           <path class="e lin" d="M690 331 H736" marker-end="url(#al)"/>
           <rect class="box lin" x="680" y="395" width="220" height="62" rx="8"/>
           <text class="t" x="694" y="421">Marquez 0.50.0</text><text class="s" x="694" y="441">API :5050 · UI :3000</text>
@@ -277,7 +278,7 @@ details > div { padding: 0 .9rem .9rem; display: flex; flex-direction: column; g
             <tr><td>Connector mapping</td><td>For one tool: each profile field, made from that tool's fields</td><td><code>connectors/&lt;tool&gt;/finding.resource.yaml</code>, under <code>mapping:</code></td></tr>
             <tr><td>Gateway</td><td>Serves findings, the profile (ALPS) and the mapping (OpenLineage)</td><td>One process per tool; set by environment variables</td></tr>
             <tr><td>Lineage event</td><td>The mapping, generated from the connector</td><td>Served at <code>/mappings/finding</code></td></tr>
-            <tr><td>Marquez</td><td>Every event it is sent, with versions, graphs and search</td><td><code>exhibits/findings/marquez/compose.yaml</code>, fed by <code>post.sh</code></td></tr>
+            <tr><td>Marquez</td><td>Every event it is sent, with versions, graphs and search</td><td><code>exhibits/findings/marquez/compose.yaml</code>, fed by each gateway as it starts</td></tr>
           </tbody>
         </table>
       </div>
@@ -451,8 +452,9 @@ outputs:
     <section id="marquez">
       <h2>Where Marquez Fits</h2>
       <p>Marquez is the open-source reference server for OpenLineage. It stores lineage events and draws them. It
-        doesn't read findings, and it doesn't call the gateways. <code>post.sh</code> fetches each gateway's
-        <code>/mappings/finding</code> and sends it to Marquez, which keeps every version it is sent.</p>
+        doesn't read findings, and it doesn't call the gateways. Each gateway sends Marquez its mapping when it starts
+        (<code>OPENLINEAGE_URL</code>): the job event it serves at <code>/mappings/finding</code>, then one run of
+        it. Marquez keeps every version it is sent.</p>
       <figure>
         <img src="marquez-jobs.jpg" alt="Marquez table-level lineage: two input datasets, SonarQube's api/issues/search and Veracode's findings, each feed a job, sonarqube and veracode, which both write the finding dataset with its 12 fields." loading="lazy">
         <figcaption>Table level: each tool's records feed its gateway job, and both jobs write the one <code>finding</code> dataset.</figcaption>
@@ -555,8 +557,8 @@ outputs:
             reading code.</li>
           <li>The replacements are already in hand. The old <code>status</code> and <code>impacts[0].severity</code>
             are served under <code>unmapped</code>, so a change is one line in the connector.</li>
-          <li>After the change, restart the gateway and run <code>post.sh</code>. Marquez keeps a new version of
-            <code>finding</code> beside the old one.</li>
+          <li>After the change, restart the gateway. It sends the new mapping as it starts, and Marquez keeps a new
+            version of <code>finding</code> beside the old one.</li>
         </ul>
         <div class="status">
           <div class="now"><b>Works today</b>Start from <code>finding</code> and follow the edges back to the tool.</div>
@@ -611,7 +613,7 @@ outputs:
             <tr><td>What an act means</td><td>the relation</td><td><code>profiles/finding/relations.yaml</code></td><td>Nothing: acts aren't lineage</td></tr>
             <tr><td>Which tool instance is read</td><td><code>UPSTREAM_URL</code></td><td><code>exhibits/findings/&lt;tool&gt;/gateway.sh</code></td><td>A new input dataset</td></tr>
             <tr><td>Who may call the gateway</td><td><code>HEART_AUTH_BEARER_TOKENS</code> (hashes only)</td><td><code>gateway.sh</code></td><td>Nothing</td></tr>
-            <tr><td>Which Marquez gets the lineage</td><td><code>MARQUEZ_URL</code>, <code>GATEWAY_TOKEN</code></td><td><code>exhibits/findings/marquez/post.sh</code></td><td>Nothing</td></tr>
+            <tr><td>Which lineage server gets the lineage</td><td><code>OPENLINEAGE_URL</code> (empty sends none)</td><td><code>exhibits/findings/&lt;tool&gt;/gateway.sh</code></td><td>Nothing</td></tr>
             <tr><td>Marquez's ports and version</td><td>the services</td><td><code>exhibits/findings/marquez/compose.yaml</code></td><td>Nothing</td></tr>
           </tbody>
         </table>
@@ -626,12 +628,11 @@ outputs:
           <thead><tr><th>Limit</th><th>Today</th></tr></thead>
           <tbody>
             <tr><td>Marquez sees fields, never findings or values</td><td>Values come from the gateway: <code>via</code> and <code>Prefer: provenance</code></td></tr>
-            <tr><td>Marquez keeps column lineage only from a run, not from the design-time JobEvent the gateway serves</td><td><code>post.sh</code> also sends the same lineage as one run</td></tr>
-            <tr><td>Marquez reads the how only from the older, deprecated facet members</td><td><code>post.sh</code> copies the how into them</td></tr>
+            <tr><td>Marquez keeps column lineage only from a run, not from the design-time JobEvent the gateway serves</td><td>Each gateway also sends one run of it, started and completed</td></tr>
+            <tr><td>Marquez reads the how only from the older, deprecated facet members</td><td>Each gateway says the how in them too</td></tr>
             <tr><td>When two tools feed one field, Marquez keeps one how, not one per tool</td><td>Each gateway's <code>/mappings/finding</code> keeps its own</td></tr>
             <tr><td>The lineage query starting from a tool's field fails (HTTP 500)</td><td>Start from <code>finding</code>; the column view shows both directions</td></tr>
             <tr><td>Reasons for absent fields have no place in OpenLineage</td><td>They are in the connector YAML; next, in a mapping resource</td></tr>
-            <tr><td>The gateways don't send lineage on their own</td><td><code>post.sh</code> sends it; next, the gateway posts at start</td></tr>
             <tr><td>Marquez has no authentication by default</td><td>The exhibit binds it to <code>127.0.0.1</code></td></tr>
             <tr><td>Veracode here is a stand-in: the test suite's fake, holding three findings</td><td>Real Veracode needs request signing, which the gateway lacks so far</td></tr>
           </tbody>
@@ -645,7 +646,6 @@ outputs:
         <table>
           <thead><tr><th>Step</th><th>What it gives</th></tr></thead>
           <tbody>
-            <tr><td>The gateway posts to <code>OPENLINEAGE_URL</code> at start</td><td>No script; Marquez stays current whenever a connector changes</td></tr>
             <tr><td>A mapping resource: absent reasons, exact or close matches, and SSSOM</td><td>The why behind each edge, served with the mapping</td></tr>
             <tr><td>Per-value provenance (W3C PROV)</td><td>Each value in an answer names its own sources</td></tr>
             <tr><td>Semgrep as a third connector</td><td>A third tool, with the profile unchanged</td></tr>
@@ -656,18 +656,19 @@ outputs:
       <details>
         <summary>Run it yourself</summary>
         <div>
-<pre># SonarQube on :9000, seeded with a small sample project
+<pre># Marquez first: API on :5050, UI on :3000
+docker compose -f exhibits/findings/marquez/compose.yaml up -d
+
+# SonarQube on :9000, seeded with a small sample project
 exhibits/findings/sonarqube/run.sh
 exhibits/findings/sonarqube/seed.sh
-exhibits/findings/sonarqube/gateway.sh        # gateway on :8095
+exhibits/findings/sonarqube/gateway.sh        # gateway on :8095; sends its lineage to Marquez as it starts
 
 # Veracode stand-in on :9100 (exhibits/findings/veracode/standin.jsh, run in jshell)
-exhibits/findings/veracode/gateway.sh         # gateway on :8096
+exhibits/findings/veracode/gateway.sh         # gateway on :8096; the same
 
-# Marquez: API on :5050, UI on :3000
-docker compose -f exhibits/findings/marquez/compose.yaml up -d
-exhibits/findings/marquez/post.sh
-open http://localhost:3000</pre>
+open http://localhost:3000
+exhibits/findings/marquez/post.sh             # only for gateways started before Marquez</pre>
         </div>
       </details>
       <details>
@@ -726,8 +727,8 @@ open http://localhost:3000</pre>
     { src: "07-mapping-state.jpg", c: 2, t: "How state is made",
       p: "For every profile field: the tool fields it is made from, and how, in words. <code>state</code> is made from <code>finding_status.status</code> and <code>resolution_status</code>.",
       m: [[190, 143, 370, 24], [190, 457, 490, 24], [0, 247, 1510, 66]], f: [400, 300] },
-    { src: "08-marquez-dashboard.jpg", c: 3, t: "Marquez, fed by post.sh",
-      p: "<code>post.sh</code> reads each gateway's mapping and sends it to Marquez. Two jobs appear, <code>veracode</code> and <code>sonarqube</code>, in the namespace <code>heart-gateway</code>.",
+    { src: "08-marquez-dashboard.jpg", c: 3, t: "Marquez, fed by the gateways",
+      p: "Each gateway sends its mapping to Marquez as it starts. Two jobs appear, <code>veracode</code> and <code>sonarqube</code>, in the namespace <code>heart-gateway</code>.",
       m: [[240, 445, 1109, 252]] },
     { src: "09-marquez-lineage.jpg", c: 3, t: "Two tools, one finding",
       p: "Table level: each tool's records feed its connector's job, and both jobs write the <code>finding</code> dataset.",
