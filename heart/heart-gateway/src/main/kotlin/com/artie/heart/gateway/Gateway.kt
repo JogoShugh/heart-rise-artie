@@ -21,6 +21,7 @@ import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.http4k.core.HttpHandler
+import org.http4k.core.Status
 import org.http4k.core.then
 import java.net.URLEncoder
 
@@ -152,6 +153,13 @@ class Gateway(
         )
         GatewayResource(type, vocabulary, calls, reader(connector, standards), mapper).resource
     } + declared.values.map { it.resource }
+
+    /**
+     * Sends the lineage of the connector's mapping, the job event it serves at `/mappings/{profile}` and one run of
+     * it, to [server], a lineage server (OPENLINEAGE_URL), if the connector has a mapping; says what the server
+     * answered each event sent. A refusal never stops the gateway: it serves all the same.
+     */
+    fun sendLineage(server: HttpHandler): List<Status> = lineage?.send(server, mapper).orEmpty()
 
     /**
      * The gateway as one HTTP handler, admitting the callers [credentials] admits: HEART, and beside it, for a

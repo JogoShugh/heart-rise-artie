@@ -1,13 +1,16 @@
 package com.artie.heart.gateway
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import org.http4k.core.HttpHandler
 import org.http4k.core.Method
+import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.routing.RoutingHttpHandler
 import org.http4k.routing.bind
 import java.net.URI
 import java.time.Instant
+import java.util.UUID
 
 /**
  * A connector's mapping as OpenLineage says lineage known by design (spec 2-0-2, findings.feature): a JobEvent, with
@@ -50,12 +53,18 @@ internal class Lineage(
             )
         }
 
-    /** Each profile field made from upstream fields, in the profile's order: those fields, and how. */
+    /**
+     * Each profile field made from upstream fields, in the profile's order: those fields, and how. How is said
+     * twice: in each input field's transformations, and in the field's own transformationType and
+     * transformationDescription, which OpenLineage has deprecated but lineage servers such as Marquez 0.50.0 still
+     * read in their place.
+     */
     private fun columns(): Map<String, Any?> = profile.ranges.keys.mapNotNull { field ->
         mapping.fields[field]?.takeIf { it.sources.isNotEmpty() }?.let { made ->
+            val subtype = if (made.identity) "IDENTITY" else "TRANSFORMATION"
             val how = buildMap {
                 put("type", "DIRECT")
-                put("subtype", if (made.identity) "IDENTITY" else "TRANSFORMATION")
+                put("subtype", subtype)
                 made.how?.let { put("description", it) }
                 put("masking", false)
             }
@@ -63,9 +72,33 @@ internal class Lineage(
                 mapOf("namespace" to input.first, "name" to input.second, "field" to source) +
                     ("transformations" to listOf(how))
             }
-            field to mapOf("inputFields" to from)
+            field to buildMap<String, Any> {
+                put("inputFields", from)
+                put("transformationType", subtype)
+                made.how?.let { put("transformationDescription", it) }
+            }
         }
     }.toMap()
+
+    /**
+     * Sends the lineage to a lineage server, as OpenLineage's own clients do (a POST of each event to
+     * `/api/v1/lineage` on the server's address): the [event], then one [run] of its job, started and completed,
+     * which is what makes the server keep a version of the output, field by field. A refusal ends it: what is
+     * sent after one is not sent. Says what the server answered each event sent.
+     */
+    fun send(server: HttpHandler, mapper: ObjectMapper, run: UUID = UUID.randomUUID()): List<Status> {
+        val ran = mapOf("runId" to run.toString())
+        val events = listOf(event) + listOf("START", "COMPLETE").map { type ->
+            event + mapOf("schemaURL" to RUN_SPEC, "eventType" to type, "run" to ran)
+        }
+        val answers = mutableListOf<Status>()
+        for (sent in events) {
+            val request = Request(Method.POST, ENDPOINT).header("Content-Type", JSON)
+            answers += server(request.body(mapper.writeValueAsString(sent))).status
+            if (!answers.last().successful) break
+        }
+        return answers
+    }
 
     /** A route serving the event, as JSON, at `/mappings/{profile}`. */
     fun route(profileName: String, mapper: ObjectMapper): RoutingHttpHandler = "/mappings/$profileName" bind
@@ -77,6 +110,12 @@ internal class Lineage(
          * lineage servers such as Marquez tell a JobEvent from a RunEvent by it, and refuse a run-less event without.
          */
         const val SPEC = "https://openlineage.io/spec/2-0-2/OpenLineage.json#/\$defs/JobEvent"
+
+        /** A run's events, START and COMPLETE, in OpenLineage's specification. */
+        const val RUN_SPEC = "https://openlineage.io/spec/2-0-2/OpenLineage.json#/\$defs/RunEvent"
+
+        /** Where on a lineage server's address OpenLineage's clients post events. */
+        const val ENDPOINT = "/api/v1/lineage"
 
         /** Who makes the events: the gateway. */
         const val PRODUCER = "https://w3id.org/heart-rise/heart-gateway"

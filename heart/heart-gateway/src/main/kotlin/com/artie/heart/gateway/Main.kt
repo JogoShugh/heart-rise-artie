@@ -13,7 +13,9 @@ import java.io.File
 /**
  * Starts a gateway from its environment ([GatewayConfig]): reads the
  * upstream's description once, and its connector if it has one, builds the
- * resource types, and serves them on its port until stopped.
+ * resource types, sends its mapping's lineage to the lineage server if one is
+ * set (a refusal is said, and the gateway serves all the same), and serves
+ * them on its port until stopped.
  */
 fun main() {
     val config = GatewayConfig.from(System.getenv())
@@ -39,6 +41,10 @@ fun main() {
         upstreamUrl = settings.url,
         record = config.record?.let { UpstreamRecord(it, mapper, settings.url) },
     )
+    config.lineage?.let { url ->
+        val answers = gateway.sendLineage(ClientFilters.SetBaseUriFrom(Uri.of(url)).then(JavaHttpClient()))
+        System.err.println("OPENLINEAGE_URL: sent ${answers.size} lineage events, answered ${answers.joinToString()}")
+    }
     val serving = config.serving
     val heart = HeartSettings(mapper = mapper, limits = serving.limits)
     val hub = config.webhookSecret?.let { Hub(it, settings.url, mapper) }

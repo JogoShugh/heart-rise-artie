@@ -240,6 +240,42 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | Veracode  | assignee  |
     And each mapping's input lists every field the output is made from, as its schema
 
+  Scenario: Each gateway sends its mapping to a lineage server when it starts, as a job and one run of it
+    A lineage server such as Marquez learns the mapping without anyone posting it for the gateway. The gateway
+    sends the job event it serves at /mappings/finding, then one run of that job, started and completed, so the
+    server keeps a version of the output field by field. It posts them where OpenLineage's own clients do, under
+    the server's address (OPENLINEAGE_URL). Each output field also says how it was made in the members OpenLineage
+    has since deprecated, transformationType and transformationDescription, which Marquez 0.50.0 still reads.
+    Given a lineage server that takes OpenLineage events
+    When each tool's gateway starts with its shipped connector, sending its lineage to the lineage server
+    Then the lineage server was sent these events, in order
+      | tool      | job       | event type | schema                                                             |
+      | SonarQube | sonarqube |            | https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/JobEvent |
+      | SonarQube | sonarqube | START      | https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent |
+      | SonarQube | sonarqube | COMPLETE   | https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent |
+      | Veracode  | veracode  |            | https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/JobEvent |
+      | Veracode  | veracode  | START      | https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent |
+      | Veracode  | veracode  | COMPLETE   | https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent |
+    And each event was posted to "/api/v1/lineage" as "application/json"
+    And each gateway's two run events name one run, a different one for each gateway
+    And each event sent has the inputs and outputs of the mapping its gateway serves
+    And each output field sent says how it was made in the deprecated members too, as its transformations say
+      | tool      | field     | transformationType |
+      | SonarQube | id        | IDENTITY           |
+      | SonarQube | state     | TRANSFORMATION     |
+      | SonarQube | file      | TRANSFORMATION     |
+      | Veracode  | state     | TRANSFORMATION     |
+      | Veracode  | line      | IDENTITY           |
+      | Veracode  | last_seen | TRANSFORMATION     |
+
+  Scenario: A gateway whose lineage server is down sends no more, and serves all the same
+    Given a lineage server that answers every event with 503
+    And Veracode holds the finding "1234", "OPEN NONE", of severity "4"
+    When the Veracode gateway starts with its shipped connector, sending its lineage to the lineage server
+    And a client follows "finding:find-by-id" with "1234" through the Veracode gateway
+    Then the Veracode gateway answers 200
+    And the lineage server was sent the job event alone
+
   Scenario Outline: A finding's form keeps its tool's own words, beside the profile's
     Given the <tool> gateway with the shipped connector
     And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"

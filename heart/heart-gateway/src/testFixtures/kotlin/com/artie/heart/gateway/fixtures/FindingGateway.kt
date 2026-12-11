@@ -19,15 +19,25 @@ object FindingGateway {
     /** The credential a client of the gateway calls with. */
     const val TOKEN = "finding-token"
 
-    fun handler(tool: HttpHandler, connector: Path, upstreamUrl: String): HttpHandler {
-        val mapper = ObjectMapper()
-        val loaded = Connector.load(connector, mapper)
+    fun handler(tool: HttpHandler, connector: Path, upstreamUrl: String): HttpHandler =
+        serve(gateway(tool, connector, upstreamUrl))
+
+    /**
+     * The gateway as it starts with OPENLINEAGE_URL set: it sends its mapping's lineage to [lineage], the lineage
+     * server, before it serves.
+     */
+    fun started(tool: HttpHandler, connector: Path, upstreamUrl: String, lineage: HttpHandler): HttpHandler =
+        gateway(tool, connector, upstreamUrl).also { it.sendLineage(lineage) }.let(::serve)
+
+    private fun gateway(tool: HttpHandler, connector: Path, upstreamUrl: String): Gateway {
+        val loaded = Connector.load(connector, ObjectMapper())
         val description = Files.readString(connector.resolve("upstream.openapi.yaml"))
-        val gateway = Gateway(
+        return Gateway(
             GatewaySpec(description, loaded.reads), tool, loaded.profile, connector = loaded, upstreamUrl = upstreamUrl,
         )
-        return gateway.handler(Credentials.parse(users = "", tokens = sha256(TOKEN)))
     }
+
+    private fun serve(gateway: Gateway): HttpHandler = gateway.handler(Credentials.parse(users = "", tokens = sha256(TOKEN)))
 
     private fun sha256(text: String): String =
         MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }

@@ -34,6 +34,8 @@ class Tls(val keystore: Path, val password: String) {
  * callers. A missing or wrong setting stops the gateway at start, naming the
  * variable and never a value.
  */
+// Each setting is its own environment variable's; grouping them would only rename them.
+@Suppress("LongParameterList")
 class GatewayConfig private constructor(
     val upstream: UpstreamSettings,
     /** The profile its relations are named in; a connector names its own, and wins. */
@@ -48,6 +50,11 @@ class GatewayConfig private constructor(
      * holds reads that prefer to wait (Hub); without, neither. Never written back.
      */
     val webhookSecret: String? = null,
+    /**
+     * The address of a lineage server such as Marquez (OPENLINEAGE_URL, as OpenLineage's own clients name it): with
+     * it, the gateway sends its mapping's lineage there when it starts; without, it sends none.
+     */
+    val lineage: String? = null,
 ) {
     companion object {
         const val DEFAULT_PORT = 8090
@@ -63,7 +70,8 @@ class GatewayConfig private constructor(
             val upstream = UpstreamSettings(url, value("UPSTREAM_SPEC") ?: "$url/openapi.json", auth(::value))
             val record = value("GATEWAY_RECORD")?.let { Path.of(it) }
             val secret = value("GATEWAY_WEBHOOK_SECRET")
-            return GatewayConfig(upstream, profile, connector, serving(::value, upstream.auth), record, secret)
+            val lineage = value("OPENLINEAGE_URL")?.trimEnd('/')
+            return GatewayConfig(upstream, profile, connector, serving(::value, upstream.auth), record, secret, lineage)
         }
 
         /** How the gateway serves its callers, from [value]s, calling the upstream as [auth] says. */

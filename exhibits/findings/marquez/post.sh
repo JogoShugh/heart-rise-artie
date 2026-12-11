@@ -1,20 +1,16 @@
 #!/bin/sh
-# Sends each finding gateway's mapping to Marquez (compose.yaml), so its UI shows where every finding field comes
-# from: http://localhost:3000. A gateway serves its mapping at /mappings/finding as an OpenLineage JobEvent, lineage
-# known by design. Marquez 0.50 draws the job's datasets from that alone, but keeps column lineage only from a run,
-# and reads how a field is made only from the facet's older transformationType and transformationDescription. So
-# this sends the same lineage once more as one run, START then COMPLETE, under a new run id, each field's how
-# copied into those older members.
+# Sends each running finding gateway's mapping to Marquez (compose.yaml) again, so its UI shows where every finding
+# field comes from: http://localhost:3000. A gateway started with OPENLINEAGE_URL (gateway.sh sets it) sends this
+# itself when it starts; this is for one already running, or a Marquez started after it. As the gateway does, it
+# sends the job event served at /mappings/finding, then one run of it, START then COMPLETE, under a new run id:
+# Marquez 0.50 keeps column lineage only from a run.
 #   marquez/post.sh [gateway ...]     defaults: http://localhost:8095 (SonarQube) http://localhost:8096 (Veracode)
 set -eu
 marquez="${MARQUEZ_URL:-http://localhost:5050}/api/v1/lineage"
 run_schema='https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent'
 [ $# -gt 0 ] || set -- http://localhost:8095 http://localhost:8096
 post() { curl -sS -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' --data @- "$marquez"; }
-as_run='.schemaURL = $schema | .eventType = $type | .run = {runId: $run} | .eventTime = (now | todate)
-  | .outputs[0].facets.columnLineage.fields |= map_values(. + {
-      transformationType: .inputFields[0].transformations[0].subtype,
-      transformationDescription: .inputFields[0].transformations[0].description})'
+as_run='.schemaURL = $schema | .eventType = $type | .run = {runId: $run} | .eventTime = (now | todate)'
 for gateway in "$@"; do
   event=$(curl -sSf -H "Authorization: Bearer ${GATEWAY_TOKEN:-finding-token}" "$gateway/mappings/finding")
   job=$(printf '%s' "$event" | jq -r '.job.name')

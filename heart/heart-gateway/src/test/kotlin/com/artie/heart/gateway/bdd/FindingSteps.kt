@@ -16,10 +16,12 @@ import org.http4k.core.HttpHandler
 import org.http4k.core.Method
 import org.http4k.core.Request
 import org.http4k.core.Response
+import org.http4k.core.Status
 import org.http4k.core.body.form
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import java.nio.file.Path
+import java.util.UUID
 
 /** A security tool's findings, in the finding profile's words, through its gateway (findings.feature). */
 class FindingSteps {
@@ -49,6 +51,16 @@ class FindingSteps {
 
     private val json: JsonNode get() = mapper.readTree(responses.last().bodyString())
 
+    /** What the lineage server answers every event with. */
+    private var lineageAnswer = Status.CREATED
+
+    /** Each request the lineage server was sent, in order, by the tool whose gateway sent it. */
+    private val lineageSent = mutableListOf<Pair<Tool, Request>>()
+
+    /** Each event the lineage server was sent, in order, by the tool whose gateway sent it. */
+    private val sentEvents: List<Pair<Tool, JsonNode>>
+        get() = lineageSent.map { (tool, request) -> tool to mapper.readTree(request.bodyString()) }
+
     /** The tools a gateway serves findings from. */
     enum class Tool { SonarQube, Veracode }
 
@@ -57,17 +69,111 @@ class FindingSteps {
 
     @Given("the {tool} gateway with the shipped connector")
     fun shipped(tool: Tool) {
-        val handler = when (tool) {
-            Tool.SonarQube -> FindingGateway.handler(sonar.handler, Path.of("connectors", "sonarqube"), SONAR)
-            Tool.Veracode ->
-                FindingGateway.handler(veracode.handler, Path.of("connectors", "veracode"), VeracodeUpstream.BASE)
-        }
-        gateways[tool] = handler
-        gateway = handler
+        val (upstream, connector, url) = shippedFor(tool)
+        serving(tool, FindingGateway.handler(upstream, connector, url))
     }
 
     @Given("each tool's gateway with its shipped connector")
     fun everyShipped() = Tool.entries.forEach(::shipped)
+
+    /** The tool, its shipped connector, and the tool's address, for [tool]'s gateway. */
+    private fun shippedFor(tool: Tool): Triple<HttpHandler, Path, String> = when (tool) {
+        Tool.SonarQube -> Triple(sonar.handler, Path.of("connectors", "sonarqube"), SONAR)
+        Tool.Veracode -> Triple(veracode.handler, Path.of("connectors", "veracode"), VeracodeUpstream.BASE)
+    }
+
+    private fun serving(tool: Tool, handler: HttpHandler) {
+        gateways[tool] = handler
+        gateway = handler
+    }
+
+    @Given("a lineage server that takes OpenLineage events")
+    fun lineageServer() {
+        lineageAnswer = Status.CREATED
+    }
+
+    @Given("a lineage server that answers every event with {int}")
+    fun lineageServerDown(code: Int) {
+        lineageAnswer = checkNotNull(Status.fromCode(code)) { "no status $code" }
+    }
+
+    /** The gateway as it starts: it sends its mapping's lineage to the lineage server, then serves. */
+    @When("the {tool} gateway starts with its shipped connector, sending its lineage to the lineage server")
+    fun starts(tool: Tool) {
+        val (upstream, connector, url) = shippedFor(tool)
+        val server: HttpHandler = { request ->
+            lineageSent += tool to request
+            Response(lineageAnswer)
+        }
+        serving(tool, FindingGateway.started(upstream, connector, url, server))
+    }
+
+    @When("each tool's gateway starts with its shipped connector, sending its lineage to the lineage server")
+    fun everyStarts() = Tool.entries.forEach(::starts)
+
+    @Then("the lineage server was sent these events, in order")
+    fun sentInOrder(table: DataTable) {
+        val expected = table.asMaps().map { listOf(it["tool"], it["job"], it["event type"].orEmpty(), it["schema"]) }
+        val said = sentEvents.map { (tool, event) ->
+            listOf(
+                tool.name,
+                event.at("/job/name").asText(),
+                event.path("eventType").asText(),
+                event.path("schemaURL").asText(),
+            )
+        }
+        assertEquals(expected, said)
+    }
+
+    @Then("each event was posted to {string} as {string}")
+    fun posted(path: String, type: String) = lineageSent.forEach { (tool, request) ->
+        assertEquals(Method.POST to path, request.method to request.uri.path, "$tool")
+        assertEquals(type, request.header("Content-Type")?.substringBefore(';')?.trim(), "$tool")
+    }
+
+    /** Each gateway's START and COMPLETE name one run, by a UUID, and no two gateways share a run. */
+    @Then("each gateway's two run events name one run, a different one for each gateway")
+    fun oneRunEach() {
+        val runs = sentEvents.filter { it.second.has("run") }
+            .groupBy({ it.first }, { it.second.at("/run/runId").asText() })
+        assertEquals(gateways.keys, runs.keys)
+        runs.forEach { (tool, ids) ->
+            assertEquals(2, ids.size, "$tool: $ids")
+            assertEquals(1, ids.toSet().size, "$tool: $ids")
+            UUID.fromString(ids.first())
+        }
+        assertEquals(runs.size, runs.values.map { it.first() }.toSet().size, "$runs")
+    }
+
+    @Then("each event sent has the inputs and outputs of the mapping its gateway serves")
+    fun asServed() = sentEvents.forEach { (tool, event) ->
+        gateway = gateways.getValue(tool)
+        val served = mapper.readTree(call(Request(Method.GET, "/mappings/finding")).bodyString())
+        assertEquals(served.path("inputs"), event.path("inputs"), "$tool")
+        assertEquals(served.path("outputs"), event.path("outputs"), "$tool")
+    }
+
+    /**
+     * Each field's deprecated transformationType and transformationDescription say what its first input field's
+     * transformation says: its subtype, and its description when it has one.
+     */
+    @Then("each output field sent says how it was made in the deprecated members too, as its transformations say")
+    fun deprecatedHow(table: DataTable) = table.asMaps().forEach { row ->
+        val tool = tool(row.getValue("tool"))
+        sentEvents.filter { it.first == tool }.forEach { (_, event) ->
+            val field = lineage(event).path(row.getValue("field"))
+            val how = field.at("/inputFields/0/transformations/0")
+            assertEquals(row["transformationType"], field.path("transformationType").asText(), "$tool $field")
+            assertEquals(how.path("subtype").asText(), field.path("transformationType").asText(), "$tool $field")
+            assertEquals(how.path("description").asText(null), field.path("transformationDescription").asText(null))
+        }
+    }
+
+    @Then("the lineage server was sent the job event alone")
+    fun jobEventAlone() {
+        assertEquals(1, sentEvents.size, "${sentEvents.map { it.second }}")
+        assertTrue(sentEvents.single().second.path("eventType").isMissingNode, "${sentEvents.single().second}")
+    }
 
     @Given("the tools hold these findings")
     fun toolsHold(table: DataTable) = table.asMaps().forEach { row ->

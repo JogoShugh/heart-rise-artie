@@ -14,4 +14,7 @@ export UPSTREAM_AUTH=none
 HEART_AUTH_BEARER_TOKENS=$(printf '%s' finding-token | shasum -a 256 | cut -d' ' -f1)
 export HEART_AUTH_BEARER_TOKENS PORT="${PORT:-8096}"
 export JAVA_HOME="${JAVA_HOME:-$HOME/.sdkman/candidates/java/21.0.12-graal}"
+# Where the gateway sends its mapping's lineage when it starts: the exhibit's Marquez (marquez/compose.yaml).
+# Set OPENLINEAGE_URL empty to send none; a Marquez that is down is said, and the gateway serves all the same.
+export OPENLINEAGE_URL="${OPENLINEAGE_URL-http://localhost:5050}"
 exec "$root/heart/heart-gateway/build/install/heart-gateway/bin/heart-gateway"
