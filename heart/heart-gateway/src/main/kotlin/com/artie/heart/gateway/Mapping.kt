@@ -26,7 +26,9 @@ class Mapping(val fields: Map<String, FieldMapping>) {
         }.toMap()
         val rest = mapper.valueToTree<ObjectNode>(body)
         used.forEach { remove(rest, it) }
-        return said + (UNMAPPED to mapper.convertValue(rest, Any::class.java))
+        val whole = mapper.convertValue(upstream, Any::class.java)
+        val raw = if (ProvenanceAsked.asked()) mapOf(RAW_DATA to whole) else emptyMap()
+        return said + (UNMAPPED to mapper.convertValue(rest, Any::class.java)) + raw
     }
 
     /**
@@ -48,6 +50,9 @@ class Mapping(val fields: Map<String, FieldMapping>) {
     companion object {
         /** Where a served state keeps the upstream's members no field is made from. */
         const val UNMAPPED = "unmapped"
+
+        /** Where a served state keeps the upstream's whole record, when the request prefers provenance. */
+        const val RAW_DATA = "raw_data"
 
         val NONE = Mapping(emptyMap())
 

@@ -155,7 +155,7 @@ class Gateway(
     ): HttpHandler {
         val heart = HeartHttp(resources, credentials, settings, passthrough?.routes.orEmpty())
         val passing = PassThroughMode(recorded, auth, credentials, dam, readable, rungs)
-        val served = passing.then(CareAsked(care)).then(heart)
+        val served = passing.then(CareAsked(care)).then(ProvenanceAsked).then(heart)
         val recording = record?.servingFilter?.then(served) ?: served
         // Outside the callers' credentials: GitHub signs its webhooks, and a held read is read again as it came.
         return hub?.filter()?.then(recording) ?: recording

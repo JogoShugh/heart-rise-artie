@@ -112,6 +112,24 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | /unmapped/finding_status/status    |                          |          |
       | /unmapped/finding_details/severity |                          |          |
 
+  Scenario Outline: Asked for its provenance, a finding carries the tool's whole record as raw_data
+    Given the <tool> gateway with the shipped connector
+    And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"
+    When a client follows "finding:find-by-id" with "<id>", preferring "provenance", through the <tool> gateway
+    Then the <tool> gateway answers 200
+    And the answer says it applied the preference "provenance"
+    And the finding holds
+      | pointer       | value               |
+      | /id           | <id>                |
+      | /severity     | high                |
+      | <id at>       | <id>                |
+      | <severity at> | <severity upstream> |
+
+    Examples:
+      | tool      | id        | status upstream | severity upstream | id at              | severity at                        |
+      | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          | /raw_data/key      | /raw_data/severity                 |
+      | Veracode  | 1234      | OPEN NONE       | 4                 | /raw_data/issue_id | /raw_data/finding_details/severity |
+
   Scenario Outline: An id no finding has is not found
     Given the <tool> gateway with the shipped connector
     And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"

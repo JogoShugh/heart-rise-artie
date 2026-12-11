@@ -107,6 +107,19 @@ class FindingSteps {
         get(VARIABLE.replace(link(relation), value))
     }
 
+    /** As [follows], the lookup asked with `Prefer: [preference]` (RFC 7240). */
+    @When("a client follows {string} with {string}, preferring {string}, through the {tool} gateway")
+    fun followsPreferring(
+        relation: String,
+        value: String,
+        preference: String,
+        @Suppress("UNUSED_PARAMETER") tool: Tool,
+    ) {
+        get("/")
+        val lookup = Request(Method.GET, VARIABLE.replace(link(relation), value))
+        responses += call(lookup.header("Prefer", preference))
+    }
+
     /** The index's link [relation], its query template filled with [field] as [value]: a search. */
     @When("a client follows {string} with {string} as {string} through the {tool} gateway")
     fun searches(relation: String, field: String, value: String, @Suppress("UNUSED_PARAMETER") tool: Tool) {
@@ -137,6 +150,14 @@ class FindingSteps {
     @Then("the {tool} gateway answers {int}")
     fun answers(@Suppress("UNUSED_PARAMETER") tool: Tool, code: Int) =
         assertEquals(code, responses.last().status.code, responses.last().bodyString())
+
+    /** The last answer's Preference-Applied names [preference] (RFC 7240 §3). */
+    @Then("the answer says it applied the preference {string}")
+    fun applied(preference: String) {
+        val applied = responses.last().headerValues("Preference-Applied").filterNotNull()
+            .flatMap { it.split(',') }.map { it.trim() }
+        assertTrue(preference in applied, "Preference-Applied: $applied")
+    }
 
     /** Each relation is a form of the index's, a GET whose target is a URI template (RFC 6570). */
     @Then("the index links these relations to templates")
