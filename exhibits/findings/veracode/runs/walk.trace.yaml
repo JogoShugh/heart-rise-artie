@@ -1,0 +1,2961 @@
+---
+run:
+  inputs:
+    gateway:
+      value: http://localhost:8096/
+      given: default
+      default: http://localhost:8096/
+    id:
+      value: '1048602'
+      given: given
+      question: Which finding, by its id?
+    severity:
+      value: '4'
+      given: default
+      default: '4'
+      question: Which severity to search, 0 to 5?
+    note:
+      value: Input is checked upstream by the order form; Miller checked it.
+      given: default
+      default: Input is checked upstream by the order form; Miller checked it.
+  source: |-
+    act(intent = "find the findings with severity $severity")
+    act(intent = "find the finding with issue id $id")
+    act(intent = "find the finding with issue id $id")
+    act(intent = "comment on it: $note")
+    act(intent = "find the finding with issue id $id")
+    act(intent = "dismiss it as a false positive: $note")
+    act(intent = "find the finding with issue id $id")
+    act(intent = "approve the dismissal: $note")
+  marks:
+    '1':
+      as: found
+      intent: Find the findings of severity ${severity}
+    '2':
+      as: finding
+      intent: Find the finding ${id}
+    '3':
+      fromIntent: Comment ${note} on {finding}
+    '4':
+      intent: Comment ${note} on {finding}
+    '5':
+      fromIntent: Dismiss {finding} as a false positive, saying ${note}
+    '6':
+      as: proposed
+      intent: Dismiss {finding} as a false positive, saying ${note}
+    '7':
+      fromIntent: Approve the dismissal of {proposed}, saying ${note}
+    '8':
+      intent: Approve the dismissal of {proposed}, saying ${note}
+  moves:
+    - 'why: Step asks to find findings of severity 4; finding:find form lists findings, so act with severity filter.'
+    - 'find the findings with severity 4: acted finding:find, done, at http://localhost:8096/findings?severity=4'
+    - 'why: The find act already produced the list of severity 4 findings (count 1), which is the step''s work.'
+    - 'done: Find the findings of severity 4'
+    - 'why: Step asks to find finding $id; finding:find-by-id form is offered at the start.'
+    - 'find the finding with issue id 1048602: acted finding:find-by-id, done, at http://localhost:8096/findings/1048602'
+    - 'why: The finding 1048602 was found and is held; the step''s work is done.'
+    - 'done: Find the finding 1048602'
+    - 'why: The comment form isn''t offered at the start; reopen the finding by its issue id to reach it.'
+    - 'find the finding with issue id 1048602: acted finding:find-by-id, done, at http://localhost:8096/findings/1048602'
+    - 'why: The finding:comment form is offered on the held finding; comment with the note.'
+    - 'comment on it: Input is checked upstream by the order form; Miller checked it.: acted finding:comment, done, at http://localhost:8096/findings/1048602'
+    - 'why: The finding''s annotations already show the comment with the note, so the comment step is done.'
+    - 'done: Comment Input is checked upstream by the order form; Miller checked it. on http://localhost:8096/findings/1048602'
+    - 'why: The dismiss form isn''t offered at the start; reopen the finding by its issue id to reach it.'
+    - 'find the finding with issue id 1048602: acted finding:find-by-id, done, at http://localhost:8096/findings/1048602'
+    - 'why: The finding:dismiss form is offered on the held finding; propose dismissal as a false positive with the note.'
+    - 'dismiss it as a false positive: Input is checked upstream by the order form; Miller checked it.: acted finding:dismiss, done, at http://localhost:8096/findings/1048602'
+    - 'why: The dismiss act proposed the false-positive dismissal; the finding shows resolution_status PROPOSED and an FP annotation with the note.'
+    - 'done: Dismiss http://localhost:8096/findings/1048602 as a false positive, saying Input is checked upstream by the order form; Miller checked it.'
+    - 'why: The approve-dismissal form isn''t offered at the start; reopen the finding by its issue id to reach it.'
+    - 'find the finding with issue id 1048602: acted finding:find-by-id, done, at http://localhost:8096/findings/1048602'
+    - 'why: finding:approve-dismissal is offered on the held finding; approve with the note.'
+    - 'approve the dismissal: Input is checked upstream by the order form; Miller checked it.: acted finding:approve-dismissal, done, at http://localhost:8096/findings/1048602'
+    - 'why: The approve-dismissal act succeeded: resolution_status is APPROVED, state is dismissed, and an ACCEPTED annotation holds the note.'
+    - 'done: Approve the dismissal of http://localhost:8096/findings/1048602, saying Input is checked upstream by the order form; Miller checked it.'
+  model:
+    name: claude-sonnet-5-5
+    url: https://api.anthropic.com
+  usage:
+    calls: 13
+    input: 17047
+    output: 2328
+    cache_read: 23916
+    cache_write: 1993
+---
+at: '2026-12-11T08:45:05.002253Z'
+ms: 52
+mode: script
+say: enter {entry}
+params:
+  entry: http://localhost:8096/
+opens: true
+exchanges:
+  - at: '2026-12-11T08:45:05.005014Z'
+    ms: 33
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-546f1dac558d5f6a-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:05 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        title: Veracode Findings and Annotations APIs, one application
+        _links:
+          self:
+            href: /
+          alternate:
+            - href: /
+              type: application/hal+json
+              profile: https://w3id.org/heart-rise/hal-schema-forms
+            - href: /
+              type: application/prs.hal-forms+json
+              profile: https://w3id.org/heart-rise/hal-forms
+            - href: /
+              type: text/html
+            - href: /
+              type: application/json
+          service-desc:
+            href: /openapi.json
+            type: application/vnd.oai.openapi+json;version=3.1
+          curies:
+            - name: finding
+              href: /profiles/finding#{rel}
+              templated: true
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:affordances:
+            href: /affordances
+            type: application/hal+json
+          hr:forms:
+            href: /affordance-sets/7598fbe130645100
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-dZj74TBkUQBvsLawyn02U6Ir8CGWyzzSyeuO6k4n8qo=
+        hr:manifest:
+          forms:
+            finding:approve-dismissal:
+              - sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+            finding:comment:
+              - sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+            finding:dismiss:
+              - sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+            finding:find:
+              - sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+            finding:find-by-id:
+              - sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+            finding:reject-dismissal:
+              - sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+          digest: sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is=
+  - at: '2026-12-11T08:45:05.046525Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8096/affordance-sets/7598fbe130645100
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-9ebaae0e4a75a4d3-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:05 GMT
+        repr-digest: 'sha-256=:dZj74TBkUQBvsLawyn02U6Ir8CGWyzzSyeuO6k4n8qo=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        _forms:
+          finding:find:
+            _links:
+              target:
+                href: /findings{?severity}
+                templated: true
+            description: The application's findings, a page at a time.
+            hr:integrity: sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+            method: GET
+            schema:
+              '$ref': /schemas/f9c1b47053a58f52
+              hr:integrity: sha256-+cG0cFOlj1KMdD2DULQ+gDmGXaknI4RYAHFx+7A0pSc=
+            title: Get findings of an application
+          finding:find-by-id:
+            _links:
+              target:
+                href: /findings/{id}
+                templated: true
+            description: One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway finds it among the application's findings.
+            hr:integrity: sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+            method: GET
+            schema:
+              '$ref': /schemas/a5cd5e1dccf082ef
+              hr:integrity: sha256-pc1eHczwgu9sL1km9Xl6TdajC8hNc2HdblTyBGk9+P4=
+            title: A finding, by its issue id
+        _links:
+          curies:
+            - href: /profiles/finding#{rel}
+              name: finding
+              templated: true
+            - href: https://w3id.org/heart-rise/rels/{rel}
+              name: hr
+              templated: true
+  - at: '2026-12-11T08:45:05.050040Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8096/schemas/f9c1b47053a58f52
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-576b301e36b41c7a-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 08:45:05 GMT
+        repr-digest: 'sha-256=:+cG0cFOlj1KMdD2DULQ+gDmGXaknI4RYAHFx+7A0pSc=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        properties:
+          severity:
+            description: Severity, from 0 (informational) to 5 (very high).
+            maximum: 5
+            minimum: 0
+            title: Severity
+            type: integer
+        required: []
+        type: object
+  - at: '2026-12-11T08:45:05.052281Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8096/schemas/a5cd5e1dccf082ef
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-31fc3ac7192fe576-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 08:45:05 GMT
+        repr-digest: 'sha-256=:pc1eHczwgu9sL1km9Xl6TdajC8hNc2HdblTyBGk9+P4=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        properties:
+          id:
+            description: The finding's issue_id, as Veracode names it.
+            title: Id
+            type: string
+        required:
+          - id
+        type: object
+outcome: done
+address: http://localhost:8096/
+now:
+  state:
+    title: Veracode Findings and Annotations APIs, one application
+    hr:manifest:
+      forms:
+        finding:approve-dismissal:
+          - sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+        finding:comment:
+          - sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+        finding:dismiss:
+          - sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+        finding:find:
+          - sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+        finding:find-by-id:
+          - sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+        finding:reject-dismissal:
+          - sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+      digest: sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:06.826867Z'
+ms: 1263
+mode: intent
+say: find the findings with severity 4
+line: 1
+params:
+  relation: finding:find
+  severity: '4'
+values:
+  severity:
+    value: '4'
+    type: integer
+    from:
+      - input: severity
+reason:
+  template: find the findings with severity $severity
+  slots:
+    severity:
+      value: '4'
+      from:
+        - input: severity
+opens: true
+judgement: false
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"title":"Veracode Findings and Annotations APIs, one application","hr:manifest":{"forms":{"finding:approve-dismissal":["sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg="],"finding:comment":["sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM="],"finding:dismiss":["sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw="],"finding:find":["sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU="],"finding:find-by-id":["sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k="],"finding:reject-dismissal":["sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw="]},"digest":"sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is="}}
+      </state>
+      <offers>
+      {"finding:find":{"title":"Get findings of an application","description":"The application's findings, a page at a time.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"severity":{"description":"Severity, from 0 (informational) to 5 (very high).","maximum":5,"minimum":0,"title":"Severity","type":"integer"}},"required":[],"type":"object"}},"finding:find-by-id":{"title":"A finding, by its issue id","description":"One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway finds it among the application's findings.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"description":"The finding's issue_id, as Veracode names it.","title":"Id","type":"string"}},"required":["id"],"type":"object"}}}
+      </offers>
+      <links>
+      [{"rel":"alternate"},{"rel":"hr:affordances"}]
+      </links>
+      <intent>
+      find the findings with severity 4
+      </intent>
+    answered: '[{"type":"tool_use","id":"toolu_015q9gxWoEE8VVHHu9y3sgk7","name":"select","input":{"action":"act","affordance":"finding:find","fields":{"severity":4}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:find
+  title: Get findings of an application
+  method: GET
+  target: /findings{?severity}
+  address: http://localhost:8096/findings?severity=4
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/7598fbe130645100
+    integrity: sha256-dZj74TBkUQBvsLawyn02U6Ir8CGWyzzSyeuO6k4n8qo=
+  form: sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+  act: sha256-2l/SqyZKrKg3K/sHykjxZJDRk1LHp+yJhPpVtdvFEOY=
+  schema:
+    href: http://localhost:8096/schemas/f9c1b47053a58f52
+    integrity: sha256-+cG0cFOlj1KMdD2DULQ+gDmGXaknI4RYAHFx+7A0pSc=
+exchanges:
+  - at: '2026-12-11T08:45:05.060024Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8096/profiles/finding
+      headers:
+        Accept: application/alps+json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-f0e206da93962a7f-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=86400
+        content-type: application/alps+json
+        date: Fri, 11 Dec 2026 08:45:05 GMT
+        etag: '"alps-11536b42b55e1c64"'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        alps:
+          version: '1.0'
+          title: Veracode Findings and Annotations APIs, one application
+          doc:
+            format: text
+            value: Veracode Findings and Annotations APIs, one application
+          descriptor:
+            - id: find-by-id
+              type: safe
+              title: A finding, by its issue id
+              doc:
+                format: text
+                value: One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway finds it among the application's findings.
+            - id: find
+              type: safe
+              title: Get findings of an application
+              doc:
+                format: text
+                value: The application's findings, a page at a time.
+            - id: dismiss
+              type: unsafe
+              title: Dismiss
+              doc:
+                format: text
+                value: Propose that the finding needs no fix, saying why. An approver accepts or rejects it.
+            - id: comment
+              type: unsafe
+              title: Comment
+              doc:
+                format: text
+                value: Comment on the finding.
+            - id: approve-dismissal
+              type: unsafe
+              title: Approve the dismissal
+              doc:
+                format: text
+                value: Accept the proposed dismissal. Needs Veracode's Mitigation Approver role.
+            - id: reject-dismissal
+              type: unsafe
+              title: Reject the dismissal
+              doc:
+                format: text
+                value: Reject the proposed dismissal; the finding is open again. Needs Veracode's Mitigation Approver role.
+  - at: '2026-12-11T08:45:06.828563Z'
+    ms: 4
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-d0eab020fb407dc3-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:06 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:08.059670Z'
+    ms: 16
+    request:
+      method: GET
+      url: http://localhost:8096/findings?severity=4
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-e9193e7b7c570a33-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:08 GMT
+        etag: '"page.hsf.839e73a6dc0db9f6"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json"
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Accept-Profile
+      body:
+        count: 1
+        _links:
+          self:
+            href: /findings?severity=4
+          item:
+            - href: /findings/1048601
+              title: This database query contains a SQL injection flaw.
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8096/findings?severity=4
+now:
+  state:
+    count: 1
+  forms: []
+  links:
+    self:
+      - null
+    item:
+      - This database query contains a SQL injection flaw.
+---
+at: '2026-12-11T08:45:09.679511Z'
+ms: 6
+mode: script
+say: return to {address}
+line: 1
+params:
+  address: http://localhost:8096/
+exchanges:
+  - at: '2026-12-11T08:45:09.680109Z'
+    ms: 3
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-5b9974ac6a094c6a-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:09 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8096/
+now:
+  state:
+    title: Veracode Findings and Annotations APIs, one application
+    hr:manifest:
+      forms:
+        finding:approve-dismissal:
+          - sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+        finding:comment:
+          - sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+        finding:dismiss:
+          - sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+        finding:find:
+          - sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+        finding:find-by-id:
+          - sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+        finding:reject-dismissal:
+          - sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+      digest: sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:11.905848Z'
+ms: 1451
+mode: intent
+say: find the finding with issue id 1048602
+line: 2
+params:
+  relation: finding:find-by-id
+  id: '1048602'
+values:
+  id:
+    value: '1048602'
+    type: string
+    from:
+      - input: id
+reason:
+  template: find the finding with issue id $id
+  slots:
+    id:
+      value: '1048602'
+      from:
+        - input: id
+opens: true
+judgement: false
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"title":"Veracode Findings and Annotations APIs, one application","hr:manifest":{"forms":{"finding:approve-dismissal":["sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg="],"finding:comment":["sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM="],"finding:dismiss":["sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw="],"finding:find":["sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU="],"finding:find-by-id":["sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k="],"finding:reject-dismissal":["sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw="]},"digest":"sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is="}}
+      </state>
+      <offers>
+      {"finding:find":{"title":"Get findings of an application","description":"The application's findings, a page at a time.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"severity":{"description":"Severity, from 0 (informational) to 5 (very high).","maximum":5,"minimum":0,"title":"Severity","type":"integer"}},"required":[],"type":"object"}},"finding:find-by-id":{"title":"A finding, by its issue id","description":"One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway finds it among the application's findings.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"description":"The finding's issue_id, as Veracode names it.","title":"Id","type":"string"}},"required":["id"],"type":"object"}}}
+      </offers>
+      <links>
+      [{"rel":"alternate"},{"rel":"hr:affordances"}]
+      </links>
+      <intent>
+      find the finding with issue id 1048602
+      </intent>
+    answered: '[{"type":"tool_use","id":"toolu_01Qh9suAh2wUhykvswgQyors","name":"select","input":{"action":"act","affordance":"finding:find-by-id","fields":{"id":"1048602"}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its issue id
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8096/findings/1048602
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/7598fbe130645100
+    integrity: sha256-dZj74TBkUQBvsLawyn02U6Ir8CGWyzzSyeuO6k4n8qo=
+  form: sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+  act: sha256-+799KE0p9zBKKR8uwLHXPORZHNqUbrZVCfL8BFadkUY=
+  schema:
+    href: http://localhost:8096/schemas/a5cd5e1dccf082ef
+    integrity: sha256-pc1eHczwgu9sL1km9Xl6TdajC8hNc2HdblTyBGk9+P4=
+exchanges:
+  - at: '2026-12-11T08:45:11.906887Z'
+    ms: 7
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-d0b6a338611f5671-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:11 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:13.331020Z'
+    ms: 15
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-a694f8c1ec615314-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:13 GMT
+        etag: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: '2026-11-02T10:00:00.000Z'
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: '2026-12-08T10:00:00.000Z'
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+        state: open
+        severity: critical
+        _links:
+          self:
+            href: /findings/1048602
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/d40d8f90ea3029bd
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-1A2PkOowKb2zjZkyNdRNAd7hxKdYkjvKrc2zmkr/le4=
+  - at: '2026-12-11T08:45:13.347950Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8096/affordance-sets/d40d8f90ea3029bd
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-5acc537116a8438b-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:13 GMT
+        repr-digest: 'sha-256=:1A2PkOowKb2zjZkyNdRNAd7hxKdYkjvKrc2zmkr/le4=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        _forms:
+          finding:comment:
+            _links:
+              target:
+                href: /findings/{id}/actions/comment
+                templated: true
+            contentType: application/json
+            description: Comment on the finding.
+            hr:integrity: sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+            hr:templatePointers:
+              id: /issue_id
+            method: POST
+            schema:
+              '$ref': /schemas/18a18576d9952f01
+              hr:integrity: sha256-GKGFdtmVLwHwCXVq87tmLMaCjK08C/LnkcWT/vLGEC8=
+            title: Comment
+          finding:dismiss:
+            _links:
+              target:
+                href: /findings/{id}/actions/dismiss
+                templated: true
+            contentType: application/json
+            description: Propose that the finding needs no fix, saying why. An approver accepts or rejects it.
+            hr:integrity: sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+            hr:templatePointers:
+              id: /issue_id
+            method: POST
+            schema:
+              '$ref': /schemas/d76c15b1fccd4769
+              hr:integrity: sha256-12wVsfzNR2mmT8x3OrZ2png6d9VfXuwMI+DWlpX3Ok0=
+            title: Dismiss
+        _links:
+          curies:
+            - href: /profiles/finding#{rel}
+              name: finding
+              templated: true
+            - href: https://w3id.org/heart-rise/rels/{rel}
+              name: hr
+              templated: true
+          hr:unavailable:
+            href: /unavailable/a7413766697563e8
+            integrity: sha256-p0E3Zml1Y+gvT6EeWilY5wBbxp4urQom+RHv0SpkUhE=
+            type: application/json
+  - at: '2026-12-11T08:45:13.351499Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8096/schemas/18a18576d9952f01
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-f48e4982763dfb99-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 08:45:13 GMT
+        repr-digest: 'sha-256=:GKGFdtmVLwHwCXVq87tmLMaCjK08C/LnkcWT/vLGEC8=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties:
+          comment:
+            description: The comment.
+            maxLength: 2048
+            title: Comment
+            type: string
+        required:
+          - comment
+        title: Comment
+        type: object
+  - at: '2026-12-11T08:45:13.354377Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8096/schemas/d76c15b1fccd4769
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-ac9ef5e16b3666b7-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 08:45:13 GMT
+        repr-digest: 'sha-256=:12wVsfzNR2mmT8x3OrZ2png6d9VfXuwMI+DWlpX3Ok0=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties:
+          comment:
+            description: The comment.
+            maxLength: 2048
+            title: Comment
+            type: string
+          reason:
+            description: Why the finding needs no fix.
+            enum:
+              - false-positive
+              - by-design
+              - by-environment
+              - accepted-risk
+            title: Reason
+            type: string
+        required:
+          - reason
+          - comment
+        title: Dismiss
+        type: object
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: UNRESOLVED
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: NONE
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations: []
+    state: open
+    severity: critical
+  forms:
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /issue_id:
+    - 6
+    - 10
+    - 14
+---
+at: '2026-12-11T08:45:14.489992Z'
+ms: 6
+mode: script
+say: return to {address}
+line: 2
+params:
+  address: http://localhost:8096/
+exchanges:
+  - at: '2026-12-11T08:45:14.491045Z'
+    ms: 4
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-1f843732f2a652b2-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:14 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8096/
+now:
+  state:
+    title: Veracode Findings and Annotations APIs, one application
+    hr:manifest:
+      forms:
+        finding:approve-dismissal:
+          - sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+        finding:comment:
+          - sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+        finding:dismiss:
+          - sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+        finding:find:
+          - sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+        finding:find-by-id:
+          - sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+        finding:reject-dismissal:
+          - sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+      digest: sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:17.997232Z'
+ms: 1676
+mode: intent
+say: find the finding with issue id 1048602
+line: 3
+params:
+  relation: finding:find-by-id
+  id: '1048602'
+values:
+  id:
+    value: '1048602'
+    type: string
+    from:
+      - input: id
+      - step: 4
+        pointer: /issue_id
+reason:
+  template: find the finding with issue id $id
+  slots:
+    id:
+      value: '1048602'
+      from:
+        - input: id
+opens: true
+judgement: false
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"title":"Veracode Findings and Annotations APIs, one application","hr:manifest":{"forms":{"finding:approve-dismissal":["sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg="],"finding:comment":["sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM="],"finding:dismiss":["sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw="],"finding:find":["sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU="],"finding:find-by-id":["sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k="],"finding:reject-dismissal":["sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw="]},"digest":"sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is="}}
+      </state>
+      <offers>
+      {"finding:find":{"title":"Get findings of an application","description":"The application's findings, a page at a time.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"severity":{"description":"Severity, from 0 (informational) to 5 (very high).","maximum":5,"minimum":0,"title":"Severity","type":"integer"}},"required":[],"type":"object"}},"finding:find-by-id":{"title":"A finding, by its issue id","description":"One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway finds it among the application's findings.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"description":"The finding's issue_id, as Veracode names it.","title":"Id","type":"string"}},"required":["id"],"type":"object"}}}
+      </offers>
+      <links>
+      [{"rel":"alternate"},{"rel":"hr:affordances"}]
+      </links>
+      <intent>
+      find the finding with issue id 1048602
+      </intent>
+    answered: '[{"type":"tool_use","id":"toolu_015mFNFAztpVYfqkrsLrYbBS","name":"select","input":{"action":"act","affordance":"finding:find-by-id","fields":{"id":"1048602"}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its issue id
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8096/findings/1048602
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/7598fbe130645100
+    integrity: sha256-dZj74TBkUQBvsLawyn02U6Ir8CGWyzzSyeuO6k4n8qo=
+  form: sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+  act: sha256-+799KE0p9zBKKR8uwLHXPORZHNqUbrZVCfL8BFadkUY=
+  schema:
+    href: http://localhost:8096/schemas/a5cd5e1dccf082ef
+    integrity: sha256-pc1eHczwgu9sL1km9Xl6TdajC8hNc2HdblTyBGk9+P4=
+exchanges:
+  - at: '2026-12-11T08:45:17.998097Z'
+    ms: 8
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-963f514c14862fd8-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:18 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:19.653217Z'
+    ms: 18
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-b7b8f550906813ef-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:19 GMT
+        etag: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: UNRESOLVED
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: NONE
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations: []
+    state: open
+    severity: critical
+  forms:
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /issue_id:
+    - 10
+    - 14
+---
+at: '2026-12-11T08:45:21.100697Z'
+ms: 1166
+mode: intent
+say: 'comment on it: Input is checked upstream by the order form; Miller checked it.'
+line: 4
+within: 3
+params:
+  relation: finding:comment
+  comment: Input is checked upstream by the order form; Miller checked it.
+values:
+  comment:
+    value: Input is checked upstream by the order form; Miller checked it.
+    type: string
+    from:
+      - input: note
+reason:
+  template: 'comment on it: $note'
+  slots:
+    note:
+      value: Input is checked upstream by the order form; Miller checked it.
+      from:
+        - input: note
+opens: true
+judgement: false
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"issue_id":1048602,"scan_type":"STATIC","description":"This database query contains a SQL injection flaw.","count":1,"context_type":"APPLICATION","context_guid":"f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90","violates_policy":true,"finding_status":{"first_found_date":"2026-11-02T10:00:00.000Z","status":"OPEN","resolution":"UNRESOLVED","mitigation_review_status":"NONE","new":false,"resolution_status":"NONE","last_seen_date":"2026-12-08T10:00:00.000Z"},"finding_details":{"severity":5,"cwe":{"id":89,"name":"SQL Injection"},"file_path":"src/main/java/acme/web/Orders.java","file_line_number":42,"module":"web.jar"},"annotations":[],"state":"open","severity":"critical"}
+      </state>
+      <offers>
+      {"finding:comment":{"title":"Comment","description":"Comment on the finding.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"comment":{"description":"The comment.","maxLength":2048,"title":"Comment","type":"string"}},"required":["comment"],"title":"Comment","type":"object"}},"finding:dismiss":{"title":"Dismiss","description":"Propose that the finding needs no fix, saying why. An approver accepts or rejects it.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"comment":{"description":"The comment.","maxLength":2048,"title":"Comment","type":"string"},"reason":{"description":"Why the finding needs no fix.","enum":["false-positive","by-design","by-environment","accepted-risk"],"title":"Reason","type":"string"}},"required":["reason","comment"],"title":"Dismiss","type":"object"}}}
+      </offers>
+      <links>
+      []
+      </links>
+      <intent>
+      comment on it: Input is checked upstream by the order form; Miller checked it.
+      </intent>
+    answered: '[{"type":"tool_use","id":"toolu_01MiW6YMoLj4ed1f22LZYQLZ","name":"select","input":{"action":"act","affordance":"finding:comment","fields":{"comment":"Input is checked upstream by the order form; Miller checked it."}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:comment
+  title: Comment
+  method: POST
+  target: /findings/{id}/actions/comment
+  address: http://localhost:8096/findings/1048602/actions/comment
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/d40d8f90ea3029bd
+    integrity: sha256-1A2PkOowKb2zjZkyNdRNAd7hxKdYkjvKrc2zmkr/le4=
+  form: sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+  act: sha256-HkXpWNm/Ki/IIluwdyGCuyeDermRl8e6UFzgC95Hkbk=
+  schema:
+    href: http://localhost:8096/schemas/18a18576d9952f01
+    integrity: sha256-GKGFdtmVLwHwCXVq87tmLMaCjK08C/LnkcWT/vLGEC8=
+  if-match: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+exchanges:
+  - at: '2026-12-11T08:45:21.101927Z'
+    ms: 15
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c0ef642370ec08b1-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:21 GMT
+        etag: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:22.237192Z'
+    ms: 27
+    request:
+      method: POST
+      url: http://localhost:8096/findings/1048602/actions/comment
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Content-Type: application/json
+        If-Match: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-11d8f8747e15b811-01
+        User-Agent: ARTIE/0.5
+      body:
+        comment: Input is checked upstream by the order form; Miller checked it.
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-location: /findings/1048602
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:22 GMT
+        etag: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: '2026-11-02T10:00:00.000Z'
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: '2026-12-08T10:00:00.000Z'
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+          - action: COMMENT
+            comment: Input is checked upstream by the order form; Miller checked it.
+        state: open
+        severity: critical
+        _links:
+          self:
+            href: /findings/1048602
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/d40d8f90ea3029bd
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-1A2PkOowKb2zjZkyNdRNAd7hxKdYkjvKrc2zmkr/le4=
+offered:
+  forms:
+    - finding:comment
+    - finding:dismiss
+  links:
+    - hr:forms
+    - self
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: UNRESOLVED
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: NONE
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: open
+    severity: critical
+  forms:
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /issue_id:
+    - 10
+    - 14
+  /annotations/0/comment:
+    - 11
+    - 15
+---
+at: '2026-12-11T08:45:23.671638Z'
+ms: 15
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8096/findings/1048602
+exchanges:
+  - at: '2026-12-11T08:45:23.672328Z'
+    ms: 13
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.e6db5c0b62184c3e"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-15a1fadb13e487ac-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:23 GMT
+        etag: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: '2026-11-02T10:00:00.000Z'
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: '2026-12-08T10:00:00.000Z'
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+          - action: COMMENT
+            comment: Input is checked upstream by the order form; Miller checked it.
+        state: open
+        severity: critical
+        _links:
+          self:
+            href: /findings/1048602
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/d40d8f90ea3029bd
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-1A2PkOowKb2zjZkyNdRNAd7hxKdYkjvKrc2zmkr/le4=
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: UNRESOLVED
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: NONE
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: open
+    severity: critical
+  forms:
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:23.688142Z'
+ms: 3
+mode: script
+say: return to {address}
+line: 4
+within: 3
+params:
+  address: http://localhost:8096/
+exchanges:
+  - at: '2026-12-11T08:45:23.688378Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c10909f47843428e-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:23 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8096/
+now:
+  state:
+    title: Veracode Findings and Annotations APIs, one application
+    hr:manifest:
+      forms:
+        finding:approve-dismissal:
+          - sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+        finding:comment:
+          - sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+        finding:dismiss:
+          - sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+        finding:find:
+          - sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+        finding:find-by-id:
+          - sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+        finding:reject-dismissal:
+          - sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+      digest: sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:25.965986Z'
+ms: 1647
+mode: intent
+say: find the finding with issue id 1048602
+line: 5
+params:
+  relation: finding:find-by-id
+  id: '1048602'
+values:
+  id:
+    value: '1048602'
+    type: string
+    from:
+      - input: id
+      - step: 4
+        pointer: /issue_id
+      - step: 6
+        pointer: /issue_id
+      - step: 7
+        pointer: /issue_id
+reason:
+  template: find the finding with issue id $id
+  slots:
+    id:
+      value: '1048602'
+      from:
+        - input: id
+opens: true
+judgement: false
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"title":"Veracode Findings and Annotations APIs, one application","hr:manifest":{"forms":{"finding:approve-dismissal":["sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg="],"finding:comment":["sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM="],"finding:dismiss":["sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw="],"finding:find":["sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU="],"finding:find-by-id":["sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k="],"finding:reject-dismissal":["sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw="]},"digest":"sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is="}}
+      </state>
+      <offers>
+      {"finding:find":{"title":"Get findings of an application","description":"The application's findings, a page at a time.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"severity":{"description":"Severity, from 0 (informational) to 5 (very high).","maximum":5,"minimum":0,"title":"Severity","type":"integer"}},"required":[],"type":"object"}},"finding:find-by-id":{"title":"A finding, by its issue id","description":"One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway finds it among the application's findings.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"description":"The finding's issue_id, as Veracode names it.","title":"Id","type":"string"}},"required":["id"],"type":"object"}}}
+      </offers>
+      <links>
+      [{"rel":"alternate"},{"rel":"hr:affordances"}]
+      </links>
+      <intent>
+      find the finding with issue id 1048602
+      </intent>
+    answered: '[{"type":"tool_use","id":"toolu_01XMedKiizbd9igD4DCGsZ3E","name":"select","input":{"action":"act","affordance":"finding:find-by-id","fields":{"id":"1048602"}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its issue id
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8096/findings/1048602
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/7598fbe130645100
+    integrity: sha256-dZj74TBkUQBvsLawyn02U6Ir8CGWyzzSyeuO6k4n8qo=
+  form: sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+  act: sha256-+799KE0p9zBKKR8uwLHXPORZHNqUbrZVCfL8BFadkUY=
+  schema:
+    href: http://localhost:8096/schemas/a5cd5e1dccf082ef
+    integrity: sha256-pc1eHczwgu9sL1km9Xl6TdajC8hNc2HdblTyBGk9+P4=
+exchanges:
+  - at: '2026-12-11T08:45:25.967290Z'
+    ms: 7
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-837d240a3350935f-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:25 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:27.551976Z'
+    ms: 60
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-683dddec0409da13-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:27 GMT
+        etag: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: UNRESOLVED
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: NONE
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: open
+    severity: critical
+  forms:
+    - finding:comment
+    - finding:dismiss
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /annotations/0/comment:
+    - 11
+    - 15
+  /issue_id:
+    - 14
+---
+at: '2026-12-11T08:45:29.137577Z'
+ms: 2580
+mode: intent
+say: 'dismiss it as a false positive: Input is checked upstream by the order form; Miller checked it.'
+line: 6
+within: 5
+params:
+  relation: finding:dismiss
+  reason: false-positive
+  comment: Input is checked upstream by the order form; Miller checked it.
+values:
+  reason:
+    value: false-positive
+    type: string
+    from:
+      - chosen
+  comment:
+    value: Input is checked upstream by the order form; Miller checked it.
+    type: string
+    from:
+      - input: note
+      - step: 7
+        pointer: /annotations/0/comment
+      - step: 10
+        pointer: /annotations/0/comment
+reason:
+  template: 'dismiss it as a false positive: $note'
+  slots:
+    note:
+      value: Input is checked upstream by the order form; Miller checked it.
+      from:
+        - input: note
+opens: true
+judgement: true
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"issue_id":1048602,"scan_type":"STATIC","description":"This database query contains a SQL injection flaw.","count":1,"context_type":"APPLICATION","context_guid":"f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90","violates_policy":true,"finding_status":{"first_found_date":"2026-11-02T10:00:00.000Z","status":"OPEN","resolution":"UNRESOLVED","mitigation_review_status":"NONE","new":false,"resolution_status":"NONE","last_seen_date":"2026-12-08T10:00:00.000Z"},"finding_details":{"severity":5,"cwe":{"id":89,"name":"SQL Injection"},"file_path":"src/main/java/acme/web/Orders.java","file_line_number":42,"module":"web.jar"},"annotations":[{"action":"COMMENT","comment":"Input is checked upstream by the order form; Miller checked it."}],"state":"open","severity":"critical"}
+      </state>
+      <offers>
+      {"finding:comment":{"title":"Comment","description":"Comment on the finding.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"comment":{"description":"The comment.","maxLength":2048,"title":"Comment","type":"string"}},"required":["comment"],"title":"Comment","type":"object"}},"finding:dismiss":{"title":"Dismiss","description":"Propose that the finding needs no fix, saying why. An approver accepts or rejects it.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"comment":{"description":"The comment.","maxLength":2048,"title":"Comment","type":"string"},"reason":{"description":"Why the finding needs no fix.","enum":["false-positive","by-design","by-environment","accepted-risk"],"title":"Reason","type":"string"}},"required":["reason","comment"],"title":"Dismiss","type":"object"}}}
+      </offers>
+      <links>
+      []
+      </links>
+      <intent>
+      dismiss it as a false positive: Input is checked upstream by the order form; Miller checked it.
+      </intent>
+    answered: '[{"type":"thinking","thinking":"","signature":"CAQSgwgKEAgUGAI4AUIIdGhpbmtpbmcSDKlTBsbBTFeuH5tprxoMkX16Ah3aupvvhnxbIjBVogiLcSMLoSQhHry97e1NdlC1n9vAMesIDJxIDf34IQz/eo0Z5pGSiYsblFsMsIIqoAdPSt9Y9SDLKhxaxYaPIdR7rhQrwAfkVVq7JRVrcsFBgD62CPSj361XinXZJKpvBNtzTR3jCKCIfMfnADGN1bWJSpLdoFwNY5MrVxVSKY+wLOfmPmSrdNf67+11omr/NCgi5rbwu5NJSOW90/7PwItRAmTvfltuduf/sxd/bYWurBJ3ImTVo2NhJJ119a8J6p8p18B1cRjt/wdNEyQx9hN8kS4PbLOlMVXWAIMDeTVn0Z1vb0O8z8J/d6X4/PBvzjlFCI1LzwXn1PaZ3YhogQMaebMaL3J7Lv2qt/wKbHDplnb7zl3Rl4TnBFrGcZtIG+H9TSwWuh3/pb1dZ9G5lTfvH2SxFA4CkCRCDE0nrsT6PjTpeO4mBBLaiVGu1chlGLYZKq0DbouAqB3jsMRBGLxQnjW7o8ElT3pc8ndGNAX8QQPVnA7qCYZX4VfSHU7bq6dEtJM1P/Yafm+DvXadTrCZjpsOj8FclW77Mlk2d9SXMZCAoJ1SEv3n7i+uICuvJ/ipbIj7i7s/zoXV9QobJIFNbRgbfnVzp/VusOUKRmBYwi9BwTdRAx4kJVEV8iz9Qv42N3j9Z5k/ciEqjfvBPS3IYcmtwuCO20s6WqFUx0hA5rhHgvdKj6Q2xIY1BB9FvKzCHw2YUmG61ZkpVVm1j9IGSrlt/fr9zO7qWaHuR7AMiYaPIwlR79sVsLGRQXWOZBex4/CKPTzAkrkj7iYB4WtqJKnvXAKFG0LHl39rI3e1I1ttqM0ATH4CVXk/sJhW6a1HVsqkRRdJmuwQLVG7C+r7+x8etAEzFDlTZBuXJic75k5x9G/f8SV/kgByGBID9wodYn4GULEZDMx/lv/5A79ZRUc7iyY9Qrrlwhvhuz5q8TaQFCGdj6u1QhFqbqY7KinjzL7TU7kddqk/HH9GTyuHYjM9KTjZyxItbli2kT+fiFVJq2nDqotb0vxciOrmgg5Oijr+w+eZo5k68iyIW07dODHleoH+rbtVY2+cK2YKODiuuYD6hqZXF8RRv+O1xQCJFqiDB0Y586rrkfgMqOyj+fpn/o4d3OPbKoof/Ta1MP7DYqbi1XccIppCegYTiTAu62iCzu35+aHSn9sIbvv82DjEig3mH90Z7i1BgxZwhjbQxHberKV9u/ovma2uqXJvorzShNthBTDptUOiG+aPRlgfPZQS327qVYXyHzTxGDp4i5qlVoMNxiP8Gc+/p+NImqmrKFqbsHG78tuK5njGGAE="},{"type":"tool_use","id":"toolu_01DtcQmQUZePgLtuRV6csCap","name":"select","input":{"action":"act","affordance":"finding:dismiss","fields":{"reason":"false-positive","comment":"Input is checked upstream by the order form; Miller checked it."}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:dismiss
+  title: Dismiss
+  method: POST
+  target: /findings/{id}/actions/dismiss
+  address: http://localhost:8096/findings/1048602/actions/dismiss
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/d40d8f90ea3029bd
+    integrity: sha256-1A2PkOowKb2zjZkyNdRNAd7hxKdYkjvKrc2zmkr/le4=
+  form: sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+  act: sha256-gEdnyrXNBm8OlP9d2eiN+UtlKXC1OWvLFfckqtEm0AY=
+  schema:
+    href: http://localhost:8096/schemas/d76c15b1fccd4769
+    integrity: sha256-12wVsfzNR2mmT8x3OrZ2png6d9VfXuwMI+DWlpX3Ok0=
+  if-match: '"seq-0.hsf.L2.9193248817b4e4fb"'
+exchanges:
+  - at: '2026-12-11T08:45:29.138614Z'
+    ms: 17
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-10bcda607ff8282e-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:29 GMT
+        etag: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:31.671197Z'
+    ms: 39
+    request:
+      method: POST
+      url: http://localhost:8096/findings/1048602/actions/dismiss
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Content-Type: application/json
+        If-Match: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-912744e2d001ada5-01
+        User-Agent: ARTIE/0.5
+      body:
+        reason: false-positive
+        comment: Input is checked upstream by the order form; Miller checked it.
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-location: /findings/1048602
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:31 GMT
+        etag: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: '2026-11-02T10:00:00.000Z'
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: '2026-12-08T10:00:00.000Z'
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+          - action: COMMENT
+            comment: Input is checked upstream by the order form; Miller checked it.
+          - action: FP
+            comment: Input is checked upstream by the order form; Miller checked it.
+        state: pending
+        severity: critical
+        _links:
+          self:
+            href: /findings/1048602
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/2aee7da42f9e4418
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-Ku59pC+eRBgz8ou5xbkeFxK6WN12+I0UaPV3/y7EKHw=
+  - at: '2026-12-11T08:45:31.711307Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8096/affordance-sets/2aee7da42f9e4418
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-bac9fc4e4be3da0f-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:31 GMT
+        repr-digest: 'sha-256=:Ku59pC+eRBgz8ou5xbkeFxK6WN12+I0UaPV3/y7EKHw=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        _forms:
+          finding:approve-dismissal:
+            _links:
+              target:
+                href: /findings/{id}/actions/approve-dismissal
+                templated: true
+            contentType: application/json
+            description: Accept the proposed dismissal. Needs Veracode's Mitigation Approver role.
+            hr:integrity: sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+            hr:templatePointers:
+              id: /issue_id
+            method: POST
+            schema:
+              '$ref': /schemas/b0ff03135cb708cc
+              hr:integrity: sha256-sP8DE1y3CMzNULdfuzej/fu1NigEOt4hfMONyx6uQi0=
+            title: Approve the dismissal
+          finding:comment:
+            _links:
+              target:
+                href: /findings/{id}/actions/comment
+                templated: true
+            contentType: application/json
+            description: Comment on the finding.
+            hr:integrity: sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+            hr:templatePointers:
+              id: /issue_id
+            method: POST
+            schema:
+              '$ref': /schemas/18a18576d9952f01
+              hr:integrity: sha256-GKGFdtmVLwHwCXVq87tmLMaCjK08C/LnkcWT/vLGEC8=
+            title: Comment
+          finding:reject-dismissal:
+            _links:
+              target:
+                href: /findings/{id}/actions/reject-dismissal
+                templated: true
+            contentType: application/json
+            description: Reject the proposed dismissal; the finding is open again. Needs Veracode's Mitigation Approver role.
+            hr:integrity: sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+            hr:templatePointers:
+              id: /issue_id
+            method: POST
+            schema:
+              '$ref': /schemas/846d5adfca676758
+              hr:integrity: sha256-hG1a38pnZ1hZ9NlXIWxmmLg+KuKeSV+mfQbpogDsRqo=
+            title: Reject the dismissal
+        _links:
+          curies:
+            - href: /profiles/finding#{rel}
+              name: finding
+              templated: true
+            - href: https://w3id.org/heart-rise/rels/{rel}
+              name: hr
+              templated: true
+          hr:unavailable:
+            href: /unavailable/107772437a1f52b6
+            integrity: sha256-EHdyQ3ofUrankT1FLKVxGvzWCNLZwtKt/QrvMB4WBTQ=
+            type: application/json
+  - at: '2026-12-11T08:45:31.713661Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8096/schemas/b0ff03135cb708cc
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-2272537e5282da76-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 08:45:31 GMT
+        repr-digest: 'sha-256=:sP8DE1y3CMzNULdfuzej/fu1NigEOt4hfMONyx6uQi0=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties:
+          comment:
+            description: The comment.
+            maxLength: 2048
+            title: Comment
+            type: string
+        required:
+          - comment
+        title: Approve the dismissal
+        type: object
+  - at: '2026-12-11T08:45:31.715486Z'
+    ms: 1
+    request:
+      method: GET
+      url: http://localhost:8096/schemas/846d5adfca676758
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-499585d6f4fa249c-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/schema+json
+        date: Fri, 11 Dec 2026 08:45:31 GMT
+        repr-digest: 'sha-256=:hG1a38pnZ1hZ9NlXIWxmmLg+KuKeSV+mfQbpogDsRqo=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        '$schema': https://json-schema.org/draft/2020-12/schema
+        additionalProperties: false
+        properties:
+          comment:
+            description: The comment.
+            maxLength: 2048
+            title: Comment
+            type: string
+        required:
+          - comment
+        title: Reject the dismissal
+        type: object
+offered:
+  forms:
+    - finding:comment
+    - finding:dismiss
+  links:
+    - hr:forms
+    - self
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: POTENTIAL_FALSE_POSITIVE
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: PROPOSED
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+      - action: FP
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: pending
+    severity: critical
+  forms:
+    - finding:approve-dismissal
+    - finding:comment
+    - finding:reject-dismissal
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /issue_id:
+    - 14
+  /annotations/0/comment:
+    - 15
+  /annotations/1/comment:
+    - 15
+---
+at: '2026-12-11T08:45:33.473779Z'
+ms: 14
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8096/findings/1048602
+exchanges:
+  - at: '2026-12-11T08:45:33.474793Z'
+    ms: 12
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.9193248817b4e4fb"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-eadb6f1ddb6ae0a4-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:33 GMT
+        etag: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: '2026-11-02T10:00:00.000Z'
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: '2026-12-08T10:00:00.000Z'
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+          - action: COMMENT
+            comment: Input is checked upstream by the order form; Miller checked it.
+          - action: FP
+            comment: Input is checked upstream by the order form; Miller checked it.
+        state: pending
+        severity: critical
+        _links:
+          self:
+            href: /findings/1048602
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/2aee7da42f9e4418
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-Ku59pC+eRBgz8ou5xbkeFxK6WN12+I0UaPV3/y7EKHw=
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: POTENTIAL_FALSE_POSITIVE
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: PROPOSED
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+      - action: FP
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: pending
+    severity: critical
+  forms:
+    - finding:approve-dismissal
+    - finding:comment
+    - finding:reject-dismissal
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:33.488585Z'
+ms: 3
+mode: script
+say: return to {address}
+line: 6
+within: 5
+params:
+  address: http://localhost:8096/
+exchanges:
+  - at: '2026-12-11T08:45:33.489041Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-afa85b22f8df9f00-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:33 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8096/
+now:
+  state:
+    title: Veracode Findings and Annotations APIs, one application
+    hr:manifest:
+      forms:
+        finding:approve-dismissal:
+          - sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+        finding:comment:
+          - sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+        finding:dismiss:
+          - sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+        finding:find:
+          - sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+        finding:find-by-id:
+          - sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+        finding:reject-dismissal:
+          - sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+      digest: sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:35.498036Z'
+ms: 1667
+mode: intent
+say: find the finding with issue id 1048602
+line: 7
+params:
+  relation: finding:find-by-id
+  id: '1048602'
+values:
+  id:
+    value: '1048602'
+    type: string
+    from:
+      - input: id
+      - step: 4
+        pointer: /issue_id
+      - step: 6
+        pointer: /issue_id
+      - step: 7
+        pointer: /issue_id
+      - step: 10
+        pointer: /issue_id
+      - step: 11
+        pointer: /issue_id
+reason:
+  template: find the finding with issue id $id
+  slots:
+    id:
+      value: '1048602'
+      from:
+        - input: id
+opens: true
+judgement: false
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"title":"Veracode Findings and Annotations APIs, one application","hr:manifest":{"forms":{"finding:approve-dismissal":["sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg="],"finding:comment":["sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM="],"finding:dismiss":["sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw="],"finding:find":["sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU="],"finding:find-by-id":["sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k="],"finding:reject-dismissal":["sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw="]},"digest":"sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is="}}
+      </state>
+      <offers>
+      {"finding:find":{"title":"Get findings of an application","description":"The application's findings, a page at a time.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"severity":{"description":"Severity, from 0 (informational) to 5 (very high).","maximum":5,"minimum":0,"title":"Severity","type":"integer"}},"required":[],"type":"object"}},"finding:find-by-id":{"title":"A finding, by its issue id","description":"One finding of the application, by its issue_id. Veracode has no read of one finding; the gateway finds it among the application's findings.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"description":"The finding's issue_id, as Veracode names it.","title":"Id","type":"string"}},"required":["id"],"type":"object"}}}
+      </offers>
+      <links>
+      [{"rel":"alternate"},{"rel":"hr:affordances"}]
+      </links>
+      <intent>
+      find the finding with issue id 1048602
+      </intent>
+    answered: '[{"type":"tool_use","id":"toolu_01FVypCQEFmLXwpDth4NE5ps","name":"select","input":{"action":"act","affordance":"finding:find-by-id","fields":{"id":"1048602"}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:find-by-id
+  title: A finding, by its issue id
+  method: GET
+  target: /findings/{id}
+  address: http://localhost:8096/findings/1048602
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/7598fbe130645100
+    integrity: sha256-dZj74TBkUQBvsLawyn02U6Ir8CGWyzzSyeuO6k4n8qo=
+  form: sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+  act: sha256-+799KE0p9zBKKR8uwLHXPORZHNqUbrZVCfL8BFadkUY=
+  schema:
+    href: http://localhost:8096/schemas/a5cd5e1dccf082ef
+    integrity: sha256-pc1eHczwgu9sL1km9Xl6TdajC8hNc2HdblTyBGk9+P4=
+exchanges:
+  - at: '2026-12-11T08:45:35.498454Z'
+    ms: 69
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-df5dbe582a5ec336-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:35 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:37.148048Z'
+    ms: 16
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-94e7af08aa42f9a2-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:37 GMT
+        etag: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+offered:
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    - alternate
+    - hr:affordances
+    - hr:forms
+    - self
+    - service-desc
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: true
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: POTENTIAL_FALSE_POSITIVE
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: PROPOSED
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+      - action: FP
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: pending
+    severity: critical
+  forms:
+    - finding:approve-dismissal
+    - finding:comment
+    - finding:reject-dismissal
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+keeps:
+  /annotations/0/comment:
+    - 15
+  /annotations/1/comment:
+    - 15
+---
+at: '2026-12-11T08:45:38.459571Z'
+ms: 2015
+mode: intent
+say: 'approve the dismissal: Input is checked upstream by the order form; Miller checked it.'
+line: 8
+within: 7
+params:
+  relation: finding:approve-dismissal
+  comment: Input is checked upstream by the order form; Miller checked it.
+values:
+  comment:
+    value: Input is checked upstream by the order form; Miller checked it.
+    type: string
+    from:
+      - input: note
+      - step: 7
+        pointer: /annotations/0/comment
+      - step: 10
+        pointer: /annotations/0/comment
+      - step: 11
+        pointer: /annotations/0/comment
+      - step: 11
+        pointer: /annotations/1/comment
+      - step: 14
+        pointer: /annotations/0/comment
+      - step: 14
+        pointer: /annotations/1/comment
+reason:
+  template: 'approve the dismissal: $note'
+  slots:
+    note:
+      value: Input is checked upstream by the order form; Miller checked it.
+      from:
+        - input: note
+opens: true
+judgement: false
+model:
+  - model: claude-sonnet-5-5
+    asked: |-
+      <state>
+      {"issue_id":1048602,"scan_type":"STATIC","description":"This database query contains a SQL injection flaw.","count":1,"context_type":"APPLICATION","context_guid":"f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90","violates_policy":true,"finding_status":{"first_found_date":"2026-11-02T10:00:00.000Z","status":"OPEN","resolution":"POTENTIAL_FALSE_POSITIVE","mitigation_review_status":"NONE","new":false,"resolution_status":"PROPOSED","last_seen_date":"2026-12-08T10:00:00.000Z"},"finding_details":{"severity":5,"cwe":{"id":89,"name":"SQL Injection"},"file_path":"src/main/java/acme/web/Orders.java","file_line_number":42,"module":"web.jar"},"annotations":[{"action":"COMMENT","comment":"Input is checked upstream by the order form; Miller checked it."},{"action":"FP","comment":"Input is checked upstream by the order form; Miller checked it."}],"state":"pending","severity":"critical"}
+      </state>
+      <offers>
+      {"finding:approve-dismissal":{"title":"Approve the dismissal","description":"Accept the proposed dismissal. Needs Veracode's Mitigation Approver role.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"comment":{"description":"The comment.","maxLength":2048,"title":"Comment","type":"string"}},"required":["comment"],"title":"Approve the dismissal","type":"object"}},"finding:comment":{"title":"Comment","description":"Comment on the finding.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"comment":{"description":"The comment.","maxLength":2048,"title":"Comment","type":"string"}},"required":["comment"],"title":"Comment","type":"object"}},"finding:reject-dismissal":{"title":"Reject the dismissal","description":"Reject the proposed dismissal; the finding is open again. Needs Veracode's Mitigation Approver role.","schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"comment":{"description":"The comment.","maxLength":2048,"title":"Comment","type":"string"}},"required":["comment"],"title":"Reject the dismissal","type":"object"}}}
+      </offers>
+      <links>
+      []
+      </links>
+      <intent>
+      approve the dismissal: Input is checked upstream by the order form; Miller checked it.
+      </intent>
+    answered: '[{"type":"thinking","thinking":"","signature":"CAQSuwcKEAgUGAI4AUIIdGhpbmtpbmcSDEGLBQjc4pubpWgdABoMG/zaKKOY+nArypeuIjCxvoQTJ8SeX95Ap/QyA9JOSDHC2t1WOoZ0tC5TWrXiHS/jklVxp+vTDL79w6OtCcQq2Abffm2M3KSw9hMtR6UDHd0ZwkYaZTv2YlBiGVDL4VYwwuOXT8FN2YP5lpv8QhkAz8/2yvtRruoD2XhNGzmxQUcHbCEPBKVBkqktylWiKKb4DqGQAVJYD3g0OvStyseOZGXS0Pitgo8UzgqK6g75k579SmOnYW+Vswi/sVviG9i7Qj2a2yDo0ZmP0mAbqdUqre8FfMyZnxcYQtS+dYs69VPnhY4FQj+kKK7mjQKNmlxAMm3yicd+eLtzLs8hv9atIfDnFVGyYX9DA+9WUw5hZ9Sn++1kmc6HCbm7nytiOWNV34PDYIhpgQHonIrIWFRRFHe0w/MjsaUIkSu/qWwbM3sXJGt0+v4c7/gCQM5UBXo7Srcfn50OJfRH/d9zT+5NBXjn8SgksXWzLsxH3WZmAFOp/BV62jJAaoPQL65l6EjB5fUN9xCoynX5AlRFHfuXZE53IN0tkihpT9jjDQ9npt64kVHA4ScTg6J1ey4914XtC0JXKa5L9X3Y5uOY9UcUgHr+zdHq5PKCuzI7Pg3AG7GXwJNb/Ic1LwzGnUS3x+9h8+3IEblcNvja0Fz233FqdswXBMVXXg2CP8A0f15mfIkB157ssMSHPuaoT+0j0IVQDHufm2QJNPsIJv9oUHZeK2NRBOO9lZfT9QDl1lX+HjOfEuArUqjfxgElrqwzrLk2NANh2u2Zenkf3xjRSAc8FEmxEr8dCJLhgNXCn5YBJuBagHg3dOtCJIqGHPTIeK95S6ubbK5xO5fY5j+VEGJjd6/0O2Bn1QBConGhIrkxEdTLkkPGxDDpxC2I/cBQV6L4MaUqNd2L0JvNzCIuyVJEiRQqOAwdyvhATBRcJyIjyEsZNdhcHUH2QR9CaPJ4xubgu6c1eivkneVtwBy0Mi56eTtNPiNV0C+7Zwnp5a5tiWXM+GMqvKs0gAo91A8R13NOMRkHomZhg7ZF8lcCSJcHmqWRI2Yj+19quGrD8B8lkQkUDwxZfdhyV96wBi/vRfV6GE6SLPCo1XDHiiGR1igBI2LFM1qA+qKcmCDWGhWT93Q6uL69rHtoHv01gneHReufarCqvxQuBkNtIUGwTQlun35+k3Wt9GW/gxqplf3n2Ac7n4er3dfEl66dv+IPqm5e0dERIeNUWcrDGAE="},{"type":"tool_use","id":"toolu_0163TKic3FshwgsDgCf81eUD","name":"select","input":{"action":"act","affordance":"finding:approve-dismissal","fields":{"comment":"Input is checked upstream by the order form; Miller checked it."}},"caller":{"type":"direct"}}]'
+chose:
+  kind: form
+  relation: finding:approve-dismissal
+  title: Approve the dismissal
+  method: POST
+  target: /findings/{id}/actions/approve-dismissal
+  address: http://localhost:8096/findings/1048602/actions/approve-dismissal
+  picked: relation
+guard:
+  rung: L2
+  set:
+    href: http://localhost:8096/affordance-sets/2aee7da42f9e4418
+    integrity: sha256-Ku59pC+eRBgz8ou5xbkeFxK6WN12+I0UaPV3/y7EKHw=
+  form: sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+  act: sha256-+XEQ93DKZHvoIwKIHddbiJe3Mgppl26ZPce5OiGF/Uo=
+  schema:
+    href: http://localhost:8096/schemas/b0ff03135cb708cc
+    integrity: sha256-sP8DE1y3CMzNULdfuzej/fu1NigEOt4hfMONyx6uQi0=
+  if-match: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+exchanges:
+  - at: '2026-12-11T08:45:38.460276Z'
+    ms: 18
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-8546bfd789b37157-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:38 GMT
+        etag: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+  - at: '2026-12-11T08:45:40.439013Z'
+    ms: 31
+    request:
+      method: POST
+      url: http://localhost:8096/findings/1048602/actions/approve-dismissal
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Content-Type: application/json
+        If-Match: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c4bd99305c926699-01
+        User-Agent: ARTIE/0.5
+      body:
+        comment: Input is checked upstream by the order form; Miller checked it.
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-location: /findings/1048602
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:40 GMT
+        etag: '"seq-0.hsf.L2.53a51b4d80f2f217"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: false
+        finding_status:
+          first_found_date: '2026-11-02T10:00:00.000Z'
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: APPROVED
+          last_seen_date: '2026-12-08T10:00:00.000Z'
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+          - action: COMMENT
+            comment: Input is checked upstream by the order form; Miller checked it.
+          - action: FP
+            comment: Input is checked upstream by the order form; Miller checked it.
+          - action: ACCEPTED
+            comment: Input is checked upstream by the order form; Miller checked it.
+        state: dismissed
+        severity: critical
+        _links:
+          self:
+            href: /findings/1048602
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/a5e91fea6b7306e5
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-pekf6mtzBuWYPy5UA9EG7qjkM8CIoN5tRYT8xkDyi0Q=
+  - at: '2026-12-11T08:45:40.471582Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8096/affordance-sets/a5e91fea6b7306e5
+      headers:
+        Accept: application/hal+json, application/schema+json, application/json
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-8e3a94b0b33f031f-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: public, max-age=31536000, immutable
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:40 GMT
+        repr-digest: 'sha-256=:pekf6mtzBuWYPy5UA9EG7qjkM8CIoN5tRYT8xkDyi0Q=:'
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+      body:
+        _forms:
+          finding:comment:
+            _links:
+              target:
+                href: /findings/{id}/actions/comment
+                templated: true
+            contentType: application/json
+            description: Comment on the finding.
+            hr:integrity: sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+            hr:templatePointers:
+              id: /issue_id
+            method: POST
+            schema:
+              '$ref': /schemas/18a18576d9952f01
+              hr:integrity: sha256-GKGFdtmVLwHwCXVq87tmLMaCjK08C/LnkcWT/vLGEC8=
+            title: Comment
+        _links:
+          curies:
+            - href: /profiles/finding#{rel}
+              name: finding
+              templated: true
+            - href: https://w3id.org/heart-rise/rels/{rel}
+              name: hr
+              templated: true
+          hr:unavailable:
+            href: /unavailable/0464ffc51122e51e
+            integrity: sha256-BGT/xREi5R76CQkDKQXYGWJRBGlTi9ICtVgBPxoPp7w=
+            type: application/json
+offered:
+  forms:
+    - finding:approve-dismissal
+    - finding:comment
+    - finding:reject-dismissal
+  links:
+    - hr:forms
+    - self
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: false
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: POTENTIAL_FALSE_POSITIVE
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: APPROVED
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+      - action: FP
+        comment: Input is checked upstream by the order form; Miller checked it.
+      - action: ACCEPTED
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: dismissed
+    severity: critical
+  forms:
+    - finding:comment
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:42.158046Z'
+ms: 19
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8096/findings/1048602
+exchanges:
+  - at: '2026-12-11T08:45:42.158905Z'
+    ms: 17
+    request:
+      method: GET
+      url: http://localhost:8096/findings/1048602
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"seq-0.hsf.L2.6d726fd3ba653a2c"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-91f4790f6dbef9d8-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 200
+      headers:
+        cache-control: no-cache
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        content-type: application/hal+json
+        date: Fri, 11 Dec 2026 08:45:42 GMT
+        etag: '"seq-0.hsf.L2.53a51b4d80f2f217"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </findings/1048602>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </findings/1048602>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </findings/1048602>; rel="alternate"; type="text/html", </findings/1048602>; rel="alternate"; type="application/json"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        transfer-encoding: chunked
+        vary: Accept, Prefer, Accept-Profile
+      body:
+        issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: false
+        finding_status:
+          first_found_date: '2026-11-02T10:00:00.000Z'
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: APPROVED
+          last_seen_date: '2026-12-08T10:00:00.000Z'
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+          - action: COMMENT
+            comment: Input is checked upstream by the order form; Miller checked it.
+          - action: FP
+            comment: Input is checked upstream by the order form; Miller checked it.
+          - action: ACCEPTED
+            comment: Input is checked upstream by the order form; Miller checked it.
+        state: dismissed
+        severity: critical
+        _links:
+          self:
+            href: /findings/1048602
+          curies:
+            - name: hr
+              href: https://w3id.org/heart-rise/rels/{rel}
+              templated: true
+          hr:forms:
+            href: /affordance-sets/a5e91fea6b7306e5
+            type: application/hal+json
+            profile: https://w3id.org/heart-rise/hal-schema-forms
+            integrity: sha256-pekf6mtzBuWYPy5UA9EG7qjkM8CIoN5tRYT8xkDyi0Q=
+outcome: done
+address: http://localhost:8096/findings/1048602
+now:
+  state:
+    issue_id: 1048602
+    scan_type: STATIC
+    description: This database query contains a SQL injection flaw.
+    count: 1
+    context_type: APPLICATION
+    context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+    violates_policy: false
+    finding_status:
+      first_found_date: '2026-11-02T10:00:00.000Z'
+      status: OPEN
+      resolution: POTENTIAL_FALSE_POSITIVE
+      mitigation_review_status: NONE
+      new: false
+      resolution_status: APPROVED
+      last_seen_date: '2026-12-08T10:00:00.000Z'
+    finding_details:
+      severity: 5
+      cwe:
+        id: 89
+        name: SQL Injection
+      file_path: src/main/java/acme/web/Orders.java
+      file_line_number: 42
+      module: web.jar
+    annotations:
+      - action: COMMENT
+        comment: Input is checked upstream by the order form; Miller checked it.
+      - action: FP
+        comment: Input is checked upstream by the order form; Miller checked it.
+      - action: ACCEPTED
+        comment: Input is checked upstream by the order form; Miller checked it.
+    state: dismissed
+    severity: critical
+  forms:
+    - finding:comment
+  links:
+    self:
+      - null
+    hr:forms:
+      - null
+---
+at: '2026-12-11T08:45:42.178472Z'
+ms: 3
+mode: script
+say: return to {address}
+line: 8
+within: 7
+params:
+  address: http://localhost:8096/
+exchanges:
+  - at: '2026-12-11T08:45:42.178722Z'
+    ms: 2
+    request:
+      method: GET
+      url: http://localhost:8096/
+      headers:
+        Accept: application/hal+json
+        Accept-Profile: <https://w3id.org/heart-rise/hal-schema-forms>, <https://github.com/jbadeau/hal-schema-forms>;q=0.5
+        Prefer: forms=link, schema=link
+        Cache-Control: no-cache
+        If-None-Match: '"index-hsf-ade0dbcaa5d0167b"'
+        Authorization: <token>
+        traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-0cdd28aac986e09f-01
+        User-Agent: ARTIE/0.5
+    response:
+      status: 304
+      headers:
+        cache-control: no-cache
+        content-length: '0'
+        content-profile: <https://w3id.org/heart-rise/hal-schema-forms>
+        date: Fri, 11 Dec 2026 08:45:42 GMT
+        etag: '"index-hsf-ade0dbcaa5d0167b"'
+        link: <https://w3id.org/heart-rise/hal-schema-forms>; rel="profile", <https://w3id.org/heart-rise>; rel="profile", </>; rel="alternate"; type="application/hal+json"; profile="https://w3id.org/heart-rise/hal-schema-forms", </>; rel="alternate"; type="application/prs.hal-forms+json"; profile="https://w3id.org/heart-rise/hal-forms", </>; rel="alternate"; type="text/html", </>; rel="alternate"; type="application/json", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"
+        preference-applied: forms=link, schema=link
+        server: Jetty(12.1.13)
+        vary: Accept, Prefer, Accept-Profile
+outcome: done
+address: http://localhost:8096/
+now:
+  state:
+    title: Veracode Findings and Annotations APIs, one application
+    hr:manifest:
+      forms:
+        finding:approve-dismissal:
+          - sha256-gOdWayWylJ3Nc5WTE4CRvAYoM9FM7La/Ksv5UmWsSBg=
+        finding:comment:
+          - sha256-U8muGc77vRIB3H4FVxV6QIGWZFcbUBOK9pPPky312tM=
+        finding:dismiss:
+          - sha256-YHb36ieotaSVxm1xgUG5WGZJAz1E4EXuglt9JrJbLOw=
+        finding:find:
+          - sha256-gVBjK8lOVAJoJD0N3n08JbT1u3a/AfrHW7+GpNPsfgU=
+        finding:find-by-id:
+          - sha256-1vEBOI5zCP+ZtqRnBX2yFJnfe7MVMvMrgtogy5fiC5k=
+        finding:reject-dismissal:
+          - sha256-zOmwdgRzLEyrudASNGX4k/1UYCo0TmVf5r2p7mofwfw=
+      digest: sha256-7Jip7dPBircdky8c1cQwqa4nQvbiCuCUlj0HIZi00Is=
+  forms:
+    - finding:find
+    - finding:find-by-id
+  links:
+    self:
+      - null
+    alternate:
+      - null
+      - null
+      - null
+      - null
+    service-desc:
+      - null
+    hr:affordances:
+      - null
+    hr:forms:
+      - null

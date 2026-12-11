@@ -1,0 +1,2089 @@
+---
+at: 2026-12-11T08:45:08.063815Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-e9193e7b7c570a33-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?severity=4
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:08 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 1
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:13.335320Z
+ms: 4
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-a694f8c1ec615314-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:13 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:19.660429Z
+ms: 4
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-b7b8f550906813ef-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:19 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:21.106065Z
+ms: 4
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c0ef642370ec08b1-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:21 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:22.239538Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-11d8f8747e15b811-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:22 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:22.248377Z
+ms: 2
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-11d8f8747e15b811-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:22 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:22.253993Z
+ms: 2
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-11d8f8747e15b811-01
+request:
+  method: POST
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/annotations
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    issue_list: 1048602
+    action: COMMENT
+    comment: Input is checked upstream by the order form; Miller checked it.
+response:
+  status: 200
+  headers:
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 08:45:22 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    findings: 1048602
+---
+at: 2026-12-11T08:45:22.257520Z
+ms: 1
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-11d8f8747e15b811-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:22 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:23.675629Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-15a1fadb13e487ac-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:23 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:27.556609Z
+ms: 48
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-683dddec0409da13-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:27 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:29.144355Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-10bcda607ff8282e-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:29 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:31.675215Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-912744e2d001ada5-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:31 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:31.686770Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-912744e2d001ada5-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:31 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:31.691964Z
+ms: 2
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-912744e2d001ada5-01
+request:
+  method: POST
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/annotations
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    issue_list: 1048602
+    action: FP
+    comment: Input is checked upstream by the order form; Miller checked it.
+response:
+  status: 200
+  headers:
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 08:45:31 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    findings: 1048602
+---
+at: 2026-12-11T08:45:31.695246Z
+ms: 1
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-912744e2d001ada5-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:31 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:33.477762Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-eadb6f1ddb6ae0a4-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:33 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:37.153274Z
+ms: 4
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-94e7af08aa42f9a2-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:37 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:38.464995Z
+ms: 6
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-8546bfd789b37157-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:38 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:40.444128Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c4bd99305c926699-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:40 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:40.452429Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c4bd99305c926699-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:40 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: PROPOSED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:40.457052Z
+ms: 2
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c4bd99305c926699-01
+request:
+  method: POST
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/annotations
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    issue_list: 1048602
+    action: ACCEPTED
+    comment: Input is checked upstream by the order form; Miller checked it.
+response:
+  status: 200
+  headers:
+    content-type: application/json
+    date: "Fri, 11 Dec 2026 08:45:40 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    findings: 1048602
+---
+at: 2026-12-11T08:45:40.459688Z
+ms: 1
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-c4bd99305c926699-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:40 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: false
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: APPROVED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: ACCEPTED
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
+---
+at: 2026-12-11T08:45:42.165328Z
+ms: 3
+traceparent: 00-232dae06b0baf2eae87bbdd728c76f47-91f4790f6dbef9d8-01
+request:
+  method: GET
+  url: http://localhost:9100/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings
+  headers:
+    Accept: application/json
+response:
+  status: 200
+  headers:
+    content-type: application/hal+json
+    date: "Fri, 11 Dec 2026 08:45:42 GMT"
+    server: Jetty(12.1.13)
+    transfer-encoding: chunked
+  body:
+    _embedded:
+      findings:
+      - issue_id: 1048601
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 4
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Same name on both sides on purpose; Miller checked it.
+      - issue_id: 1048602
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: false
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: POTENTIAL_FALSE_POSITIVE
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: APPROVED
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 5
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations:
+        - action: COMMENT
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: FP
+          comment: Input is checked upstream by the order form; Miller checked it.
+        - action: ACCEPTED
+          comment: Input is checked upstream by the order form; Miller checked it.
+      - issue_id: 1048603
+        scan_type: STATIC
+        description: This database query contains a SQL injection flaw.
+        count: 1
+        context_type: APPLICATION
+        context_guid: f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90
+        violates_policy: true
+        finding_status:
+          first_found_date: 2026-11-02T10:00:00.000Z
+          status: OPEN
+          resolution: UNRESOLVED
+          mitigation_review_status: NONE
+          new: false
+          resolution_status: NONE
+          last_seen_date: 2026-12-08T10:00:00.000Z
+        finding_details:
+          severity: 3
+          cwe:
+            id: 89
+            name: SQL Injection
+          file_path: src/main/java/acme/web/Orders.java
+          file_line_number: 42
+          module: web.jar
+        annotations: []
+    _links:
+      self:
+        href: https://api.veracode.com/appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings?page=0&size=100
+    page:
+      size: 100
+      total_elements: 3
+      total_pages: 1
+      number: 0
