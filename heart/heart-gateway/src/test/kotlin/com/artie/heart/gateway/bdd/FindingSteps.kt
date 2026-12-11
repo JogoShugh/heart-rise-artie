@@ -279,13 +279,18 @@ class FindingSteps {
     @Then("each mapping is an OpenLineage job event")
     fun jobEvents(table: DataTable) = table.asMaps().forEach { row ->
         val event = mappings.getValue(tool(row.getValue("tool")))
-        assertEquals(OPENLINEAGE, event.path("schemaURL").asText(), "$event")
         assertTrue(event.path("run").isMissingNode, "a job event has no run: $event")
         assertTrue(event.path("eventTime").asText().isNotEmpty() && event.path("producer").asText().isNotEmpty())
         val named = { node: JsonNode -> node.path("namespace").asText() to node.path("name").asText() }
         assertEquals(row["job namespace"] to row["job name"], named(event.path("job")), "$event")
         assertEquals(listOf(row["input namespace"] to row["input name"]), event.path("inputs").map(named), "$event")
         assertEquals(listOf(row["output namespace"] to row["output name"]), event.path("outputs").map(named), "$event")
+    }
+
+    /** The event's schemaURL: OpenLineage's spec, and in it the event's own definition, as lineage servers read it. */
+    @Then("each mapping names its schema {string}")
+    fun schemaUrl(expected: String) = mappings.forEach { (tool, event) ->
+        assertEquals(expected, event.path("schemaURL").asText(), "$tool")
     }
 
     @Then("each mapping's output has the profile's fields as its schema")
@@ -381,7 +386,6 @@ class FindingSteps {
     private companion object {
         const val HAL = "application/hal+json"
         const val ALPS = "application/alps+json"
-        const val OPENLINEAGE = "https://openlineage.io/spec/2-0-2/OpenLineage.json"
         const val JSON = "application/json"
         const val FORM = "application/x-www-form-urlencoded"
         const val SONAR = "http://localhost:9000"

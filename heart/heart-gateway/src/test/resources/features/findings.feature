@@ -191,6 +191,7 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | tool      | job namespace | job name  | input namespace          | input name                                                            | output namespace                     | output name |
       | SonarQube | heart-gateway | sonarqube | http://localhost:9000    | api/issues/search                                                     | https://w3id.org/heart-rise/profiles | finding     |
       | Veracode  | heart-gateway | veracode  | https://api.veracode.com | appsec/v2/applications/f3b7c2a0-5d1e-4c8a-9b6f-2e4d8a1c7b90/findings | https://w3id.org/heart-rise/profiles | finding     |
+    And each mapping names its schema "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/JobEvent"
     And each mapping's output has the profile's fields as its schema
       | field      | type     |
       | id         | string   |

@@ -67,8 +67,11 @@ internal class Lineage(
         Method.GET to { Response(Status.OK).header("Content-Type", JSON).body(mapper.writeValueAsString(event)) }
 
     companion object {
-        /** OpenLineage's specification these events follow. */
-        const val SPEC = "https://openlineage.io/spec/2-0-2/OpenLineage.json"
+        /**
+         * OpenLineage's specification, and in it the JobEvent's definition, as OpenLineage's own clients name it:
+         * lineage servers such as Marquez tell a JobEvent from a RunEvent by it, and refuse a run-less event without.
+         */
+        const val SPEC = "https://openlineage.io/spec/2-0-2/OpenLineage.json#/\$defs/JobEvent"
 
         /** Who makes the events: the gateway. */
         const val PRODUCER = "https://w3id.org/heart-rise/heart-gateway"
