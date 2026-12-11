@@ -1,0 +1,36 @@
+# The finding profile's relations: what a client may do with a finding, whichever tool holds it. A gateway offers
+# the ones its tool allows; its forms say, in the tool's own words, how that tool does each one.
+- id: find-by-id
+  type: safe
+  title: A finding, by its id
+  doc: One finding, by the id its tool gives it.
+- id: find
+  type: safe
+  title: Find findings
+  doc: The findings whose fields have the values given, a page at a time.
+- id: comment
+  type: unsafe
+  title: Comment
+  doc: Comment on the finding. Nothing else about it changes.
+- id: dismiss
+  type: unsafe
+  title: Dismiss
+  doc: >-
+    Say the finding needs no fix, and why. A tool that dismisses at once leaves it dismissed; one that takes only a
+    proposal leaves it pending, until an approver approves or rejects the dismissal.
+- id: reopen
+  type: unsafe
+  title: Reopen
+  doc: Open a dismissed finding again.
+- id: assign
+  type: unsafe
+  title: Assign
+  doc: Give the finding to someone to deal with, by their login with the tool.
+- id: approve-dismissal
+  type: unsafe
+  title: Approve the dismissal
+  doc: Accept the dismissal proposed for a pending finding; it is then dismissed.
+- id: reject-dismissal
+  type: unsafe
+  title: Reject the dismissal
+  doc: Turn down the dismissal proposed for a pending finding; it is then open again.

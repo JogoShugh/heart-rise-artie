@@ -130,6 +130,47 @@ Feature: Findings from SonarQube and Veracode, in the finding profile's words
       | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          | /raw_data/key      | /raw_data/severity                 |
       | Veracode  | 1234      | OPEN NONE       | 4                 | /raw_data/issue_id | /raw_data/finding_details/severity |
 
+  Scenario: Both gateways serve one finding profile, its fields and its relations
+    The profile says what a finding is and what may be done with one, whichever tool holds it.
+    Given each tool's gateway with its shipped connector
+    When a client reads the finding profile through each gateway
+    Then the two profiles are the same document
+    And the profile's type "Finding" has these fields
+      | field      |
+      | id         |
+      | title      |
+      | kind       |
+      | state      |
+      | severity   |
+      | reason     |
+      | rule       |
+      | file       |
+      | line       |
+      | assignee   |
+      | first_seen |
+      | last_seen  |
+    And the profile has these relations
+      | relation          | type   |
+      | find-by-id        | safe   |
+      | find              | safe   |
+      | comment           | unsafe |
+      | dismiss           | unsafe |
+      | reopen            | unsafe |
+      | assign            | unsafe |
+      | approve-dismissal | unsafe |
+      | reject-dismissal  | unsafe |
+
+  Scenario Outline: A finding's form keeps its tool's own words, beside the profile's
+    Given the <tool> gateway with the shipped connector
+    And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"
+    When a client follows "finding:find-by-id" with "<id>" through the <tool> gateway
+    Then the finding's form "finding:dismiss" says "<description>"
+
+    Examples:
+      | tool      | id        | status upstream | severity upstream | description                                                                          |
+      | SonarQube | AZy1-Lp0c | OPEN            | CRITICAL          | Dismiss the finding, saying why. SonarQube dismisses it at once.                     |
+      | Veracode  | 1234      | OPEN NONE       | 4                 | Propose that the finding needs no fix, saying why. An approver accepts or rejects it. |
+
   Scenario Outline: An id no finding has is not found
     Given the <tool> gateway with the shipped connector
     And <tool> holds the finding "<id>", "<status upstream>", of severity "<severity upstream>"

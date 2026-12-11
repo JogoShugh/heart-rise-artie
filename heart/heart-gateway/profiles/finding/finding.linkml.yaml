@@ -1,0 +1,107 @@
+# The finding profile's data, in LinkML (https://linkml.io): what a finding is, whichever security tool found it.
+# Every finding gateway serves this one definition, as ALPS at /profiles/finding, beside the relations in
+# relations.yaml. Each connector says how its tool's own fields make these (its resource file's mapping).
+#
+# The ocsf: mappings name OCSF 1.10.0's Application Security Posture Finding class (class_uid 2007), at its page,
+# and its attributes, as dotted paths from the class; an attribute's is a name, not an address. exact_mappings mean the same thing in the same
+# form; close_mappings the same thing in another form (an OCSF timestamp is a number of milliseconds, a status an
+# integer of its own list).
+id: https://w3id.org/heart-rise/profiles/finding
+name: finding
+title: Finding
+description: >-
+  A weakness a security tool found in code: where it is, how severe, and what has been decided about it. A client
+  reads and acts on a finding the same way whichever tool found it.
+version: "1"
+license: https://creativecommons.org/publicdomain/zero/1.0/
+prefixes:
+  linkml: https://w3id.org/linkml/
+  finding: https://w3id.org/heart-rise/profiles/finding#
+  ocsf: https://schema.ocsf.io/1.10.0/
+default_prefix: finding
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Finding:
+    description: One weakness a security tool found, as the tool's latest scan and its people left it.
+    close_mappings: [ocsf:classes/application_security_posture_finding]
+    slots: [id, title, kind, state, severity, reason, rule, file, line, assignee, first_seen, last_seen]
+
+slots:
+  id:
+    identifier: true
+    required: true
+    description: The finding's id, as its tool gives it.
+    exact_mappings: [ocsf:finding_info.uid]
+  title:
+    description: What the weakness is, in a few words.
+    exact_mappings: [ocsf:finding_info.title]
+  kind:
+    range: Kind
+    description: Whether the weakness is a vulnerability, a bug or a code smell.
+    close_mappings: [ocsf:finding_info.types]
+  state:
+    range: State
+    required: true
+    description: Where the finding stands now.
+    close_mappings: [ocsf:status_id]
+  severity:
+    range: Severity
+    required: true
+    description: How severe the weakness is, as its tool rates it.
+    close_mappings: [ocsf:severity_id]
+  reason:
+    range: Reason
+    description: >-
+      Why the finding needs no fix, once its dismissal is proposed or decided. OCSF has no attribute for this; its
+      status_detail is the nearest.
+  rule:
+    description: The rule the tool found the weakness by, in the tool's own naming (a rule key, or a CWE id).
+    close_mappings: [ocsf:vulnerabilities.affected_code.rule]
+  file:
+    description: The file the weakness is in, by its path in the project.
+    close_mappings: [ocsf:vulnerabilities.affected_code.file.path]
+  line:
+    range: integer
+    description: The line of the file the weakness starts on.
+    exact_mappings: [ocsf:vulnerabilities.affected_code.start_line]
+  assignee:
+    description: Who is to deal with the finding, by their login with the tool.
+    close_mappings: [ocsf:assignee]
+  first_seen:
+    range: datetime
+    description: When a scan first found the weakness, in RFC 3339, in UTC.
+    close_mappings: [ocsf:finding_info.first_seen_time]
+  last_seen:
+    range: datetime
+    description: When a scan last found the weakness, in RFC 3339, in UTC.
+    close_mappings: [ocsf:finding_info.last_seen_time]
+
+enums:
+  Kind:
+    permissible_values:
+      vulnerability: { description: A weakness an attacker can use. }
+      bug: { description: A defect that makes the code do the wrong thing. }
+      code-smell: { description: Code that works but is hard to keep working. }
+  State:
+    permissible_values:
+      open: { description: Found, and nothing decided yet. }
+      pending: { description: A dismissal is proposed, and waits for an approver. }
+      dismissed: { description: Decided to need no fix. }
+      fixed: { description: The latest scan no longer finds it. }
+  Severity:
+    permissible_values:
+      critical: { description: Fix it now. }
+      high: { description: Fix it soon. }
+      medium: { description: Fix it in the normal course. }
+      low: { description: Fix it when convenient. }
+      info: { description: Worth knowing; nothing to fix. }
+  Reason:
+    permissible_values:
+      false-positive: { description: The tool is wrong; there is no weakness. }
+      accepted-risk: { description: The weakness is real, and its risk is accepted. }
+      by-design: { description: The code is meant to work this way. }
+      by-environment: { description: Where the code runs keeps the weakness from being used. }
+      mitigated: { description: Something else keeps the weakness from being used; the tool doesn't say what. }

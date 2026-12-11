@@ -77,7 +77,16 @@ class Gateway(
      * The profile: every operation's and act's relation, and every relation the gateway's links and embedded
      * resources can use, worked out from the reads' answers before any is read (LinkRelations).
      */
-    private val vocabulary = Profile(
+    private val vocabulary = connector?.shared?.let { shared ->
+        // A shared profile is one document wherever it is served: its own words, not the upstream's.
+        Profile(
+            profile,
+            shared.title,
+            shared.doc,
+            (shared.relations + linkRelations(spec)).distinctBy { it.id },
+            semantics = shared.semantics,
+        )
+    } ?: Profile(
         profile,
         spec.title,
         spec.doc,

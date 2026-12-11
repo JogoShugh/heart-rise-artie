@@ -85,6 +85,8 @@ class Connector(
      * member's title is (spec/PLAN-GATEWAY-URL-LINKS.md). They are read, so they are included.
      */
     val passthrough: Map<OperationId, JsonPointer?> = emptyMap(),
+    /** The profile this connector shares with others, when it names one: the finding profile. */
+    val shared: SharedProfile? = null,
 ) {
     /** The operations the gateway reads: those included, and those it passes through; none means every one. */
     val reads: Set<OperationId>? get() = include?.let { it + passthrough.keys }
@@ -145,7 +147,10 @@ class Connector(
                 operation to settings.path("title").asText(null)?.let { JsonPointer.compile(it) }
             }
             val links = LinkRules.of(api.path("links"))
-            return Connector(name, profile, readers, include, headers, resources, links, passthrough)
+            val shared = api.path("shared-profile").asText(null)?.let {
+                SharedProfile.load(folder.resolve(it).normalize(), profile)
+            }
+            return Connector(name, profile, readers, include, headers, resources, links, passthrough, shared)
         }
     }
 }

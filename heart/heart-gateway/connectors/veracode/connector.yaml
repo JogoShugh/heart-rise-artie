@@ -4,6 +4,8 @@
 # upstream.openapi.yaml beside this file, and UPSTREAM_AUTH. Veracode signs requests with HMAC or takes OAuth client
 # credentials; the gateway has neither yet, so it runs against Veracode only once one is added.
 profile: finding
+# The finding profile both finding connectors share: one document, whichever tool is behind the gateway.
+shared-profile: ../../profiles/finding
 include:
   - findings/get
   - findings/list

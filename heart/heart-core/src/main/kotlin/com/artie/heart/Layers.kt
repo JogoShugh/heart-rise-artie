@@ -193,8 +193,8 @@ class Layers<S, K>(val type: ResourceType<S, K>) {
         }
         val target = act.target(type.itemPath.template) + act.querySuffix
         return buildMap {
-            put("title", relation.title)
-            put("description", relation.description)
+            put("title", act.title ?: relation.title)
+            put("description", act.description ?: relation.description)
             put("_links", mapOf("target" to mapOf("href" to target, "templated" to true)))
             put(TEMPLATE_POINTERS, type.itemPath.pointers)
             put("method", act.method)

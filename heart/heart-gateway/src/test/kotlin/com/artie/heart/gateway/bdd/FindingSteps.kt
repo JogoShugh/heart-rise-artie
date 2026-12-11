@@ -36,6 +36,14 @@ class FindingSteps {
     /** Each finding read by its id, by its tool and id: what its tool's gateway answered. */
     private val read = mutableMapOf<Pair<Tool, String>, Response>()
 
+    /** The finding profile, as each tool's gateway serves it. */
+    private val profiles = mutableMapOf<Tool, Response>()
+
+    /** The profile's ALPS descriptors, by id, as the first gateway serves them. */
+    private val descriptors: Map<String, JsonNode>
+        get() = mapper.readTree(profiles.values.first().bodyString()).path("alps").path("descriptor")
+            .associateBy { it.path("id").asText() }
+
     private val json: JsonNode get() = mapper.readTree(responses.last().bodyString())
 
     /** The tools a gateway serves findings from. */
@@ -135,6 +143,14 @@ class FindingSteps {
         read[tool to id] = responses.last()
     }
 
+    /** The finding profile, as ALPS, from each tool's gateway. */
+    @When("a client reads the finding profile through each gateway")
+    fun profiles() = gateways.forEach { (tool, handler) ->
+        val request = Request(Method.GET, "/profiles/finding").header("Accept", ALPS)
+            .header("Authorization", "Bearer ${FindingGateway.TOKEN}")
+        profiles[tool] = handler(request)
+    }
+
     @When("the client sends {string} with {} and the ETag it holds, through the {tool} gateway")
     fun send(key: String, body: String, @Suppress("UNUSED_PARAMETER") tool: Tool) {
         val etag = checkNotNull(responses.last().header("ETag")) { "no ETag on ${responses.last()}" }
@@ -213,6 +229,32 @@ class FindingSteps {
         }
     }
 
+    @Then("the two profiles are the same document")
+    fun sameProfile() {
+        profiles.values.forEach { assertEquals(200, it.status.code, it.bodyString()) }
+        val bodies = profiles.mapValues { it.value.bodyString() }
+        assertEquals(1, bodies.values.toSet().size, "$bodies")
+    }
+
+    /** The profile's semantic descriptor [type] names these fields, in order, each a semantic descriptor of its own. */
+    @Then("the profile's type {string} has these fields")
+    fun typeFields(type: String, table: DataTable) {
+        val fields = table.asMaps().map { it.getValue("field") }
+        val described = checkNotNull(descriptors[type]) { "no descriptor $type in ${descriptors.keys}" }
+        assertEquals("semantic", described.path("type").asText(), "$described")
+        assertEquals(fields.map { "#$it" }, described.path("descriptor").map { it.path("href").asText() }, "$described")
+        fields.forEach { assertEquals("semantic", descriptors[it]?.path("type")?.asText(), "$it in $descriptors") }
+    }
+
+    @Then("the profile has these relations")
+    fun relations(table: DataTable) = table.asMaps().forEach { row ->
+        assertEquals(row["type"], descriptors[row.getValue("relation")]?.path("type")?.asText(), "${descriptors.keys}")
+    }
+
+    @Then("the finding's form {string} says {string}")
+    fun formSays(key: String, description: String) =
+        assertEquals(description, json.path("_forms").path(key).path("description").asText(), "${json.path("_forms")}")
+
     /** No finding read has a top-level member but these. */
     @Then("each finding's members are among these")
     fun membersAmong(table: DataTable) {
@@ -259,6 +301,7 @@ class FindingSteps {
 
     private companion object {
         const val HAL = "application/hal+json"
+        const val ALPS = "application/alps+json"
         const val JSON = "application/json"
         const val FORM = "application/x-www-form-urlencoded"
         const val SONAR = "http://localhost:9000"

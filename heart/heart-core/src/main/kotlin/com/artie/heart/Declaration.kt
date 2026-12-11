@@ -23,6 +23,8 @@ data class Relation(
  * One table serves the forms, the index, the ALPS document and problem
  * bodies, so they cannot disagree about what a relation is called or means.
  */
+// A profile names each of its parts once, by name; grouping them would only rename them.
+@Suppress("LongParameterList")
 class Profile(
     val name: String,
     val title: String,
@@ -38,6 +40,8 @@ class Profile(
      * is cancelled by RISE's `hr:cancel`, not by a `library:` relation of its own.
      */
     private val borrowed: List<Profile> = emptyList(),
+    /** What the profile's resources are, field by field, when it says: a finding's (ALPS semantic descriptors). */
+    val semantics: Semantics? = null,
 ) {
     val path: String = "/profiles/$name"
 
@@ -72,7 +76,7 @@ class Profile(
             "version" to "1.0",
             "title" to title,
             "doc" to mapOf("format" to "text", "value" to doc),
-            "descriptor" to relations.map { r ->
+            "descriptor" to semantics?.descriptors.orEmpty() + relations.map { r ->
                 mapOf(
                     "id" to r.id,
                     "type" to r.type.name.lowercase(),
@@ -87,6 +91,28 @@ class Profile(
         const val ALPS_MEDIA_TYPE = "application/alps+json"
     }
 }
+
+/**
+ * What a profile's resources are: their [type], such as `Finding`, what it is ([doc]), and its [fields], each with
+ * what it means. In ALPS, a semantic descriptor for the type that names a semantic descriptor for each field.
+ */
+data class Semantics(val type: String, val doc: String, val fields: List<SemanticField>) {
+    /** The ALPS descriptors: the type's, then each field's. */
+    val descriptors: List<Map<String, Any>>
+        get() = listOf(
+            mapOf(
+                "id" to type,
+                "type" to "semantic",
+                "doc" to mapOf("format" to "text", "value" to doc),
+                "descriptor" to fields.map { mapOf("href" to "#${it.id}") },
+            ),
+        ) + fields.map { field ->
+            mapOf("id" to field.id, "type" to "semantic", "doc" to mapOf("format" to "text", "value" to field.doc))
+        }
+}
+
+/** A field of a profile's type: its [id] and what it means ([doc]). */
+data class SemanticField(val id: String, val doc: String)
 
 /**
  * An act a resource can offer. [name] is its logical name (the HAL-FORMS
@@ -119,6 +145,9 @@ data class Act(
     val method: String = POST,
     val atItem: Boolean = false,
     val bodyType: String? = null,
+    /** The act's own words on its form, when they say more than its relation's: how this server does it. */
+    val title: String? = null,
+    val description: String? = null,
 ) {
     /** This act with choices for some of its properties: its schema carries them as `hr:options`. */
     fun withOptions(choices: Map<String, Options>): Act =

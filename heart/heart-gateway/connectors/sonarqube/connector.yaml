@@ -3,6 +3,8 @@
 # UPSTREAM_URL at SonarQube, UPSTREAM_SPEC at upstream.openapi.yaml beside this file, and UPSTREAM_AUTH=bearer with
 # a SonarQube user token in UPSTREAM_TOKEN.
 profile: finding
+# The finding profile both finding connectors share: one document, whichever tool is behind the gateway.
+shared-profile: ../../profiles/finding
 include:
   - findings/get
   - issues/search

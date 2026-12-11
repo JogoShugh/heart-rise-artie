@@ -74,7 +74,16 @@ internal class DeclaredResource(
     // Each act is served by its operation's own method, as GitHub serves it (SPEC §6.2).
     private val acts = declared.acts.map {
         val route = spec.route(it.operation)
-        Act(actName(it), it.name, schema(it, route), it.name, method = route.method)
+        // Its form says, in the connector's words, how this upstream does it; the relation says what it means.
+        Act(
+            actName(it),
+            it.name,
+            schema(it, route),
+            it.name,
+            method = route.method,
+            title = it.title,
+            description = it.description,
+        )
     }
 
     // A trial taking no care over offers reads no facts, and offers every act: the upstream says what it allows.
